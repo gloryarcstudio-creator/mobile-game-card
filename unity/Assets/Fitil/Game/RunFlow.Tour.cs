@@ -10,6 +10,8 @@ namespace Fitil.Game
     public sealed partial class RunFlow
     {
         Dictionary<string, object> tourRec;
+        // эффекты без цели (играются у героя): так же они запускаются на опорных снимках веб-версии
+        static readonly string[] FxOnHero = { "heal", "shield", "energy", "heart", "gold", "coin", "lantern", "cards", "letter", "deliver", "arrive", "price", "flamelet", "growl", "rage", "aura" };
 
         /// <summary>Экраны забега по порядку: имя снимка и действие, которое его открывает.</summary>
         public List<(string name, Action show)> TourSteps()
@@ -68,12 +70,15 @@ namespace Fitil.Game
             }));
             steps.Add(("65_motion_fallen_t1200", () => { Fight(foe, "fight"); combat.TourFallen(); }));
             // эффекты карт кадр за кадром: те же виды и те же миги, что на снимках веб-версии (200 и 450 мс после запуска)
-            foreach (var kind in new[] { "slash", "fire", "snowball", "shield", "heal", "blizzard", "beam", "frost", "bite", "starfall", "stamp", "weak" })
-                foreach (var ms in new[] { 2200, 2450 })
+            // Снимаются только в русском обходе: от языка эффекты не зависят
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var kind in ("slash fire snowball shield heal blizzard beam frost bite starfall stamp weak arrive aura avalanche bonk cards claw clock coin confetti crumbs deliver energy "
+                    + "fanfare find flamelet flash flour ginger gold grind growl heart heavy icicle ink lantern letter loot mirror notes price rage roots shatter sigil sleep snow sparks spikes "
+                    + "steam sugar thorns triumph vuln wind").Split(' '))
                 {
                     var k = kind;
-                    var onHero = k == "shield" || k == "heal";
-                    steps.Add(("66_fx_" + k + "_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourFx(k, onHero ? null : "enemy")); }));
+                    var onHero = Array.IndexOf(FxOnHero, k) >= 0;
+                    steps.Add(("66_fx_" + k + "_t2350", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourFx(k, onHero ? null : "enemy")); }));
                 }
             return steps;
         }
