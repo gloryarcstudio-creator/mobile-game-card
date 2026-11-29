@@ -67,6 +67,14 @@ namespace Fitil.Game
                 if (open) open.onClick.Invoke();
             }));
             steps.Add(("65_motion_fallen_t1200", () => { Fight(foe, "fight"); combat.TourFallen(); }));
+            // эффекты карт кадр за кадром: те же виды и те же миги, что на снимках веб-версии (200 и 450 мс после запуска)
+            foreach (var kind in new[] { "slash", "fire", "snowball", "shield", "heal", "blizzard", "beam", "frost", "bite", "starfall", "stamp", "weak" })
+                foreach (var ms in new[] { 2200, 2450 })
+                {
+                    var k = kind;
+                    var onHero = k == "shield" || k == "heal";
+                    steps.Add(("66_fx_" + k + "_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourFx(k, onHero ? null : "enemy")); }));
+                }
             return steps;
         }
     }

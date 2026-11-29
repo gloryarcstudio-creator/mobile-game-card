@@ -854,6 +854,13 @@ namespace Fitil.Game
             Say("start");
         }
 
+        /// <summary>Для покадровой сверки с веб-версией: эффект карты через 2 секунды после начала боя.</summary>
+        public IEnumerator TourFx(string kind, string target)
+        {
+            yield return new WaitForSecondsRealtime(2f);
+            fx.Play(kind, target);
+        }
+
         /// <summary>Для снимка: темнота последнего удара без конца боя.</summary>
         public void TourFallen() => Fallen();
 
