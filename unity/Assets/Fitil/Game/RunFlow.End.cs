@@ -60,6 +60,7 @@ namespace Fitil.Game
                 rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
                 rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = new Vector2(x0 + w / 2 + i * (w + gap), -(4 + w * CardView.Ratio / 2));
+                RiseIn.On(rt, 0.4f, i * 0.12f);   // .card.reward: rise .4s, карты идут через 120 мс
                 var catcher = v.gameObject.AddComponent<Image>();
                 catcher.color = new Color(0, 0, 0, 0);
                 var b = v.gameObject.AddComponent<Button>();
@@ -94,6 +95,7 @@ namespace Fitil.Game
                 // плитка с окошком для значка (.brelic): та же картинка и масштаб, что у услуг лавки
                 rowBtn.Line(10, TextAnchor.MiddleLeft, 20, 14, 6, 6);
                 rowBtn.Pref(356, -1, 68);
+                RiseIn.On(rowBtn, 0.4f, opts.IndexOf(id) * 0.12f);   // .brelic: rise .4s, плитки идут через 120 мс
                 var frame = Ui.Frame(rowBtn, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
                 frame.raycastTarget = true;
                 var slot = Ui.Node("slot", rowBtn);

@@ -64,14 +64,26 @@ namespace Fitil.Game
         // появление врага в начале боя (zonein в style.css): через 0,35 с проявляется и поднимается на 24 точки за 0,6 с
         void ZoneIn()
         {
-            var row = intentRow.gameObject.GetComponent<CanvasGroup>() ?? intentRow.gameObject.AddComponent<CanvasGroup>();
+            // вместе с врагом проявляется вся его зона: намерения, имя, полоса здоровья, статусы (.enemy-zone)
+            var parts = new List<(RectTransform rt, Vector2 home, CanvasGroup cg)>();
+            foreach (Transform ch in root)
+            {
+                if (ch.name != "intent" && ch.name != "nameplate" && ch.name != "hp" && ch.name != "eblk" && ch.name != "estatus") continue;
+                var cg = ch.gameObject.GetComponent<CanvasGroup>() ?? ch.gameObject.AddComponent<CanvasGroup>();
+                parts.Add(((RectTransform)ch, ((RectTransform)ch).anchoredPosition, cg));
+            }
             var still = enemyImg.color;
             Action<float> set = k =>
             {
-                if (!enemyBox || dying) { if (row) row.alpha = 1; return; }
+                foreach (var (rt, home, cg) in parts)
+                {
+                    if (!rt) continue;
+                    cg.alpha = dying ? 1 : k;
+                    rt.anchoredPosition = home + new Vector2(0, dying ? 0 : -24 * (1 - k));
+                }
+                if (!enemyBox || dying) return;
                 enemyBox.anchoredPosition = enemyHome + new Vector2(0, -24 * (1 - k));
                 if (live) live.Alpha = k; else enemyImg.color = new Color(still.r, still.g, still.b, still.a * k);
-                row.alpha = k;
             };
             set(0);
             Anim.Run(this, 0.6f, p => set(Anim.Ease(p)), 0.35f);

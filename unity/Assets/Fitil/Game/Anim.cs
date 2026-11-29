@@ -71,6 +71,9 @@ namespace Fitil.Game
     public sealed class Bob : MonoBehaviour
     {
         public float Amp = 4, Period = 1.4f;
+        /// <summary>Нижняя точка (ниже исходного места), сдвиг по времени в секундах и плавность ease-in-out вместо ease.</summary>
+        public float Low, Phase;
+        public bool InOut;
         float t, last, baseY;
         bool have;
 
@@ -81,9 +84,46 @@ namespace Fitil.Game
             // строку мог переставить макет: тогда берём новое место за исходное
             if (!have || Mathf.Abs(y - (baseY + last)) > 0.01f) { baseY = y; have = true; }
             t += Time.deltaTime;
-            var k = Mathf.PingPong(t / Period, 1);
-            last = Amp * Anim.Ease(k);
+            var k = Mathf.PingPong((t + Phase) / Period, 1);
+            last = Mathf.Lerp(-Low, Amp, InOut ? Anim.EaseInOut(k) : Anim.Ease(k));
             rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, baseY + last);
+        }
+    }
+
+    /// <summary>Появление снизу (rise в style.css): элемент поднимается на 40 точек и проявляется.
+    /// Сдвиг добавляется к месту, которое задал макет, поэтому работает и внутри колонок и строк.</summary>
+    public sealed class RiseIn : MonoBehaviour
+    {
+        public float Dur = 0.4f, Delay, From = 40;
+        float t, last, baseY;
+        bool have;
+        CanvasGroup cg;
+
+        public static RiseIn On(Component c, float dur, float delay = 0)
+        {
+            var r = c.gameObject.AddComponent<RiseIn>();
+            r.Dur = dur; r.Delay = delay;
+            r.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            r.cg.alpha = 0;
+            return r;
+        }
+
+        void LateUpdate()
+        {
+            var rt = (RectTransform)transform;
+            var y = rt.anchoredPosition.y;
+            if (!have || Mathf.Abs(y - (baseY + last)) > 0.01f) { baseY = y; have = true; }
+            t += Time.unscaledDeltaTime;
+            var k = Anim.Ease(Mathf.Clamp01((t - Delay) / Dur));
+            last = -From * (1 - k);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, baseY + last);
+            if (cg) cg.alpha = k;
+            if (t >= Delay + Dur)
+            {
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, baseY);
+                if (cg) cg.alpha = 1;
+                Destroy(this);
+            }
         }
     }
 }

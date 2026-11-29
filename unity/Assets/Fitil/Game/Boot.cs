@@ -272,6 +272,7 @@ namespace Fitil.Game
                 var img = Ui.Img("logo", Safe, logo, Color.white);
                 img.preserveAspect = true;
                 img.rectTransform.At(new Vector2(0.5f, 1f), new Vector2(0, -114), new Vector2(360, 150));
+                RiseIn.On(img, 0.6f);   // .logo: rise .6s
             }
             else
             {

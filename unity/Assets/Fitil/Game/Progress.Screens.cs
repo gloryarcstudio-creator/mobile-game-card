@@ -417,6 +417,7 @@ namespace Fitil.Game
             // .sumcard 360: тёмная рамка с золотой каймой (ui2/btn_dark), поля 17, внутри 326
             var cardBg = Ui.Round("sumcard", parent, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             var card = cardBg.rectTransform;
+            RiseIn.On(card, 0.5f);   // .sumcard: rise .5s
             card.Column(8, TextAnchor.UpperLeft, 17, 17, 17, 15);
             card.Pref(360);
 

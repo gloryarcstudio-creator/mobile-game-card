@@ -44,6 +44,7 @@ namespace Fitil.Game
                 card.Box(x, 158, widths[i], h);
                 // опора в середине: выбранная табличка растёт от центра
                 card.pivot = new Vector2(0.5f, 0.5f);
+                RiseIn.On(card, 0.45f, i * 0.09f);   // .enc: rise .45s, таблички идут через 90 мс
                 card.anchoredPosition += new Vector2(widths[i] / 2, -h / 2f);
                 x += widths[i] + 8;
             }
@@ -155,6 +156,11 @@ namespace Fitil.Game
             a.preserveAspect = true;
             a.rectTransform.Box(padS + 2, padT + 36, cw - 4, artH);
             if (!a.sprite) a.color = new Color(0, 0, 0, 0);
+            // картинка на табличке чуть плавает (encfloat): у каждой таблички свой темп и сдвиг
+            var fl = a.gameObject.AddComponent<Bob>();
+            fl.InOut = true; fl.Low = 1.5f; fl.Amp = 2.5f;
+            fl.Period = i == 1 ? 4.5f : i == 2 ? 4.1f : 3.8f;
+            fl.Phase = i == 1 ? 1.6f : i == 2 ? 2.9f : 0f;
 
             var body = Ui.Label("text", rt, text, 13, Ui.Paper).Shadow(1f, 1f);
             body.lineSpacing = 0.92f;
