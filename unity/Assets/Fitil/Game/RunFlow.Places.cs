@@ -38,7 +38,8 @@ namespace Fitil.Game
             bubble.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             Ui.Frame(bubble, "ui2/bubble", 0.323f, 0, 17.8f, 0, 20.3f);
             var say = Ui.Label("say", bubble, Loc.Tr(shop.Rerolls > 0 ? "Свежий товар! Только что с саней." : last ? "Последняя лавка перед дверью! Бери, не стесняйся." : "Всё по-честному! Почти."), 16, Ui.Ink);
-            say.Pref(142);
+            // не ниже двух строк: на других пропорциях экрана короткая реплика встаёт в одну строку, и рамка с фонарём сплющивалась
+            say.Pref(142, -1, 36);
 
             // три карты на прилавке
             const float cw = 108;
