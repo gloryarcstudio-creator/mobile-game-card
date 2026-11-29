@@ -165,6 +165,22 @@ namespace Fitil.Game
         }
     }
 
+    /// <summary>Дыхание неподвижной фигуры (breathe в style.css): к середине круга чуть шире и ниже, от ног.</summary>
+    public sealed class Squash : MonoBehaviour
+    {
+        public float Period = 2.6f, Amount = 0.02f;
+        float t;
+
+        void OnDisable() => transform.localScale = Vector3.one;
+
+        void Update()
+        {
+            t += Time.deltaTime;
+            var k = Anim.EaseInOut(Mathf.PingPong(t / (Period / 2), 1));
+            transform.localScale = new Vector3(1 + Amount * k, 1 - Amount * k, 1);
+        }
+    }
+
     /// <summary>Пламя (flicker в style.css): размер от 1 до 1,12 и наклон от −3° до 3°, туда и обратно.</summary>
     public sealed class Wobble : MonoBehaviour
     {
@@ -261,6 +277,22 @@ namespace Fitil.Game
 
         /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
         public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
+
+        /// <summary>Ровный переход сверху вниз: сверху прозрачно, снизу плотно.</summary>
+        public static Sprite Ramp
+        {
+            get
+            {
+                if (made.TryGetValue("ramp", out var sp) && sp) return sp;
+                const int n = 32;
+                var tex = new Texture2D(1, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n];
+                for (var y = 0; y < n; y++) px[y] = new Color(1, 1, 1, 1 - (y + 0.5f) / n);
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["ramp"] = Sprite.Create(tex, new Rect(0, 0, 1, n), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
 
         /// <summary>Края сцены чуть темнее середины (#app::before, v98): овал 88%×70% с центром на 40% высоты,
         /// до 52% радиуса прозрачно, к краю овала темнеет. Картинка под экран 400×860.</summary>

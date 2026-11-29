@@ -28,6 +28,7 @@ namespace Fitil.Game
         RectTransform enemyBox, heroBar;
         Image enemyImg, eFill, eTrail, hFill, hTrail, flash, vignette;
         GameObject lowEdges, lowRing, rageGlow, endGlow, orbGlow;
+        Squash squash;
         Text eName, eHpText, hHpText, energyText, drawText, discText, stepText, sayText;
         GameObject eBlock, hBlock, sayBubble;
         Text eBlockText, hBlockText;
@@ -197,6 +198,8 @@ namespace Fitil.Game
             live = EnemyAnim.Make(enemyBox, enemyId);
             if (live) enemyImg.color = new Color(1, 1, 1, 0);
             SetTint(Color.white);
+            // враг без своей раскадровки тихо дышит (.enemy: breathe 2.6s); у живого дыхание уже в кадрах
+            if (!live && enemyImg.sprite) squash = enemyImg.gameObject.AddComponent<Squash>();
 
             // реплика врага: светлая плашка слева над ним (.saybub)
             // пузырь с фонарём, как у ежа в лавке, но отражён: хвостик смотрит на врага (.saybub 172 в ширину)
@@ -1104,6 +1107,7 @@ namespace Fitil.Game
         IEnumerator Dying(float dur)
         {
             dying = true;
+            if (squash) squash.enabled = false;
             if (rageGlow) rageGlow.SetActive(false);
             var c = enemyImg.color;
             for (var t = 0f; t < dur; t += Time.deltaTime)

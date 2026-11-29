@@ -77,6 +77,15 @@ namespace Fitil.Game
             Rule(frame, BandTop + BH + 8);
             band = Ui.Node("band", frame).Box(0, BandTop, BW, BH);
             band.gameObject.AddComponent<RectMask2D>();
+            // края полосы уходят в темноту (mask-image: 9% сверху и снизу)
+            var edge = BH * 0.09f;
+            var top = Ui.Img("fade top", frame, Glow.Ramp, new Color32(0x05, 0x06, 0x0B, 0xFF));
+            top.raycastTarget = false;
+            top.rectTransform.Box(0, BandTop + edge, BW, edge);
+            top.rectTransform.localScale = new Vector3(1, -1, 1);
+            var bottom = Ui.Img("fade bottom", frame, Glow.Ramp, new Color32(0x05, 0x06, 0x0B, 0xFF));
+            bottom.raycastTarget = false;
+            bottom.rectTransform.Box(0, BandTop + BH - edge, BW, edge);
             cap = Ui.Node("cap", frame).Box(26, 470, 348, 240);
             var skip = Ui.Push(inner, Loc.Tr("Пропустить"), Finish, true, 16, 160, 40);
             ((RectTransform)skip.transform).At(new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(160, 40));
