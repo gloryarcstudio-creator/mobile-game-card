@@ -132,6 +132,7 @@ namespace Fitil.Game
             fx.Targets["hero"] = faceRt;
             fx.Targets["lamp"] = lampRt;
             fx.Targets["energy"] = orbRt;
+            FxPlayer.Warm("bonk", "shield", "claw");
             fx.Shake = p => { if (!dying) StartCoroutine(ZoneShake(p)); };
             fx.Tint = (c, s) => StartCoroutine(EnemyTint(c, s));
 
@@ -818,6 +819,17 @@ namespace Fitil.Game
                 cards.Add(v);
             }
             if (selected >= 0 && selected < cards.Count) cards[selected].transform.SetAsLastSibling();
+            // эффекты карт в руке грузятся заранее, чтобы первый удар не ждал (конец draw в game.js)
+            var kinds = new List<string>();
+            foreach (var c in C.Hand)
+            {
+                var k = Cards.AtkFx(c.Id);
+                if (k != null) { kinds.Add(k); kinds.Add(Cards.AtkFxNext(k)); }
+                var cast = Cards.CastFx(c.Id);
+                if (cast != null && cast.Length > 0) kinds.Add(cast[0]);
+            }
+            if (tier == "boss" && !C.Enemy.Raged) kinds.Add("rage");
+            FxPlayer.Warm(kinds.ToArray());
         }
 
         public void Select(int i)
@@ -857,6 +869,7 @@ namespace Fitil.Game
         /// <summary>Для покадровой сверки с веб-версией: эффект карты через 2 секунды после начала боя.</summary>
         public IEnumerator TourFx(string kind, string target)
         {
+            FxPlayer.Warm(kind);
             yield return new WaitForSecondsRealtime(2f);
             fx.Play(kind, target);
         }
@@ -1140,6 +1153,7 @@ namespace Fitil.Game
         {
             if (!C.Boomed && Say("death")) yield return new WaitForSeconds(0.8f);
             var prize = tier == "boss" ? "triumph" : "loot";
+            FxPlayer.Warm(prize);   // ролики монет и праздника грузятся, пока враг падает
             var juice = 0.9f / animSpeed;
             var dur = live ? live.Duration("death", animSpeed) : 0;
             if (dur > 0)

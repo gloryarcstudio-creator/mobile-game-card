@@ -197,6 +197,7 @@ namespace Fitil.Game
             var msg = Plate(p.Root, Loc.Tr("Сундук-соня сладко храпит."), 612);
             var row = Ui.Node("row", p.Root).Box(0, 650, 400, 56);
             row.Line(14, TextAnchor.MiddleCenter);
+            FxPlayer.Warm("loot", "find");
             Ui.Push(row, Loc.Tr("Открыть"), () =>
             {
                 var gold0 = Run.Gold;

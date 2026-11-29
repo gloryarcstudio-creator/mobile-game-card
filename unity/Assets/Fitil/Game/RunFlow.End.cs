@@ -193,6 +193,7 @@ namespace Fitil.Game
             Sound.Sfx("victory");
             var page = Book(pic, defs.StoryStr("winRibbon"), defs.StoryStr("winTitle"), story, stats, false, rec);
             // праздник: хлопушки у ленты и звёзды над книгой, когда экран уже проявился
+            FxPlayer.Warm("fanfare");
             Delay(0.52f, () => { if (page.Root) Hud.FxOn(page.Root).Play("fanfare", null); });
         }
 

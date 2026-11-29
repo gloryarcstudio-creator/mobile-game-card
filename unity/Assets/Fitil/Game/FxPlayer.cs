@@ -59,12 +59,48 @@ namespace Fitil.Game
         }
 
         /// <summary>Забыть раскадровки эффектов (мало памяти): нужные загрузятся снова при следующем эффекте.</summary>
-        public static void Forget() => clips.Clear();
+        public static void Forget() { clips.Clear(); pending.Clear(); }
+
+        // какие ролики нужны эффекту, если не тот же, что и название (NEED в fx.js)
+        static readonly Dictionary<string, string[]> Need = new Dictionary<string, string[]>
+        {
+            ["snowball"] = new[] { "snowball_p", "snowball" }, ["blizzard"] = new[] { "blizzard", "snow" },
+            ["icicle"] = new[] { "icicle_p", "icicle" }, ["letter"] = new[] { "letter_p", "letter" },
+            ["arrive"] = new[] { "letter_p", "letter" }, ["coin"] = new[] { "coin_p", "coin" }, ["loot"] = new[] { "gold" },
+            ["find"] = new[] { "starfall", "sigil" }, ["triumph"] = new[] { "confetti", "starfall", "gold" },
+            ["fanfare"] = new[] { "confetti", "starfall" }, ["heart"] = new[] { "heart", "heal" },
+            ["rage"] = new[] { "aura", "growl" }, ["flamelet"] = new[] { "flamelet_p", "flamelet" },
+            ["deliver"] = new[] { "deliver_p" }, ["bite"] = new[] { "bite_p", "bite" },
+        };
+        static readonly Dictionary<string, ResourceRequest> pending = new Dictionary<string, ResourceRequest>();
+
+        /// <summary>Заранее и в фоне загрузить ролики эффектов, которые скоро понадобятся (warm в fx.js): карты в руке,
+        /// награда за бой. Без этого первый показ эффекта грузил раскадровку в момент удара, кадр задерживался,
+        /// и начало ролика пропадало.</summary>
+        public static void Warm(params string[] kinds)
+        {
+            Load();
+            foreach (var k in kinds)
+            {
+                if (string.IsNullOrEmpty(k)) continue;
+                foreach (var n in Need.TryGetValue(k, out var list) ? list : new[] { k })
+                {
+                    if (!frames.ContainsKey(n) || pending.ContainsKey(n) || (clips.TryGetValue(n, out var have) && have)) continue;
+                    pending[n] = Resources.LoadAsync<Texture2D>("Art/fx/" + n);
+                }
+            }
+        }
 
         static Texture2D Clip(string name)
         {
             if (clips.TryGetValue(name, out var t) && t) return t;
-            t = frames.ContainsKey(name) ? Resources.Load<Texture2D>("Art/fx/" + name) : null;
+            t = null;
+            if (pending.TryGetValue(name, out var req))
+            {
+                pending.Remove(name);
+                if (req.isDone) t = req.asset as Texture2D;
+            }
+            if (!t) t = frames.ContainsKey(name) ? Resources.Load<Texture2D>("Art/fx/" + name) : null;
             if (t) t.wrapMode = TextureWrapMode.Clamp;
             clips[name] = t;
             return t;

@@ -477,6 +477,7 @@ namespace Fitil.Game
             var layer = Ui.Node("fx", root);
             layer.Fill();
             var fx = FxPlayer.On(layer);
+            FxPlayer.Warm("heal", "gold", "heart");
             if (root.Find("herobar/face") is RectTransform face) fx.Targets["hero"] = face;
             return fx;
         }
