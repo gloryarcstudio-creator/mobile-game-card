@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Fitil.Game
 {
@@ -168,7 +169,7 @@ namespace Fitil.Game
     public sealed class Flicker : MonoBehaviour
     {
         static readonly float[] At = { 0f, 0.21f, 0.36f, 0.54f, 0.7f, 0.86f, 1f }, V = { 0.3f, 0.8f, 0.5f, 1f, 0.62f, 0.9f, 0.3f };
-        public float Period = 3.4f, FadeIn = 0.5f;
+        public float Period = 3.4f, FadeIn = 0.5f, Phase;
         CanvasGroup cg;
         float t;
 
@@ -188,7 +189,9 @@ namespace Fitil.Game
             t += Time.unscaledDeltaTime;
             if (!cg) return;
             // пока свет проявляется, он стоит на первом кадре мерцания (animation-delay у lampglow)
-            cg.alpha = t < FadeIn ? V[0] * Anim.EaseOut(t / FadeIn) : Anim.Key((t - FadeIn) % Period / Period, At, V, Anim.EaseInOut);
+            // снегопад выключен в настройках (#app.calm): свет стоит ровно
+            if (!Settings.Snow && t >= FadeIn) { cg.alpha = 1; return; }
+            cg.alpha = t < FadeIn ? V[0] * Anim.EaseOut(t / FadeIn) : Anim.Key((t - FadeIn + Phase) % Period / Period, At, V, Anim.EaseInOut);
         }
     }
 
@@ -214,6 +217,29 @@ namespace Fitil.Game
             tex.Apply();
             return made[key] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
         }
+
+        /// <summary>Живой огонёк на рамке (v101 в style.css): ореол поверх нарисованного фонаря дышит, как фонари на фонах.
+        /// x, y — середина ореола от левого верхнего угла parent; teal — бирюзовый фонарь красных кнопок.</summary>
+        public static Image Lamp(Transform parent, float x, float y, float size, float period, float phase, bool teal = false)
+        {
+            const float d = 1.41421f;   // доли radial-gradient(circle) считаются до угла рамки
+            var sp = teal ? Radial("uiteal", new[] { 0f, 0.38f * d, 0.7f * d, 1f }, new[] { 0.55f, 0.26f, 0f, 0f })
+                : Radial("uilamp", new[] { 0f, 0.38f * d, 0.7f * d, 1f }, new[] { 0.6f, 0.26f, 0f, 0f });
+            var img = Ui.Img("lampglow", parent, sp, teal ? new Color32(140, 240, 228, 255) : new Color32(255, 200, 118, 255));
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(x, -y);
+            rt.sizeDelta = new Vector2(size, size);
+            img.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var f = Flicker.On(img, period, 0);
+            f.Phase = phase;
+            return img;
+        }
+
+        /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
+        public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
 
         /// <summary>Зарево ярости босса (.enemy.rage::after).</summary>
         public static Sprite Rage => Radial("rage", new[] { 0f, 0.55f, 0.82f, 1f }, new[] { 0.9f, 0.55f, 0.18f, 0f });

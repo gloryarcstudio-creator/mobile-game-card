@@ -27,7 +27,7 @@ namespace Fitil.Game
         RectTransform root, back, hand, fxLayer, intentRow, eStatus, hStatus;
         RectTransform enemyBox, heroBar;
         Image enemyImg, eFill, eTrail, hFill, hTrail, flash, vignette;
-        GameObject lowEdges, lowRing, rageGlow;
+        GameObject lowEdges, lowRing, rageGlow, endGlow;
         Text eName, eHpText, hHpText, energyText, drawText, discText, stepText, sayText;
         GameObject eBlock, hBlock, sayBubble;
         Text eBlockText, hBlockText;
@@ -226,6 +226,7 @@ namespace Fitil.Game
             bg.rectTransform.Fill();
             if (!bg.sprite) bg.color = new Color32(20, 24, 38, 235);
 
+            if (bg.sprite) Hud.HeroLamps(heroBar);
             var face = Ui.CircleArt("face", heroBar, Ui.Art("h/" + C.Run.Cls + "_face"));
             face.rectTransform.Box(9, 20, 65, 65);
             faceRt = face.rectTransform;
@@ -277,6 +278,16 @@ namespace Fitil.Game
             endBtn = Ui.Btn("end", heroBar, Loc.Tr("Конец<br>хода").Replace("<br>", "\n"), EndTurn, 14, barArt);
             ((RectTransform)endBtn.transform).Box(297, 40, 76, 40);
             endBtn.GetComponentInChildren<Text>().color = new Color32(0xA8, 0xF5, 0xE6, 0xFF);
+            // в руке есть карты, но ни одну нельзя сыграть: кнопка мягко дышит светом (endglow)
+            var eg = Ui.Img("endglow", endBtn.transform, Glow.EndGlow, new Color32(120, 255, 225, 255));
+            eg.raycastTarget = false;
+            eg.rectTransform.Fill();
+            eg.rectTransform.offsetMin = new Vector2(-9, -7);
+            eg.rectTransform.offsetMax = new Vector2(9, 7);
+            eg.rectTransform.SetAsFirstSibling();
+            Breath.On(eg, 0.25f, 1, 1.5f);
+            endGlow = eg.gameObject;
+            endGlow.SetActive(false);
         }
 
         /// <summary>Полоска здоровья: тёмное ложе, светлый «след» убывающего здоровья, красная заливка и число.</summary>
@@ -741,6 +752,13 @@ namespace Fitil.Game
             Ui.Clear(hand);
             cards.Clear();
             var n = C.Hand.Count;
+            var stuck = n > 0;
+            for (var i = 0; i < n && stuck; i++) if (C.CantPlay(C.Hand[i]) == null) stuck = false;
+            if (endGlow)
+            {
+                endGlow.SetActive(stuck);
+                endBtn.GetComponentInChildren<Text>().color = stuck ? new Color32(0xF2, 0xFF, 0xFC, 0xFF) : new Color32(0xA8, 0xF5, 0xE6, 0xFF);
+            }
             const float W = CardView.W, avail = 384;
             var step = n > 1 ? Mathf.Min(W + 4, (avail - W) / (n - 1)) : 0;
             var total = W + step * (n - 1);

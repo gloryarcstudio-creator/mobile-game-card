@@ -420,6 +420,10 @@ namespace Fitil.Game
                     img.pixelsPerUnitMultiplier = 1f / k;
                     img.rectTransform.offsetMin = new Vector2(-45 * k, -16 * k);
                     img.rectTransform.offsetMax = new Vector2(50 * k, 25 * k);
+                    // бирюзовый фонарь у правого края рамки дышит светом (.btn::after, v101)
+                    var lamp = Glow.Lamp(b.transform, 0, 0, 76 * k, 4.6f, 0.9f, true).rectTransform;
+                    lamp.anchorMin = lamp.anchorMax = new Vector2(1, 0.45f);   // правый край, 55% высоты: кнопку может растянуть раскладка
+                    lamp.anchoredPosition = new Vector2(25 * k, 0);
                 }
                 var label = b.GetComponentInChildren<Text>();
                 label.color = new Color32(0xFF, 0xF4, 0xD6, 0xFF);

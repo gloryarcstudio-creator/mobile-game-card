@@ -24,6 +24,12 @@ namespace Fitil.Game
             var art = Ui.Img("bg", bar, "ui2/topbar");
             art.rectTransform.Fill();
             if (!art.sprite) art.color = new Color32(20, 24, 38, 230);
+            else
+            {
+                // фонарь слева и свеча над полоской пути дышат тёплым светом (.topbar::before и ::after)
+                Glow.Lamp(bar, 17, 52, 44, 4.8f, 2.2f);
+                Glow.Lamp(bar, 297, 41, 36, 3.4f, 0);
+            }
 
             var gold = Ui.Node("gold", bar).Box(41, 31, 38, 38);
             var coin = Ui.Img("coin", gold, "i/coin");
@@ -128,6 +134,7 @@ namespace Fitil.Game
             var bg = Ui.Img("bg", bar, "ui2/herobar");
             bg.rectTransform.Fill();
             if (!bg.sprite) bg.color = new Color32(20, 24, 38, 235);
+            else HeroLamps(bar);
 
             var face = Ui.CircleArt("face", bar, Ui.Art("h/" + run.Cls + "_face"));
             face.rectTransform.Box(9, 20, 65, 65);
@@ -226,6 +233,13 @@ namespace Fitil.Game
             rt.anchoredPosition = new Vector2(0, -(ToastTop + slot * 6) - Math.Min(slot, 4) * (h - 6));
             var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, stack - 1) * 0.5f;
             Boot.Instance.StartCoroutine(Fade(plate.gameObject, life));
+        }
+
+        /// <summary>Фонарики по краям панели героя (.herobar::before и ::after).</summary>
+        public static void HeroLamps(RectTransform bar)
+        {
+            Glow.Lamp(bar, 7, 78, 30, 5.1f, 1.7f);
+            Glow.Lamp(bar, 381, 72, 44, 4.3f, 0);
         }
 
         /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.</summary>
