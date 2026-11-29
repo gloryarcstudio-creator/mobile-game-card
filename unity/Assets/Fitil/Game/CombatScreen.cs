@@ -53,10 +53,28 @@ namespace Fitil.Game
             s.done = done;
             s.C = new Combat(defs, run);
             s.tier = tier;
+            chgMem.Clear(); chgSeq.Clear(); chgNth.Clear();
             s.Build(enemyId);
             s.C.Start(enemyId, tier, setup ?? new CombatSetup());
             s.StartCoroutine(s.Replay(true));
+            s.ZoneIn();
             return s;
+        }
+
+        // появление врага в начале боя (zonein в style.css): через 0,35 с проявляется и поднимается на 24 точки за 0,6 с
+        void ZoneIn()
+        {
+            var row = intentRow.gameObject.GetComponent<CanvasGroup>() ?? intentRow.gameObject.AddComponent<CanvasGroup>();
+            var still = enemyImg.color;
+            Action<float> set = k =>
+            {
+                if (!enemyBox || dying) { if (row) row.alpha = 1; return; }
+                enemyBox.anchoredPosition = enemyHome + new Vector2(0, -24 * (1 - k));
+                if (live) live.Alpha = k; else enemyImg.color = new Color(still.r, still.g, still.b, still.a * k);
+                row.alpha = k;
+            };
+            set(0);
+            Anim.Run(this, 0.6f, p => set(Anim.Ease(p)), 0.35f);
         }
 
         void OnDestroy()
@@ -281,7 +299,66 @@ namespace Fitil.Game
 
         /// <summary>Значок с подписью (статус, намерение): плашка, картинка слева, текст справа.</summary>
         /// tip — пояснение по нажатию (showTip); withTitle — подпись значка идёт заголовком (у статусов со словом).
-        static void Chip(Transform row, string icon, string text, Color color, int size = 13, float h = 22, string tip = null, bool withTitle = false)
+        // Что изменилось с прошлой отрисовки (popChanged в game.js): статус или намерение коротко «подскакивает».
+        // Строки перерисовываются часто и целиком, поэтому помним время изменения и продолжаем подскок с нужного места.
+        sealed class Chg { public string Val; public float At; public bool Up; public int Seq; }
+        static readonly Dictionary<string, Chg> chgMem = new Dictionary<string, Chg>();
+        static readonly Dictionary<string, int> chgSeq = new Dictionary<string, int>();
+        static readonly float[] PopAt = { 0f, 0.25f, 1f }, PopScale = { 1f, 1.15f, 1f };
+        static readonly float[] ItPopAt = { 0f, 0.35f, 1f }, ItPopScale = { 0.5f, 1.2f, 1f };
+
+        static int Digits(string s)
+        {
+            var n = 0; var any = false;
+            foreach (var ch in s ?? "") if (ch >= '0' && ch <= '9') { n = n * 10 + (ch - '0'); any = true; if (n > 100000) break; }
+            return any ? n : 0;
+        }
+
+        /// <summary>Новая отрисовка строки: значки, которых не было в прошлой, считаются новыми.</summary>
+        static void ChipScope(Transform row)
+        {
+            chgSeq.TryGetValue(row.name, out var seq);
+            chgSeq[row.name] = seq + 1;
+            foreach (var k in chgNth.Keys.Where(k => k.StartsWith(row.name + ":")).ToList()) chgNth.Remove(k);
+        }
+        // два одинаковых значка в одной строке (две атаки подряд) различаются порядковым номером
+        static readonly Dictionary<string, int> chgNth = new Dictionary<string, int>();
+
+        void ChipChanged(Transform row, string icon, string text, RectTransform plate)
+        {
+            var scope = row.name;
+            chgSeq.TryGetValue(scope, out var seq);
+            var word = new string((text ?? "").Where(ch => char.IsLetter(ch)).ToArray());
+            var key = scope + ":" + icon + ":" + word;
+            chgNth.TryGetValue(key, out var nth);
+            chgNth[key] = nth + 1;
+            key += ":" + nth;
+            var now = Time.time;
+            if (!chgMem.TryGetValue(key, out var m) || m.Seq < seq - 1 || m.Val != text)
+            {
+                var up = m == null || m.Seq < seq - 1 || Digits(text) >= Digits(m.Val);
+                m = chgMem[key] = new Chg { Val = text, At = now, Up = up };
+            }
+            m.Seq = seq;
+            var age = now - m.At;
+            var intent = row == intentRow;
+            if (age < 0.5f)
+            {
+                if (intent)
+                {
+                    var cg = plate.gameObject.AddComponent<CanvasGroup>();
+                    Anim.Run(this, 0.5f, p =>
+                    {
+                        if (!plate) return;
+                        plate.localScale = Vector3.one * Anim.Key(p, ItPopAt, ItPopScale);
+                        cg.alpha = Mathf.Clamp01(Anim.Ease(p / 0.35f));
+                    }, 0, age);
+                }
+                else Anim.Scale(this, plate, 0.5f, PopAt, PopScale, age);
+            }
+        }
+
+        RectTransform Chip(Transform row, string icon, string text, Color color, int size = 13, float h = 22, string tip = null, bool withTitle = false)
         {
             var plate = Ui.Round("chip", row, new Color32(20, 24, 38, 215)).Radius(Mathf.Min(14, h * 0.4f));
             if (!string.IsNullOrEmpty(tip))
@@ -318,6 +395,10 @@ namespace Fitil.Game
                 var t = Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true).Shadow(1f);
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
             }
+            ChipChanged(row, icon, text, plate.rectTransform);
+            // намерения врага покачиваются (.it: bob 1,4 с; шутиха перед взрывом чаще)
+            if (row == intentRow) plate.gameObject.AddComponent<Bob>().Period = icon == "it/boom" ? 0.5f : 1.4f;
+            return plate.rectTransform;
         }
 
         /// <summary>«Вспышка!» над врагом, когда лампа набрала Огоньки (.burst): вырастает, поднимается и тает.</summary>
@@ -407,6 +488,7 @@ namespace Fitil.Game
             eHpText.text = $"{Math.Max(0, s.EHp)}/{s.EMax}";
             eBlock.SetActive(s.EBlock > 0);
             eBlockText.text = s.EBlock.ToString();
+            BlockPop((RectTransform)eBlock.transform, ref prevEBlock, s.EBlock);
 
             var hf = s.MaxHp > 0 ? Mathf.Clamp01((float)Math.Max(0, s.Hp) / s.MaxHp) : 0;
             SetFill(hFill, hf);
@@ -414,8 +496,11 @@ namespace Fitil.Game
             hHpText.text = $"{Math.Max(0, s.Hp)}/{s.MaxHp}";
             hBlock.SetActive(s.Block > 0);
             hBlockText.text = s.Block.ToString();
+            BlockPop((RectTransform)hBlock.transform, ref prevBlock, s.Block);
 
             energyText.text = $"{s.Energy}<size=13>/{C.MaxEnergy}</size>";
+            if (prevEnergy >= 0 && s.Energy != prevEnergy) EnergyPop(s.Energy > prevEnergy);
+            prevEnergy = s.Energy;
             for (var i = 0; i < pips.Length; i++)
             {
                 // погасший Огонёк серый и едва виден (.pip: grayscale, opacity .22)
@@ -423,6 +508,38 @@ namespace Fitil.Game
                 pips[i].sprite = on ? pipOn : Ui.Gray(pipOn);
                 pips[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0.3f);
             }
+        }
+
+        int prevEnergy = -1, prevBlock = -1, prevEBlock = -1;
+        static readonly float[] GainAt = { 0f, 0.3f, 1f }, GainScale = { 1f, 1.5f, 1f };
+        static readonly float[] SpendAt = { 0f, 0.35f, 1f }, SpendScale = { 1f, 0.72f, 1f };
+        static readonly float[] BlkDownScale = { 1f, 0.82f, 1f };
+
+        // энергия прибавилась: число подскакивает и от шара расходится кольцо (engain, enring); потрачена: число сжимается (enspend)
+        void EnergyPop(bool up)
+        {
+            var num = energyText.rectTransform;
+            if (up) Anim.Scale(this, num, 0.5f, GainAt, GainScale);
+            else { Anim.Scale(this, num, 0.36f, SpendAt, SpendScale); return; }
+            var ring = Ui.Img("ring", orbRt, Ui.Ring(0.11f), new Color32(160, 255, 236, 242));
+            ring.raycastTarget = false;
+            var rt = ring.rectTransform;
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+            rt.offsetMin = new Vector2(-4, -4); rt.offsetMax = new Vector2(4, 4);
+            Anim.Run(this, 0.5f, p =>
+            {
+                if (!ring) return;
+                rt.localScale = Vector3.one * Mathf.Lerp(0.7f, 1.55f, Anim.Ease(p));
+                var a = p < 0.25f ? p / 0.25f : 1 - (p - 0.25f) / 0.75f;
+                ring.color = new Color32(160, 255, 236, (byte)(242 * Mathf.Clamp01(a)));
+            }, 0, 0, () => { if (ring) Destroy(ring.gameObject); });
+        }
+
+        // защита выросла: значок подскакивает (chgpop); уменьшилась: сжимается (blkdown)
+        void BlockPop(RectTransform badge, ref int prev, int now)
+        {
+            if (prev >= 0 && now != prev && now > 0) Anim.Scale(this, badge, 0.5f, PopAt, now > prev ? PopScale : BlkDownScale);
+            prev = now;
         }
 
         static void SetFill(Image img, float f)
@@ -464,6 +581,7 @@ namespace Fitil.Game
         void RenderIntents()
         {
             Ui.Clear(intentRow);
+            ChipScope(intentRow);
             if (C.Enemy.Hp <= 0 || C.End != CombatEnd.None) return;
             var add = 0;
             foreach (var it0 in C.CurrentIntents())
@@ -528,6 +646,7 @@ namespace Fitil.Game
         void RenderEnemyStatus()
         {
             Ui.Clear(eStatus);
+            ChipScope(eStatus);
             var e = C.Enemy;
             var ed = defs.Enemies[C.Id];
             if (e.Str != 0) Chip(eStatus, "st/enemy_strength", Loc.Tr("Сила {n}", ("n", e.Str)), Ui.Orange, tip: Gl("Сила врага"), withTitle: true);
@@ -556,6 +675,7 @@ namespace Fitil.Game
         void RenderHeroStatus()
         {
             Ui.Clear(hStatus);
+            ChipScope(hStatus);
             var res = C.Str + C.TmpStr;
             if (res != 0) Chip(hStatus, "st/resolve", Loc.Tr("Решимость {n}", ("n", res)), Ui.Orange, tip: Gl("Решимость") + (C.TmpStr != 0 ? " " + Loc.Tr("До конца хода: {n}.", ("n", C.TmpStr)) : ""), withTitle: true);
             if (C.ThornsNow > 0) Chip(hStatus, "st/thorns", Loc.Tr("Шипы {n}", ("n", C.ThornsNow)), Ui.Blue, tip: Gl("Шипы"), withTitle: true);
@@ -743,7 +863,8 @@ namespace Fitil.Game
                         }
                         break;
                     case Ev.HeroMove:
-                        if (e.A == "hurt") { StartCoroutine(Pulse(vignette, 0.28f, 0.35f)); StartCoroutine(Shake(heroBar, heroBar.anchoredPosition, 5, 0.2f, null)); }
+                        if (e.A == "hurt") StartCoroutine(Pulse(vignette, 0.28f, 0.35f));
+                        HeroMove(e.A);
                         break;
                     case Ev.Burst:
                         StartCoroutine(Pulse(flash, 0.45f, 0.4f));
@@ -777,6 +898,45 @@ namespace Fitil.Game
         {
             fx.Speed = animSpeed;
             return fx.Play(kind, target);
+        }
+
+        // Движения портрета героя (plunge, pbite, phurt, pguard в style.css): выпад при ударе, укус Дружка,
+        // вздрагивание от раны (краснеет) и от удара в защиту (не краснеет)
+        static readonly float[] LungeAt = { 0f, 0.45f, 1f }, LungeY = { 0f, 5f, 0f }, LungeS = { 1f, 1.15f, 1f };
+        static readonly float[] BiteAt = { 0f, 0.4f, 1f }, BiteX = { 0f, 6f, 0f }, BiteR = { 0f, -4f, 0f }, BiteS = { 1f, 1.08f, 1f };
+        static readonly float[] HurtAt = { 0f, 0.15f, 0.4f, 0.65f, 0.85f, 1f }, HurtX = { 0f, -6f, 5f, -3f, 2f, 0f }, HurtS = { 1f, 1.07f, 1f, 1f, 1f, 1f }, HurtTint = { 0f, 1f, 0f, 0f, 0f, 0f };
+        static readonly float[] GuardAt = { 0f, 0.2f, 0.55f, 0.8f, 1f }, GuardX = { 0f, -3f, 2f, -1f, 0f }, GuardS = { 1f, 1.03f, 1f, 1f, 1f };
+        Vector2 faceHome;
+        bool faceHomeSet;
+        int faceMove;
+
+        void HeroMove(string kind)
+        {
+            if (!faceRt) return;
+            if (!faceHomeSet) { faceHome = faceRt.anchoredPosition; faceHomeSet = true; }
+            var img = faceRt.GetComponent<Image>();
+            var id = ++faceMove;
+            float dur;
+            Action<float> step;
+            switch (kind)
+            {
+                case "lunge": dur = 0.3f; step = p => Face(new Vector2(0, Anim.Key(p, LungeAt, LungeY)), Anim.Key(p, LungeAt, LungeS), 0, 0, img); break;
+                case "bite": dur = 0.35f; step = p => Face(new Vector2(Anim.Key(p, BiteAt, BiteX), 0), Anim.Key(p, BiteAt, BiteS), Anim.Key(p, BiteAt, BiteR), 0, img); break;
+                case "hurt": dur = 0.38f; step = p => Face(new Vector2(Anim.Key(p, HurtAt, HurtX), 0), Anim.Key(p, HurtAt, HurtS), 0, Anim.Key(p, HurtAt, HurtTint), img); break;
+                case "guard": dur = 0.32f; step = p => Face(new Vector2(Anim.Key(p, GuardAt, GuardX), 0), Anim.Key(p, GuardAt, GuardS), 0, 0, img); break;
+                default: return;
+            }
+            // новое движение перебивает прежнее, как смена класса у .portrait
+            Anim.Run(this, dur / animSpeed, p => { if (id == faceMove) step(p); });
+        }
+
+        void Face(Vector2 off, float scale, float rot, float red, Image img)
+        {
+            if (!faceRt) return;
+            faceRt.anchoredPosition = faceHome + off;
+            faceRt.localScale = Vector3.one * scale;
+            faceRt.localRotation = Quaternion.Euler(0, 0, rot);
+            if (img) img.color = Color.Lerp(Color.white, new Color(1f, 0.5f, 0.42f, 1f), red);
         }
 
         // встряска зоны врага (shake в fx.js): 6 точек на единицу силы, 0,34 с
@@ -876,12 +1036,28 @@ namespace Fitil.Game
             }
         }
 
+        // раздача (deal в style.css): карта прилетает слева снизу, повёрнутая на 30°, и проявляется; 0,35 с, карты идут через 60 мс
         IEnumerator Deal()
         {
             var list = cards.ToList();
-            var homes = list.Select(c => c.Rect.anchoredPosition).ToList();
-            foreach (var c in list) c.Rect.anchoredPosition += new Vector2(0, -220);
-            for (var i = 0; i < list.Count; i++) StartCoroutine(Slide(list[i].Rect, homes[i], 0.22f, i * 0.06f));
+            for (var i = 0; i < list.Count; i++)
+            {
+                var rt = list[i].Rect;
+                var home = rt.anchoredPosition;
+                var rot = rt.localEulerAngles.z > 180 ? rt.localEulerAngles.z - 360 : rt.localEulerAngles.z;
+                var cg = rt.gameObject.GetComponent<CanvasGroup>() ?? rt.gameObject.AddComponent<CanvasGroup>();
+                cg.alpha = 0;
+                rt.anchoredPosition = home + new Vector2(-200, -160);
+                rt.localRotation = Quaternion.Euler(0, 0, 30);
+                Anim.Run(this, 0.35f, p =>
+                {
+                    if (!rt) return;
+                    var k = Anim.Ease(p);
+                    rt.anchoredPosition = Vector2.LerpUnclamped(home + new Vector2(-200, -160), home, k);
+                    rt.localRotation = Quaternion.Euler(0, 0, Mathf.LerpUnclamped(30, rot, k));
+                    cg.alpha = k;
+                }, i * 0.06f);
+            }
             yield break;
         }
 
@@ -986,24 +1162,35 @@ namespace Fitil.Game
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             var pos = key == "enemy" ? new Vector2(200, -250) : new Vector2(150, -(Boot.Instance.Safe.rect.height - 130));
             pos += new Vector2((float)(uiRnd.NextDouble() * 40 - 20), stack ? -34 : 0);
+            // «Ярость» стоит выше и почти не всплывает: прямо над ней значки намерений (.float.ragef)
+            var rage = (cls ?? "").Contains("ragef");
+            if (rage) { t.fontSize = 30; t.color = new Color32(0xFF, 0x7A, 0x4A, 0xFF); pos += new Vector2(0, 94); }
             t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0, 1);
             t.rectTransform.sizeDelta = new Vector2(300, 56);
             t.rectTransform.anchoredPosition = pos;
-            StartCoroutine(Rise(t, 0.95f));
+            StartCoroutine(Rise(t, 1.15f, rage ? FloatRageAt : FloatAt, rage ? FloatRageY : FloatY));
         }
 
-        static IEnumerator Rise(Text t, float dur)
+        // floatup и floatrage из style.css: вылет с подскоком, подъём и растворение
+        static readonly float[] FloatAt = { 0f, 0.12f, 0.24f, 0.62f, 1f }, FloatY = { -8f, 6f, 10f, 34f, 72f };
+        static readonly float[] FloatRageAt = { 0f, 0.12f, 0.24f, 0.7f, 1f }, FloatRageY = { -8f, 4f, 6f, 14f, 20f };
+        static readonly float[] FloatScale = { 0.5f, 1.22f, 1f, 1f, 0.96f }, FloatAlpha = { 0f, 1f, 1f, 1f, 0f };
+
+        static IEnumerator Rise(Text t, float dur, float[] at, float[] y)
         {
             var rt = t.rectTransform;
             var from = rt.anchoredPosition;
             var c = t.color;
+            var outline = t.GetComponents<Shadow>();
             for (var k = 0f; k < dur; k += Time.deltaTime)
             {
                 if (!t) yield break;
                 var p = k / dur;
-                rt.anchoredPosition = from + new Vector2(0, 60 * (1 - (1 - p) * (1 - p)));
-                rt.localScale = Vector3.one * (p < 0.12f ? 0.6f + p / 0.12f * 0.5f : 1.1f - Mathf.Min(0.1f, (p - 0.12f)));
-                t.color = new Color(c.r, c.g, c.b, p < 0.7f ? 1 : 1 - (p - 0.7f) / 0.3f);
+                rt.anchoredPosition = from + new Vector2(0, Anim.Key(p, at, y));
+                rt.localScale = Vector3.one * Anim.Key(p, at, FloatScale);
+                var a = Anim.Key(p, at, FloatAlpha);
+                t.color = new Color(c.r, c.g, c.b, a);
+                foreach (var o in outline) { var oc = o.effectColor; o.effectColor = new Color(oc.r, oc.g, oc.b, a); }
                 yield return null;
             }
             if (t) Destroy(t.gameObject);

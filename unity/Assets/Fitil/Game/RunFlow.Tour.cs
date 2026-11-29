@@ -17,7 +17,7 @@ namespace Fitil.Game
             var foe = defs.Enemies.ContainsKey("scarfsnake") ? "scarfsnake" : defs.Enemies.Keys.First();
             var boss = defs.Enemies.Values.FirstOrDefault(e => e.Tier == "boss")?.Id ?? foe;
             var friend = defs.Data.Classes.Keys.FirstOrDefault(k => k != Run.Cls) ?? Run.Cls;
-            return new List<(string, Action)>
+            var steps = new List<(string, Action)>
             {
                 ("10_map", Map),
                 ("09_map_toast", () => { Map(); Progress.TourToast(); }),
@@ -47,12 +47,17 @@ namespace Fitil.Game
                 ("37_quick_reward_gain", () => Reward("fight")),
                 ("38_quick_combat_toast", () => { Fight(foe, "fight"); Hud.Toast(Loc.Tr("Не хватает энергии")); Hud.Toast(Loc.Tr("Не хватает энергии")); }),
                 ("39_quick_talk_toast", () => { Talk(foe, "fight"); Hud.Toast("Снеговик-талисман. После победы восстановить 4 HP."); }),
-                ("30_defeat", () => { Fight(foe, "fight"); Defeat(foe, "fight"); }),
-                ("31_victory", Victory),
-                ("32_summary_win", () => { if (tourRec != null) { Summary(tourRec); Progress.TourToast(); } }),
-                ("33_lose", EndRun),
-                ("34_summary_lose", () => { if (tourRec != null) Summary(tourRec); }),
             };
+            // бой в движении, кадр за кадром: появление врага и раздача, удар картой, ход врага
+            foreach (var ms in new[] { 450, 600, 750, 950 }) steps.Add(("60_motion_start_t" + ms, () => Fight(foe, "fight")));
+            foreach (var ms in new[] { 1580, 1680, 1800, 1950, 2200 }) steps.Add(("61_motion_hit_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
+            foreach (var ms in new[] { 1900, 2150, 2400, 2700, 3000 }) steps.Add(("62_motion_enemy_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, true)); }));
+            steps.Add(("30_defeat", () => { Fight(foe, "fight"); Defeat(foe, "fight"); }));
+            steps.Add(("31_victory", Victory));
+            steps.Add(("32_summary_win", () => { if (tourRec != null) { Summary(tourRec); Progress.TourToast(); } }));
+            steps.Add(("33_lose", EndRun));
+            steps.Add(("34_summary_lose", () => { if (tourRec != null) Summary(tourRec); }));
+            return steps;
         }
     }
 }

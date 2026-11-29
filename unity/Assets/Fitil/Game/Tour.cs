@@ -172,7 +172,13 @@ namespace Fitil.Game
             catch (Exception e) { log.Add("run: " + e); Debug.LogError("Tour run: " + e); }
             if (flow != null)
                 foreach (var (name, show) in flow.TourSteps())
-                    yield return Shot(name, show, name.Contains("quick") ? 0.45f : name.Contains("fight") || name.Contains("defeat") ? 3.2f : 1.8f);
+                {
+                    // кадры движения: имя кончается на _tNNN, снимок через NNN миллисекунд после открытия экрана
+                    var at = name.LastIndexOf("_t", StringComparison.Ordinal);
+                    var wait = at > 0 && int.TryParse(name.Substring(at + 2), out var ms) ? ms / 1000f
+                        : name.Contains("quick") ? 0.45f : name.Contains("fight") || name.Contains("defeat") ? 3.2f : 1.8f;
+                    yield return Shot(name, show, wait);
+                }
 
             // база знаний с открытыми записями: вкладки и страницы записей
             Menus.Close();
