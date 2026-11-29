@@ -185,13 +185,17 @@ namespace Fitil.Game
             an.m = m;
             an.id = id;
             an.box = rt;
-            // атласы всех частей сразу: покой нужен немедленно, движения — к первому удару
+            // покой нужен немедленно; атласы движений и гибели грузятся в фоне к первому удару,
+            // иначе все три больших атласа загружались одним кадром и вход в бой запинался
+            var idle = Take(id + "_" + m.Idle.Part);
+            if (!idle) { Destroy(go); return null; }
+            an.mine[m.Idle.Part] = idle;
             foreach (var part in m.Parts.Keys)
             {
-                var t = Take(id + "_" + part);
-                if (t) an.mine[part] = t;
+                if (part == m.Idle.Part) continue;
+                if (go.activeInHierarchy) an.StartCoroutine(an.Later(part));
+                else an.Need(part);
             }
-            if (!an.mine.ContainsKey(m.Idle.Part)) { Destroy(go); return null; }
             an.sq = Ui.Node("frame", rt);
             an.sq.anchorMin = an.sq.anchorMax = an.sq.pivot = new Vector2(0.5f, 0);
             an.a = an.Layer("a");
@@ -212,6 +216,23 @@ namespace Fitil.Game
             return r;
         }
 
+        System.Collections.IEnumerator Later(string part)
+        {
+            var key = id + "_" + part;
+            if (!texs.ContainsKey(key)) yield return Resources.LoadAsync<Texture2D>("Art/ea/" + key);
+            Need(part);
+        }
+
+        // атлас части: если фоновая загрузка ещё не кончилась, а движение уже нужно, берём сразу
+        bool Need(string part)
+        {
+            if (mine.ContainsKey(part)) return true;
+            if (!m.Parts.ContainsKey(part)) return false;
+            var t = Take(id + "_" + part);
+            if (t) mine[part] = t;
+            return t;
+        }
+
         void OnDestroy()
         {
             foreach (var part in mine.Keys) Give(id + "_" + part);
@@ -224,7 +245,7 @@ namespace Fitil.Game
         {
             if (dead) return 0;
             if (kind == "death") dead = true;   // после гибели покой больше не играет
-            if (!m.Act.TryGetValue(kind, out var mv) || mv == null || !mine.ContainsKey(mv.Part)) return 0;
+            if (!m.Act.TryGetValue(kind, out var mv) || mv == null || !Need(mv.Part)) return 0;
             Snapshot(FadeIn / speed);
             act = kind;
             actT0 = Time.time;
@@ -235,7 +256,7 @@ namespace Fitil.Game
         /// <summary>Сколько секунд займёт движение целиком; 0 — его нет.</summary>
         public float Duration(string kind, float speed = 1)
         {
-            if (!m.Act.TryGetValue(kind, out var mv) || mv == null || !mine.ContainsKey(mv.Part)) return 0;
+            if (!m.Act.TryGetValue(kind, out var mv) || mv == null || !Need(mv.Part)) return 0;
             return mv.Ticks / mv.Fps / speed;
         }
 
