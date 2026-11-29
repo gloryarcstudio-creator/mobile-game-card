@@ -310,6 +310,8 @@ namespace Fitil.Game
 
         /// <summary>Плашки «Достижение получено» по одной. Пока открыто окно (выбор карты, колода, пауза), плашка ждёт:
         /// она не должна закрывать заголовок окна (v153). Если открылось сразу много — две и общий итог.</summary>
+        static readonly float[] AchAt = { 0f, 0.1f, 0.85f, 1f }, AchAlpha = { 0f, 1f, 1f, 0f }, AchY = { 30f, 0f, 0f, 20f };
+
         static IEnumerator Toasts()
         {
             showing = true;
@@ -329,9 +331,15 @@ namespace Fitil.Game
                 var id = Id(a) ?? "summary";
                 if (heard.Add(id)) Sound.Sfx("achieve");
                 var life = Settings.Fast ? 1.7f : 2.6f;
+                // achin / achinb: плашка въезжает от своего края экрана и уезжает к нему же
+                var prt = (RectTransform)plate.transform;
+                var phome = prt.anchoredPosition;
+                var dir = ToastPlace() >= 2 ? -1 : 1;
                 for (float t = 0; t < life && plate; t += Time.unscaledDeltaTime)
                 {
-                    if (plate) plate.alpha = Mathf.Min(1, t / 0.2f, (life - t) / 0.3f);
+                    var p = t / life;
+                    plate.alpha = Anim.Key(p, AchAt, AchAlpha);
+                    prt.anchoredPosition = phome + new Vector2(0, dir * Anim.Key(p, AchAt, AchY));
                     StampIn((t - (Settings.Fast ? 0.34f : 0.5f)) / 0.32f);
                     // окно открылось поверх плашки: убираем её, а если не успели прочитать — покажется снова
                     if (OverlayOpen) { if (t < (Settings.Fast ? 1f : 1.5f)) queue.Insert(0, a); break; }

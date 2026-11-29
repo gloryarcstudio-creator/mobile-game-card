@@ -299,6 +299,16 @@ namespace Fitil.Game
             // без сохранения «Новая игра» — главная красная кнопка (.btn.big 270×62), с сохранением главная «Продолжить»
             var play = save != null ? Ui.Push(Safe, Loc.Tr("Новая игра"), () => AskNewGame(save), true, 20, 220, 54) : Ui.Push(Safe, Loc.Tr("Новая игра"), () => { Sound.Sfx("click"); ShowHeroes(); }, false, 28, 270, 62);
             ((RectTransform)play.transform).At(new Vector2(0.5f, 0f), new Vector2(0, save != null ? 340 : 348), save != null ? new Vector2(220, 54) : new Vector2(270, 62));
+            // cta: главная кнопка титула тихо светится тёплым, круг за 2,8 с
+            var main = Safe.GetChild(Safe.childCount - (save != null ? 2 : 1));
+            var cta = Ui.Img("cta", main, Ui.Soft, new Color32(255, 190, 110, 140));
+            cta.type = Image.Type.Sliced;
+            cta.raycastTarget = false;
+            cta.rectTransform.Fill();
+            cta.rectTransform.offsetMin = new Vector2(-22, -20);
+            cta.rectTransform.offsetMax = new Vector2(22, 20);
+            cta.rectTransform.SetAsFirstSibling();
+            Breath.On(cta, 0, 1, 1.4f);
 
             // достижения, база знаний и статистика: значок, название и счёт под ним (.achbtn)
             var ach = Progress.List;

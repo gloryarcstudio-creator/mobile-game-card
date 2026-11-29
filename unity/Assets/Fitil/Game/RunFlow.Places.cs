@@ -190,6 +190,7 @@ namespace Fitil.Game
             var chest = Ui.Img("chest", p.Root, "i/chest2");
             chest.preserveAspect = true;
             chest.rectTransform.Box(115, 428, 170, 170);   // .chest-wrap { padding-top: 428px }: сундук стоит на снегу перед домами
+            Anim.Center(chest.rectTransform);   // сопение и прыжок идут от середины, как в веб-версии
             p.Bg.StandOn(chest.rectTransform);
             var snore = chest.gameObject.AddComponent<ChestSnore>();
             var msg = Plate(p.Root, Loc.Tr("Сундук-соня сладко храпит."), 612);
@@ -210,14 +211,56 @@ namespace Fitil.Game
                     var r = Ui.Img("relic", p.Root, "r2/" + found);
                     r.preserveAspect = true;
                     r.rectTransform.Box(154, 248, 92, 92);
+                    // findrise: находка вылетает из сундука (с 70 точек ниже, из 0,3 размера), потом тихо парит (findfloat)
+                    var fr = r.rectTransform;
+                    fr.pivot = new Vector2(0.5f, 0.5f);
+                    fr.anchoredPosition += new Vector2(46, -46);
+                    var fhome = fr.anchoredPosition;
+                    var fcg = r.gameObject.AddComponent<CanvasGroup>();
+                    fcg.alpha = 0;
+                    fcg.blocksRaycasts = false;
+                    Anim.Run(Boot.Instance, Settings.Fast ? 0.4f : 0.6f, q =>
+                    {
+                        if (!fr) return;
+                        var k = Anim.Bezier(0.2f, 1.3f, 0.4f, 1f, q);
+                        fr.anchoredPosition = fhome + new Vector2(0, -70 * (1 - k));
+                        fr.localScale = Vector3.one * Mathf.LerpUnclamped(0.3f, 1f, k);
+                        fcg.alpha = Mathf.Clamp01(k);
+                    }, Settings.Fast ? 0.25f : 0.5f, 0, () =>
+                    {
+                        if (!fr) return;
+                        var bob = fr.gameObject.AddComponent<Bob>();
+                        bob.Amp = 5; bob.Period = 1.4f; bob.InOut = true;
+                    });
                 }
                 snore.Stop();
                 chest.color = new Color(1, 0.95f, 0.8f);
+                // pop: крышка откинулась — сундук подпрыгивает с наклоном и остаётся чуть крупнее
+                var crt = chest.rectTransform;
+                Anim.Run(Boot.Instance, 0.5f, q =>
+                {
+                    if (!crt) return;
+                    crt.localScale = Vector3.one * Anim.Key(q, PopAt, PopScale);
+                    crt.localRotation = Quaternion.Euler(0, 0, Anim.Key(q, PopAt, PopTurn));
+                });
+                // из щели под крышкой льётся тёплый свет и поднимается мягким столбом (.chest.open::after)
+                var lit = Ui.Node("lit", chest.transform);
+                lit.Frac(-0.1f, -0.34f, 1.2f, 1.2f);
+                var col = Ui.Img("column", lit, Glow.Column, new Color32(255, 232, 160, 255));
+                col.raycastTarget = false;
+                col.rectTransform.Frac(0.18f, 0.12f, 0.64f, 0.84f);
+                var slit = Ui.Img("slit", lit, Glow.Slit, new Color32(255, 240, 190, 255));
+                slit.raycastTarget = false;
+                slit.rectTransform.Frac(0.06f, 0.635f, 0.86f, 0.15f);
+                Flicker.On(lit, 3.4f, 0.5f);
                 After(p, Run.Hp, gold0);
                 Ui.Push(row, Loc.Tr("Дальше"), Next, false, 20, 160, 50);
             }, false, 20, 150, 50);
             Ui.Push(row, Loc.Tr("Не будить"), Next, true, 18, 150, 50);
         }
+
+        // pop в style.css: на 40% размер 1,25 и наклон 6°, в конце размер 1,1 без наклона
+        static readonly float[] PopAt = { 0f, 0.4f, 1f }, PopScale = { 1f, 1.25f, 1.1f }, PopTurn = { 0f, 6f, 0f };
 
         /// <summary>Строка текста на тёмной плашке посреди экрана (.chest-wrap p, .fire-wrap p).</summary>
         static Text Plate(RectTransform root, string text, float y)

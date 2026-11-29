@@ -144,6 +144,7 @@ namespace Fitil.Game
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
             var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, Color.white).Shadow(1f, 1f);
             hp.rectTransform.Fill();
+            if (run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f) LowHp(bed.rectTransform);
 
             // шар энергии нарисован на самой панели: поверх только число
             var orb = Ui.Img("energy", bar, bg.sprite ? null : Ui.Circle, bg.sprite ? new Color(0, 0, 0, 0) : (Color)new Color32(0x1F, 0x8D, 0x88, 0xFF));
@@ -225,6 +226,29 @@ namespace Fitil.Game
             rt.anchoredPosition = new Vector2(0, -(ToastTop + slot * 6) - Math.Min(slot, 4) * (h - 6));
             var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, stack - 1) * 0.5f;
             Boot.Instance.StartCoroutine(Fade(plate.gameObject, life));
+        }
+
+        /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.</summary>
+        public static GameObject LowHp(RectTransform bed)
+        {
+            var box = Ui.Node("lowhp", bed.parent);
+            box.anchorMin = bed.anchorMin; box.anchorMax = bed.anchorMax; box.pivot = bed.pivot;
+            box.anchoredPosition = bed.anchoredPosition;
+            box.sizeDelta = bed.sizeDelta;
+            box.SetSiblingIndex(bed.GetSiblingIndex());
+            var glow = Ui.Img("glow", box, Ui.Soft, new Color32(255, 50, 30, 204));
+            glow.type = Image.Type.Sliced;
+            glow.raycastTarget = false;
+            glow.rectTransform.Fill();
+            glow.rectTransform.offsetMin = new Vector2(-17, -17);
+            glow.rectTransform.offsetMax = new Vector2(17, 17);
+            var ring = Ui.Round("ring", box, new Color32(255, 96, 70, 242)).Radius(bed.sizeDelta.y / 2 + 3);
+            ring.raycastTarget = false;
+            ring.rectTransform.Fill();
+            ring.rectTransform.offsetMin = new Vector2(-3, -3);
+            ring.rectTransform.offsetMax = new Vector2(3, 3);
+            Breath.On(box, 0.15f, 1, 0.9f);
+            return box.gameObject;
         }
 
         // ================= крупный миг =================
@@ -380,9 +404,18 @@ namespace Fitil.Game
             var cg = go.AddComponent<CanvasGroup>();
             var key = go.GetInstanceID();
             cg.blocksRaycasts = false;
-            for (float t = 0; t < 0.15f && go; t += Time.deltaTime) { cg.alpha = t / 0.15f; yield return null; }
-            if (go) cg.alpha = 1;
-            yield return new WaitForSeconds(Mathf.Max(0.3f, life - 0.45f));
+            // toast в style.css: за первые 12% от 1,5 с проявляется и поднимается на 10 точек
+            var rt = (RectTransform)go.transform;
+            var home = rt.anchoredPosition;
+            for (float t = 0; t < 0.18f && go; t += Time.deltaTime)
+            {
+                var k = Anim.Ease(t / 0.18f);
+                cg.alpha = k;
+                rt.anchoredPosition = home + new Vector2(0, -10 * (1 - k));
+                yield return null;
+            }
+            if (go) { cg.alpha = 1; rt.anchoredPosition = home; }
+            yield return new WaitForSeconds(Mathf.Max(0.3f, life - 0.48f));
             for (float t = 0; t < 0.3f && go; t += Time.deltaTime) { cg.alpha = 1 - t / 0.3f; yield return null; }
             if (go) UnityEngine.Object.Destroy(go);
             if (replaced.Remove(key)) yield break;   // место занял новый показ той же подсказки

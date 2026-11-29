@@ -109,6 +109,7 @@ namespace Fitil.Game
 
         void Pick(string id)
         {
+            var swap = current != null && current != id;
             current = id;
             Tiles();
             Ui.Clear(info);
@@ -204,6 +205,31 @@ namespace Fitil.Game
 
             Difficulty();
             Buttons(owned);
+            if (swap) SwapIn(big.rectTransform);
+        }
+
+        /// <summary>Сменили героя (heroswap): портрет вырастает из 0,9 с лёгким перелётом, остальное в рамке проявляется.</summary>
+        void SwapIn(RectTransform big)
+        {
+            Anim.Center(big);
+            var fades = new System.Collections.Generic.List<CanvasGroup>();
+            for (var i = 0; i < info.childCount; i++)
+            {
+                var ch = info.GetChild(i);
+                var cg = ch.GetComponent<CanvasGroup>() ?? ch.gameObject.AddComponent<CanvasGroup>();
+                cg.alpha = 0;
+                if (ch != big) fades.Add(cg);
+            }
+            var bigCg = big.GetComponent<CanvasGroup>();
+            Anim.Run(Boot.Instance, 0.28f, p =>
+            {
+                if (!big) return;
+                var k = Anim.Bezier(0.3f, 1.4f, 0.6f, 1f, p);
+                big.localScale = Vector3.one * Mathf.LerpUnclamped(0.9f, 1f, k);
+                bigCg.alpha = Mathf.Clamp01(k);
+                var f = Anim.Ease(Mathf.Clamp01(p * 0.28f / 0.25f));
+                foreach (var cg in fades) if (cg) cg.alpha = f;
+            });
         }
 
         static readonly Color32[] PipTints =

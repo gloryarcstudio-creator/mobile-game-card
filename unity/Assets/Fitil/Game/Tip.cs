@@ -14,6 +14,8 @@ namespace Fitil.Game
         CanvasGroup group;
         RectTransform target;
         float age, life;
+        Vector3 home;
+        Vector2 size;
 
         /// <summary>Убрать подсказку. true — она была на экране.</summary>
         public static bool Close()
@@ -86,6 +88,9 @@ namespace Fitil.Game
             open.group.alpha = 0;
             open.life = Mathf.Min(7f, 2.2f + (text.Length + (title ?? "").Length) * 0.045f);
             open.target = target;
+            open.home = box.localPosition;
+            open.size = size;
+            open.Grow(0);
         }
 
         static void Diamond(RectTransform d, float x, float y, float size)
@@ -100,9 +105,18 @@ namespace Fitil.Game
         void Update()
         {
             age += Time.unscaledDeltaTime;
-            if (group) group.alpha = Mathf.Clamp01(age / 0.16f);
+            Grow(Anim.EaseOut(Mathf.Clamp01(age / 0.16f)));
             // значок исчез (экран сменился, статус сняли) — подсказка над пустым местом не висит
             if (age > life || Input.GetMouseButtonDown(0) || !target || !target.gameObject.activeInHierarchy) Close();
+        }
+
+        /// <summary>tipin: плашка проявляется и вырастает из 0,86 от своей середины (точка опоры у неё в левом верхнем углу).</summary>
+        void Grow(float k)
+        {
+            if (group) group.alpha = k;
+            var s = Mathf.Lerp(0.86f, 1f, k);
+            transform.localScale = new Vector3(s, s, 1);
+            transform.localPosition = home + new Vector3(size.x / 2 * (1 - s), -size.y / 2 * (1 - s), 0);
         }
 
         void OnDestroy()

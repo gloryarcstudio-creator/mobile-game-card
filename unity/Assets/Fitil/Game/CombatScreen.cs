@@ -27,6 +27,7 @@ namespace Fitil.Game
         RectTransform root, back, hand, fxLayer, intentRow, eStatus, hStatus;
         RectTransform enemyBox, heroBar;
         Image enemyImg, eFill, eTrail, hFill, hTrail, flash, vignette;
+        GameObject lowEdges, lowRing, rageGlow;
         Text eName, eHpText, hHpText, energyText, drawText, discText, stepText, sayText;
         GameObject eBlock, hBlock, sayBubble;
         Text eBlockText, hBlockText;
@@ -118,6 +119,13 @@ namespace Fitil.Game
             flash.rectTransform.Fill();
             vignette = Ui.Img("hurt", fxLayer, null, new Color(0.8f, 0.05f, 0.05f, 0));
             vignette.rectTransform.Fill();
+            // мало здоровья: красные края экрана (.scr-combat:has(.herobar.low)::after)
+            var edges = Ui.Img("lowedges", fxLayer, Glow.Edges, new Color32(190, 20, 10, 140));
+            edges.raycastTarget = false;
+            edges.rectTransform.Fill();
+            Breath.On(edges, 0.15f, 1, 1.1f);
+            lowEdges = edges.gameObject;
+            lowEdges.SetActive(false);
             fx = FxPlayer.On(fxLayer);
             fx.Targets["enemy"] = enemyBox;
             fx.Targets["hero"] = faceRt;
@@ -413,6 +421,25 @@ namespace Fitil.Game
             return plate.rectTransform;
         }
 
+        /// <summary>Ярость босса (.enemy.rage::after): красное зарево за спиной, дышит прозрачностью и размером.</summary>
+        void RageGlow(bool on)
+        {
+            if (on && !rageGlow && enemyBox)
+            {
+                var g = Ui.Img("rage", enemyBox, Glow.Rage, new Color32(255, 34, 13, 255));
+                g.raycastTarget = false;
+                var rt = g.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.53f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(enemyBox.sizeDelta.x * 1.24f, enemyBox.sizeDelta.y * 1.08f);
+                rt.SetAsFirstSibling();
+                Breath.On(g, 0.5f, 1, 1.3f, 0.93f, 1.06f);
+                rageGlow = g.gameObject;
+            }
+            if (rageGlow) rageGlow.SetActive(on);
+        }
+
         /// <summary>«Вспышка!» над врагом, когда лампа набрала Огоньки (.burst): вырастает, поднимается и тает.</summary>
         IEnumerator BurstLabel()
         {
@@ -506,6 +533,11 @@ namespace Fitil.Game
             SetFill(hFill, hf);
             hTrailTarget = hf;
             hHpText.text = $"{Math.Max(0, s.Hp)}/{s.MaxHp}";
+            // порог как в веб-версии: четверть здоровья и меньше
+            var low = s.Hp > 0 && s.Hp <= s.MaxHp * 0.25f;
+            if (low && !lowRing) lowRing = Hud.LowHp((RectTransform)hFill.transform.parent);
+            if (lowRing) lowRing.SetActive(low);
+            if (lowEdges) lowEdges.SetActive(low);
             hBlock.SetActive(s.Block > 0);
             hBlockText.text = s.Block.ToString();
             BlockPop((RectTransform)hBlock.transform, ref prevBlock, s.Block);
@@ -662,6 +694,7 @@ namespace Fitil.Game
             var e = C.Enemy;
             var ed = defs.Enemies[C.Id];
             if (e.Str != 0) Chip(eStatus, "st/enemy_strength", Loc.Tr("Сила {n}", ("n", e.Str)), Ui.Orange, tip: Gl("Сила врага"), withTitle: true);
+            RageGlow(e.Raged && !dying && e.Hp > 0);
             if (e.Raged) Chip(eStatus, "st/enemy_strength", Loc.Tr("Ярость"), Ui.Red, tip: Gl("Ярость босса"), withTitle: true);
             if (e.Weak > 0) Chip(eStatus, "st/weak", Loc.Tr("Ослаблен {n}", ("n", e.Weak)), Ui.Violet, tip: Gl("Ослаблен"), withTitle: true);
             if (e.Vuln > 0) Chip(eStatus, "st/vulnerable", Loc.Tr("Уязвим {n}", ("n", e.Vuln)), Ui.Violet, tip: Gl("Уязвим"), withTitle: true);
@@ -769,6 +802,16 @@ namespace Fitil.Game
         }
 
         /// <summary>Шаги боя для снимков (Tour): выбрать карту, сыграть первую карту-атаку, закончить ход.</summary>
+        /// <summary>Для снимка: герой при смерти, враг в ярости (красные края, пульс полоски, зарево за врагом).</summary>
+        public void TourLow()
+        {
+            C.Run.Hp = Math.Max(1, C.Run.MaxHp / 5);
+            C.Enemy.Raged = true;
+            ApplySnap(C.Snap());
+            RenderEnemyStatus();
+            Say("start");
+        }
+
         public IEnumerator TourMoves(bool select, bool endTurn)
         {
             yield return new WaitForSecondsRealtime(endTurn ? 0.5f : 1.5f);
@@ -990,6 +1033,7 @@ namespace Fitil.Game
         IEnumerator Dying(float dur)
         {
             dying = true;
+            if (rageGlow) rageGlow.SetActive(false);
             var c = enemyImg.color;
             for (var t = 0f; t < dur; t += Time.deltaTime)
             {
@@ -1277,6 +1321,17 @@ namespace Fitil.Game
             if (string.IsNullOrEmpty(line)) return false;
             sayText.text = line;
             sayBubble.SetActive(true);
+            // saypop: пузырь вырастает из 0,6 и проявляется за четверть секунды
+            var sayCg = sayBubble.GetComponent<CanvasGroup>() ?? sayBubble.AddComponent<CanvasGroup>();
+            sayCg.blocksRaycasts = false;
+            var sayRt = (RectTransform)sayBubble.transform;
+            Anim.Run(this, 0.25f, p =>
+            {
+                if (!sayRt) return;
+                var k = Anim.EaseOut(p);
+                sayRt.localScale = Vector3.one * Mathf.Lerp(0.6f, 1f, k);
+                sayCg.alpha = k;
+            });
             Progress.Add("lines");
             // длинная реплика висит дольше: 50 мс на знак (v155)
             var life = Mathf.Min(5.2f, Mathf.Max(2.6f, 0.6f + line.Length * 0.05f)) * (Settings.Fast ? 0.7f : 1);

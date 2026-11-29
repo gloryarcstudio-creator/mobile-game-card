@@ -57,6 +57,15 @@ namespace Fitil.Game
             steps.Add(("32_summary_win", () => { if (tourRec != null) { Summary(tourRec); Progress.TourToast(); } }));
             steps.Add(("33_lose", EndRun));
             steps.Add(("34_summary_lose", () => { if (tourRec != null) Summary(tourRec); }));
+            // свет и движение, которых нет на обычных шагах: мало здоровья и ярость, открытый сундук с находкой
+            foreach (var ms in new[] { 1500, 1950 }) steps.Add(("63_motion_low_t" + ms, () => { Fight(boss, "boss"); combat.TourLow(); }));
+            foreach (var ms in new[] { 300, 800, 1600 }) steps.Add(("64_motion_chest_t" + ms, () =>
+            {
+                Chest();
+                var open = Boot.Instance.Safe.GetComponentsInChildren<UnityEngine.UI.Button>()
+                    .FirstOrDefault(b => b.GetComponentInChildren<UnityEngine.UI.Text>() is UnityEngine.UI.Text t && t.text == Loc.Tr("Открыть"));
+                if (open) open.onClick.Invoke();
+            }));
             return steps;
         }
     }

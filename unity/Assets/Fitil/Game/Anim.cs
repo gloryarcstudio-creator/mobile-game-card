@@ -59,6 +59,15 @@ namespace Fitil.Game
             done?.Invoke();
         }
 
+        /// <summary>Переносит точку опоры в середину, не сдвигая сам элемент: размер и поворот идут от центра, как в CSS.</summary>
+        public static void Center(RectTransform rt)
+        {
+            if (!rt) return;
+            var d = new Vector2((0.5f - rt.pivot.x) * rt.sizeDelta.x, (0.5f - rt.pivot.y) * rt.sizeDelta.y);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition += d;
+        }
+
         /// <summary>Подскок размера по ключевым кадрам (chgpop, itpop, engain и т. п.).</summary>
         public static void Scale(MonoBehaviour host, RectTransform rt, float dur, float[] at, float[] scale, float start = 0)
         {
@@ -123,6 +132,113 @@ namespace Fitil.Game
                 rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, baseY);
                 if (cg) cg.alpha = 1;
                 Destroy(this);
+            }
+        }
+    }
+
+    /// <summary>Дыхание прозрачности и размера туда-обратно (lowhp, rageglow в style.css): alternate с плавностью ease-in-out.</summary>
+    public sealed class Breath : MonoBehaviour
+    {
+        public float From = 0.15f, To = 1, Period = 0.9f, ScaleFrom = 1, ScaleTo = 1, Phase;
+        CanvasGroup cg;
+        float t;
+
+        public static Breath On(Component c, float from, float to, float period, float scaleFrom = 1, float scaleTo = 1)
+        {
+            var b = c.gameObject.AddComponent<Breath>();
+            b.From = from; b.To = to; b.Period = period; b.ScaleFrom = scaleFrom; b.ScaleTo = scaleTo;
+            b.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            b.cg.blocksRaycasts = false;
+            b.cg.interactable = false;
+            b.Apply();
+            return b;
+        }
+
+        void Update() { t += Time.unscaledDeltaTime; Apply(); }
+
+        void Apply()
+        {
+            var k = Anim.EaseInOut(Mathf.PingPong((t + Phase) / Period, 1));
+            if (cg) cg.alpha = Mathf.Lerp(From, To, k);
+            if (ScaleFrom != ScaleTo) transform.localScale = Vector3.one * Mathf.Lerp(ScaleFrom, ScaleTo, k);
+        }
+    }
+
+    /// <summary>Мерцание света по кругу (lampglow в style.css): сначала проявляется за FadeIn секунд, потом дышит по ключевым кадрам.</summary>
+    public sealed class Flicker : MonoBehaviour
+    {
+        static readonly float[] At = { 0f, 0.21f, 0.36f, 0.54f, 0.7f, 0.86f, 1f }, V = { 0.3f, 0.8f, 0.5f, 1f, 0.62f, 0.9f, 0.3f };
+        public float Period = 3.4f, FadeIn = 0.5f;
+        CanvasGroup cg;
+        float t;
+
+        public static Flicker On(Component c, float period, float fadeIn)
+        {
+            var f = c.gameObject.AddComponent<Flicker>();
+            f.Period = period; f.FadeIn = fadeIn;
+            f.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            f.cg.blocksRaycasts = false;
+            f.cg.interactable = false;
+            f.cg.alpha = 0;
+            return f;
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            if (!cg) return;
+            // пока свет проявляется, он стоит на первом кадре мерцания (animation-delay у lampglow)
+            cg.alpha = t < FadeIn ? V[0] * Anim.EaseOut(t / FadeIn) : Anim.Key((t - FadeIn) % Period / Period, At, V, Anim.EaseInOut);
+        }
+    }
+
+    /// <summary>Нарисованные кодом пятна света: круглое зарево и красные края экрана.</summary>
+    public static class Glow
+    {
+        static readonly System.Collections.Generic.Dictionary<string, Sprite> made = new System.Collections.Generic.Dictionary<string, Sprite>();
+
+        /// <summary>Круглое пятно (radial-gradient closest-side): at — доли радиуса, a — прозрачность на них.</summary>
+        public static Sprite Radial(string key, float[] at, float[] a)
+        {
+            if (made.TryGetValue(key, out var sp) && sp) return sp;
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[n * n];
+            for (var y = 0; y < n; y++)
+                for (var x = 0; x < n; x++)
+                {
+                    var d = new Vector2(x + 0.5f - n / 2f, y + 0.5f - n / 2f).magnitude / (n / 2f);
+                    px[y * n + x] = new Color(1, 1, 1, Anim.Key(Mathf.Clamp01(d), at, a, k => k));
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return made[key] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        /// <summary>Зарево ярости босса (.enemy.rage::after).</summary>
+        public static Sprite Rage => Radial("rage", new[] { 0f, 0.55f, 0.82f, 1f }, new[] { 0.9f, 0.55f, 0.18f, 0f });
+        /// <summary>Свет из-под крышки сундука: яркая середина и мягкий край.</summary>
+        public static Sprite Slit => Radial("slit", new[] { 0f, 0.42f, 1f }, new[] { 0.95f, 0.5f, 0f });
+        public static Sprite Column => Radial("column", new[] { 0f, 0.55f, 1f }, new[] { 0.4f, 0.16f, 0f });
+
+        /// <summary>Края экрана (box-shadow: inset 0 0 70px 14px): плотно у кромки и сходит на нет к 49-й точке. Картинка под экран 400×860.</summary>
+        public static Sprite Edges
+        {
+            get
+            {
+                if (made.TryGetValue("edges", out var sp) && sp) return sp;
+                const int w = 100, h = 215;
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[w * h];
+                for (var y = 0; y < h; y++)
+                    for (var x = 0; x < w; x++)
+                    {
+                        var d = Mathf.Min(Mathf.Min(x + 0.5f, w - x - 0.5f), Mathf.Min(y + 0.5f, h - y - 0.5f)) * 4f;
+                        px[y * w + x] = new Color(1, 1, 1, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(-21, 49, d)));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["edges"] = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
             }
         }
     }
