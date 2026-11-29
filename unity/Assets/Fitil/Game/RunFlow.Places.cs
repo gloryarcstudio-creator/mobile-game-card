@@ -246,7 +246,7 @@ namespace Fitil.Game
                 // из щели под крышкой льётся тёплый свет и поднимается мягким столбом (.chest.open::after)
                 var lit = Ui.Node("lit", chest.transform);
                 lit.Frac(-0.1f, -0.34f, 1.2f, 1.2f);
-                var col = Ui.Img("column", lit, Glow.Column, new Color32(255, 232, 160, 255));
+                var col = Ui.Img("column", lit, Glow.Column, new Color32(255, 226, 150, 255));
                 col.raycastTarget = false;
                 col.rectTransform.Frac(0.18f, 0.12f, 0.64f, 0.84f);
                 var slit = Ui.Img("slit", lit, Glow.Slit, new Color32(255, 240, 190, 255));

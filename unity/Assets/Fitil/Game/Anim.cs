@@ -218,8 +218,8 @@ namespace Fitil.Game
         /// <summary>Зарево ярости босса (.enemy.rage::after).</summary>
         public static Sprite Rage => Radial("rage", new[] { 0f, 0.55f, 0.82f, 1f }, new[] { 0.9f, 0.55f, 0.18f, 0f });
         /// <summary>Свет из-под крышки сундука: яркая середина и мягкий край.</summary>
-        public static Sprite Slit => Radial("slit", new[] { 0f, 0.42f, 1f }, new[] { 0.95f, 0.5f, 0f });
-        public static Sprite Column => Radial("column", new[] { 0f, 0.55f, 1f }, new[] { 0.4f, 0.16f, 0f });
+        public static Sprite Slit => Radial("slit", new[] { 0f, 0.42f, 1f }, new[] { 1f, 0.6f, 0f });
+        public static Sprite Column => Radial("column", new[] { 0f, 0.55f, 1f }, new[] { 0.6f, 0.26f, 0f });
 
         /// <summary>Края экрана (box-shadow: inset 0 0 70px 14px): плотно у кромки и сходит на нет к 49-й точке. Картинка под экран 400×860.</summary>
         public static Sprite Edges

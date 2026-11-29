@@ -27,6 +27,7 @@ namespace Fitil.Game
             g.stand = stand;
             g.raycastTarget = false;
             g.color = g.sprite ? Color.white : (Color)Ui.Night;
+            BgLights.Make(g.rectTransform, art, g);
             return g;
         }
 
@@ -38,6 +39,21 @@ namespace Fitil.Game
             if (!stand) return float.NaN;
             stand.GetWorldCorners(corners);
             return rectTransform.InverseTransformPoint(corners[0]).y;
+        }
+
+        /// <summary>Где сейчас лежит верх картинки (уже со сдвигом камеры) и какого она размера: по этому месту встают ореолы света.</summary>
+        public void Frame(out float x0, out float top, out float w, out float h)
+        {
+            var r = rectTransform.rect;
+            x0 = r.xMin; top = r.yMax; w = r.width; h = r.height;
+            if (!sprite || r.width <= 0 || r.height <= 0) return;
+            float tw = sprite.texture.width, th = sprite.texture.height;
+            var s = Mathf.Max(r.width / tw, r.height / th);
+            w = tw * s; h = th * s;
+            x0 = r.center.x - w / 2;
+            top = r.center.y + h / 2;
+            var want = float.IsNaN(lastY) ? StandY() : lastY;
+            if (!float.IsNaN(want)) top += Mathf.Max(0, want - (top - feet * h));
         }
 
         void LateUpdate()

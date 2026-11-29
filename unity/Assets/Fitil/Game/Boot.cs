@@ -206,6 +206,7 @@ namespace Fitil.Game
                 var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
                 fit.aspectRatio = (float)bg.sprite.texture.width / bg.sprite.texture.height;
+                BgLights.Make(bg.rectTransform, art);
             }
             else bg.color = Ui.Night;
             return bg;
