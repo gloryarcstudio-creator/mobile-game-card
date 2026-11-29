@@ -69,6 +69,14 @@ namespace Fitil.Game
                 if (open) open.onClick.Invoke();
             }));
             steps.Add(("65_motion_fallen_t1200", () => { Fight(foe, "fight"); combat.TourFallen(); }));
+            // крупный миг улучшенной карты: лучи и блик по карте
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var ms in new[] { 500, 750 }) steps.Add(("67_moment_up_t" + ms, () =>
+                {
+                    Chest();
+                    var c = Run.Deck[0];
+                    Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
+                }));
             // эффекты карт кадр за кадром: те же виды и те же миги, что на снимках веб-версии (200 и 450 мс после запуска)
             // Снимаются только в русском обходе: от языка эффекты не зависят
             if (Tour.Lang == null || Tour.Lang == "ru")

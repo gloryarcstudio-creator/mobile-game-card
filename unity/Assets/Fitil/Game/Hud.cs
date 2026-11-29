@@ -321,6 +321,19 @@ namespace Fitil.Game
             var body = Ui.Node("body", box);
             body.At(new Vector2(0.5f, 0.5f), new Vector2(0, 26), size);
             build(body);
+            RectTransform sheen = null;
+            if (kind == "up")
+            {
+                // блик по улучшенной карте (.moment.up .mbody::after, msweep): светлая косая полоса слева направо
+                var clip = Ui.Node("sheen", body);
+                clip.Fill();
+                clip.gameObject.AddComponent<RectMask2D>();
+                var band = Ui.Img("band", clip, Glow.Sheen, new Color(1, 1, 1, 0.8f));
+                band.raycastTarget = false;
+                sheen = band.rectTransform;
+                sheen.At(new Vector2(0.5f, 0.5f), new Vector2(-size.x * 1.5f, 0), new Vector2(size.y * 1.6f, size.x * 0.9f));
+                sheen.localRotation = Quaternion.Euler(0, 0, 65);
+            }
             var plate = Ui.Round("label", box, new Color32(15, 18, 30, 240));
             plate.Outline(Ui.Gold, 1.6f);
             var prt = plate.rectTransform;
@@ -333,10 +346,10 @@ namespace Fitil.Game
             var fit = plate.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            Boot.Instance.StartCoroutine(MomentLife(box.gameObject, cg, body, rays, kind == "gone"));
+            Boot.Instance.StartCoroutine(MomentLife(box.gameObject, cg, body, rays, kind == "gone", sheen));
         }
 
-        static IEnumerator MomentLife(GameObject box, CanvasGroup cg, RectTransform body, RectTransform rays, bool gone)
+        static IEnumerator MomentLife(GameObject box, CanvasGroup cg, RectTransform body, RectTransform rays, bool gone, RectTransform sheen = null)
         {
             var dur = Settings.Fast ? 0.7f : 1.4f;
             var home = body.anchoredPosition;
@@ -347,6 +360,12 @@ namespace Fitil.Game
                 // mlife: проявиться, постоять, растаять
                 cg.alpha = k < 0.1f ? k / 0.1f : k < 0.82f ? 1 : 1 - (k - 0.82f) / 0.18f;
                 if (rays) rays.localRotation = Quaternion.Euler(0, 0, -72 * age);
+                if (sheen)
+                {
+                    var w = body.rect.width;
+                    var q = Anim.Ease(Mathf.Clamp01((k - 0.15f) / 0.6f));
+                    sheen.anchoredPosition = new Vector2(Mathf.Lerp(-w * 1.5f, w * 1.5f, q), 0);
+                }
                 if (!gone)
                 {
                     // mpop: вырасти с запасом и встать

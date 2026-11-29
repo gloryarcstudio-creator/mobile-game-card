@@ -1228,11 +1228,23 @@ namespace Fitil.Game
             if (rt) rt.anchoredPosition = to;
         }
 
+        // выпад врага (elunge в style.css): за 0.3 с подаётся вниз на 40 и вырастает до 1.12, потом назад
+        static readonly float[] ELungeAt = { 0f, 0.5f, 1f }, ELungeY = { 0f, -40f, 0f }, ELungeS = { 1f, 1.12f, 1f };
         IEnumerator EnemyLunge()
         {
-            var down = enemyHome + new Vector2(0, -34);
-            yield return Slide(enemyBox, down, 0.12f, 0);
-            yield return Slide(enemyBox, enemyHome, 0.18f, 0);
+            const float dur = 0.3f;
+            for (var t = 0f; t < dur; t += Time.deltaTime)
+            {
+                if (!enemyBox) yield break;
+                var p = t / dur;
+                enemyBox.anchoredPosition = enemyHome + new Vector2(0, Anim.Key(p, ELungeAt, ELungeY, Anim.Ease));
+                var sc = Anim.Key(p, ELungeAt, ELungeS, Anim.Ease);
+                enemyBox.localScale = new Vector3(sc, sc, 1);
+                yield return null;
+            }
+            if (!enemyBox) yield break;
+            enemyBox.anchoredPosition = enemyHome;
+            enemyBox.localScale = Vector3.one;
         }
 
         static IEnumerator Shake(RectTransform rt, Vector2 home, float amp, float dur, Image tint)

@@ -354,6 +354,22 @@ namespace Fitil.Game
             }
         }
 
+        /// <summary>Блик по карте: полоса, яркая посередине и тающая к обоим краям.</summary>
+        public static Sprite Sheen
+        {
+            get
+            {
+                if (made.TryGetValue("sheen", out var sp) && sp) return sp;
+                const int n = 32;
+                var tex = new Texture2D(1, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n];
+                for (var y = 0; y < n; y++) px[y] = new Color(1, 1, 1, 1 - Mathf.Abs((y + 0.5f) / n * 2 - 1));
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["sheen"] = Sprite.Create(tex, new Rect(0, 0, 1, n), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
         /// <summary>Зарево ярости босса (.enemy.rage::after).</summary>
         public static Sprite Rage => Radial("rage", new[] { 0f, 0.55f, 0.82f, 1f }, new[] { 0.9f, 0.55f, 0.18f, 0f });
         /// <summary>Свет из-под крышки сундука: яркая середина и мягкий край.</summary>
