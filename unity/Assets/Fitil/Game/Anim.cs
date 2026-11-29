@@ -262,6 +262,41 @@ namespace Fitil.Game
         /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
         public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
 
+        /// <summary>Края сцены чуть темнее середины (#app::before, v98): овал 88%×70% с центром на 40% высоты,
+        /// до 52% радиуса прозрачно, к краю овала темнеет. Картинка под экран 400×860.</summary>
+        public static Sprite Vignette
+        {
+            get
+            {
+                if (made.TryGetValue("vig", out var sp) && sp) return sp;
+                const int w = 100, h = 215;
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[w * h];
+                for (var y = 0; y < h; y++)
+                    for (var x = 0; x < w; x++)
+                    {
+                        float u = (x + 0.5f) / w, v = 1 - (y + 0.5f) / h;   // v — доля высоты от верха
+                        var d = Mathf.Sqrt((u - 0.5f) * (u - 0.5f) / (0.88f * 0.88f) + (v - 0.4f) * (v - 0.4f) / (0.7f * 0.7f));
+                        px[y * w + x] = new Color(1, 1, 1, Mathf.Clamp01((d - 0.52f) / 0.48f));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["vig"] = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
+        /// <summary>Затемнение краёв поверх фона host: неподвижный слой над картинкой, под фигурами и интерфейсом.</summary>
+        public static Image VignetteOn(RectTransform host)
+        {
+            var img = Ui.Img("vig", host, Vignette, new Color32(6, 10, 30, 107));   // --vig: .42
+            img.raycastTarget = false;
+            img.rectTransform.Fill();
+            return img;
+        }
+
+        /// <summary>Темнота вокруг портрета павшего героя (#screen[data-fallen]::after): светло в 50 точках, дальше 240 темно.</summary>
+        public static Sprite Fallen => Radial("fallen", new[] { 0f, 50f / 900f, 240f / 900f, 1f }, new[] { 0f, 0f, 1f, 1f });
+
         /// <summary>Свет внутри шара энергии (.energy::before): бирюзовое кольцо у стекла.</summary>
         public static Sprite Orb => Radial("orb", new[] { 0f, 0.24f, 0.46f, 0.58f, 0.66f, 1f }, new[] { 0f, 0f, 0.3f, 0.5f, 0f, 0f });
         /// <summary>Облако дымки: плотное в середине, сходит на нет к 70% радиуса.</summary>

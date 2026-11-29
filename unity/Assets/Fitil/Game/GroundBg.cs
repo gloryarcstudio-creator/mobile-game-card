@@ -28,6 +28,7 @@ namespace Fitil.Game
             g.raycastTarget = false;
             g.color = g.sprite ? Color.white : (Color)Ui.Night;
             BgLights.Make(g.rectTransform, art, g);
+            if (g.sprite) Glow.VignetteOn(g.rectTransform);
             return g;
         }
 

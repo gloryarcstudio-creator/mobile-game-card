@@ -180,6 +180,11 @@ namespace Fitil.Game
             var feet = boss ? Ui.Node("feet", root).Box(40, 405, 320, 1) : Ui.Node("feet", root).Box(75, 379, 250, 1);
             var bgArt = Boot.BgFor(defs, C.Run.Step);
             GroundBg.Make(back, bgArt, Boot.FeetOf(bgArt), feet);
+            // свет сцены слегка тонирует врага под вечер, закат или ночь (data-light в style.css)
+            sceneTint = bgArt.Contains("night") || bgArt.Contains("final") ? new Color(0.82f, 0.83f, 0.87f)
+                : bgArt.Contains("outskirts") ? new Color(0.9f, 0.88f, 0.85f)
+                : bgArt.Contains("sunset") ? new Color(0.99f, 0.93f, 0.82f)
+                : bgArt.Contains("town_mid") ? new Color(0.99f, 0.97f, 0.93f) : Color.white;
             enemyImg = Ui.Img("art", enemyBox, "e/" + enemyId);
             EnemyAnim.Stand(enemyImg, enemyId, boss ? 300 : 250);
             enemyImg.raycastTarget = true;
@@ -191,6 +196,7 @@ namespace Fitil.Game
             // живой враг рисуется поверх, неподвижная картинка остаётся невидимой целью для нажатия
             live = EnemyAnim.Make(enemyBox, enemyId);
             if (live) enemyImg.color = new Color(1, 1, 1, 0);
+            SetTint(Color.white);
 
             // реплика врага: светлая плашка слева над ним (.saybub)
             // пузырь с фонарём, как у ежа в лавке, но отражён: хвостик смотрит на врага (.saybub 172 в ширину)
@@ -845,6 +851,9 @@ namespace Fitil.Game
             Say("start");
         }
 
+        /// <summary>Для снимка: темнота последнего удара без конца боя.</summary>
+        public void TourFallen() => Fallen();
+
         public IEnumerator TourMoves(bool select, bool endTurn)
         {
             yield return new WaitForSecondsRealtime(endTurn ? 0.5f : 1.5f);
@@ -907,9 +916,35 @@ namespace Fitil.Game
             if (C.End != CombatEnd.None)
             {
                 busy = true;
+                if (C.Run.Hp <= 0) Fallen();
                 yield return new WaitForSeconds(0.9f);
                 done?.Invoke(C.End);
             }
+        }
+
+        /// <summary>Последний удар (v66, data-fallen): сумерки опускаются на фон, темнота сходится к портрету героя, портрет гаснет.</summary>
+        void Fallen()
+        {
+            var dusk = Ui.Img("dusk", back, null, new Color32(8, 10, 30, 0));
+            dusk.raycastTarget = false;
+            dusk.rectTransform.Fill();
+            var dark = Ui.Img("fallen", fxLayer, Glow.Fallen, new Color32(8, 10, 26, 0));
+            dark.raycastTarget = false;
+            var rt = dark.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(42, -812);
+            rt.sizeDelta = new Vector2(1800, 1800);
+            var art = faceRt ? faceRt.Find("art") : null;
+            var face = art ? art.GetComponent<Image>() : null;
+            if (face && face.sprite) face.sprite = Ui.Gray(face.sprite, 0.85f);
+            Anim.Run(this, Settings.Fast ? 0.4f : 0.8f, p =>
+            {
+                var k = Anim.EaseOut(p);
+                if (dusk) dusk.color = new Color32(8, 10, 30, (byte)(175 * k));
+                if (dark) dark.color = new Color(8 / 255f, 10 / 255f, 26 / 255f, 0.6f * k);
+                if (face) { var b = Mathf.Lerp(1f, 0.78f, k); face.color = new Color(b, b, b, 1); }
+            });
         }
 
         /// <summary>Проиграть всё, что бой успел записать.</summary>
@@ -1056,8 +1091,11 @@ namespace Fitil.Game
             if (my == tintSeq) SetTint(Color.white);
         }
 
+        Color sceneTint = Color.white;
+
         void SetTint(Color c)
         {
+            c = new Color(c.r * sceneTint.r, c.g * sceneTint.g, c.b * sceneTint.b, 1);
             if (live) live.Tint = c;
             else if (enemyImg) enemyImg.color = new Color(c.r, c.g, c.b, enemyImg.color.a);
         }
