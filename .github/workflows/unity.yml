@@ -207,9 +207,9 @@ jobs:
           # обход идёт дважды: по-русски (сверка с веб-версией) и по-английски (длинные слова, переносы строк)
           tour() {
             mkdir -p "$2"
-            xvfb-run -a -s "-screen 0 400x860x24 +extension GLX +render -noreset" \
+            xvfb-run -a -s "-screen 0 ${TW:-400}x${TH:-860}x24 +extension GLX +render -noreset" \
               build/StandaloneLinux64/LastRay.x86_64 -force-glcore -screen-fullscreen 0 \
-              -screen-width 400 -screen-height 860 -tour -tourLang "$1" -tourDir "$PWD/$2" -logFile - > "player_$1.log" 2>&1 &
+              -screen-width "${TW:-400}" -screen-height "${TH:-860}" -tour -tourLang "$1" -tourDir "$PWD/$2" ${TOUR_ONLY:+-tourOnly "$TOUR_ONLY"} -logFile - > "player_$1.log" 2>&1 &
             # обход занимает около двух минут; игра закрывается сама, когда готов log.txt
             for i in $(seq 1 130); do
               sleep 5
@@ -240,6 +240,13 @@ jobs:
           tour2 en screens_en
           tour2 uk screens_uk
           cp player_ru.log screens/player.log
+          # другие пропорции экрана: старый телефон 9:16, узкий высокий 9:22 и планшет 3:4 — короткий обход главных экранов
+          export TOUR_ONLY=00_title,01_heroes,04_achievements,07_store,10_map,11_fight,15_event,16_shop,17_rest,19_reward,20_boss_fight,24_deck,30_defeat,31_victory,32_summary_win
+          TW=450 TH=800 tour2 ru screens_916
+          TW=360 TH=880 tour2 ru screens_922
+          TW=600 TH=800 tour2 ru screens_34
+          unset TOUR_ONLY
+          for a in 916 922 34; do for f in screens_$a/*.png; do case "$f" in *store_*) continue;; esac; [ -f "$f" ] && cp "$f" "screens/ar${a}_$(basename "$f")"; done; done
           for f in screens_en/*.png; do cp "$f" "screens/en_$(basename "$f")"; done
           for f in screens_uk/*.png; do cp "$f" "screens/uk_$(basename "$f")"; done
           # надписи, которые обрезаны или вышли за рамку, по каждому языку

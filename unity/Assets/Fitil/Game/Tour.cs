@@ -124,8 +124,12 @@ namespace Fitil.Game
             var log = new List<string>();
             var audit = new List<string>();
 
+            // короткий обход для других пропорций экрана: ключ -tourOnly со списком шагов через запятую
+            var only = Arg("-tourOnly")?.Split(',');
+
             IEnumerator Shot(string name, Action show, float wait = 1.8f)
             {
+                if (only != null && Array.IndexOf(only, name) < 0) yield break;
                 Menus.Close();
                 Tip.Close();
                 // окна прошлого шага (колода, выбор карты) закрываются: иначе они остались бы поверх следующего экрана
