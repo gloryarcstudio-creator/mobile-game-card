@@ -16,6 +16,41 @@ namespace Fitil.Game
         float lastY = float.NaN;
         readonly Vector3[] corners = new Vector3[4];
 
+        // Прежний вид фона тает поверх нового (bgGhost в game.js, .bg-ghost): и когда сменилась картинка, и когда
+        // та же картинка встала иначе (в бою она поднята к ногам врага, на карте пути стоит целиком).
+        // Без этого сцена при смене экрана прыгала рывком.
+        const float GhostTime = 0.46f;
+        static Sprite prevSprite;
+        static float prevFeet, prevY = float.NaN;
+        bool ghost;
+        float age;
+
+        /// <summary>Запомнить фон, нарисованный не этим классом (обычная картинка во весь экран).</summary>
+        public static void Remember(Sprite sp) { prevSprite = sp; prevFeet = 0; prevY = float.NaN; }
+
+        /// <summary>Поставить поверх нового фона after тающий прежний, если вид изменился.</summary>
+        public static void Ghost(RectTransform parent, Transform after, Sprite now, bool standing)
+        {
+            if (!prevSprite || !now || !parent.gameObject.activeInHierarchy) return;
+            if (prevSprite == now && float.IsNaN(prevY) == !standing) return;
+            var g = Ui.Node("bgghost", parent).Fill().gameObject.AddComponent<GroundBg>();
+            g.sprite = prevSprite;
+            g.feet = prevFeet;
+            g.lastY = prevY;
+            g.ghost = true;
+            g.raycastTarget = false;
+            g.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
+        }
+
+        void Update()
+        {
+            if (!ghost) return;
+            age += Time.unscaledDeltaTime;
+            var k = age / GhostTime;
+            if (k >= 1) { Destroy(gameObject); return; }
+            color = new Color(1, 1, 1, 1 - Anim.Bezier(0.42f, 0f, 1f, 1f, k));   // ease-in
+        }
+
         public override Texture mainTexture => sprite ? sprite.texture : s_WhiteTexture;
 
         /// <summary>feetPx — линия снега на картинке в точках макета 400×860 (FEET в js/paint.js).</summary>
@@ -29,6 +64,8 @@ namespace Fitil.Game
             g.color = g.sprite ? Color.white : (Color)Ui.Night;
             BgLights.Make(g.rectTransform, art, g);
             if (g.sprite) Glow.VignetteOn(g.rectTransform);
+            Ghost(parent, g.transform, g.sprite, stand);
+            prevSprite = g.sprite; prevFeet = g.feet; prevY = float.NaN;
             return g;
         }
 
@@ -63,6 +100,8 @@ namespace Fitil.Game
 
         void LateUpdate()
         {
+            if (ghost) return;
+            if (sprite) { prevSprite = sprite; prevFeet = feet; prevY = lastY; }
             var y = StandY();
             if (float.IsNaN(y) != float.IsNaN(lastY) || (!float.IsNaN(y) && Mathf.Abs(y - lastY) > 0.25f))
             {

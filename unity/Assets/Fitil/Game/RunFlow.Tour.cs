@@ -77,6 +77,9 @@ namespace Fitil.Game
                     var c = Run.Deck[0];
                     Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
                 }));
+            // смена экрана: прежний вид фона тает поверх нового
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var ms in new[] { 120, 300 }) steps.Add(("68_bg_ghost_t" + ms, () => Fight(foe, "fight")));
             // эффекты карт кадр за кадром: те же виды и те же миги, что на снимках веб-версии (200 и 450 мс после запуска)
             // Снимаются только в русском обходе: от языка эффекты не зависят
             if (Tour.Lang == null || Tour.Lang == "ru")

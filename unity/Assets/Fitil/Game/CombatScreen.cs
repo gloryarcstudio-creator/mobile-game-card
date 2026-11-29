@@ -118,7 +118,9 @@ namespace Fitil.Game
             fxLayer = Ui.Node("fx", root).Fill();
             flash = Ui.Img("flash", fxLayer, null, new Color(1, 0.85f, 0.5f, 0));
             flash.rectTransform.Fill();
-            vignette = Ui.Img("hurt", fxLayer, null, new Color(0.8f, 0.05f, 0.05f, 0));
+            // удар по герою: красные края экрана вспыхивают и тают (#app.redflash::after), а не весь экран краснеет
+            vignette = Ui.Img("hurt", fxLayer, Glow.Edges, new Color32(200, 40, 40, 0));
+            vignette.raycastTarget = false;
             vignette.rectTransform.Fill();
             // мало здоровья: красные края экрана (.scr-combat:has(.herobar.low)::after)
             var edges = Ui.Img("lowedges", fxLayer, Glow.Edges, new Color32(190, 20, 10, 140));
@@ -1009,7 +1011,7 @@ namespace Fitil.Game
                         }
                         break;
                     case Ev.HeroMove:
-                        if (e.A == "hurt") StartCoroutine(Pulse(vignette, 0.28f, 0.35f));
+                        if (e.A == "hurt") StartCoroutine(Pulse(vignette, 0.8f, 0.5f, false));
                         HeroMove(e.A);
                         break;
                     case Ev.Burst:
@@ -1270,12 +1272,13 @@ namespace Fitil.Game
             if (img) img.color = new Color(1, 1, 1, img.color.a);
         }
 
-        static IEnumerator Pulse(Image img, float peak, float dur)
+        static IEnumerator Pulse(Image img, float peak, float dur, bool rise = true)
         {
             var c = img.color;
             for (var t = 0f; t < dur; t += Time.deltaTime)
             {
-                var k = t < dur * 0.25f ? t / (dur * 0.25f) : 1 - (t - dur * 0.25f) / (dur * 0.75f);
+                // rise: быстро разгорается и гаснет; иначе сразу в полную силу и тает (fadeout)
+                var k = !rise ? 1 - t / dur : t < dur * 0.25f ? t / (dur * 0.25f) : 1 - (t - dur * 0.25f) / (dur * 0.75f);
                 img.color = new Color(c.r, c.g, c.b, peak * k);
                 yield return null;
             }

@@ -208,6 +208,8 @@ namespace Fitil.Game
                 fit.aspectRatio = (float)bg.sprite.texture.width / bg.sprite.texture.height;
                 BgLights.Make(bg.rectTransform, art);
                 Glow.VignetteOn(parent).rectTransform.SetSiblingIndex(bg.transform.GetSiblingIndex() + 1);
+                GroundBg.Ghost(parent, bg.transform.parent.GetChild(bg.transform.GetSiblingIndex() + 1), bg.sprite, false);
+                GroundBg.Remember(bg.sprite);
             }
             else bg.color = Ui.Night;
             return bg;
