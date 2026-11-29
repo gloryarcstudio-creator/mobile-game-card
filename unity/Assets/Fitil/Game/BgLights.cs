@@ -49,14 +49,17 @@ namespace Fitil.Game
         public static BgLights Make(RectTransform host, string art, GroundBg ground = null)
         {
             var key = art != null && art.StartsWith("bg/") ? art.Substring(3) : art;
-            if (key == null || !Lights.TryGetValue(key, out var list) || !Ui.Art(art)) return null;
+            if (key == null || !Ui.Art(art)) return null;
+            Lights.TryGetValue(key, out var list);
+            if (list == null && !ground) return null;
             var rt = Ui.Node("lights", host);
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0, 1);
             rt.sizeDelta = new Vector2(400, 860);
             var l = rt.gameObject.AddComponent<BgLights>();
             l.root = rt; l.host = host; l.ground = ground;
-            for (var i = 0; i < list.Length; i++) l.Add(list[i].x, list[i].y, list[i].r, list[i].kind, i);
+            if (ground) l.AddMist(key, ground.FeetPx);
+            for (var i = 0; list != null && i < list.Length; i++) l.Add(list[i].x, list[i].y, list[i].r, list[i].kind, i);
             l.Place();
             l.Paint();
             return l;
@@ -73,6 +76,46 @@ namespace Fitil.Game
             rt.sizeDelta = new Vector2(2 * r, 2 * r);
             return img;
         }
+
+        /// <summary>Дымка у земли за фигурой (#bg::before, v98): три мягких облака и полоса у линии ног, слой медленно ходит
+        /// из стороны в сторону. Цвет и сила зависят от света сцены (data-light). Видна, пока на фоне кто-то стоит.</summary>
+        void AddMist(string key, float feet)
+        {
+            Color32 c; float force;
+            if (key.Contains("night") || key.Contains("final")) { c = new Color32(150, 168, 230, 255); force = 0.8f; }
+            else if (key.Contains("outskirts")) { c = new Color32(214, 190, 226, 255); force = 0.55f; }
+            else if (key.Contains("sunset")) { c = new Color32(255, 214, 190, 255); force = 1f; }
+            else if (key.Contains("town_mid")) { c = new Color32(196, 190, 235, 255); force = 0.85f; }
+            else { c = new Color32(236, 242, 255, 255); force = 1f; }
+            mist = Ui.Node("mist", root);
+            mist.anchorMin = mist.anchorMax = new Vector2(0, 1);
+            mist.pivot = new Vector2(0, 1);
+            mist.sizeDelta = new Vector2(560, 200);
+            mistHome = new Vector2(-80, -(feet - 150));
+            mist.anchoredPosition = mistHome;
+            mistCg = mist.gameObject.AddComponent<CanvasGroup>();
+            mistCg.blocksRaycasts = false;
+            mistCg.alpha = 0;
+            mistForce = force;
+            var band = Ui.Img("band", mist, Glow.Band, c);
+            band.raycastTarget = false;
+            band.rectTransform.Fill();
+            Cloud(c, 0.18f, 0.62f, 0.32f, 0.38f, 0.5f);
+            Cloud(c, 0.74f, 0.56f, 0.38f, 0.32f, 0.44f);
+            Cloud(c, 0.46f, 0.70f, 0.30f, 0.40f, 0.3f);
+        }
+
+        void Cloud(Color32 c, float cx, float cy, float rx, float ry, float a)
+        {
+            var img = Ui.Img("cloud", mist, Glow.Cloud, new Color(c.r / 255f, c.g / 255f, c.b / 255f, a));
+            img.raycastTarget = false;
+            img.rectTransform.Frac(cx - rx, cy - ry, rx * 2, ry * 2);
+        }
+
+        RectTransform mist;
+        CanvasGroup mistCg;
+        Vector2 mistHome;
+        float mistForce;
 
         void Add(float x, float y, float r, char kind, int i)
         {
@@ -130,6 +173,13 @@ namespace Fitil.Game
         void Paint()
         {
             var live = Settings.Snow;
+            if (mist)
+            {
+                // проявляется за 0,9 с, когда на фоне кто-то встал; mistdrift: ±34 точки за 24 с туда и обратно
+                var want = ground && ground.Standing ? mistForce : 0;
+                mistCg.alpha = Mathf.MoveTowards(mistCg.alpha, want, Time.unscaledDeltaTime / 0.9f);
+                mist.anchoredPosition = mistHome + new Vector2(live ? Mathf.Lerp(-34, 34, Anim.EaseInOut(Mathf.PingPong(age / 24f, 1))) : 0, 0);
+            }
             foreach (var hl in halos)
             {
                 if (!hl.img) continue;

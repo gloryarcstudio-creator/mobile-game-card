@@ -67,6 +67,10 @@ namespace Fitil.Game
             grid = Ui.Node("grid", root).Box(11, 75, 378, 205);
             info = Ui.Node("info", root).Box(14, 282, 372, 358);
             bottom = Ui.Node("bottom", root).Box(0, 860 - 214, 400, 214, 0);   // сложность и кнопки — у нижнего края
+            // .clshead: rise .4s, .clsinfo: rise .3s
+            RiseIn.On(title, 0.4f);
+            RiseIn.On(sub, 0.4f);
+            RiseIn.On(info, 0.3f);
             Pick(first);
         }
 

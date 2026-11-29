@@ -134,6 +134,7 @@ namespace Fitil.Game
         static RectTransform Item(RectTransform list, out RectTransform text)
         {
             var bg = Ui.Round("sitem", list, ItemBg);
+            RiseIn.On(bg, 0.3f);   // .sitem: rise .3s
             bg.Dark();
             var rt = bg.rectTransform;
             rt.Line(10, TextAnchor.MiddleLeft, 12, 12, 12, 13);

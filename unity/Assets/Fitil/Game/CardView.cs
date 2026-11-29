@@ -97,6 +97,7 @@ namespace Fitil.Game
             {
                 // размытое свечение вокруг карты (box-shadow 0 0 1em), а не плашка с резким краем
                 glow = Ui.Img("glow", transform, Ui.Soft, gc);
+                if (cd.Rarity == "legendary") Breath.On(glow, 0.35f, 1, 1.6f);   // .card.r-legendary::after: legend 1.6s
                 glow.type = Image.Type.Sliced;
                 glow.pixelsPerUnitMultiplier = 16f / em;
                 glow.rectTransform.Fill();

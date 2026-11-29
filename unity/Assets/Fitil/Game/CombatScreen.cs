@@ -27,7 +27,7 @@ namespace Fitil.Game
         RectTransform root, back, hand, fxLayer, intentRow, eStatus, hStatus;
         RectTransform enemyBox, heroBar;
         Image enemyImg, eFill, eTrail, hFill, hTrail, flash, vignette;
-        GameObject lowEdges, lowRing, rageGlow, endGlow;
+        GameObject lowEdges, lowRing, rageGlow, endGlow, orbGlow;
         Text eName, eHpText, hHpText, energyText, drawText, discText, stepText, sayText;
         GameObject eBlock, hBlock, sayBubble;
         Text eBlockText, hBlockText;
@@ -244,6 +244,11 @@ namespace Fitil.Game
                 var p = Ui.Img("pip", lamp, "i/flame_pip");
                 p.preserveAspect = true;
                 p.rectTransform.Box(6 + i * 21, 2, 19, 19);
+                Anim.Center(p.rectTransform);
+                // горящий Огонёк подрагивает, как пламя (.pip.on: flicker .9s)
+                var wob = p.gameObject.AddComponent<Wobble>();
+                wob.Phase = i * 0.37f;
+                wob.enabled = false;
                 pips[i] = p;
             }
             // нажатие на лампу объясняет Огоньки с учётом талисманов
@@ -258,6 +263,14 @@ namespace Fitil.Game
             var orb = Ui.Img("energy", heroBar, barArt ? null : Ui.Circle, barArt ? new Color(0, 0, 0, 0) : (Color)new Color32(0x1F, 0x8D, 0x88, 0xFF));
             orb.rectTransform.Box(238, 38, 44, 44);
             orbRt = orb.rectTransform;
+            // пока энергия есть, стекло шара дышит бирюзовым светом изнутри (orbbreath)
+            var og = Ui.Img("orbglow", orb.transform, Glow.Orb, new Color32(155, 255, 237, 255));
+            og.raycastTarget = false;
+            og.rectTransform.Fill();
+            og.rectTransform.offsetMin = new Vector2(-1, -1);
+            og.rectTransform.offsetMax = new Vector2(1, 1);
+            Breath.On(og, 0.25f, 1, 2.4f);
+            orbGlow = og.gameObject;
             energyText = Ui.Label("n", orb.transform, "", 24, Color.white, TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
             energyText.rectTransform.Fill();
 
@@ -554,6 +567,7 @@ namespace Fitil.Game
             BlockPop((RectTransform)hBlock.transform, ref prevBlock, s.Block);
 
             energyText.text = $"{s.Energy}<size=13>/{C.MaxEnergy}</size>";
+            if (orbGlow) orbGlow.SetActive(s.Energy > 0);
             if (prevEnergy >= 0 && s.Energy != prevEnergy) EnergyPop(s.Energy > prevEnergy);
             prevEnergy = s.Energy;
             for (var i = 0; i < pips.Length; i++)
@@ -562,6 +576,7 @@ namespace Fitil.Game
                 var on = i < s.Flame;
                 pips[i].sprite = on ? pipOn : Ui.Gray(pipOn);
                 pips[i].color = on ? Color.white : new Color(1f, 1f, 1f, 0.3f);
+                if (pips[i].GetComponent<Wobble>() is Wobble wob && wob.enabled != on) wob.enabled = on;
             }
         }
 

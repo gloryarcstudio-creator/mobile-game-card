@@ -305,7 +305,7 @@ namespace Fitil.Game
                     var lg = s.List.GetComponent<VerticalLayoutGroup>();
                     lg.spacing = 13;                   // рамки строк выступают за строку
                     lg.padding = new RectOffset(4, 4, 14, 14);
-                    for (var i = 0; i < list.Count; i++) { var k = i; RunRow(s.List, list[i], maxSteps, () => { open = k; Render(); }); }
+                    for (var i = 0; i < list.Count; i++) { var k = i; RunRow(s.List, list[i], maxSteps, () => { open = k; Render(); }); RiseIn.On(s.List.GetChild(s.List.childCount - 1), 0.3f, Mathf.Min(i, 8) * 0.04f); }
                 }
                 var sub = list.Count > 1 ? Loc.Tr("последние {n}", ("n", list.Count)) : list.Count == 1 ? Loc.Tr("последний") : Loc.Tr("пока нет");
                 Tab(s.Tabs, Loc.Tr("Итоги"), Loc.Tr("всё время"), tab == "sum", 177, () => { tab = "sum"; open = -1; Render(); });

@@ -165,6 +165,27 @@ namespace Fitil.Game
         }
     }
 
+    /// <summary>Пламя (flicker в style.css): размер от 1 до 1,12 и наклон от −3° до 3°, туда и обратно.</summary>
+    public sealed class Wobble : MonoBehaviour
+    {
+        public float Period = 0.9f, Phase;
+        float t;
+
+        void OnDisable()
+        {
+            transform.localScale = Vector3.one;
+            transform.localRotation = Quaternion.identity;
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            var k = Anim.Ease(Mathf.PingPong((t + Phase) / Period, 1));
+            transform.localScale = Vector3.one * Mathf.Lerp(1f, 1.12f, k);
+            transform.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(3f, -3f, k));
+        }
+    }
+
     /// <summary>Мерцание света по кругу (lampglow в style.css): сначала проявляется за FadeIn секунд, потом дышит по ключевым кадрам.</summary>
     public sealed class Flicker : MonoBehaviour
     {
@@ -240,6 +261,31 @@ namespace Fitil.Game
 
         /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
         public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
+
+        /// <summary>Свет внутри шара энергии (.energy::before): бирюзовое кольцо у стекла.</summary>
+        public static Sprite Orb => Radial("orb", new[] { 0f, 0.24f, 0.46f, 0.58f, 0.66f, 1f }, new[] { 0f, 0f, 0.3f, 0.5f, 0f, 0f });
+        /// <summary>Облако дымки: плотное в середине, сходит на нет к 70% радиуса.</summary>
+        public static Sprite Cloud => Radial("cloud", new[] { 0f, 0.7f, 1f }, new[] { 1f, 0f, 0f });
+
+        /// <summary>Полоса дымки (linear-gradient: 0 на 30%, .16 на 66%, 0 на 96% сверху вниз).</summary>
+        public static Sprite Band
+        {
+            get
+            {
+                if (made.TryGetValue("band", out var sp) && sp) return sp;
+                const int n = 64;
+                var tex = new Texture2D(1, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n];
+                for (var y = 0; y < n; y++)
+                {
+                    var t = 1 - (y + 0.5f) / n;   // 0 сверху
+                    px[y] = new Color(1, 1, 1, Anim.Key(t, new[] { 0f, 0.3f, 0.66f, 0.96f, 1f }, new[] { 0f, 0f, 0.16f, 0f, 0f }, k => k));
+                }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["band"] = Sprite.Create(tex, new Rect(0, 0, 1, n), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
 
         /// <summary>Зарево ярости босса (.enemy.rage::after).</summary>
         public static Sprite Rage => Radial("rage", new[] { 0f, 0.55f, 0.82f, 1f }, new[] { 0.9f, 0.55f, 0.18f, 0f });

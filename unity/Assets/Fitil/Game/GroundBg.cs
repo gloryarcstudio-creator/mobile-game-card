@@ -41,6 +41,10 @@ namespace Fitil.Game
             return rectTransform.InverseTransformPoint(corners[0]).y;
         }
 
+        /// <summary>Линия снега на картинке в точках макета и стоит ли кто-то на фоне (камера опущена к его ногам).</summary>
+        public float FeetPx => feet * 860f;
+        public bool Standing => stand;
+
         /// <summary>Где сейчас лежит верх картинки (уже со сдвигом камеры) и какого она размера: по этому месту встают ореолы света.</summary>
         public void Frame(out float x0, out float top, out float w, out float h)
         {

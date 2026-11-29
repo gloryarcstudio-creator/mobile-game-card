@@ -39,6 +39,7 @@ namespace Fitil.Game
                 border.rectTransform.offsetMax = new Vector2(3, 3);
                 border.Outline(new Color32(0xB9, 0x8A, 0x4A, 0xFF), 1f);
                 sc.Art.gameObject.AddComponent<RectMask2D>();
+                RiseIn.On(sc.Art, 0.5f);   // .ev-pic-wrap: rise .5s
                 var img = Ui.Img("pic", sc.Art, art);
                 img.rectTransform.Fill();
                 if (img.sprite)
