@@ -894,8 +894,60 @@ namespace Fitil.Game
         {
             if (busy || C.End != CombatEnd.None || i < 0 || i >= C.Hand.Count) return;
             selected = -1;
+            if (i < cards.Count && cards[i] && C.CantPlay(C.Hand[i]) == null) { StartCoroutine(PlayFly(i)); return; }
             C.PlayCard(i);
             StartCoroutine(Replay(false));
+        }
+
+        static Vector3 MidOf(RectTransform rt)
+        {
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            return (c[0] + c[2]) / 2;
+        }
+
+        /// <summary>Сыгранная карта вспыхивает и летит к цели (.card.inhand.fly и aimCard в game.js): атака во врага,
+        /// навык и чары к герою, прочее просто вверх; гаснет ближе к концу пути. Эффект карты начинается, когда она долетела.</summary>
+        IEnumerator PlayFly(int i)
+        {
+            busy = true;
+            endBtn.interactable = false;
+            var v = cards[i];
+            cards[i] = null;
+            var rt = v.Rect;
+            var type = defs.Cards.TryGetValue(C.Hand[i].Id, out var cd) ? cd.Type : "";
+            var touch = v.GetComponent<CardTouch>();
+            if (touch) Destroy(touch);
+            var gl = v.GetComponent<Glide>();
+            if (gl) Destroy(gl);
+            rt.SetParent(fxLayer, true);
+            rt.SetAsLastSibling();
+            var from = rt.position;
+            var s0 = rt.localScale.x;
+            var r0 = rt.localRotation;
+            Vector3 to;
+            float s1;
+            if (type == "atk") { to = MidOf(enemyBox); s1 = 0.4f; }
+            else if (type == "skill" || type == "charm") { to = MidOf(faceRt); s1 = 0.26f; }
+            else { to = from + rt.parent.TransformVector(new Vector3(0, 330, 0)); s1 = 0.6f; }
+            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? v.gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            var k = 1 / Mathf.Max(0.1f, animSpeed);
+            float dur = 0.22f * k, fadeAt = 0.1f * k, fade = 0.12f * k;
+            for (var t = 0f; t < dur && rt; t += Time.deltaTime)
+            {
+                var p = Anim.Bezier(0.5f, 0f, 0.8f, 0.6f, t / dur);
+                rt.position = Vector3.LerpUnclamped(from, to, p);
+                var sc = Mathf.LerpUnclamped(s0, s1, p);
+                rt.localScale = new Vector3(sc, sc, 1);
+                rt.localRotation = Quaternion.SlerpUnclamped(r0, Quaternion.identity, p);
+                cg.alpha = 1 - Mathf.Clamp01((t - fadeAt) / fade);
+                yield return null;
+            }
+            if (v) Destroy(v.gameObject);
+            C.PlayCard(i);
+            RenderHand();
+            yield return Replay(false);
         }
 
         /// <summary>Шаги боя для снимков (Tour): выбрать карту, сыграть первую карту-атаку, закончить ход.</summary>
@@ -946,13 +998,43 @@ namespace Fitil.Game
             if (busy || C.End != CombatEnd.None) return;
             selected = -1;
             // рука уходит в сброс сразу, а не висит весь ход врага (как в веб-версии)
+            var n = 0;
             foreach (var c in cards)
-                if (c) { var rt = (RectTransform)c.transform; StartCoroutine(Slide(rt, rt.anchoredPosition + new Vector2(140, -320), 0.22f, 0)); }
+                if (c) StartCoroutine(Toss(c, n++));
             // счётчик сброса растёт сразу, пока враг ходит; точные числа встанут после хода (RenderAll)
             var gone = C.Disc.Count + C.Hand.Count;
             C.EndTurn();
             discText.text = Loc.Tr("Сброс") + " <b>" + Ui.Paint(gone.ToString(), Ui.GoldHi) + "</b>";
             StartCoroutine(Replay(true));
+        }
+
+        /// <summary>Сброс руки в конце хода (.card.inhand.toss): карты одна за другой улетают к стопке «Сброс»,
+        /// уменьшаясь, поворачиваясь и тая.</summary>
+        IEnumerator Toss(CardView v, int order)
+        {
+            var k = 1 / Mathf.Max(0.1f, animSpeed);
+            yield return new WaitForSeconds(order * 0.022f * k);
+            if (!v) yield break;
+            var rt = v.Rect;
+            var from = rt.anchoredPosition;
+            var to = new Vector2(300 + CardView.W / 2, from.y - 124);
+            var s0 = rt.localScale.x;
+            var r0 = rt.localRotation;
+            var r1 = Quaternion.Euler(0, 0, -24);
+            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? v.gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            float dur = 0.2f * k, fadeAt = 0.06f * k, fade = 0.14f * k;
+            for (var t = 0f; t < dur && rt; t += Time.deltaTime)
+            {
+                var p = Anim.Bezier(0.5f, 0f, 0.8f, 0.6f, t / dur);
+                rt.anchoredPosition = Vector2.LerpUnclamped(from, to, p);
+                var sc = Mathf.LerpUnclamped(s0, 0.22f, p);
+                rt.localScale = new Vector3(sc, sc, 1);
+                rt.localRotation = Quaternion.SlerpUnclamped(r0, r1, p);
+                cg.alpha = 1 - Mathf.Clamp01((t - fadeAt) / fade);
+                yield return null;
+            }
+            if (cg) cg.alpha = 0;
         }
 
         /// <summary>Перетаскивание карты: вверх выше руки — розыгрыш, иначе карта возвращается.</summary>

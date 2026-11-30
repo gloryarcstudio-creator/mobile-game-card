@@ -77,6 +77,9 @@ namespace Fitil.Game
                     var c = Run.Deck[0];
                     Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
                 }));
+            // сыгранная карта летит к врагу (карта играется через 1.5 с после начала боя)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var ms in new[] { 1560, 1640, 1720 }) steps.Add(("70_card_fly_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var ms in new[] { 200, 1500 }) steps.Add(("69_nest_t" + ms, () => { Fight("matryoshka", "fight"); combat.TourNest(); }));
