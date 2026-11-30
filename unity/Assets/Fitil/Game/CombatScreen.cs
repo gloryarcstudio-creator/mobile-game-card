@@ -641,6 +641,8 @@ namespace Fitil.Game
 
             energyText.text = $"{s.Energy}<size=13>/{C.MaxEnergy}</size>";
             if (orbGlow) orbGlow.SetActive(s.Energy > 0);
+            // энергия кончилась: число тускнеет (.energy.empty b: opacity .55, saturate .4)
+            energyText.color = s.Energy > 0 ? Color.white : new Color(0.8f, 0.86f, 0.86f, 0.55f);
             if (prevEnergy >= 0 && s.Energy != prevEnergy) EnergyPop(s.Energy > prevEnergy);
             prevEnergy = s.Energy;
             for (var i = 0; i < pips.Length; i++)
@@ -689,6 +691,7 @@ namespace Fitil.Game
         {
             eBar.Step();
             hBar.Step();
+            StepTint();
             if (nestNow != nestWant)
             {
                 nestNow = Mathf.MoveTowards(nestNow, nestWant, Time.deltaTime * 0.15f / 0.35f);
@@ -1281,9 +1284,27 @@ namespace Fitil.Game
 
         Color sceneTint = Color.white;
 
+        // окраска приходит и уходит за 0.25 с (.enemy > canvas: transition filter .25s), а не щелчком
+        Color tintWant = Color.white, tintNow = Color.white;
+        bool tintSet;
+
         void SetTint(Color c)
         {
-            c = new Color(c.r * sceneTint.r, c.g * sceneTint.g, c.b * sceneTint.b, 1);
+            tintWant = new Color(c.r * sceneTint.r, c.g * sceneTint.g, c.b * sceneTint.b, 1);
+            if (!tintSet) { tintSet = true; tintNow = tintWant; ApplyTint(); }
+        }
+
+        void StepTint()
+        {
+            if (tintNow == tintWant) return;
+            var d = Time.deltaTime / 0.25f;
+            tintNow = new Color(Mathf.MoveTowards(tintNow.r, tintWant.r, d), Mathf.MoveTowards(tintNow.g, tintWant.g, d), Mathf.MoveTowards(tintNow.b, tintWant.b, d), 1);
+            ApplyTint();
+        }
+
+        void ApplyTint()
+        {
+            var c = tintNow;
             if (live) live.Tint = c;
             else if (enemyImg) enemyImg.color = new Color(c.r, c.g, c.b, enemyImg.color.a);
         }
