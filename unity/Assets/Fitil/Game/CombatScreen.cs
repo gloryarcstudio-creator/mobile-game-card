@@ -741,6 +741,8 @@ namespace Fitil.Game
         // (flex-wrap): у врага ряды растут вниз, у героя вверх. Раскладка идёт кадром позже отрисовки,
         // когда старые значки уже убраны.
         int wrapAt = -1;
+        bool statusPos;
+        Vector2 ePos, hPos;
         float WrapChips(RectTransform row, float max, bool down)
         {
             if (!row) return 0;
@@ -790,7 +792,10 @@ namespace Fitil.Game
             if (wrapAt >= 0 && Time.frameCount >= wrapAt)
             {
                 wrapAt = -1;
+                if (!statusPos) { statusPos = true; ePos = eStatus.anchoredPosition; hPos = hStatus.anchoredPosition; }
                 eStatus.localScale = hStatus.localScale = Vector3.one;
+                eStatus.anchoredPosition = ePos;
+                hStatus.anchoredPosition = hPos;
                 var eb = eStatus.position.y - WrapChips(eStatus, 392, true) * eStatus.lossyScale.y;
                 var ht = hStatus.position.y + WrapChips(hStatus, 384, false) * hStatus.lossyScale.y;
                 // ряды врага и героя встретились: значки становятся плотнее (#screen[data-dense])
@@ -798,6 +803,9 @@ namespace Fitil.Game
                 {
                     const float k = 0.85f;
                     eStatus.localScale = hStatus.localScale = new Vector3(k, k, 1);
+                    // ряд сжимается к своей середине, где бы ни стояла его опорная точка
+                    eStatus.anchoredPosition = ePos + Vector2.Scale(eStatus.rect.size, new Vector2(0.5f, 0.5f) - eStatus.pivot) * (1 - k);
+                    hStatus.anchoredPosition = hPos + Vector2.Scale(hStatus.rect.size, new Vector2(0.5f, 0.5f) - hStatus.pivot) * (1 - k);
                     WrapChips(eStatus, 392 / k, true);
                     WrapChips(hStatus, 384 / k, false);
                 }
