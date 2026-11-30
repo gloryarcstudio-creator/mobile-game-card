@@ -723,7 +723,8 @@ namespace Fitil.Game
             LayoutRebuilder.ForceRebuildLayoutImmediate(row);
             var w = new float[n];
             var sum = lay.spacing * (n - 1);
-            for (var i = 0; i < n; i++) { w[i] = ((RectTransform)row.GetChild(i)).rect.width; sum += w[i]; }
+            // ширина по содержимому: строка, которой тесно, сжимает значки и обрезает подписи
+            for (var i = 0; i < n; i++) { w[i] = Mathf.Ceil(LayoutUtility.GetPreferredWidth((RectTransform)row.GetChild(i))); sum += w[i]; }
             if (sum <= max) return;
             lay.enabled = false;
             var h = ((RectTransform)row.GetChild(0)).rect.height;
@@ -738,6 +739,7 @@ namespace Fitil.Game
                 {
                     var c = (RectTransform)row.GetChild(i);
                     c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f);
+                    c.sizeDelta = new Vector2(w[i], h);
                     c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 4));
                     x += w[i] + lay.spacing;
                 }
