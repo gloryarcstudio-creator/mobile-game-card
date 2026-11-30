@@ -142,7 +142,7 @@
 480 ¦ 'Prezzo', ¦ 'Cena', ¦ 'Bedel',
 481 ¦ 'Per giocare la carta devi cedere altrettanti HP. Il Blocco non aiuta. Non puoi cedere gli ultimi HP.', ¦ 'Aby zagrać kartę, trzeba oddać tyle HP. Blok nie pomaga. Ostatnich HP oddać nie można.', ¦ 'Kartı oynamak için bu kadar HP vermen gerekir. Blok işe yaramaz. Son HP’ni veremezsin.',
 482 ¦ 'Ingombri', ¦ 'Zawady', ¦ 'Yükler',
-483 ¦ 'I nemici ti infilano nel mazzo Macchie, Ghiaccioli, Ceralacca e Lettere non consegnate. Spariscono dopo lo scontro.', ¦ 'Wrogowie podrzucają do talii Kleksy, Sople, Lak i Niedoręczone listy. Znikają po walce.', ¦ 'Düşmanlar destene Lekeler, Buz Parçaları, Mühür Mumu ve Teslim Edilmemiş Mektuplar sokuşturur. Dövüşten sonra kaybolurlar.',
+483 ¦ 'I nemici ti infilano nel mazzo Macchie, Ghiacciolini, Ceralacca e Lettere non consegnate. Spariscono dopo lo scontro.', ¦ 'Wrogowie podrzucają do talii Kleksy, Lodowe okruchy, Lak i Niedoręczone listy. Znikają po walce.', ¦ 'Düşmanlar destene Lekeler, Buz Parçaları, Mühür Mumu ve Teslim Edilmemiş Mektuplar sokuşturur. Dövüşten sonra kaybolurlar.',
 484 ¦ 'Furto', ¦ 'Kradzież', ¦ 'Hırsızlık',
 485 ¦ 'Alcuni nemici rubano monete. Se sconfiggi il ladro, le monete tornano.', ¦ 'Niektórzy wrogowie kradną monety. Jeśli pokonasz złodzieja, monety wrócą.', ¦ 'Bazı düşmanlar altın çalar. Hırsızı yenersen altınlar geri gelir.',
 486 ¦ 'Potenziamento', ¦ 'Ulepszenie', ¦ 'Geliştirme',
