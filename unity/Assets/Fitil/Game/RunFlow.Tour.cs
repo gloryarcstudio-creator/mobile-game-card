@@ -82,6 +82,7 @@ namespace Fitil.Game
                 foreach (var ms in new[] { 1560, 1640, 1720 }) steps.Add(("70_card_fly_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
+                steps.Add(("71_statuses_t1500", () => { Fight(foe, "fight"); combat.TourStatuses(); }));
                 foreach (var ms in new[] { 200, 1500 }) steps.Add(("69_nest_t" + ms, () => { Fight("matryoshka", "fight"); combat.TourNest(); }));
             // смена экрана: прежний вид фона тает поверх нового
             if (Tour.Lang == null || Tour.Lang == "ru")

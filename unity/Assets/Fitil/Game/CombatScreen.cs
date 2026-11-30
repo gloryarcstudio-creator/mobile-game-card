@@ -709,8 +709,50 @@ namespace Fitil.Game
             prev = now;
         }
 
+        // Значков статуса бывает больше, чем входит в строку: тогда они встают в несколько рядов, как в веб-версии
+        // (flex-wrap): у врага ряды растут вниз, у героя вверх. Раскладка идёт кадром позже отрисовки,
+        // когда старые значки уже убраны.
+        int wrapAt = -1;
+        void WrapChips(RectTransform row, float max, bool down)
+        {
+            if (!row) return;
+            var lay = row.GetComponent<HorizontalLayoutGroup>();
+            lay.enabled = true;
+            var n = row.childCount;
+            if (n < 2) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            var w = new float[n];
+            var sum = lay.spacing * (n - 1);
+            for (var i = 0; i < n; i++) { w[i] = ((RectTransform)row.GetChild(i)).rect.width; sum += w[i]; }
+            if (sum <= max) return;
+            lay.enabled = false;
+            var h = ((RectTransform)row.GetChild(0)).rect.height;
+            var line = 0;
+            for (var from = 0; from < n; line++)
+            {
+                var to = from;
+                var width = 0f;
+                while (to < n && (to == from || width + lay.spacing + w[to] <= max)) { width += (to == from ? 0 : lay.spacing) + w[to]; to++; }
+                var x = -width / 2;
+                for (var i = from; i < to; i++)
+                {
+                    var c = (RectTransform)row.GetChild(i);
+                    c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f);
+                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 4));
+                    x += w[i] + lay.spacing;
+                }
+                from = to;
+            }
+        }
+
         void Update()
         {
+            if (wrapAt >= 0 && Time.frameCount >= wrapAt)
+            {
+                wrapAt = -1;
+                WrapChips(eStatus, 392, true);
+                WrapChips(hStatus, 384, false);
+            }
             eBar.Step();
             hBar.Step();
             StepTint();
@@ -801,6 +843,8 @@ namespace Fitil.Game
 
         void RenderEnemyStatus()
         {
+            wrapAt = Time.frameCount + 1;
+            eStatus.GetComponent<HorizontalLayoutGroup>().enabled = true;
             Ui.Clear(eStatus);
             ChipScope(eStatus);
             var e = C.Enemy;
@@ -831,6 +875,8 @@ namespace Fitil.Game
 
         void RenderHeroStatus()
         {
+            wrapAt = Time.frameCount + 1;
+            hStatus.GetComponent<HorizontalLayoutGroup>().enabled = true;
             Ui.Clear(hStatus);
             ChipScope(hStatus);
             var res = C.Str + C.TmpStr;
@@ -1009,6 +1055,17 @@ namespace Fitil.Game
         }
 
         /// <summary>Для снимков: матрёшка уже раскрылась дважды и стала меньше.</summary>
+        /// <summary>Для снимка: много статусов у врага и героя разом (ряды переносятся).</summary>
+        public void TourStatuses()
+        {
+            var e = C.Enemy;
+            e.Str = 4; e.Raged = true; e.Weak = 2; e.Vuln = 3; e.Burn = 6; e.Thorns = 2; e.Stun = 1;
+            C.Str = 3; C.PWeak = 2; C.Frail = 2; C.Paid = 5; C.ThornsNow = 4;
+            ApplySnap(C.Snap());
+            RenderEnemyStatus();
+            RenderHeroStatus();
+        }
+
         public void TourNest()
         {
             C.Enemy.Layer = 2;
