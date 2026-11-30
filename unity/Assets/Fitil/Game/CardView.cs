@@ -219,11 +219,33 @@ namespace Fitil.Game
         }
 
         /// <summary>Карту нельзя разыграть: темнее и серее (класс nope).</summary>
+        Image lit;
+
+        /// <summary>Золотое свечение вокруг карты: она выбрана или поднята над рукой и сыграет, если отпустить
+        /// (.card.inhand.sel, .card.inhand.drag.ready: box-shadow 0 0 1.6em).</summary>
+        public void SetLit(bool on)
+        {
+            if (on && !lit)
+            {
+                var em = Rect.rect.width / 10f;
+                if (em <= 0) em = W / 10f;
+                lit = Ui.Img("lit", transform, Ui.Soft, new Color32(255, 210, 120, 230));
+                lit.raycastTarget = false;
+                lit.type = Image.Type.Sliced;
+                lit.pixelsPerUnitMultiplier = 16f / (em * 1.6f);
+                lit.rectTransform.Fill();
+                lit.rectTransform.offsetMin = new Vector2(-em * 1.4f, -em * 1.4f);
+                lit.rectTransform.offsetMax = new Vector2(em * 1.4f, em * 1.4f);
+                lit.transform.SetAsFirstSibling();
+            }
+            if (lit) lit.gameObject.SetActive(on);
+        }
+
         public void SetPlayable(bool can)
         {
             foreach (var g in GetComponentsInChildren<Graphic>(true))
             {
-                if (g == glow || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                if (g == glow || g == lit || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
                 var keep = g.color.a;
                 if (g is Text) continue;
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);

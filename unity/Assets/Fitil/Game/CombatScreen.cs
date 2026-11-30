@@ -513,6 +513,26 @@ namespace Fitil.Game
             if (rageGlow) rageGlow.SetActive(on);
         }
 
+        GameObject aimGlow;
+
+        /// <summary>Карта-атака поднята над рукой и сыграет, если отпустить: враг подсвечен тёплым светом (#app.aim).</summary>
+        void AimGlow(bool on)
+        {
+            if (on && !aimGlow && enemyBox)
+            {
+                var g = Ui.Img("aim", enemyBox, Glow.Cloud, new Color32(255, 150, 80, 150));
+                g.raycastTarget = false;
+                var rt = g.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(enemyBox.sizeDelta.x * 1.15f, enemyBox.sizeDelta.y * 1.15f);
+                rt.SetAsFirstSibling();
+                aimGlow = g.gameObject;
+            }
+            if (aimGlow) aimGlow.SetActive(on);
+        }
+
         /// <summary>«Вспышка!» над врагом, когда лампа набрала Огоньки (.burst): вырастает, поднимается и тает.</summary>
         IEnumerator BurstLabel()
         {
@@ -803,6 +823,7 @@ namespace Fitil.Game
         }
 
         // ================= рука =================
+        bool dragReady;
         bool glide;   // рука перерисована из-за выбора карты: карты плавно переходят на новые места
 
         void RenderHand()
@@ -845,6 +866,7 @@ namespace Fitil.Game
                     rt.anchoredPosition = new Vector2(left + W / 2, -(20 + hgt / 2) + 70);
                     rt.localScale = Vector3.one * 1.32f;
                     rt.localRotation = Quaternion.identity;
+                    v.SetLit(true);
                 }
                 else
                 {
@@ -1048,8 +1070,19 @@ namespace Fitil.Game
                 if (selected != i) { selected = i; rt.SetAsLastSibling(); rt.localScale = Vector3.one * 1.18f; Sound.Sfx("draw"); }
                 rt.anchoredPosition += delta;
                 rt.localRotation = Quaternion.identity;
+                // выше руки карта загорается, а враг подсвечивается, если это атака (drag.ready и #app.aim)
+                var ready = rt.anchoredPosition.y > 60 && C.CantPlay(C.Hand[i]) == null;
+                if (ready != dragReady)
+                {
+                    dragReady = ready;
+                    cards[i].SetLit(ready);
+                    AimGlow(ready && defs.Cards.TryGetValue(C.Hand[i].Id, out var dc) && dc.Type == "atk");
+                    if (ready) Sound.Sfx("click");
+                }
                 return;
             }
+            dragReady = false;
+            AimGlow(false);
             // рука начинается на 560-й точке; карта поднята над ней — играем
             if (rt.anchoredPosition.y > 60) Play(i);
             else RenderHand();
