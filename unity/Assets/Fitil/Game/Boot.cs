@@ -297,8 +297,22 @@ namespace Fitil.Game
                 var r = save.Run;
                 var hero = Data.Classes.TryGetValue(r.Cls, out var h) ? h.Name : r.Cls;
                 var diff = Data.Difficulties[Mathf.Clamp(r.Diff, 0, Data.Difficulties.Count - 1)].Name;
-                var info = hero + " · " + diff + "\n" + Loc.Tr("ур. {n}", ("n", r.Step + 1)) + " · " + r.Hp + "/" + r.MaxHp + " HP";
-                var cont = Ui.Push(Safe, Loc.Tr("Продолжить") + "\n<size=13>" + info + "</size>", () => { Clear(); RunFlow.Continue(Defs, save); }, false, 24, 260, 84);
+                // строка под «Продолжить» из двух половин: помещается целиком — одна строка, иначе половины одна под другой (menuAlign)
+                var half1 = hero + " · " + diff;
+                var half2 = Loc.Tr("ур. {n}", ("n", r.Step + 1)) + " · " + r.Hp + "/" + r.MaxHp + " HP";
+                var cont = Ui.Push(Safe, Loc.Tr("Продолжить"), () => { Clear(); RunFlow.Continue(Defs, save); }, false, 24, 260, 84);
+                var sm = Ui.Label("saveinfo", cont.transform, half1 + " · " + half2, 13, new Color(1f, 0.957f, 0.839f, 0.9f), TextAnchor.MiddleCenter).Shadow(1f);
+                sm.raycastTarget = false;
+                var two = sm.preferredWidth > 226;
+                if (two) { sm.text = half1 + "\n" + half2; sm.lineSpacing = 0.9f; }
+                sm.rectTransform.anchorMin = Vector2.zero;
+                sm.rectTransform.anchorMax = new Vector2(1, 0);
+                sm.rectTransform.pivot = new Vector2(0.5f, 0);
+                sm.rectTransform.sizeDelta = new Vector2(-30, two ? 32 : 18);
+                sm.rectTransform.anchoredPosition = new Vector2(0, two ? 11 : 15);
+                var ct = cont.GetComponentInChildren<Text>().rectTransform;
+                ct.offsetMin = new Vector2(ct.offsetMin.x, two ? 40 : 30);
+                ct.offsetMax = new Vector2(ct.offsetMax.x, -8);
                 ((RectTransform)cont.transform).At(new Vector2(0.5f, 0f), new Vector2(0, 420), new Vector2(270, 84));
             }
             // без сохранения «Новая игра» — главная красная кнопка (.btn.big 270×62), с сохранением главная «Продолжить»
@@ -442,6 +456,7 @@ namespace Fitil.Game
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
             var h1 = Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
+            h1.LineHeight(1.05f);
             h1.Pref(250);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
