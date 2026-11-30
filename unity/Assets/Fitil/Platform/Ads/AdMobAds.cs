@@ -48,19 +48,53 @@ namespace Fitil.Platform.Ads
             GoogleMobileAds.Common.MobileAdsEventExecutor.Initialize();
             MobileAds.RaiseAdEventsOnUnityMainThread = true;
             MobileAds.SetiOSAppPauseOnBackground(true);
-            // сначала согласие (нужно только там, где его требует закон), потом сама реклама
+            // согласие с прошлого запуска уже есть: реклама и аналитика не ждут ответа сети
+            if (ConsentInformation.CanRequestAds()) { Init(); Analytics.ApplyConsent(); }
+            AskConsent();
+            Watchdog();
+        }
+
+        int consentTries;
+        bool consentAnswered, fallback;
+        string consentError, formErr, loadError;
+
+        // сначала согласие (нужно только там, где его требует закон), потом сама реклама
+        void AskConsent()
+        {
+            consentTries++;
             ConsentInformation.Update(new ConsentRequestParameters(), error =>
             {
+                consentAnswered = true;
+                consentError = error != null ? error.Message : null;
                 if (error != null) Debug.LogWarning("Согласие на рекламу не узналось: " + error.Message);
                 ConsentForm.LoadAndShowConsentFormIfRequired(formError =>
                 {
+                    formErr = formError != null ? formError.Message : null;
                     if (formError != null) Debug.LogWarning("Окно согласия не показалось: " + formError.Message);
                     Init();
                     Analytics.ApplyConsent();   // аналитика и Tenjin узнают ответ игрока
+                    // запрос не прошёл (нет сети на старте): спросить ещё раз позже, иначе реклама не включится до перезапуска
+                    if (error != null && !ConsentInformation.CanRequestAds()) AskAgain();
                 });
             });
-            // согласие с прошлого запуска уже есть: не ждать ответа сети
-            Init();
+        }
+
+        async void AskAgain()
+        {
+            if (consentTries >= 6) return;
+            await Task.Delay(Math.Min(120, 15 << Math.Min(consentTries - 1, 3)) * 1000);
+            if (!ConsentInformation.CanRequestAds()) AskConsent();
+        }
+
+        // Запасной путь: если плагин рекламы так и не ответил о согласии, аналитика не должна молчать вместе с ним.
+        // Она читает ответ игрока сама (стандарт IAB TCF) и включается по нему.
+        async void Watchdog()
+        {
+            await Task.Delay(20000);
+            if (consentAnswered) return;
+            fallback = true;
+            Debug.LogWarning("Плагин рекламы не ответил о согласии за 20 с: аналитика читает согласие сама");
+            Analytics.ApplyConsent();
         }
 
         void Init()
@@ -80,7 +114,8 @@ namespace Fitil.Platform.Ads
                 loading = false;
                 if (error != null || loaded == null)
                 {
-                    Debug.LogWarning("Реклама не загрузилась: " + (error != null ? error.GetMessage() : "пусто"));
+                    loadError = error != null ? error.GetMessage() : "пусто";
+                    Debug.LogWarning("Реклама не загрузилась: " + loadError);
                     fails++;
                     Retry();
                     return;
@@ -168,6 +203,22 @@ namespace Fitil.Platform.Ads
 
         public bool PrivacyOptions =>
             started && ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
+
+        public string Diag
+        {
+            get
+            {
+                string B(bool v) => v ? "да" : "нет";
+                var c = Consent.Read();
+                return "Согласие: ответ плагина " + B(consentAnswered) + ", запросов " + consentTries + (consentError != null ? ", ошибка: " + consentError : "") + (formErr != null ? ", окно: " + formErr : "")
+                    + "\nЗапасной путь аналитики: " + B(fallback)
+                    + "\nМожно запрашивать рекламу: " + B(ConsentInformation.CanRequestAds())
+                    + "\nКнопка согласия: " + ConsentInformation.PrivacyOptionsRequirementStatus
+                    + "\nGDPR действует: " + B(c.GdprApplies) + ", аналитика " + B(c.Analytics) + ", реклама " + B(c.Ads)
+                    + "\nРеклама: запущена " + B(ready) + ", ролик готов " + B(ad != null && ad.CanShowAd()) + ", грузится " + B(loading) + ", неудач " + fails + (loadError != null ? ", последняя: " + loadError : "")
+                    + "\nБлок: " + (SdkIds.OwnAds ? "свой" : "пробный");
+            }
+        }
 
         public void ShowPrivacyOptions(Action done)
         {

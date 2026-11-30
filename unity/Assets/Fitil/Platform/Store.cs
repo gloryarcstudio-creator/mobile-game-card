@@ -44,6 +44,8 @@ namespace Fitil.Platform
         /// <summary>Игроку положена кнопка «Согласие на рекламу» (Европа): показать её в настройках.</summary>
         bool PrivacyOptions { get; }
         void ShowPrivacyOptions(Action done);
+        /// <summary>Состояние согласия и рекламы для скрытого окна диагностики (без id и ключей).</summary>
+        string Diag { get; }
     }
 
     public static class Store

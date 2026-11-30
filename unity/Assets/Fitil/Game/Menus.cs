@@ -132,6 +132,34 @@ namespace Fitil.Game
             }
             var foot = Ui.Label("sfoot", col, Loc.Tr("Версия {v}", ("v", Application.version)), 12, new Color(1, 1, 1, 0.6f), TextAnchor.MiddleLeft);
             foot.Pref(304, 18);
+            // пять касаний по строке версии открывают окно с состоянием согласия и рекламы (работает и в сборке из магазина)
+            foot.raycastTarget = true;
+            var fb = foot.gameObject.AddComponent<Button>();
+            fb.transition = Selectable.Transition.None;
+            fb.onClick.AddListener(() =>
+            {
+                if (Time.unscaledTime - diagAt > 3f) diagTaps = 0;
+                diagAt = Time.unscaledTime;
+                if (++diagTaps >= 5) { diagTaps = 0; ShowDiag(back); }
+            });
+        }
+
+        static int diagTaps;
+        static float diagAt;
+
+        /// <summary>Скрытая диагностика: согласие, реклама, аналитика. Текст сразу копируется в буфер. Id и ключей в нём нет.</summary>
+        static void ShowDiag(Action back)
+        {
+            var text = "Последний луч " + Application.version + " (" + Application.platform + ", " + (Debug.isDebugBuild ? "разработка" : "выпуск") + ")"
+                + "\nАналитика подключена: " + (Analytics.Any ? "да" : "нет") + ", Tenjin: " + (SdkIds.TenjinKey != null ? "ключ есть" : "ключа нет")
+                + "\nСеть: " + Application.internetReachability
+                + "\n" + (Store.Ads != null ? Store.Ads.Diag : "Реклама: плагина нет, идёт тестовый отсчёт");
+            GUIUtility.systemCopyBuffer = text;
+            var col = Panel("Диагностика", 150, () => ShowSettings(back), out _, 44);
+            col.GetComponent<VerticalLayoutGroup>().spacing = 11;
+            Ui.Label("diag", col, text, 12, new Color(1, 1, 1, 0.85f), TextAnchor.UpperLeft).Pref(300);
+            Ui.Label("hint", col, "Текст скопирован в буфер.", 12, new Color(1, 1, 1, 0.6f)).Pref(300);
+            Ui.Push(col, Loc.Tr("Закрыть"), () => ShowSettings(back), true, 18, 260, 48);
         }
 
         public const string PolicyUrl = "https://protekgames.com/privacy/#last-ray";

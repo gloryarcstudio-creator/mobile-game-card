@@ -51,12 +51,16 @@ namespace Fitil.Platform
             if (started) return;
             started = true;
             foreach (var s in sinks.ToArray()) Safe(s.Init);
-            if (!consentComesFromAds) ApplyConsent();
+            if (!consentComesFromAds || asked) ApplyConsent();
         }
+
+        static bool asked;
 
         /// <summary>Игрок ответил в окне согласия или поменял ответ.</summary>
         public static void ApplyConsent()
         {
+            // реклама узнала согласие раньше, чем запустилась аналитика: применить при её запуске
+            if (!started) { asked = true; return; }
             var c = Consent.Read();
             foreach (var s in sinks.ToArray()) Safe(() => s.SetConsent(c.Analytics, c.Ads));
         }
