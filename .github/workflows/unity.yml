@@ -240,7 +240,7 @@ jobs:
           tour2 en screens_en
           tour2 uk screens_uk
           # новые языки: полный обход ради списка надписей, которые не поместились
-          for l in es pt de fr; do tour2 "$l" "screens_$l"; done
+          for l in es pt de fr it pl tr; do tour2 "$l" "screens_$l"; done
           cp player_ru.log screens/player.log
           # другие пропорции экрана: старый телефон 9:16, узкий высокий 9:22 и планшет 3:4 — короткий обход главных экранов
           export TOUR_ONLY=00_title,01_heroes,04_achievements,07_store,10_map,11_fight,15_event,16_shop,17_rest,19_reward,20_boss_fight,24_deck,30_defeat,31_victory,32_summary_win
@@ -251,9 +251,9 @@ jobs:
           for a in 916 922 34; do for f in screens_$a/*.png; do case "$f" in *store_*) continue;; esac; [ -f "$f" ] && cp "$f" "screens/ar${a}_$(basename "$f")"; done; done
           for f in screens_en/*.png; do cp "$f" "screens/en_$(basename "$f")"; done
           for f in screens_uk/*.png; do cp "$f" "screens/uk_$(basename "$f")"; done
-          for l in es pt de fr; do for f in screens_$l/*.png; do [ -f "$f" ] && cp "$f" "screens/${l}_$(basename "$f")"; done; done
+          for l in es pt de fr it pl tr; do for f in screens_$l/*.png; do [ -f "$f" ] && cp "$f" "screens/${l}_$(basename "$f")"; done; done
           # надписи, которые обрезаны или вышли за рамку, по каждому языку
-          for l in en uk es pt de fr; do cp "screens_$l/overflow.txt" "screens/overflow_$l.txt" 2>/dev/null || true; done
+          for l in en uk es pt de fr it pl tr; do cp "screens_$l/overflow.txt" "screens/overflow_$l.txt" 2>/dev/null || true; done
           wc -l screens/overflow*.txt || true
           ls -l screens
           test -f screens/log.txt

@@ -15,7 +15,7 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'unity', 'Assets', 'Fitil', 'Resources', 'Data'));
-const FILES = ['js/i18n.js', 'js/lang/en.js', 'js/lang/uk.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/de.js', 'js/lang/fr.js', 'js/data.js'];
+const FILES = ['js/i18n.js', 'js/lang/en.js', 'js/lang/uk.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/de.js', 'js/lang/fr.js', 'js/lang/it.js', 'js/lang/pl.js', 'js/lang/tr.js', 'js/data.js'];
 
 function load(lang) {
   const store = { 'lastray.settings': JSON.stringify({ lang }) };
@@ -52,7 +52,7 @@ function instProxy(id, up, touched) {
 
 const DYNAMIC = new Set(['state', 'played', 'blockNow', 'lastCard', 'enemyDead', 'blkNum', 'thornsGain', 'burnNum', 'vulnNum']);
 const summary = {};
-for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr']) {
+for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr']) {
   const { CARDS } = load(lang).Data;
   const out = {};
   const dyn = [];

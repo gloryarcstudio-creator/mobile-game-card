@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "⟦dmg:6⟧ hasar ver.",
+  "up": "⟦dmg:9⟧ hasar ver."
+ },
+ "guard": {
+  "base": "⟦blk:5⟧ Blok kazan.",
+  "up": "⟦blk:8⟧ Blok kazan."
+ },
+ "kindle": {
+  "base": "+1 Alev. 1 kart çek.",
+  "up": "+1 Alev. 2 kart çek."
+ },
+ "spark": {
+  "base": "⟦dmg:3⟧ hasar ver. +1 Alev.",
+  "up": "⟦dmg:5⟧ hasar ver. +1 Alev."
+ },
+ "sparks": {
+  "base": "3 kez ⟦dmg:3⟧ hasar ver.",
+  "up": "3 kez ⟦dmg:4⟧ hasar ver."
+ },
+ "cloak": {
+  "base": "⟦blk:8⟧ Blok kazan.",
+  "up": "⟦blk:11⟧ Blok kazan."
+ },
+ "tea": {
+  "base": "6 HP yenile.",
+  "up": "9 HP yenile."
+ },
+ "wind": {
+  "base": "2 kart çek.",
+  "up": "3 kart çek."
+ },
+ "oil": {
+  "base": "+2 Alev.",
+  "up": "+2 Alev."
+ },
+ "mirror": {
+  "base": "⟦blk:5⟧ Blok kazan. +1 Alev.",
+  "up": "⟦blk:8⟧ Blok kazan. +1 Alev."
+ },
+ "heavy": {
+  "base": "⟦dmg:13⟧ hasar ver.",
+  "up": "⟦dmg:18⟧ hasar ver."
+ },
+ "wax": {
+  "base": "⟦blk:6⟧ Blok kazan. Düşman 1 tur Zayıf olur.",
+  "up": "⟦blk:8⟧ Blok kazan. Düşman 2 tur Zayıf olur."
+ },
+ "ember": {
+  "base": "⟦dmg:5⟧ hasar ver. Yanık ⟦burn:3⟧.",
+  "up": "⟦dmg:7⟧ hasar ver. Yanık ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "⟦dmg:5⟧ hasar ver. ⟦blk:5⟧ Blok kazan.",
+  "up": "⟦dmg:7⟧ hasar ver. ⟦blk:7⟧ Blok kazan."
+ },
+ "payback": {
+  "base": "Blokun kadar hasar ver.",
+  "up": "Blokun kadar hasar ver.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "⟦dmg:4⟧ hasar ver. +5 altın.",
+  "up": "⟦dmg:6⟧ hasar ver. +8 altın."
+ },
+ "snowball": {
+  "base": "⟦dmg:5⟧ hasar ver. Bu dövüşte hasarı 3 artar.",
+  "up": "⟦dmg:7⟧ hasar ver. Bu dövüşte hasarı 4 artar.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Seri: ⟦dmg:3⟧ hasar, bu tur daha önce oynanan her kart için +3.",
+  "up": "Seri: ⟦dmg:3⟧ hasar, bu tur daha önce oynanan her kart için +4.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "⟦dmg:6⟧ hasar ver. Düşman 1 Güç kaybeder.",
+  "up": "⟦dmg:9⟧ hasar ver. Düşman 1 Güç kaybeder."
+ },
+ "heavybag": {
+  "base": "⟦dmg:10⟧ hasar ver. ⟦blk:6⟧ Blok kazan.",
+  "up": "⟦dmg:13⟧ hasar ver. ⟦blk:8⟧ Blok kazan."
+ },
+ "sbiten": {
+  "base": "3 HP yenile. 1 kart çek.",
+  "up": "5 HP yenile. 1 kart çek."
+ },
+ "sledram": {
+  "base": "⟦dmg:5⟧ hasar ver. Teslimat: +1 enerji.",
+  "up": "⟦dmg:8⟧ hasar ver. Teslimat: +1 enerji."
+ },
+ "hornblow": {
+  "base": "⟦blk:5⟧ Blok kazan. Bu tur +2 Kararlılık.",
+  "up": "⟦blk:7⟧ Blok kazan. Bu tur +3 Kararlılık."
+ },
+ "patch": {
+  "base": "⟦blk:6⟧ Blok kazan. Elindeki Yükleri tüket.",
+  "up": "⟦blk:9⟧ Blok kazan. Elindeki Yükleri tüket."
+ },
+ "snowstorm": {
+  "base": "5 kez ⟦dmg:2⟧ hasar ver. Düşman 1 tur Zayıf olur.",
+  "up": "5 kez ⟦dmg:3⟧ hasar ver. Düşman 1 tur Zayıf olur."
+ },
+ "icelantern": {
+  "base": "Düşman 1 tur Savunmasız olur. 1 kart çek. +1 Alev.",
+  "up": "Düşman 2 tur Savunmasız olur. 1 kart çek. +1 Alev.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "⟦dmg:6⟧ hasar ver. Düşman Savunmasızsa iki kez.",
+  "up": "⟦dmg:8⟧ hasar ver. Düşman Savunmasızsa iki kez."
+ },
+ "carbon": {
+  "base": "Bu tur oynanan önceki kartı tekrarla.",
+  "up": "Bu tur oynanan önceki kartı tekrarla.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "Turunun sonunda harcanmayan her enerji için 3 Blok kazan.",
+  "up": "Turunun sonunda harcanmayan her enerji için 4 Blok kazan."
+ },
+ "kindling": {
+  "base": "Yanık ⟦burn:4⟧. 1 kart çek.",
+  "up": "Yanık ⟦burn:6⟧. 1 kart çek."
+ },
+ "stamp": {
+  "base": "⟦dmg:6⟧ hasar ver. Düşman 1 tur Savunmasız olur.",
+  "up": "⟦dmg:8⟧ hasar ver. Düşman 2 tur Savunmasız olur.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "Düşman 2 tur Savunmasız olur. 1 kart çek.",
+  "up": "Düşman 3 tur Savunmasız olur. 1 kart çek.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "Dövüş sonuna kadar +1 Kararlılık.",
+  "up": "Dövüş sonuna kadar +2 Kararlılık."
+ },
+ "cocoa": {
+  "base": "Bu tur +2 Kararlılık.",
+  "up": "Bu tur +3 Kararlılık."
+ },
+ "prickly": {
+  "base": "⟦blk:4⟧ Blok kazan. Dikenler ⟦thorns:2⟧.",
+  "up": "⟦blk:6⟧ Blok kazan. Dikenler ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "Düşman 2 Güç kaybeder. ⟦blk:4⟧ Blok kazan.",
+  "up": "Düşman 3 Güç kaybeder. ⟦blk:6⟧ Blok kazan."
+ },
+ "parcel": {
+  "base": "Teslimat: +2 enerji.",
+  "up": "Teslimat: +2 enerji ve 1 kart."
+ },
+ "telegram": {
+  "base": "Teslimat: 2 kart çek.",
+  "up": "Teslimat: 3 kart çek."
+ },
+ "surprise": {
+  "base": "Teslimat: ⟦dmg:14⟧ hasar ver.",
+  "up": "Teslimat: ⟦dmg:20⟧ hasar ver."
+ },
+ "umbrella": {
+  "base": "⟦blk:7⟧ Blok kazan.",
+  "up": "⟦blk:10⟧ Blok kazan."
+ },
+ "blotter": {
+  "base": "1 kart çek. Elindeki Yükleri tüket ve her biri için 1 kart daha çek.",
+  "up": "2 kart çek. Elindeki Yükleri tüket ve her biri için 1 kart daha çek."
+ },
+ "mittens": {
+  "base": "Her turun başında 3 Blok kazan.",
+  "up": "Her turun başında 5 Blok kazan."
+ },
+ "inkpen": {
+  "base": "Oynadığın her Beceri düşmana 2 hasar verir.",
+  "up": "Oynadığın her Beceri düşmana 3 hasar verir."
+ },
+ "palm": {
+  "base": "Tüm Alevleri harca. Her biri için 7 hasar.",
+  "up": "Tüm Alevleri harca. Her biri için 9 hasar.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "Düşman 2 tur Zayıf olur. 1 kart çek.",
+  "up": "Düşman 3 tur Zayıf olur. 2 kart çek."
+ },
+ "blaze": {
+  "base": "Yanık ⟦burn:8⟧. +1 Alev.",
+  "up": "Yanık ⟦burn:11⟧. +1 Alev."
+ },
+ "breath": {
+  "base": "+2 enerji.",
+  "up": "+2 enerji. 1 kart çek."
+ },
+ "lullaby": {
+  "base": "Düşman uykuya dalar ve sonraki turunu atlar.",
+  "up": "Düşman uykuya dalar ve sonraki turunu atlar."
+ },
+ "lastword": {
+  "base": "⟦dmg:10⟧ hasar ver. Bu düşmanı yenerse: +3 maks. HP.",
+  "up": "⟦dmg:14⟧ hasar ver. Bu düşmanı yenerse: +4 maks. HP."
+ },
+ "secret": {
+  "base": "⟦dmg:8⟧ hasar ver. Elde kaldığı her tur: +4 hasar.",
+  "up": "⟦dmg:11⟧ hasar ver. Elde kaldığı her tur: +5 hasar.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "Bu dahil, bu tur oynanan her kart için ⟦dmg:4⟧ hasar.",
+  "up": "Bu dahil, bu tur oynanan her kart için ⟦dmg:5⟧ hasar.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Alev harcamadan Lamba Parıltısı.",
+  "up": "Alev harcamadan Lamba Parıltısı. +1 Alev."
+ },
+ "drift": {
+  "base": "Blokunu ikiye katla.",
+  "up": "Blokunu ikiye katla.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Dövüş sonuna kadar Dikenler ⟦thorns:5⟧.",
+  "up": "Dövüş sonuna kadar Dikenler ⟦thorns:7⟧."
+ },
+ "drafts": {
+  "base": "Elindeki diğer tüm kartları tüket. Her biri için +1 Alev.",
+  "up": "Elindeki diğer tüm kartları tüket. Her biri için +1 Alev."
+ },
+ "eveninglamp": {
+  "base": "Her turun başında +1 Alev.",
+  "up": "Her turun başında +1 Alev."
+ },
+ "stubborn": {
+  "base": "Her turun başında +1 Kararlılık.",
+  "up": "Her turun başında +1 Kararlılık."
+ },
+ "compass": {
+  "base": "Her tur 1 kart fazla çek.",
+  "up": "Her tur 1 kart fazla çek."
+ },
+ "hearth": {
+  "base": "Her turun başında Yanık ⟦burn:3⟧.",
+  "up": "Her turun başında Yanık ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Bir turda oynadığın her üçüncü kart: +1 Alev.",
+  "up": "Bir turda oynadığın her üçüncü kart: +1 Alev."
+ },
+ "avalanche": {
+  "base": "Iskartadaki her kart için 2 hasar ver.",
+  "up": "Iskartadaki her kart için 3 hasar ver.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Teslimat: +1 enerji, 2 kart ve 15 altın.",
+  "up": "Teslimat: +1 enerji, 2 kart ve 25 altın."
+ },
+ "aurora": {
+  "base": "Her turun başında +1 enerji.",
+  "up": "Her turun başında +1 enerji."
+ },
+ "returnaddr": {
+  "base": "Iskartadaki son 2 kartı eline al.",
+  "up": "Iskartadaki son 3 kartı eline al."
+ },
+ "frostbite": {
+  "base": "Düşman 2 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder.",
+  "up": "Düşman 2 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Teslimat: destenin en üstündeki 2 kartı bedavaya oyna.",
+  "up": "Teslimat: destenin en üstündeki 3 kartı bedavaya oyna."
+ },
+ "starfall": {
+  "base": "3 kez ⟦dmg:4⟧ hasar ver. Her vuruştan sonra +1 Alev.",
+  "up": "3 kez ⟦dmg:5⟧ hasar ver. Her vuruştan sonra +1 Alev."
+ },
+ "iceprison": {
+  "base": "⟦blk:10⟧ Blok kazan. Düşman 4 Güç kaybeder ve 3 tur Zayıf olur.",
+  "up": "⟦blk:14⟧ Blok kazan. Düşman 4 Güç kaybeder ve 3 tur Zayıf olur."
+ },
+ "bonfire": {
+  "base": "Yanık ⟦burn:10⟧. 4 HP yenile.",
+  "up": "Yanık ⟦burn:14⟧. 6 HP yenile."
+ },
+ "registered": {
+  "base": "⟦dmg:6⟧ hasar ver. Elde kaldığı her tur hasarı ikiye katlanır (en çok ×8).",
+  "up": "⟦dmg:9⟧ hasar ver. Elde kaldığı her tur hasarı ikiye katlanır (en çok ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Tur sonuna kadar tüm kartlar 0’a mal olur. 2 kart çek.",
+  "up": "Tur sonuna kadar tüm kartlar 0’a mal olur. 2 kart çek."
+ },
+ "lastlight": {
+  "base": "⟦dmg:30⟧ hasar ver ve bir Lamba Parıltısı tetikle.",
+  "up": "⟦dmg:30⟧ hasar ver ve bir Lamba Parıltısı tetikle."
+ },
+ "firebird": {
+  "base": "Her turun başında +2 Alev ve Yanık ⟦burn:3⟧.",
+  "up": "Her turun başında +2 Alev ve Yanık ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "Her turun başında düşman 2 Güç kaybeder, sen 8 Blok kazanırsın.",
+  "up": "Her turun başında düşman 2 Güç kaybeder, sen 8 Blok kazanırsın."
+ },
+ "firefly": {
+  "base": "+1 Alev.",
+  "up": "+1 Alev. 1 kart çek."
+ },
+ "lampglass": {
+  "base": "3 Blok ve her Alev için 2 Blok daha kazan.",
+  "up": "5 Blok ve her Alev için 3 Blok daha kazan.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "⟦dmg:10⟧ hasar ver. Alev harcamadan Lamba Parıltısı.",
+  "up": "⟦dmg:14⟧ hasar ver. Alev harcamadan Lamba Parıltısı."
+ },
+ "urgent": {
+  "base": "⟦dmg:3⟧ hasar ver. 1 kart çek.",
+  "up": "⟦dmg:5⟧ hasar ver. 1 kart çek."
+ },
+ "express": {
+  "base": "⟦blk:4⟧ Blok kazan. Teslimat: +1 enerji ve 2 kart.",
+  "up": "⟦blk:7⟧ Blok kazan. Teslimat: +1 enerji ve 2 kart."
+ },
+ "rushmail": {
+  "base": "Seri: bu tur bundan önce oynanan her 2 kart için +1 enerji. 2 kart çek.",
+  "up": "Seri: bu tur bundan önce oynanan her 2 kart için +1 enerji. 3 kart çek.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "⟦blk:13⟧ Blok kazan. Düşman 1 Güç kaybeder.",
+  "up": "⟦blk:17⟧ Blok kazan. Düşman 2 Güç kaybeder."
+ },
+ "hedge": {
+  "base": "Dikenler ⟦thorns:2⟧. Dikenlerinin iki katı kadar Blok kazan.",
+  "up": "Dikenler ⟦thorns:3⟧. Dikenlerinin iki katı kadar Blok kazan.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Blokun artık tur başında kaybolmaz.",
+  "up": "Blokun artık tur başında kaybolmaz."
+ },
+ "flue": {
+  "base": "Yanık ⟦burn:3⟧. Düşmanın Yanığı kadar Blok kazan.",
+  "up": "Yanık ⟦burn:5⟧. Düşmanın Yanığı kadar Blok kazan."
+ },
+ "poker": {
+  "base": "⟦dmg:6⟧ hasar ver. Düşman yanıyorsa iki kez.",
+  "up": "⟦dmg:8⟧ hasar ver. Düşman yanıyorsa iki kez."
+ },
+ "fan": {
+  "base": "Düşmanın Yanığını ikiye katla.",
+  "up": "Düşmanın Yanığını ikiye katla.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "⟦dmg:3⟧ hasar ver. ⟦blk:3⟧ Blok kazan.",
+  "up": "⟦dmg:5⟧ hasar ver. ⟦blk:5⟧ Blok kazan."
+ },
+ "dough": {
+  "base": "Eline 2 Zencefilli kurabiye ekle.",
+  "up": "Eline 3 Zencefilli kurabiye ekle."
+ },
+ "rollingpin": {
+  "base": "⟦dmg:6⟧ hasar ver. Eline bir Zencefilli kurabiye ekle.",
+  "up": "⟦dmg:9⟧ hasar ver. Eline bir Zencefilli kurabiye ekle."
+ },
+ "glaze": {
+  "base": "⟦blk:6⟧ Blok kazan. Tüm Zencefilli kurabiyeler dövüş sonuna kadar geliştirilir.",
+  "up": "⟦blk:9⟧ Blok kazan. Tüm Zencefilli kurabiyeler dövüş sonuna kadar geliştirilir."
+ },
+ "gingerhouse": {
+  "base": "Oynadığın her Zencefilli kurabiye düşmana 4 hasar daha verir.",
+  "up": "Oynadığın her Zencefilli kurabiye düşmana 4 hasar daha verir."
+ },
+ "fair": {
+  "base": "Bu dövüşte yenen her Zencefilli kurabiye için 3 hasar ver.",
+  "up": "Bu dövüşte yenen her Zencefilli kurabiye için 4 hasar ver.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "⟦blk:5⟧ Blok kazan. Elindeki 1 kart bile.",
+  "up": "⟦blk:7⟧ Blok kazan. Elindeki 2 kart bile."
+ },
+ "gritsparks": {
+  "base": "⟦dmg:4⟧ hasar ver, elindeki her geliştirilmiş kart için +2.",
+  "up": "⟦dmg:6⟧ hasar ver, elindeki her geliştirilmiş kart için +3.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Elindeki tüm kartları bile.",
+  "up": "1 kart çek. Elindeki tüm kartları bile."
+ },
+ "apprentice": {
+  "base": "Her turun başında elindeki 2 kartı daha bile.",
+  "up": "Her turun başında elindeki 2 kartı daha bile."
+ },
+ "steelring": {
+  "base": "Destendeki, elindeki ve ıskartadaki her geliştirilmiş kart için 3 hasar ver.",
+  "up": "Destendeki, elindeki ve ıskartadaki her geliştirilmiş kart için 4 hasar ver.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Dost’un Hiddeti +1. Dost hemen ısırır.",
+  "up": "Dost’un Hiddeti +2. Dost hemen ısırır."
+ },
+ "heel": {
+  "base": "4 Blok ve Dost’un Hiddeti kadar Blok daha kazan.",
+  "up": "6 Blok ve Dost’un Hiddeti kadar Blok daha kazan.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Dost’un Hiddeti +3.",
+  "up": "Dost’un Hiddeti +4."
+ },
+ "wolfhound": {
+  "base": "Her turun sonunda Dost bir kez daha ısırır.",
+  "up": "Her turun sonunda Dost bir kez daha ısırır."
+ },
+ "howl": {
+  "base": "Dost’un Hiddetini ikiye katla. Hemen ısırır.",
+  "up": "Dost’un Hiddetini ikiye katla. Hemen ısırır.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Bedel 2. ⟦dmg:11⟧ hasar ver.",
+  "up": "Bedel 2. ⟦dmg:15⟧ hasar ver.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "⟦blk:5⟧ Blok kazan. 3 HP yenile.",
+  "up": "⟦blk:7⟧ Blok kazan. 4 HP yenile."
+ },
+ "wormwood": {
+  "base": "Bedel 3. +2 enerji.",
+  "up": "Bedel 2. +2 enerji.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Bedel 4. Düşman uykuya dalar ve sonraki turunu atlar.",
+  "up": "Bedel 2. Düşman uykuya dalar ve sonraki turunu atlar.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Bu dövüşte Bedel olarak verdiğin kadar HP yenile.",
+  "up": "Bu dövüşte Bedel olarak verdiğin kadar HP yenile.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Hiçbir şey yapmaz.",
+  "up": "Hiçbir şey yapmaz."
+ },
+ "icy": {
+  "base": "Oynanamaz. Turunun sonunda erir.",
+  "up": "Oynanamaz. Turunun sonunda erir."
+ },
+ "sealwax": {
+  "base": "Oynanamaz. Elinde bir yeri mühürler.",
+  "up": "Oynanamaz. Elinde bir yeri mühürler."
+ },
+ "dread": {
+  "base": "Oynanamaz. Turunun sonunda elindeyse: −2 HP.",
+  "up": "Oynanamaz. Turunun sonunda elindeyse: −2 HP."
+ },
+ "ash": {
+  "base": "Oynanamaz. Turunun sonunda elindeyse: −3 HP.",
+  "up": "Oynanamaz. Turunun sonunda elindeyse: −3 HP."
+ },
+ "stale": {
+  "base": "Hiçbir şey yapmaz.",
+  "up": "Hiçbir şey yapmaz."
+ }
+}

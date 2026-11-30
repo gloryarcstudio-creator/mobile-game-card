@@ -96,6 +96,9 @@ namespace Fitil.Game
                 case SystemLanguage.Portuguese: return "pt";
                 case SystemLanguage.German: return "de";
                 case SystemLanguage.French: return "fr";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Polish: return "pl";
+                case SystemLanguage.Turkish: return "tr";
                 default: return "en";
             }
         }

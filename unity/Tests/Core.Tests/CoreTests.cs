@@ -59,6 +59,8 @@ namespace Fitil.Tests
             Assert.Equal("en", Loc.Detect(null, "ja"), "чужой язык");
             Assert.Equal("de", Loc.Detect(null, "de-AT"), "язык телефона с регионом");
             Assert.Equal("ru", Loc.Detect("ru", "en"), "сохранённый");
+            Assert.Equal("pl", Loc.Detect(null, "pl-PL"), "польский телефон");
+            Assert.Equal("tr", Loc.Detect("tr", "en"), "сохранённый турецкий");
         }
     }
 
