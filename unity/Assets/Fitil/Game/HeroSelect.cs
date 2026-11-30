@@ -347,7 +347,11 @@ namespace Fitil.Game
             col.offsetMin = new Vector2(0, 12);
             col.offsetMax = new Vector2(0, -16);
             col.Column(8, TextAnchor.UpperCenter, 14, 14, 0, 0);
-            Ui.Label("h2", col, h.Name + " · " + h.Role, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f).Pref(372, 36);
+            // заголовок жирный и стоит на той же высоте, что в веб-версии (#overlay h2)
+            Ui.Node("gap", col).Pref(1, 14);
+            var h2 = Ui.Label("h2", col, h.Name + " · " + h.Role, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
+            h2.fontStyle = FontStyle.Bold;
+            h2.Pref(372, 36);
             var list = Menus.ScrollList(col, 372);
             void Hint(string t) => Ui.Label("hint", list, t, 14, new Color(1, 1, 1, 0.75f)).Pref(356, 36);
             void Cards(System.Collections.Generic.List<CardInst> cards)
@@ -399,7 +403,14 @@ namespace Fitil.Game
             }
             Hint(Loc.Tr("Стартовая колода") + " · " + h.Deck.Count);
             Cards(h.Deck.Select(k => new CardInst { Id = k }).ToList());
-            Ui.Push(col, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, true, 18, 170, 48);
+            // красная «Закрыть» висит поверх списка у нижнего края, список прокручивается под ней (как в веб-версии)
+            Ui.Node("gap", list).Pref(1, 76);
+            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 22, 124, 50);
+            var crt = (RectTransform)close.transform;
+            crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0);
+            crt.pivot = new Vector2(0.5f, 0.5f);
+            crt.sizeDelta = new Vector2(124, 50);
+            crt.anchoredPosition = new Vector2(0, 70);
         }
     }
 }

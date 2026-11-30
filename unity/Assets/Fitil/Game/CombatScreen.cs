@@ -258,6 +258,24 @@ namespace Fitil.Game
             plate.rectTransform.Box(107, 402, 186, 31);
             eName = Ui.Label("name", plate.transform, defs.Enemies[enemyId].Name, 20, new Color32(0xF6, 0xEC, 0xD2, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f).Fit(10);
             eName.rectTransform.Fill();
+            // у босса и элиты за именем метка (.ename i): «Босс», «Финал», «Элита»
+            var foeTier = defs.Enemies[enemyId].Tier;
+            var tierTag = foeTier == "boss" ? Loc.Tr(defs.IsFinalStep(C.Run.Step) ? "Финал" : "Босс") : foeTier == "elite" ? Loc.Tr("Элита") : null;
+            if (tierTag != null)
+            {
+                var pill = Ui.Round("tier", plate.transform, new Color32(0xA0, 0x74, 0x2A, 0xFF)).Radius(6);
+                var pt = Ui.Label("t", pill.transform, tierTag, 12, new Color32(0xF6, 0xEC, 0xD2, 0xFF), TextAnchor.MiddleCenter, true);
+                pt.rectTransform.Fill();
+                var tw = pt.preferredWidth + 12;
+                var pw = Mathf.Clamp(eName.preferredWidth + 24 + 6 + tw, 186, 320);
+                plate.rectTransform.Box(200 - pw / 2, 402, pw, 31);
+                eName.rectTransform.offsetMin = new Vector2(8, 0);
+                eName.rectTransform.offsetMax = new Vector2(-(tw + 12), 0);
+                var prt = pill.rectTransform;
+                prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(1, 0.5f);
+                prt.sizeDelta = new Vector2(tw, 18);
+                prt.anchoredPosition = new Vector2(-8, 0);
+            }
 
             Bar(root, 50, 437, 300, 16, out eFill, out eTrail, out eHpText, 0, 1);
 
