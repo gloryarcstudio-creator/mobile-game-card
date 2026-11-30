@@ -440,7 +440,9 @@ namespace Fitil.Game
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 20);
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
-            Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Pref(250);
+            var h1 = Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
+            h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
+            h1.Pref(250);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
             var brown = new Color32(0x5A, 0x2A, 0x26, 0xFF);
@@ -458,6 +460,16 @@ namespace Fitil.Game
                 fit.aspectRatio = (float)pic.texture.width / pic.texture.height;
             }
             else img.preserveAspect = true;
+            // тёмная рамка вокруг картинки (.book-art: border 3px solid var(--ink))
+            for (var side = 0; side < 4; side++)
+            {
+                var edge = Ui.Img("edge", art, null, Ui.Ink).rectTransform;
+                edge.anchorMin = new Vector2(side == 1 ? 1 : 0, side == 2 ? 1 : 0);
+                edge.anchorMax = new Vector2(side == 0 ? 0 : 1, side == 3 ? 0 : 1);
+                edge.pivot = new Vector2(side == 1 ? 1 : 0, side == 2 ? 1 : 0);
+                edge.sizeDelta = side < 2 ? new Vector2(3, 0) : new Vector2(0, 3);
+                edge.anchoredPosition = Vector2.zero;
+            }
             var story = Ui.Label("story", page, Defs.StoryHero("intro", cls) ?? "", 17, Ui.Ink, TextAnchor.UpperLeft);
             story.lineSpacing = 1.05f;
             story.Pref(318);

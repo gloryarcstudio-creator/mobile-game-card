@@ -59,7 +59,7 @@ namespace Fitil.Game
         void Update()
         {
             if (!ghost) return;
-            age += Mathf.Min(Time.unscaledDeltaTime, 0.04f);   // долгий первый кадр нового экрана не съедает весь переход
+            age += Mathf.Min(Time.unscaledDeltaTime, 0.1f);   // долгий первый кадр нового экрана не съедает весь переход
             var k = age / GhostTime;
             if (k >= 1) { Destroy(gameObject); return; }
             color = new Color(1, 1, 1, 1 - Anim.Bezier(0.42f, 0f, 1f, 1f, k));   // ease-in

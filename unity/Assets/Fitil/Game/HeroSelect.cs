@@ -58,9 +58,9 @@ namespace Fitil.Game
             dim.rectTransform.Fill();
 
             root = Ui.Node("heroes", Boot.Instance.Safe).Fill();
-            var title = Ui.Label("title", root, Loc.Tr("Кто понесёт письмо?"), 27, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
+            var title = Ui.Label("title", root, Loc.Tr("Кто понесёт письмо?"), 28, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f);   // .clshead h2
             title.rectTransform.Box(0, 10, 400, 36);
-            var sub = Ui.Label("sub", root, Loc.Tr("У каждого героя свой путь к победе"), 14, new Color(1, 1, 1, 0.75f)).Shadow(1f);
+            var sub = Ui.Label("sub", root, Loc.Tr("У каждого героя свой путь к победе"), 15, new Color(1f, 0.957f, 0.839f, 0.9f)).Shadow(1f);   // .clshead p
             sub.rectTransform.Box(0, 44, 400, 20);
 
             // размеры и места — как у .clsrow, .clsinfo, .clsrelic, .clscards, .diffbox и .clsbtns в веб-версии
@@ -85,10 +85,23 @@ namespace Fitil.Game
                 var on = h.Id == current;
                 var tile = Ui.Hit("hero " + h.Id, grid, () => { Sound.Sfx("click"); Pick(h.Id); });
                 var rt = (RectTransform)tile.transform;
-                rt.Box((i % 4) * 96, (i / 4) * 103, 90, 97);
-                var plate = Ui.Round("plate", rt, on ? (Color)new Color32(0x5A, 0x40, 0x22, 0xEE) : new Color32(20, 24, 38, 200));
+                // .clscard: тёмно-лиловая плитка с тонкой светлой кромкой; выбранная приподнята, кромка золотая, вокруг свет
+                rt.Box((i % 4) * 96, (i / 4) * 103 - (on ? 3 : 0), 90, 97);
+                if (on)
+                {
+                    var halo = Ui.Img("halo", rt, Ui.Soft, new Color(1f, 0.78f, 0.43f, 0.55f));
+                    halo.raycastTarget = false;
+                    halo.type = Image.Type.Sliced;
+                    halo.rectTransform.Fill();
+                    halo.rectTransform.offsetMin = new Vector2(-12, -12);
+                    halo.rectTransform.offsetMax = new Vector2(12, 12);
+                }
+                var edge = Ui.Round("edge", rt, on ? Ui.GoldHi : (Color)new Color32(0x5A, 0x50, 0x70, 0xFF)).Radius(8).Outline(Ui.Ink, 1.5f);
+                edge.rectTransform.Fill();
+                var plate = Ui.Round("plate", rt, new Color32(0x21, 0x1B, 0x30, 0xFF)).Radius(6);
                 plate.rectTransform.Fill();
-                if (on) plate.Outline(Ui.Gold, 1.5f);
+                plate.rectTransform.offsetMin = new Vector2(2, 2);
+                plate.rectTransform.offsetMax = new Vector2(-2, -2);
                 // портрет на цветном фоне героя (.clscard .cp: во всю ширину плитки, высота 60)
                 var face = Ui.Portrait("face", rt, h.Id, 78, 58);
                 face.rectTransform.Box(6, 5, 78, 58);
@@ -247,7 +260,7 @@ namespace Fitil.Game
             var ic = Ui.Img("ic", parent, icon);
             ic.preserveAspect = true;
             ic.rectTransform.Box(x, y + 2, 22, 22);
-            Ui.Label("v", parent, text, 17, Ui.Paper, TextAnchor.MiddleLeft, true).Shadow(1f).rectTransform.Box(x + 26, y, 70, 26);
+            Ui.Label("v", parent, text, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleLeft).Shadow(1f).rectTransform.Box(x + 26, y, 70, 26);   // .clsstats: обычный шрифт
         }
 
         /// <summary>Сложность: стрелки, «Сложность a из b», название (✓ — уже побеждена), точки и подсказка.</summary>
