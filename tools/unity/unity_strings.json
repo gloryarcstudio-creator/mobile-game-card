@@ -21,5 +21,49 @@
   "Спрашиваем магазин…": "Питаємо магазин…",
   "Этот товар пока недоступен в магазине.": "Цей товар поки недоступний у магазині.",
   "Политика конфиденциальности": "Політика конфіденційності"
+ },
+ "es": {
+  "Магазин сейчас недоступен. Проверьте интернет и попробуйте ещё раз.": "La tienda no está disponible ahora. Comprueba tu conexión a internet e inténtalo de nuevo.",
+  "Покупка ждёт подтверждения. Товар откроется, как только оплата пройдёт.": "La compra espera confirmación. El artículo se desbloqueará en cuanto se complete el pago.",
+  "Покупка не прошла. Деньги не списаны.": "La compra no se ha completado. No se te ha cobrado nada.",
+  "Покупка открыта: {name}": "Compra desbloqueada: {name}",
+  "Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже.": "Los anuncios no están disponibles ahora. Comprueba tu conexión a internet e inténtalo un poco más tarde.",
+  "Согласие на рекламу": "Consentimiento de anuncios",
+  "Спрашиваем магазин…": "Consultando la tienda…",
+  "Этот товар пока недоступен в магазине.": "Este artículo aún no está disponible en la tienda.",
+  "Политика конфиденциальности": "Política de privacidad"
+ },
+ "pt": {
+  "Магазин сейчас недоступен. Проверьте интернет и попробуйте ещё раз.": "A loja está indisponível agora. Verifique a internet e tente de novo.",
+  "Покупка ждёт подтверждения. Товар откроется, как только оплата пройдёт.": "A compra aguarda confirmação. O item será liberado assim que o pagamento for concluído.",
+  "Покупка не прошла. Деньги не списаны.": "A compra não foi concluída. Nada foi cobrado.",
+  "Покупка открыта: {name}": "Compra liberada: {name}",
+  "Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже.": "Os anúncios estão indisponíveis agora. Verifique a internet e tente de novo daqui a pouco.",
+  "Согласие на рекламу": "Consentimento de anúncios",
+  "Спрашиваем магазин…": "Consultando a loja…",
+  "Этот товар пока недоступен в магазине.": "Este item ainda não está disponível na loja.",
+  "Политика конфиденциальности": "Política de privacidade"
+ },
+ "de": {
+  "Магазин сейчас недоступен. Проверьте интернет и попробуйте ещё раз.": "Der Store ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.",
+  "Покупка ждёт подтверждения. Товар откроется, как только оплата пройдёт.": "Der Kauf wartet auf Bestätigung. Der Artikel wird freigeschaltet, sobald die Zahlung durch ist.",
+  "Покупка не прошла. Деньги не списаны.": "Der Kauf ist nicht zustande gekommen. Es wurde nichts abgebucht.",
+  "Покупка открыта: {name}": "Kauf freigeschaltet: {name}",
+  "Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже.": "Werbung ist gerade nicht verfügbar. Prüfe deine Internetverbindung und versuche es etwas später noch einmal.",
+  "Согласие на рекламу": "Einwilligung für Werbung",
+  "Спрашиваем магазин…": "Store wird abgefragt…",
+  "Этот товар пока недоступен в магазине.": "Dieser Artikel ist im Store noch nicht verfügbar.",
+  "Политика конфиденциальности": "Datenschutzerklärung"
+ },
+ "fr": {
+  "Магазин сейчас недоступен. Проверьте интернет и попробуйте ещё раз.": "La boutique est indisponible pour le moment. Vérifiez votre connexion Internet et réessayez.",
+  "Покупка ждёт подтверждения. Товар откроется, как только оплата пройдёт.": "L’achat est en attente de confirmation. L’article sera débloqué dès que le paiement sera validé.",
+  "Покупка не прошла. Деньги не списаны.": "L’achat n’a pas abouti. Vous n’avez pas été débité.",
+  "Покупка открыта: {name}": "Achat débloqué : {name}",
+  "Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже.": "Les publicités sont indisponibles pour le moment. Vérifiez votre connexion Internet et réessayez un peu plus tard.",
+  "Согласие на рекламу": "Consentement publicitaire",
+  "Спрашиваем магазин…": "Interrogation de la boutique…",
+  "Этот товар пока недоступен в магазине.": "Cet article n’est pas encore disponible dans la boutique.",
+  "Политика конфиденциальности": "Politique de confidentialité"
  }
 }

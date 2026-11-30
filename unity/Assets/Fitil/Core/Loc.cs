@@ -14,10 +14,10 @@ namespace Fitil.Core
 {
     public static class Loc
     {
-        public static readonly string[] Langs = { "en", "ru", "uk", "es" };
+        public static readonly string[] Langs = { "en", "ru", "uk", "es", "pt", "de", "fr" };
         public static readonly Dictionary<string, string> LangNames = new Dictionary<string, string>
         {
-            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська", ["es"] = "Español",
+            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська", ["es"] = "Español", ["pt"] = "Português", ["de"] = "Deutsch", ["fr"] = "Français",
         };
 
         public static string Lang { get; private set; } = "ru";

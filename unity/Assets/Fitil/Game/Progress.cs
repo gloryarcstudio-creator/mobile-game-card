@@ -600,7 +600,7 @@ namespace Fitil.Game
         public static string FmtDate(double ts)
         {
             var d = DateTimeOffset.FromUnixTimeMilliseconds((long)ts).ToLocalTime().DateTime;
-            try { return d.ToString(Loc.Lang == "en" ? "MMMM d" : "d MMMM", Culture); }
+            try { return d.ToString(Loc.Lang == "en" ? "MMMM d" : Loc.Lang == "es" || Loc.Lang == "pt" ? "d 'de' MMMM" : Loc.Lang == "de" ? "d'.' MMMM" : "d MMMM", Culture); }
             catch (Exception) { return d.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture); }
         }
     }

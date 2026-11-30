@@ -93,6 +93,9 @@ namespace Fitil.Game
                 case SystemLanguage.Ukrainian: return "uk";
                 case SystemLanguage.Belarusian: return "ru";
                 case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.Portuguese: return "pt";
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.French: return "fr";
                 default: return "en";
             }
         }
@@ -272,7 +275,7 @@ namespace Fitil.Game
             screen.transform.SetParent(transform, false);
             Sound.Music("title");
 
-            var logo = Ui.Art("ui2/logo_" + Loc.Lang) ?? Ui.Art("ui2/logo_ru");
+            var logo = Ui.Art("ui2/logo_" + Loc.Lang) ?? Ui.Art(Loc.Lang == "ru" ? "ui2/logo_ru" : "ui2/logo_en");
             if (logo)
             {
                 var img = Ui.Img("logo", Safe, logo, Color.white);

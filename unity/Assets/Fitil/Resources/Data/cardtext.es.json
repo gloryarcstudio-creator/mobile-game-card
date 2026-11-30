@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Inflige ⟦dmg:6⟧ de daño.",
+  "up": "Inflige ⟦dmg:9⟧ de daño."
+ },
+ "guard": {
+  "base": "Obtén ⟦blk:5⟧ de Bloqueo.",
+  "up": "Obtén ⟦blk:8⟧ de Bloqueo."
+ },
+ "kindle": {
+  "base": "+1 Llama. Roba 1 carta.",
+  "up": "+1 Llama. Roba 2 cartas."
+ },
+ "spark": {
+  "base": "Inflige ⟦dmg:3⟧ de daño. +1 Llama.",
+  "up": "Inflige ⟦dmg:5⟧ de daño. +1 Llama."
+ },
+ "sparks": {
+  "base": "Inflige ⟦dmg:3⟧ de daño 3 veces.",
+  "up": "Inflige ⟦dmg:4⟧ de daño 3 veces."
+ },
+ "cloak": {
+  "base": "Obtén ⟦blk:8⟧ de Bloqueo.",
+  "up": "Obtén ⟦blk:11⟧ de Bloqueo."
+ },
+ "tea": {
+  "base": "Recupera 6 HP.",
+  "up": "Recupera 9 HP."
+ },
+ "wind": {
+  "base": "Roba 2 cartas.",
+  "up": "Roba 3 cartas."
+ },
+ "oil": {
+  "base": "+2 Llamas.",
+  "up": "+2 Llamas."
+ },
+ "mirror": {
+  "base": "Obtén ⟦blk:5⟧ de Bloqueo. +1 Llama.",
+  "up": "Obtén ⟦blk:8⟧ de Bloqueo. +1 Llama."
+ },
+ "heavy": {
+  "base": "Inflige ⟦dmg:13⟧ de daño.",
+  "up": "Inflige ⟦dmg:18⟧ de daño."
+ },
+ "wax": {
+  "base": "Obtén ⟦blk:6⟧ de Bloqueo. El enemigo queda Débil 1 turno.",
+  "up": "Obtén ⟦blk:8⟧ de Bloqueo. El enemigo queda Débil 2 turnos."
+ },
+ "ember": {
+  "base": "Inflige ⟦dmg:5⟧ de daño. Quemadura ⟦burn:3⟧.",
+  "up": "Inflige ⟦dmg:7⟧ de daño. Quemadura ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Inflige ⟦dmg:5⟧ de daño. Obtén ⟦blk:5⟧ de Bloqueo.",
+  "up": "Inflige ⟦dmg:7⟧ de daño. Obtén ⟦blk:7⟧ de Bloqueo."
+ },
+ "payback": {
+  "base": "Inflige daño igual a tu Bloqueo.",
+  "up": "Inflige daño igual a tu Bloqueo.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Inflige ⟦dmg:4⟧ de daño. +5 monedas.",
+  "up": "Inflige ⟦dmg:6⟧ de daño. +8 monedas."
+ },
+ "snowball": {
+  "base": "Inflige ⟦dmg:5⟧ de daño. Su daño crece en 3 durante este combate.",
+  "up": "Inflige ⟦dmg:7⟧ de daño. Su daño crece en 4 durante este combate.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Racha: ⟦dmg:3⟧ de daño, +3 por cada carta jugada antes en este turno.",
+  "up": "Racha: ⟦dmg:3⟧ de daño, +4 por cada carta jugada antes en este turno.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. El enemigo pierde 1 de Fuerza.",
+  "up": "Inflige ⟦dmg:9⟧ de daño. El enemigo pierde 1 de Fuerza."
+ },
+ "heavybag": {
+  "base": "Inflige ⟦dmg:10⟧ de daño. Obtén ⟦blk:6⟧ de Bloqueo.",
+  "up": "Inflige ⟦dmg:13⟧ de daño. Obtén ⟦blk:8⟧ de Bloqueo."
+ },
+ "sbiten": {
+  "base": "Recupera 3 HP. Roba 1 carta.",
+  "up": "Recupera 5 HP. Roba 1 carta."
+ },
+ "sledram": {
+  "base": "Inflige ⟦dmg:5⟧ de daño. Entrega: +1 de energía.",
+  "up": "Inflige ⟦dmg:8⟧ de daño. Entrega: +1 de energía."
+ },
+ "hornblow": {
+  "base": "Obtén ⟦blk:5⟧ de Bloqueo. +2 de Determinación este turno.",
+  "up": "Obtén ⟦blk:7⟧ de Bloqueo. +3 de Determinación este turno."
+ },
+ "patch": {
+  "base": "Obtén ⟦blk:6⟧ de Bloqueo. Consume los Estorbos de tu mano.",
+  "up": "Obtén ⟦blk:9⟧ de Bloqueo. Consume los Estorbos de tu mano."
+ },
+ "snowstorm": {
+  "base": "Inflige ⟦dmg:2⟧ de daño 5 veces. El enemigo queda Débil 1 turno.",
+  "up": "Inflige ⟦dmg:3⟧ de daño 5 veces. El enemigo queda Débil 1 turno."
+ },
+ "icelantern": {
+  "base": "El enemigo queda Vulnerable 1 turno. Roba 1 carta. +1 Llama.",
+  "up": "El enemigo queda Vulnerable 2 turnos. Roba 1 carta. +1 Llama.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. Dos veces si el enemigo es Vulnerable.",
+  "up": "Inflige ⟦dmg:8⟧ de daño. Dos veces si el enemigo es Vulnerable."
+ },
+ "carbon": {
+  "base": "Repite la carta anterior jugada este turno.",
+  "up": "Repite la carta anterior jugada este turno.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "Al final de tu turno, obtén 3 de Bloqueo por cada energía sin gastar.",
+  "up": "Al final de tu turno, obtén 4 de Bloqueo por cada energía sin gastar."
+ },
+ "kindling": {
+  "base": "Quemadura ⟦burn:4⟧. Roba 1 carta.",
+  "up": "Quemadura ⟦burn:6⟧. Roba 1 carta."
+ },
+ "stamp": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. El enemigo queda Vulnerable 1 turno.",
+  "up": "Inflige ⟦dmg:8⟧ de daño. El enemigo queda Vulnerable 2 turnos.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "El enemigo queda Vulnerable 2 turnos. Roba 1 carta.",
+  "up": "El enemigo queda Vulnerable 3 turnos. Roba 1 carta.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 de Determinación hasta el final del combate.",
+  "up": "+2 de Determinación hasta el final del combate."
+ },
+ "cocoa": {
+  "base": "+2 de Determinación este turno.",
+  "up": "+3 de Determinación este turno."
+ },
+ "prickly": {
+  "base": "Obtén ⟦blk:4⟧ de Bloqueo. Espinas ⟦thorns:2⟧.",
+  "up": "Obtén ⟦blk:6⟧ de Bloqueo. Espinas ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "El enemigo pierde 2 de Fuerza. Obtén ⟦blk:4⟧ de Bloqueo.",
+  "up": "El enemigo pierde 3 de Fuerza. Obtén ⟦blk:6⟧ de Bloqueo."
+ },
+ "parcel": {
+  "base": "Entrega: +2 de energía.",
+  "up": "Entrega: +2 de energía y 1 carta."
+ },
+ "telegram": {
+  "base": "Entrega: roba 2 cartas.",
+  "up": "Entrega: roba 3 cartas."
+ },
+ "surprise": {
+  "base": "Entrega: inflige ⟦dmg:14⟧ de daño.",
+  "up": "Entrega: inflige ⟦dmg:20⟧ de daño."
+ },
+ "umbrella": {
+  "base": "Obtén ⟦blk:7⟧ de Bloqueo.",
+  "up": "Obtén ⟦blk:10⟧ de Bloqueo."
+ },
+ "blotter": {
+  "base": "Roba 1 carta. Consume los Estorbos de tu mano y roba 1 carta más por cada uno.",
+  "up": "Roba 2 cartas. Consume los Estorbos de tu mano y roba 1 carta más por cada uno."
+ },
+ "mittens": {
+  "base": "Al inicio de cada turno, obtén 3 de Bloqueo.",
+  "up": "Al inicio de cada turno, obtén 5 de Bloqueo."
+ },
+ "inkpen": {
+  "base": "Cada Habilidad que juegas inflige 2 de daño al enemigo.",
+  "up": "Cada Habilidad que juegas inflige 3 de daño al enemigo."
+ },
+ "palm": {
+  "base": "Gasta todas las Llamas. 7 de daño por cada una.",
+  "up": "Gasta todas las Llamas. 9 de daño por cada una.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "El enemigo queda Débil 2 turnos. Roba 1 carta.",
+  "up": "El enemigo queda Débil 3 turnos. Roba 2 cartas."
+ },
+ "blaze": {
+  "base": "Quemadura ⟦burn:8⟧. +1 Llama.",
+  "up": "Quemadura ⟦burn:11⟧. +1 Llama."
+ },
+ "breath": {
+  "base": "+2 de energía.",
+  "up": "+2 de energía. Roba 1 carta."
+ },
+ "lullaby": {
+  "base": "El enemigo se duerme y pierde su próximo turno.",
+  "up": "El enemigo se duerme y pierde su próximo turno."
+ },
+ "lastword": {
+  "base": "Inflige ⟦dmg:10⟧ de daño. Si esto derrota al enemigo: +3 de HP máx.",
+  "up": "Inflige ⟦dmg:14⟧ de daño. Si esto derrota al enemigo: +4 de HP máx."
+ },
+ "secret": {
+  "base": "Inflige ⟦dmg:8⟧ de daño. Cada turno en tu mano: +4 de daño.",
+  "up": "Inflige ⟦dmg:11⟧ de daño. Cada turno en tu mano: +5 de daño.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ de daño por cada carta jugada este turno, incluida esta.",
+  "up": "⟦dmg:5⟧ de daño por cada carta jugada este turno, incluida esta.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Destello de la lámpara sin gastar Llamas.",
+  "up": "Destello de la lámpara sin gastar Llamas. +1 Llama."
+ },
+ "drift": {
+  "base": "Duplica tu Bloqueo.",
+  "up": "Duplica tu Bloqueo.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Espinas ⟦thorns:5⟧ hasta el final del combate.",
+  "up": "Espinas ⟦thorns:7⟧ hasta el final del combate."
+ },
+ "drafts": {
+  "base": "Consume todas las demás cartas de tu mano. +1 Llama por cada una.",
+  "up": "Consume todas las demás cartas de tu mano. +1 Llama por cada una."
+ },
+ "eveninglamp": {
+  "base": "Al inicio de cada turno, +1 Llama.",
+  "up": "Al inicio de cada turno, +1 Llama."
+ },
+ "stubborn": {
+  "base": "Al inicio de cada turno, +1 de Determinación.",
+  "up": "Al inicio de cada turno, +1 de Determinación."
+ },
+ "compass": {
+  "base": "Roba 1 carta más cada turno.",
+  "up": "Roba 1 carta más cada turno."
+ },
+ "hearth": {
+  "base": "Al inicio de cada turno, Quemadura ⟦burn:3⟧.",
+  "up": "Al inicio de cada turno, Quemadura ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Cada tercera carta que juegas en un turno: +1 Llama.",
+  "up": "Cada tercera carta que juegas en un turno: +1 Llama."
+ },
+ "avalanche": {
+  "base": "Inflige 2 de daño por cada carta de tu descarte.",
+  "up": "Inflige 3 de daño por cada carta de tu descarte.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Entrega: +1 de energía, 2 cartas y 15 monedas.",
+  "up": "Entrega: +1 de energía, 2 cartas y 25 monedas."
+ },
+ "aurora": {
+  "base": "Al inicio de cada turno, +1 de energía.",
+  "up": "Al inicio de cada turno, +1 de energía."
+ },
+ "returnaddr": {
+  "base": "Devuelve a tu mano las últimas 2 cartas de tu descarte.",
+  "up": "Devuelve a tu mano las últimas 3 cartas de tu descarte."
+ },
+ "frostbite": {
+  "base": "El enemigo queda Vulnerable 2 turnos, Débil 2 turnos y pierde 2 de Fuerza.",
+  "up": "El enemigo queda Vulnerable 2 turnos, Débil 2 turnos y pierde 2 de Fuerza.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Entrega: juega gratis las 2 cartas superiores de tu mazo.",
+  "up": "Entrega: juega gratis las 3 cartas superiores de tu mazo."
+ },
+ "starfall": {
+  "base": "Inflige ⟦dmg:4⟧ de daño 3 veces. +1 Llama tras cada golpe.",
+  "up": "Inflige ⟦dmg:5⟧ de daño 3 veces. +1 Llama tras cada golpe."
+ },
+ "iceprison": {
+  "base": "Obtén ⟦blk:10⟧ de Bloqueo. El enemigo pierde 4 de Fuerza y queda Débil 3 turnos.",
+  "up": "Obtén ⟦blk:14⟧ de Bloqueo. El enemigo pierde 4 de Fuerza y queda Débil 3 turnos."
+ },
+ "bonfire": {
+  "base": "Quemadura ⟦burn:10⟧. Recupera 4 HP.",
+  "up": "Quemadura ⟦burn:14⟧. Recupera 6 HP."
+ },
+ "registered": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. Cada turno en tu mano, su daño se duplica (hasta ×8).",
+  "up": "Inflige ⟦dmg:9⟧ de daño. Cada turno en tu mano, su daño se duplica (hasta ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Hasta el final del turno, todas las cartas cuestan 0. Roba 2 cartas.",
+  "up": "Hasta el final del turno, todas las cartas cuestan 0. Roba 2 cartas."
+ },
+ "lastlight": {
+  "base": "Inflige ⟦dmg:30⟧ de daño y provoca un Destello de la lámpara.",
+  "up": "Inflige ⟦dmg:30⟧ de daño y provoca un Destello de la lámpara."
+ },
+ "firebird": {
+  "base": "Al inicio de cada turno, +2 Llamas y Quemadura ⟦burn:3⟧.",
+  "up": "Al inicio de cada turno, +2 Llamas y Quemadura ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "Al inicio de cada turno, el enemigo pierde 2 de Fuerza y tú obtienes 8 de Bloqueo.",
+  "up": "Al inicio de cada turno, el enemigo pierde 2 de Fuerza y tú obtienes 8 de Bloqueo."
+ },
+ "firefly": {
+  "base": "+1 Llama.",
+  "up": "+1 Llama. Roba 1 carta."
+ },
+ "lampglass": {
+  "base": "Obtén 3 de Bloqueo más 2 por cada Llama.",
+  "up": "Obtén 5 de Bloqueo más 3 por cada Llama.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Inflige ⟦dmg:10⟧ de daño. Destello de la lámpara sin gastar Llamas.",
+  "up": "Inflige ⟦dmg:14⟧ de daño. Destello de la lámpara sin gastar Llamas."
+ },
+ "urgent": {
+  "base": "Inflige ⟦dmg:3⟧ de daño. Roba 1 carta.",
+  "up": "Inflige ⟦dmg:5⟧ de daño. Roba 1 carta."
+ },
+ "express": {
+  "base": "Obtén ⟦blk:4⟧ de Bloqueo. Entrega: +1 de energía y 2 cartas.",
+  "up": "Obtén ⟦blk:7⟧ de Bloqueo. Entrega: +1 de energía y 2 cartas."
+ },
+ "rushmail": {
+  "base": "Racha: +1 de energía por cada 2 cartas jugadas antes de esta en este turno. Roba 2 cartas.",
+  "up": "Racha: +1 de energía por cada 2 cartas jugadas antes de esta en este turno. Roba 3 cartas.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Obtén ⟦blk:13⟧ de Bloqueo. El enemigo pierde 1 de Fuerza.",
+  "up": "Obtén ⟦blk:17⟧ de Bloqueo. El enemigo pierde 2 de Fuerza."
+ },
+ "hedge": {
+  "base": "Espinas ⟦thorns:2⟧. Obtén Bloqueo igual al doble de tus Espinas.",
+  "up": "Espinas ⟦thorns:3⟧. Obtén Bloqueo igual al doble de tus Espinas.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Tu Bloqueo ya no se pierde al inicio de tu turno.",
+  "up": "Tu Bloqueo ya no se pierde al inicio de tu turno."
+ },
+ "flue": {
+  "base": "Quemadura ⟦burn:3⟧. Obtén Bloqueo igual a la Quemadura del enemigo.",
+  "up": "Quemadura ⟦burn:5⟧. Obtén Bloqueo igual a la Quemadura del enemigo."
+ },
+ "poker": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. Dos veces si el enemigo arde.",
+  "up": "Inflige ⟦dmg:8⟧ de daño. Dos veces si el enemigo arde."
+ },
+ "fan": {
+  "base": "Duplica la Quemadura del enemigo.",
+  "up": "Duplica la Quemadura del enemigo.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Inflige ⟦dmg:3⟧ de daño. Obtén ⟦blk:3⟧ de Bloqueo.",
+  "up": "Inflige ⟦dmg:5⟧ de daño. Obtén ⟦blk:5⟧ de Bloqueo."
+ },
+ "dough": {
+  "base": "Añade 2 Panes de jengibre a tu mano.",
+  "up": "Añade 3 Panes de jengibre a tu mano."
+ },
+ "rollingpin": {
+  "base": "Inflige ⟦dmg:6⟧ de daño. Añade un Pan de jengibre a tu mano.",
+  "up": "Inflige ⟦dmg:9⟧ de daño. Añade un Pan de jengibre a tu mano."
+ },
+ "glaze": {
+  "base": "Obtén ⟦blk:6⟧ de Bloqueo. Todos los Panes de jengibre quedan mejorados hasta el final del combate.",
+  "up": "Obtén ⟦blk:9⟧ de Bloqueo. Todos los Panes de jengibre quedan mejorados hasta el final del combate."
+ },
+ "gingerhouse": {
+  "base": "Cada Pan de jengibre que juegas inflige 4 de daño más al enemigo.",
+  "up": "Cada Pan de jengibre que juegas inflige 4 de daño más al enemigo."
+ },
+ "fair": {
+  "base": "Inflige 3 de daño por cada Pan de jengibre comido en este combate.",
+  "up": "Inflige 4 de daño por cada Pan de jengibre comido en este combate.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Obtén ⟦blk:5⟧ de Bloqueo. Afila 1 carta de tu mano.",
+  "up": "Obtén ⟦blk:7⟧ de Bloqueo. Afila 2 cartas de tu mano."
+ },
+ "gritsparks": {
+  "base": "Inflige ⟦dmg:4⟧ de daño, +2 por cada carta mejorada de tu mano.",
+  "up": "Inflige ⟦dmg:6⟧ de daño, +3 por cada carta mejorada de tu mano.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Afila todas las cartas de tu mano.",
+  "up": "Roba 1 carta. Afila todas las cartas de tu mano."
+ },
+ "apprentice": {
+  "base": "Al inicio de cada turno, afila 2 cartas más de tu mano.",
+  "up": "Al inicio de cada turno, afila 2 cartas más de tu mano."
+ },
+ "steelring": {
+  "base": "Inflige 3 de daño por cada carta mejorada de tu mazo, mano y descarte.",
+  "up": "Inflige 4 de daño por cada carta mejorada de tu mazo, mano y descarte.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Rabia de Amiguito +1. Amiguito muerde al instante.",
+  "up": "Rabia de Amiguito +2. Amiguito muerde al instante."
+ },
+ "heel": {
+  "base": "Obtén 4 de Bloqueo más tanto como la Rabia de Amiguito.",
+  "up": "Obtén 6 de Bloqueo más tanto como la Rabia de Amiguito.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Rabia de Amiguito +3.",
+  "up": "Rabia de Amiguito +4."
+ },
+ "wolfhound": {
+  "base": "Al final de cada turno, Amiguito muerde una vez más.",
+  "up": "Al final de cada turno, Amiguito muerde una vez más."
+ },
+ "howl": {
+  "base": "Duplica la Rabia de Amiguito. Muerde al instante.",
+  "up": "Duplica la Rabia de Amiguito. Muerde al instante.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Precio 2. Inflige ⟦dmg:11⟧ de daño.",
+  "up": "Precio 2. Inflige ⟦dmg:15⟧ de daño.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Obtén ⟦blk:5⟧ de Bloqueo. Recupera 3 HP.",
+  "up": "Obtén ⟦blk:7⟧ de Bloqueo. Recupera 4 HP."
+ },
+ "wormwood": {
+  "base": "Precio 3. +2 de energía.",
+  "up": "Precio 2. +2 de energía.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Precio 4. El enemigo se duerme y pierde su próximo turno.",
+  "up": "Precio 2. El enemigo se duerme y pierde su próximo turno.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Recupera tanto HP como has pagado de Precio en este combate.",
+  "up": "Recupera tanto HP como has pagado de Precio en este combate.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "No hace nada.",
+  "up": "No hace nada."
+ },
+ "icy": {
+  "base": "No se puede jugar. Se derrite al final de tu turno.",
+  "up": "No se puede jugar. Se derrite al final de tu turno."
+ },
+ "sealwax": {
+  "base": "No se puede jugar. Sella un hueco en tu mano.",
+  "up": "No se puede jugar. Sella un hueco en tu mano."
+ },
+ "dread": {
+  "base": "No se puede jugar. Si está en tu mano al final de tu turno: −2 HP.",
+  "up": "No se puede jugar. Si está en tu mano al final de tu turno: −2 HP."
+ },
+ "ash": {
+  "base": "No se puede jugar. Si está en tu mano al final de tu turno: −3 HP.",
+  "up": "No se puede jugar. Si está en tu mano al final de tu turno: −3 HP."
+ },
+ "stale": {
+  "base": "No hace nada.",
+  "up": "No hace nada."
+ }
+}

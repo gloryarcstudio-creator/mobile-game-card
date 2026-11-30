@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts.",
+  "up": "Infligez ⟦dmg:9⟧ dégâts."
+ },
+ "guard": {
+  "base": "Gagnez ⟦blk:5⟧ de Blocage.",
+  "up": "Gagnez ⟦blk:8⟧ de Blocage."
+ },
+ "kindle": {
+  "base": "+1 Flamme. Piochez 1 carte.",
+  "up": "+1 Flamme. Piochez 2 cartes."
+ },
+ "spark": {
+  "base": "Infligez ⟦dmg:3⟧ dégâts. +1 Flamme.",
+  "up": "Infligez ⟦dmg:5⟧ dégâts. +1 Flamme."
+ },
+ "sparks": {
+  "base": "Infligez ⟦dmg:3⟧ dégâts 3 fois.",
+  "up": "Infligez ⟦dmg:4⟧ dégâts 3 fois."
+ },
+ "cloak": {
+  "base": "Gagnez ⟦blk:8⟧ de Blocage.",
+  "up": "Gagnez ⟦blk:11⟧ de Blocage."
+ },
+ "tea": {
+  "base": "Récupérez 6 HP.",
+  "up": "Récupérez 9 HP."
+ },
+ "wind": {
+  "base": "Piochez 2 cartes.",
+  "up": "Piochez 3 cartes."
+ },
+ "oil": {
+  "base": "+2 Flammes.",
+  "up": "+2 Flammes."
+ },
+ "mirror": {
+  "base": "Gagnez ⟦blk:5⟧ de Blocage. +1 Flamme.",
+  "up": "Gagnez ⟦blk:8⟧ de Blocage. +1 Flamme."
+ },
+ "heavy": {
+  "base": "Infligez ⟦dmg:13⟧ dégâts.",
+  "up": "Infligez ⟦dmg:18⟧ dégâts."
+ },
+ "wax": {
+  "base": "Gagnez ⟦blk:6⟧ de Blocage. L’ennemi est Affaibli pendant 1 tour.",
+  "up": "Gagnez ⟦blk:8⟧ de Blocage. L’ennemi est Affaibli pendant 2 tours."
+ },
+ "ember": {
+  "base": "Infligez ⟦dmg:5⟧ dégâts. Brûlure ⟦burn:3⟧.",
+  "up": "Infligez ⟦dmg:7⟧ dégâts. Brûlure ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Infligez ⟦dmg:5⟧ dégâts. Gagnez ⟦blk:5⟧ de Blocage.",
+  "up": "Infligez ⟦dmg:7⟧ dégâts. Gagnez ⟦blk:7⟧ de Blocage."
+ },
+ "payback": {
+  "base": "Infligez des dégâts égaux à votre Blocage.",
+  "up": "Infligez des dégâts égaux à votre Blocage.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Infligez ⟦dmg:4⟧ dégâts. +5 pièces.",
+  "up": "Infligez ⟦dmg:6⟧ dégâts. +8 pièces."
+ },
+ "snowball": {
+  "base": "Infligez ⟦dmg:5⟧ dégâts. Ses dégâts augmentent de 3 pendant ce combat.",
+  "up": "Infligez ⟦dmg:7⟧ dégâts. Ses dégâts augmentent de 4 pendant ce combat.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Série : ⟦dmg:3⟧ dégâts, +3 par carte jouée avant elle ce tour-ci.",
+  "up": "Série : ⟦dmg:3⟧ dégâts, +4 par carte jouée avant elle ce tour-ci.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. L’ennemi perd 1 de Force.",
+  "up": "Infligez ⟦dmg:9⟧ dégâts. L’ennemi perd 1 de Force."
+ },
+ "heavybag": {
+  "base": "Infligez ⟦dmg:10⟧ dégâts. Gagnez ⟦blk:6⟧ de Blocage.",
+  "up": "Infligez ⟦dmg:13⟧ dégâts. Gagnez ⟦blk:8⟧ de Blocage."
+ },
+ "sbiten": {
+  "base": "Récupérez 3 HP. Piochez 1 carte.",
+  "up": "Récupérez 5 HP. Piochez 1 carte."
+ },
+ "sledram": {
+  "base": "Infligez ⟦dmg:5⟧ dégâts. Livraison : +1 énergie.",
+  "up": "Infligez ⟦dmg:8⟧ dégâts. Livraison : +1 énergie."
+ },
+ "hornblow": {
+  "base": "Gagnez ⟦blk:5⟧ de Blocage. +2 Détermination ce tour-ci.",
+  "up": "Gagnez ⟦blk:7⟧ de Blocage. +3 Détermination ce tour-ci."
+ },
+ "patch": {
+  "base": "Gagnez ⟦blk:6⟧ de Blocage. Consumez les Encombres de votre main.",
+  "up": "Gagnez ⟦blk:9⟧ de Blocage. Consumez les Encombres de votre main."
+ },
+ "snowstorm": {
+  "base": "Infligez ⟦dmg:2⟧ dégâts 5 fois. L’ennemi est Affaibli pendant 1 tour.",
+  "up": "Infligez ⟦dmg:3⟧ dégâts 5 fois. L’ennemi est Affaibli pendant 1 tour."
+ },
+ "icelantern": {
+  "base": "L’ennemi est Vulnérable pendant 1 tour. Piochez 1 carte. +1 Flamme.",
+  "up": "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte. +1 Flamme.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. Deux fois si l’ennemi est Vulnérable.",
+  "up": "Infligez ⟦dmg:8⟧ dégâts. Deux fois si l’ennemi est Vulnérable."
+ },
+ "carbon": {
+  "base": "Répétez la carte précédente jouée ce tour-ci.",
+  "up": "Répétez la carte précédente jouée ce tour-ci.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "À la fin de votre tour, gagnez 3 de Blocage par énergie non dépensée.",
+  "up": "À la fin de votre tour, gagnez 4 de Blocage par énergie non dépensée."
+ },
+ "kindling": {
+  "base": "Brûlure ⟦burn:4⟧. Piochez 1 carte.",
+  "up": "Brûlure ⟦burn:6⟧. Piochez 1 carte."
+ },
+ "stamp": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. L’ennemi est Vulnérable pendant 1 tour.",
+  "up": "Infligez ⟦dmg:8⟧ dégâts. L’ennemi est Vulnérable pendant 2 tours.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte.",
+  "up": "L’ennemi est Vulnérable pendant 3 tours. Piochez 1 carte.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 Détermination jusqu’à la fin du combat.",
+  "up": "+2 Détermination jusqu’à la fin du combat."
+ },
+ "cocoa": {
+  "base": "+2 Détermination ce tour-ci.",
+  "up": "+3 Détermination ce tour-ci."
+ },
+ "prickly": {
+  "base": "Gagnez ⟦blk:4⟧ de Blocage. Épines ⟦thorns:2⟧.",
+  "up": "Gagnez ⟦blk:6⟧ de Blocage. Épines ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "L’ennemi perd 2 de Force. Gagnez ⟦blk:4⟧ de Blocage.",
+  "up": "L’ennemi perd 3 de Force. Gagnez ⟦blk:6⟧ de Blocage."
+ },
+ "parcel": {
+  "base": "Livraison : +2 énergie.",
+  "up": "Livraison : +2 énergie et 1 carte."
+ },
+ "telegram": {
+  "base": "Livraison : piochez 2 cartes.",
+  "up": "Livraison : piochez 3 cartes."
+ },
+ "surprise": {
+  "base": "Livraison : infligez ⟦dmg:14⟧ dégâts.",
+  "up": "Livraison : infligez ⟦dmg:20⟧ dégâts."
+ },
+ "umbrella": {
+  "base": "Gagnez ⟦blk:7⟧ de Blocage.",
+  "up": "Gagnez ⟦blk:10⟧ de Blocage."
+ },
+ "blotter": {
+  "base": "Piochez 1 carte. Consumez les Encombres de votre main et piochez 1 carte de plus pour chacun.",
+  "up": "Piochez 2 cartes. Consumez les Encombres de votre main et piochez 1 carte de plus pour chacun."
+ },
+ "mittens": {
+  "base": "Au début de chaque tour, gagnez 3 de Blocage.",
+  "up": "Au début de chaque tour, gagnez 5 de Blocage."
+ },
+ "inkpen": {
+  "base": "Chaque Compétence jouée inflige 2 dégâts à l’ennemi.",
+  "up": "Chaque Compétence jouée inflige 3 dégâts à l’ennemi."
+ },
+ "palm": {
+  "base": "Dépensez toutes les Flammes. 7 dégâts pour chacune.",
+  "up": "Dépensez toutes les Flammes. 9 dégâts pour chacune.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "L’ennemi est Affaibli pendant 2 tours. Piochez 1 carte.",
+  "up": "L’ennemi est Affaibli pendant 3 tours. Piochez 2 cartes."
+ },
+ "blaze": {
+  "base": "Brûlure ⟦burn:8⟧. +1 Flamme.",
+  "up": "Brûlure ⟦burn:11⟧. +1 Flamme."
+ },
+ "breath": {
+  "base": "+2 énergie.",
+  "up": "+2 énergie. Piochez 1 carte."
+ },
+ "lullaby": {
+  "base": "L’ennemi s’endort et passe son prochain tour.",
+  "up": "L’ennemi s’endort et passe son prochain tour."
+ },
+ "lastword": {
+  "base": "Infligez ⟦dmg:10⟧ dégâts. Si cela bat l’ennemi : +3 HP max.",
+  "up": "Infligez ⟦dmg:14⟧ dégâts. Si cela bat l’ennemi : +4 HP max."
+ },
+ "secret": {
+  "base": "Infligez ⟦dmg:8⟧ dégâts. Chaque tour passé dans votre main : +4 dégâts.",
+  "up": "Infligez ⟦dmg:11⟧ dégâts. Chaque tour passé dans votre main : +5 dégâts.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ dégâts par carte jouée ce tour-ci, celle-ci comprise.",
+  "up": "⟦dmg:5⟧ dégâts par carte jouée ce tour-ci, celle-ci comprise.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Éclat de la lampe sans dépenser de Flammes.",
+  "up": "Éclat de la lampe sans dépenser de Flammes. +1 Flamme."
+ },
+ "drift": {
+  "base": "Doublez votre Blocage.",
+  "up": "Doublez votre Blocage.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Épines ⟦thorns:5⟧ jusqu’à la fin du combat.",
+  "up": "Épines ⟦thorns:7⟧ jusqu’à la fin du combat."
+ },
+ "drafts": {
+  "base": "Consumez toutes les autres cartes de votre main. +1 Flamme pour chacune.",
+  "up": "Consumez toutes les autres cartes de votre main. +1 Flamme pour chacune."
+ },
+ "eveninglamp": {
+  "base": "Au début de chaque tour, +1 Flamme.",
+  "up": "Au début de chaque tour, +1 Flamme."
+ },
+ "stubborn": {
+  "base": "Au début de chaque tour, +1 Détermination.",
+  "up": "Au début de chaque tour, +1 Détermination."
+ },
+ "compass": {
+  "base": "Piochez 1 carte de plus à chaque tour.",
+  "up": "Piochez 1 carte de plus à chaque tour."
+ },
+ "hearth": {
+  "base": "Au début de chaque tour, Brûlure ⟦burn:3⟧.",
+  "up": "Au début de chaque tour, Brûlure ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Chaque troisième carte jouée dans un tour : +1 Flamme.",
+  "up": "Chaque troisième carte jouée dans un tour : +1 Flamme."
+ },
+ "avalanche": {
+  "base": "Infligez 2 dégâts par carte de votre défausse.",
+  "up": "Infligez 3 dégâts par carte de votre défausse.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Livraison : +1 énergie, 2 cartes et 15 pièces.",
+  "up": "Livraison : +1 énergie, 2 cartes et 25 pièces."
+ },
+ "aurora": {
+  "base": "Au début de chaque tour, +1 énergie.",
+  "up": "Au début de chaque tour, +1 énergie."
+ },
+ "returnaddr": {
+  "base": "Reprenez en main les 2 dernières cartes de votre défausse.",
+  "up": "Reprenez en main les 3 dernières cartes de votre défausse."
+ },
+ "frostbite": {
+  "base": "L’ennemi est Vulnérable pendant 2 tours, Affaibli pendant 2 tours et perd 2 de Force.",
+  "up": "L’ennemi est Vulnérable pendant 2 tours, Affaibli pendant 2 tours et perd 2 de Force.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Livraison : jouez gratuitement les 2 cartes du dessus de votre deck.",
+  "up": "Livraison : jouez gratuitement les 3 cartes du dessus de votre deck."
+ },
+ "starfall": {
+  "base": "Infligez ⟦dmg:4⟧ dégâts 3 fois. +1 Flamme après chaque coup.",
+  "up": "Infligez ⟦dmg:5⟧ dégâts 3 fois. +1 Flamme après chaque coup."
+ },
+ "iceprison": {
+  "base": "Gagnez ⟦blk:10⟧ de Blocage. L’ennemi perd 4 de Force et est Affaibli pendant 3 tours.",
+  "up": "Gagnez ⟦blk:14⟧ de Blocage. L’ennemi perd 4 de Force et est Affaibli pendant 3 tours."
+ },
+ "bonfire": {
+  "base": "Brûlure ⟦burn:10⟧. Récupérez 4 HP.",
+  "up": "Brûlure ⟦burn:14⟧. Récupérez 6 HP."
+ },
+ "registered": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. À chaque tour passé dans votre main, ses dégâts doublent (jusqu’à ×8).",
+  "up": "Infligez ⟦dmg:9⟧ dégâts. À chaque tour passé dans votre main, ses dégâts doublent (jusqu’à ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Jusqu’à la fin du tour, toutes les cartes coûtent 0. Piochez 2 cartes.",
+  "up": "Jusqu’à la fin du tour, toutes les cartes coûtent 0. Piochez 2 cartes."
+ },
+ "lastlight": {
+  "base": "Infligez ⟦dmg:30⟧ dégâts et déclenchez un Éclat de la lampe.",
+  "up": "Infligez ⟦dmg:30⟧ dégâts et déclenchez un Éclat de la lampe."
+ },
+ "firebird": {
+  "base": "Au début de chaque tour, +2 Flammes et Brûlure ⟦burn:3⟧.",
+  "up": "Au début de chaque tour, +2 Flammes et Brûlure ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "Au début de chaque tour, l’ennemi perd 2 de Force et vous gagnez 8 de Blocage.",
+  "up": "Au début de chaque tour, l’ennemi perd 2 de Force et vous gagnez 8 de Blocage."
+ },
+ "firefly": {
+  "base": "+1 Flamme.",
+  "up": "+1 Flamme. Piochez 1 carte."
+ },
+ "lampglass": {
+  "base": "Gagnez 3 de Blocage plus 2 par Flamme.",
+  "up": "Gagnez 5 de Blocage plus 3 par Flamme.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Infligez ⟦dmg:10⟧ dégâts. Éclat de la lampe sans dépenser de Flammes.",
+  "up": "Infligez ⟦dmg:14⟧ dégâts. Éclat de la lampe sans dépenser de Flammes."
+ },
+ "urgent": {
+  "base": "Infligez ⟦dmg:3⟧ dégâts. Piochez 1 carte.",
+  "up": "Infligez ⟦dmg:5⟧ dégâts. Piochez 1 carte."
+ },
+ "express": {
+  "base": "Gagnez ⟦blk:4⟧ de Blocage. Livraison : +1 énergie et 2 cartes.",
+  "up": "Gagnez ⟦blk:7⟧ de Blocage. Livraison : +1 énergie et 2 cartes."
+ },
+ "rushmail": {
+  "base": "Série : +1 énergie toutes les 2 cartes jouées avant celle-ci ce tour-ci. Piochez 2 cartes.",
+  "up": "Série : +1 énergie toutes les 2 cartes jouées avant celle-ci ce tour-ci. Piochez 3 cartes.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Gagnez ⟦blk:13⟧ de Blocage. L’ennemi perd 1 de Force.",
+  "up": "Gagnez ⟦blk:17⟧ de Blocage. L’ennemi perd 2 de Force."
+ },
+ "hedge": {
+  "base": "Épines ⟦thorns:2⟧. Gagnez un Blocage égal au double de vos Épines.",
+  "up": "Épines ⟦thorns:3⟧. Gagnez un Blocage égal au double de vos Épines.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Votre Blocage ne disparaît plus au début de votre tour.",
+  "up": "Votre Blocage ne disparaît plus au début de votre tour."
+ },
+ "flue": {
+  "base": "Brûlure ⟦burn:3⟧. Gagnez un Blocage égal à la Brûlure de l’ennemi.",
+  "up": "Brûlure ⟦burn:5⟧. Gagnez un Blocage égal à la Brûlure de l’ennemi."
+ },
+ "poker": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. Deux fois si l’ennemi brûle.",
+  "up": "Infligez ⟦dmg:8⟧ dégâts. Deux fois si l’ennemi brûle."
+ },
+ "fan": {
+  "base": "Doublez la Brûlure de l’ennemi.",
+  "up": "Doublez la Brûlure de l’ennemi.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Infligez ⟦dmg:3⟧ dégâts. Gagnez ⟦blk:3⟧ de Blocage.",
+  "up": "Infligez ⟦dmg:5⟧ dégâts. Gagnez ⟦blk:5⟧ de Blocage."
+ },
+ "dough": {
+  "base": "Ajoutez 2 Pains d’épices à votre main.",
+  "up": "Ajoutez 3 Pains d’épices à votre main."
+ },
+ "rollingpin": {
+  "base": "Infligez ⟦dmg:6⟧ dégâts. Ajoutez un Pain d’épices à votre main.",
+  "up": "Infligez ⟦dmg:9⟧ dégâts. Ajoutez un Pain d’épices à votre main."
+ },
+ "glaze": {
+  "base": "Gagnez ⟦blk:6⟧ de Blocage. Tous les Pains d’épices sont améliorés jusqu’à la fin du combat.",
+  "up": "Gagnez ⟦blk:9⟧ de Blocage. Tous les Pains d’épices sont améliorés jusqu’à la fin du combat."
+ },
+ "gingerhouse": {
+  "base": "Chaque Pain d’épices joué inflige 4 dégâts de plus à l’ennemi.",
+  "up": "Chaque Pain d’épices joué inflige 4 dégâts de plus à l’ennemi."
+ },
+ "fair": {
+  "base": "Infligez 3 dégâts par Pain d’épices mangé pendant ce combat.",
+  "up": "Infligez 4 dégâts par Pain d’épices mangé pendant ce combat.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Gagnez ⟦blk:5⟧ de Blocage. Aiguisez 1 carte de votre main.",
+  "up": "Gagnez ⟦blk:7⟧ de Blocage. Aiguisez 2 cartes de votre main."
+ },
+ "gritsparks": {
+  "base": "Infligez ⟦dmg:4⟧ dégâts, +2 par carte améliorée de votre main.",
+  "up": "Infligez ⟦dmg:6⟧ dégâts, +3 par carte améliorée de votre main.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Aiguisez toutes les cartes de votre main.",
+  "up": "Piochez 1 carte. Aiguisez toutes les cartes de votre main."
+ },
+ "apprentice": {
+  "base": "Au début de chaque tour, aiguisez 2 cartes de plus de votre main.",
+  "up": "Au début de chaque tour, aiguisez 2 cartes de plus de votre main."
+ },
+ "steelring": {
+  "base": "Infligez 3 dégâts par carte améliorée de votre deck, main et défausse.",
+  "up": "Infligez 4 dégâts par carte améliorée de votre deck, main et défausse.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Rage de Copain +1. Copain mord tout de suite.",
+  "up": "Rage de Copain +2. Copain mord tout de suite."
+ },
+ "heel": {
+  "base": "Gagnez 4 de Blocage plus autant que la Rage de Copain.",
+  "up": "Gagnez 6 de Blocage plus autant que la Rage de Copain.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Rage de Copain +3.",
+  "up": "Rage de Copain +4."
+ },
+ "wolfhound": {
+  "base": "À la fin de chaque tour, Copain mord une fois de plus.",
+  "up": "À la fin de chaque tour, Copain mord une fois de plus."
+ },
+ "howl": {
+  "base": "Doublez la Rage de Copain. Il mord tout de suite.",
+  "up": "Doublez la Rage de Copain. Il mord tout de suite.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Prix 2. Infligez ⟦dmg:11⟧ dégâts.",
+  "up": "Prix 2. Infligez ⟦dmg:15⟧ dégâts.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Gagnez ⟦blk:5⟧ de Blocage. Récupérez 3 HP.",
+  "up": "Gagnez ⟦blk:7⟧ de Blocage. Récupérez 4 HP."
+ },
+ "wormwood": {
+  "base": "Prix 3. +2 énergie.",
+  "up": "Prix 2. +2 énergie.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Prix 4. L’ennemi s’endort et passe son prochain tour.",
+  "up": "Prix 2. L’ennemi s’endort et passe son prochain tour.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Récupérez autant de HP que vous en avez payé en Prix pendant ce combat.",
+  "up": "Récupérez autant de HP que vous en avez payé en Prix pendant ce combat.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Ne fait rien.",
+  "up": "Ne fait rien."
+ },
+ "icy": {
+  "base": "Injouable. Fond à la fin de votre tour.",
+  "up": "Injouable. Fond à la fin de votre tour."
+ },
+ "sealwax": {
+  "base": "Injouable. Scelle une place dans votre main.",
+  "up": "Injouable. Scelle une place dans votre main."
+ },
+ "dread": {
+  "base": "Injouable. Si elle est dans votre main à la fin de votre tour : −2 HP.",
+  "up": "Injouable. Si elle est dans votre main à la fin de votre tour : −2 HP."
+ },
+ "ash": {
+  "base": "Injouable. Si elle est dans votre main à la fin de votre tour : −3 HP.",
+  "up": "Injouable. Si elle est dans votre main à la fin de votre tour : −3 HP."
+ },
+ "stale": {
+  "base": "Ne fait rien.",
+  "up": "Ne fait rien."
+ }
+}

@@ -87,15 +87,19 @@ namespace Fitil.Game
             Sep(col);
 
             // язык: названия языков на них самих; смена языка перезапускает экран
-            var langs = new[] { ("en", "English"), ("ru", "Русский"), ("uk", "Українська") };
-            // название строки сверху, три языка под ним во всю ширину: в одну строку «Українська» не помещалась
+            // название строки сверху, языки под ним по три в ряд во всю ширину
             Ui.Label("label", col, Loc.Tr("Язык"), 15, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(304, 22);
-            var row = Ui.Node("trow", col);
-            row.Line(4, TextAnchor.MiddleLeft);
-            row.Pref(304, 30);
-            foreach (var (k, name) in langs)
+            RectTransform row = null;
+            for (var li = 0; li < Loc.Langs.Length; li++)
             {
-                var key = k;
+                if (li % 3 == 0)
+                {
+                    row = Ui.Node("trow", col);
+                    row.Line(4, TextAnchor.MiddleLeft);
+                    row.Pref(304, 30);
+                }
+                var key = Loc.Langs[li];
+                var name = Loc.LangNames[key];
                 Radio(row, name, Loc.Lang == key, 99, () =>
                 {
                     if (Loc.Lang == key) return;

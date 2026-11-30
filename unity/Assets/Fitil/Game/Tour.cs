@@ -24,7 +24,7 @@ namespace Fitil.Game
         // Экраны, которые идут на страницу игры в Google Play и App Store
         static readonly string[] StoreShots = { "00_title", "01_heroes", "10_map", "11_fight", "15_event", "16_shop", "19_reward", "20_boss_fight", "24_deck", "44_cx_cards" };
 
-        /// <summary>Язык снимков: ключ -tourLang ru|en|uk.</summary>
+        /// <summary>Язык снимков: ключ -tourLang ru|en|uk|es|pt|de|fr.</summary>
         public static string Lang => Arg("-tourLang");
 
         static string Arg(string key)

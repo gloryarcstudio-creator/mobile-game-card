@@ -14,7 +14,7 @@
    Язык выбирается в настройках и хранится в lastray.settings.lang. Если его там нет,
    берётся язык телефона (русский или украинский), иначе английский. */
 (function () {
-  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська', es: 'Español' };
+  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська', es: 'Español', pt: 'Português', de: 'Deutsch', fr: 'Français' };
   const LOCALE = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR' };
   // языки с тремя формами слова по числу; у остальных две (во французском и португальском ноль тоже «один»)
   const SLAVIC = { ru: 1, uk: 1 };
@@ -49,6 +49,8 @@
 
   const api = {
     lang, LANGS, locale: LOCALE[lang],
+    // название игры нарисовано на трёх языках: остальным достаётся английское
+    logo: (lang === 'ru' || lang === 'uk') ? lang : 'en',
     gender: () => true, // пол героя: true — героиня
     missing: new Set(),  // ключи без перевода (для проверки)
     dict: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {} },

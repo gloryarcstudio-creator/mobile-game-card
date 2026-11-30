@@ -1359,7 +1359,7 @@ canvas.live { display: block; width: 100%; height: 100%; }
 
 /* название на главном экране: нарисованная вывеска на языке игры */
 #app.skin .logo { width: 360px; height: 150px; margin: 40px auto 0; background: var(--ui-logo_ru) 50% 50% / contain no-repeat; }
-html[lang="en"] #app.skin .logo { background-image: var(--ui-logo_en); }
+html:not([lang="ru"]):not([lang="uk"]) #app.skin .logo { background-image: var(--ui-logo_en); }
 html[lang="uk"] #app.skin .logo { background-image: var(--ui-logo_uk); }
 #app.skin .logo > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 

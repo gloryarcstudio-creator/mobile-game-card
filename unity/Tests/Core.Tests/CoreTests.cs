@@ -14,9 +14,8 @@ namespace Fitil.Tests
             var dicts = new Dictionary<string, Dictionary<string, string>>
             {
                 ["ru"] = null,
-                ["en"] = Loc.ParseStrings(Program.Data("strings.en.json")),
-                ["uk"] = Loc.ParseStrings(Program.Data("strings.uk.json")),
             };
+            foreach (var l in Loc.Langs) if (l != "ru") dicts[l] = Loc.ParseStrings(Program.Data($"strings.{l}.json"));
             int n = 0, bad = 0;
             string first = null;
             string cur = null;
@@ -57,7 +56,8 @@ namespace Fitil.Tests
         public static void TestDetect()
         {
             Assert.Equal("uk", Loc.Detect(null, "uk"), "телефон uk");
-            Assert.Equal("en", Loc.Detect(null, "de"), "чужой язык");
+            Assert.Equal("en", Loc.Detect(null, "ja"), "чужой язык");
+            Assert.Equal("de", Loc.Detect(null, "de-AT"), "язык телефона с регионом");
             Assert.Equal("ru", Loc.Detect("ru", "en"), "сохранённый");
         }
     }
@@ -130,7 +130,7 @@ namespace Fitil.Tests
 
     public static class CardTextTests
     {
-        /// <summary>Шаблоны описаний дают вне боя ровно тот текст, что рисует веб-версия (все 113 карт, обе версии, 3 языка).</summary>
+        /// <summary>Шаблоны описаний дают вне боя ровно тот текст, что рисует веб-версия (все 113 карт, обе версии, все языки).</summary>
         public static void TestStaticDescMatchesWeb()
         {
             var byLang = new Dictionary<string, Dictionary<string, CardTextEntry>>();
@@ -145,7 +145,7 @@ namespace Fitil.Tests
                 n++;
                 if (got != Json.Str(c["out"])) { bad++; first ??= $"[{c["lang"]}] {c["id"]}: «{got}» вместо «{c["out"]}»"; }
             }
-            Assert.True(n == 678 && bad == 0, $"{bad} из {n} расходятся, первый: {first}");
+            Assert.True(n == 226 * Loc.Langs.Length && bad == 0, $"{bad} из {n} расходятся, первый: {first}");
         }
 
         public static void TestRenderWithBonus()

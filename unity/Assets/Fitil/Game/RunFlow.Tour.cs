@@ -112,7 +112,7 @@ namespace Fitil.Game
                 steps.Add(("74_relics12_list", () => { Map(); Hud.ShowRelics(G); }));
             }
             // статусы на других языках: подписи длиннее
-            if (Tour.Lang == "en" || Tour.Lang == "uk")
+            if (Tour.Lang != null && Tour.Lang != "ru")
                 steps.Add(("75_statuses_t1500", () => { Fight(foe, "fight"); combat.TourStatuses(); }));
             if (Tour.Lang == null || Tour.Lang == "ru")
             {

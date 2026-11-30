@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden.",
+  "up": "Verursache ⟦dmg:9⟧ Schaden."
+ },
+ "guard": {
+  "base": "Erhalte ⟦blk:5⟧ Block.",
+  "up": "Erhalte ⟦blk:8⟧ Block."
+ },
+ "kindle": {
+  "base": "+1 Flämmchen. Ziehe 1 Karte.",
+  "up": "+1 Flämmchen. Ziehe 2 Karten."
+ },
+ "spark": {
+  "base": "Verursache ⟦dmg:3⟧ Schaden. +1 Flämmchen.",
+  "up": "Verursache ⟦dmg:5⟧ Schaden. +1 Flämmchen."
+ },
+ "sparks": {
+  "base": "Verursache 3-mal ⟦dmg:3⟧ Schaden.",
+  "up": "Verursache 3-mal ⟦dmg:4⟧ Schaden."
+ },
+ "cloak": {
+  "base": "Erhalte ⟦blk:8⟧ Block.",
+  "up": "Erhalte ⟦blk:11⟧ Block."
+ },
+ "tea": {
+  "base": "Heile 6 HP.",
+  "up": "Heile 9 HP."
+ },
+ "wind": {
+  "base": "Ziehe 2 Karten.",
+  "up": "Ziehe 3 Karten."
+ },
+ "oil": {
+  "base": "+2 Flämmchen.",
+  "up": "+2 Flämmchen."
+ },
+ "mirror": {
+  "base": "Erhalte ⟦blk:5⟧ Block. +1 Flämmchen.",
+  "up": "Erhalte ⟦blk:8⟧ Block. +1 Flämmchen."
+ },
+ "heavy": {
+  "base": "Verursache ⟦dmg:13⟧ Schaden.",
+  "up": "Verursache ⟦dmg:18⟧ Schaden."
+ },
+ "wax": {
+  "base": "Erhalte ⟦blk:6⟧ Block. Der Gegner ist 1 Zug lang Geschwächt.",
+  "up": "Erhalte ⟦blk:8⟧ Block. Der Gegner ist 2 Züge lang Geschwächt."
+ },
+ "ember": {
+  "base": "Verursache ⟦dmg:5⟧ Schaden. Brand ⟦burn:3⟧.",
+  "up": "Verursache ⟦dmg:7⟧ Schaden. Brand ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Verursache ⟦dmg:5⟧ Schaden. Erhalte ⟦blk:5⟧ Block.",
+  "up": "Verursache ⟦dmg:7⟧ Schaden. Erhalte ⟦blk:7⟧ Block."
+ },
+ "payback": {
+  "base": "Verursache Schaden in Höhe deines Blocks.",
+  "up": "Verursache Schaden in Höhe deines Blocks.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Verursache ⟦dmg:4⟧ Schaden. +5 Münzen.",
+  "up": "Verursache ⟦dmg:6⟧ Schaden. +8 Münzen."
+ },
+ "snowball": {
+  "base": "Verursache ⟦dmg:5⟧ Schaden. Sein Schaden wächst in diesem Kampf um 3.",
+  "up": "Verursache ⟦dmg:7⟧ Schaden. Sein Schaden wächst in diesem Kampf um 4.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Serie: ⟦dmg:3⟧ Schaden, +3 für jede Karte, die in diesem Zug davor gespielt wurde.",
+  "up": "Serie: ⟦dmg:3⟧ Schaden, +4 für jede Karte, die in diesem Zug davor gespielt wurde.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Der Gegner verliert 1 Stärke.",
+  "up": "Verursache ⟦dmg:9⟧ Schaden. Der Gegner verliert 1 Stärke."
+ },
+ "heavybag": {
+  "base": "Verursache ⟦dmg:10⟧ Schaden. Erhalte ⟦blk:6⟧ Block.",
+  "up": "Verursache ⟦dmg:13⟧ Schaden. Erhalte ⟦blk:8⟧ Block."
+ },
+ "sbiten": {
+  "base": "Heile 3 HP. Ziehe 1 Karte.",
+  "up": "Heile 5 HP. Ziehe 1 Karte."
+ },
+ "sledram": {
+  "base": "Verursache ⟦dmg:5⟧ Schaden. Zustellung: +1 Energie.",
+  "up": "Verursache ⟦dmg:8⟧ Schaden. Zustellung: +1 Energie."
+ },
+ "hornblow": {
+  "base": "Erhalte ⟦blk:5⟧ Block. +2 Entschlossenheit in diesem Zug.",
+  "up": "Erhalte ⟦blk:7⟧ Block. +3 Entschlossenheit in diesem Zug."
+ },
+ "patch": {
+  "base": "Erhalte ⟦blk:6⟧ Block. Verbrenne Ballast auf deiner Hand.",
+  "up": "Erhalte ⟦blk:9⟧ Block. Verbrenne Ballast auf deiner Hand."
+ },
+ "snowstorm": {
+  "base": "Verursache 5-mal ⟦dmg:2⟧ Schaden. Der Gegner ist 1 Zug lang Geschwächt.",
+  "up": "Verursache 5-mal ⟦dmg:3⟧ Schaden. Der Gegner ist 1 Zug lang Geschwächt."
+ },
+ "icelantern": {
+  "base": "Der Gegner ist 1 Zug lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen.",
+  "up": "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Zweimal, wenn der Gegner Verwundbar ist.",
+  "up": "Verursache ⟦dmg:8⟧ Schaden. Zweimal, wenn der Gegner Verwundbar ist."
+ },
+ "carbon": {
+  "base": "Wiederhole die vorige Karte dieses Zuges.",
+  "up": "Wiederhole die vorige Karte dieses Zuges.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "Am Ende deines Zuges erhältst du 3 Block für jede ungenutzte Energie.",
+  "up": "Am Ende deines Zuges erhältst du 4 Block für jede ungenutzte Energie."
+ },
+ "kindling": {
+  "base": "Brand ⟦burn:4⟧. Ziehe 1 Karte.",
+  "up": "Brand ⟦burn:6⟧. Ziehe 1 Karte."
+ },
+ "stamp": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Der Gegner ist 1 Zug lang Verwundbar.",
+  "up": "Verursache ⟦dmg:8⟧ Schaden. Der Gegner ist 2 Züge lang Verwundbar.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte.",
+  "up": "Der Gegner ist 3 Züge lang Verwundbar. Ziehe 1 Karte.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 Entschlossenheit bis zum Ende des Kampfes.",
+  "up": "+2 Entschlossenheit bis zum Ende des Kampfes."
+ },
+ "cocoa": {
+  "base": "+2 Entschlossenheit in diesem Zug.",
+  "up": "+3 Entschlossenheit in diesem Zug."
+ },
+ "prickly": {
+  "base": "Erhalte ⟦blk:4⟧ Block. Dornen ⟦thorns:2⟧.",
+  "up": "Erhalte ⟦blk:6⟧ Block. Dornen ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "Der Gegner verliert 2 Stärke. Erhalte ⟦blk:4⟧ Block.",
+  "up": "Der Gegner verliert 3 Stärke. Erhalte ⟦blk:6⟧ Block."
+ },
+ "parcel": {
+  "base": "Zustellung: +2 Energie.",
+  "up": "Zustellung: +2 Energie und 1 Karte."
+ },
+ "telegram": {
+  "base": "Zustellung: Ziehe 2 Karten.",
+  "up": "Zustellung: Ziehe 3 Karten."
+ },
+ "surprise": {
+  "base": "Zustellung: Verursache ⟦dmg:14⟧ Schaden.",
+  "up": "Zustellung: Verursache ⟦dmg:20⟧ Schaden."
+ },
+ "umbrella": {
+  "base": "Erhalte ⟦blk:7⟧ Block.",
+  "up": "Erhalte ⟦blk:10⟧ Block."
+ },
+ "blotter": {
+  "base": "Ziehe 1 Karte. Verbrenne Ballast auf deiner Hand und ziehe für jeden 1 Karte mehr.",
+  "up": "Ziehe 2 Karten. Verbrenne Ballast auf deiner Hand und ziehe für jeden 1 Karte mehr."
+ },
+ "mittens": {
+  "base": "Zu Beginn jedes Zuges erhältst du 3 Block.",
+  "up": "Zu Beginn jedes Zuges erhältst du 5 Block."
+ },
+ "inkpen": {
+  "base": "Jede Fertigkeit, die du spielst, fügt dem Gegner 2 Schaden zu.",
+  "up": "Jede Fertigkeit, die du spielst, fügt dem Gegner 3 Schaden zu."
+ },
+ "palm": {
+  "base": "Verbrauche alle Flämmchen. 7 Schaden für jedes.",
+  "up": "Verbrauche alle Flämmchen. 9 Schaden für jedes.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "Der Gegner ist 2 Züge lang Geschwächt. Ziehe 1 Karte.",
+  "up": "Der Gegner ist 3 Züge lang Geschwächt. Ziehe 2 Karten."
+ },
+ "blaze": {
+  "base": "Brand ⟦burn:8⟧. +1 Flämmchen.",
+  "up": "Brand ⟦burn:11⟧. +1 Flämmchen."
+ },
+ "breath": {
+  "base": "+2 Energie.",
+  "up": "+2 Energie. Ziehe 1 Karte."
+ },
+ "lullaby": {
+  "base": "Der Gegner schläft ein und setzt seinen nächsten Zug aus.",
+  "up": "Der Gegner schläft ein und setzt seinen nächsten Zug aus."
+ },
+ "lastword": {
+  "base": "Verursache ⟦dmg:10⟧ Schaden. Besiegt das den Gegner: +3 max. HP.",
+  "up": "Verursache ⟦dmg:14⟧ Schaden. Besiegt das den Gegner: +4 max. HP."
+ },
+ "secret": {
+  "base": "Verursache ⟦dmg:8⟧ Schaden. Jeder Zug auf deiner Hand: +4 Schaden.",
+  "up": "Verursache ⟦dmg:11⟧ Schaden. Jeder Zug auf deiner Hand: +5 Schaden.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ Schaden für jede in diesem Zug gespielte Karte, diese eingeschlossen.",
+  "up": "⟦dmg:5⟧ Schaden für jede in diesem Zug gespielte Karte, diese eingeschlossen.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Lampenblitz, ohne Flämmchen zu verbrauchen.",
+  "up": "Lampenblitz, ohne Flämmchen zu verbrauchen. +1 Flämmchen."
+ },
+ "drift": {
+  "base": "Verdopple deinen Block.",
+  "up": "Verdopple deinen Block.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Dornen ⟦thorns:5⟧ bis zum Ende des Kampfes.",
+  "up": "Dornen ⟦thorns:7⟧ bis zum Ende des Kampfes."
+ },
+ "drafts": {
+  "base": "Verbrenne alle anderen Karten auf deiner Hand. +1 Flämmchen für jede.",
+  "up": "Verbrenne alle anderen Karten auf deiner Hand. +1 Flämmchen für jede."
+ },
+ "eveninglamp": {
+  "base": "Zu Beginn jedes Zuges +1 Flämmchen.",
+  "up": "Zu Beginn jedes Zuges +1 Flämmchen."
+ },
+ "stubborn": {
+  "base": "Zu Beginn jedes Zuges +1 Entschlossenheit.",
+  "up": "Zu Beginn jedes Zuges +1 Entschlossenheit."
+ },
+ "compass": {
+  "base": "Ziehe jeden Zug 1 Karte mehr.",
+  "up": "Ziehe jeden Zug 1 Karte mehr."
+ },
+ "hearth": {
+  "base": "Zu Beginn jedes Zuges Brand ⟦burn:3⟧.",
+  "up": "Zu Beginn jedes Zuges Brand ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Jede dritte Karte, die du in einem Zug spielst: +1 Flämmchen.",
+  "up": "Jede dritte Karte, die du in einem Zug spielst: +1 Flämmchen."
+ },
+ "avalanche": {
+  "base": "Verursache 2 Schaden für jede Karte in deiner Ablage.",
+  "up": "Verursache 3 Schaden für jede Karte in deiner Ablage.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Zustellung: +1 Energie, 2 Karten und 15 Münzen.",
+  "up": "Zustellung: +1 Energie, 2 Karten und 25 Münzen."
+ },
+ "aurora": {
+  "base": "Zu Beginn jedes Zuges +1 Energie.",
+  "up": "Zu Beginn jedes Zuges +1 Energie."
+ },
+ "returnaddr": {
+  "base": "Nimm die letzten 2 Karten aus deiner Ablage zurück auf die Hand.",
+  "up": "Nimm die letzten 3 Karten aus deiner Ablage zurück auf die Hand."
+ },
+ "frostbite": {
+  "base": "Der Gegner ist 2 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke.",
+  "up": "Der Gegner ist 2 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Zustellung: Spiele die obersten 2 Karten deines Decks kostenlos.",
+  "up": "Zustellung: Spiele die obersten 3 Karten deines Decks kostenlos."
+ },
+ "starfall": {
+  "base": "Verursache 3-mal ⟦dmg:4⟧ Schaden. +1 Flämmchen nach jedem Treffer.",
+  "up": "Verursache 3-mal ⟦dmg:5⟧ Schaden. +1 Flämmchen nach jedem Treffer."
+ },
+ "iceprison": {
+  "base": "Erhalte ⟦blk:10⟧ Block. Der Gegner verliert 4 Stärke und ist 3 Züge lang Geschwächt.",
+  "up": "Erhalte ⟦blk:14⟧ Block. Der Gegner verliert 4 Stärke und ist 3 Züge lang Geschwächt."
+ },
+ "bonfire": {
+  "base": "Brand ⟦burn:10⟧. Heile 4 HP.",
+  "up": "Brand ⟦burn:14⟧. Heile 6 HP."
+ },
+ "registered": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Jeden Zug auf deiner Hand verdoppelt sich sein Schaden (bis ×8).",
+  "up": "Verursache ⟦dmg:9⟧ Schaden. Jeden Zug auf deiner Hand verdoppelt sich sein Schaden (bis ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Bis zum Ende des Zuges kosten alle Karten 0. Ziehe 2 Karten.",
+  "up": "Bis zum Ende des Zuges kosten alle Karten 0. Ziehe 2 Karten."
+ },
+ "lastlight": {
+  "base": "Verursache ⟦dmg:30⟧ Schaden und löse einen Lampenblitz aus.",
+  "up": "Verursache ⟦dmg:30⟧ Schaden und löse einen Lampenblitz aus."
+ },
+ "firebird": {
+  "base": "Zu Beginn jedes Zuges +2 Flämmchen und Brand ⟦burn:3⟧.",
+  "up": "Zu Beginn jedes Zuges +2 Flämmchen und Brand ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "Zu Beginn jedes Zuges verliert der Gegner 2 Stärke und du erhältst 8 Block.",
+  "up": "Zu Beginn jedes Zuges verliert der Gegner 2 Stärke und du erhältst 8 Block."
+ },
+ "firefly": {
+  "base": "+1 Flämmchen.",
+  "up": "+1 Flämmchen. Ziehe 1 Karte."
+ },
+ "lampglass": {
+  "base": "Erhalte 3 Block plus 2 für jedes Flämmchen.",
+  "up": "Erhalte 5 Block plus 3 für jedes Flämmchen.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Verursache ⟦dmg:10⟧ Schaden. Lampenblitz, ohne Flämmchen zu verbrauchen.",
+  "up": "Verursache ⟦dmg:14⟧ Schaden. Lampenblitz, ohne Flämmchen zu verbrauchen."
+ },
+ "urgent": {
+  "base": "Verursache ⟦dmg:3⟧ Schaden. Ziehe 1 Karte.",
+  "up": "Verursache ⟦dmg:5⟧ Schaden. Ziehe 1 Karte."
+ },
+ "express": {
+  "base": "Erhalte ⟦blk:4⟧ Block. Zustellung: +1 Energie und 2 Karten.",
+  "up": "Erhalte ⟦blk:7⟧ Block. Zustellung: +1 Energie und 2 Karten."
+ },
+ "rushmail": {
+  "base": "Serie: +1 Energie für je 2 Karten, die in diesem Zug vor dieser gespielt wurden. Ziehe 2 Karten.",
+  "up": "Serie: +1 Energie für je 2 Karten, die in diesem Zug vor dieser gespielt wurden. Ziehe 3 Karten.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Erhalte ⟦blk:13⟧ Block. Der Gegner verliert 1 Stärke.",
+  "up": "Erhalte ⟦blk:17⟧ Block. Der Gegner verliert 2 Stärke."
+ },
+ "hedge": {
+  "base": "Dornen ⟦thorns:2⟧. Erhalte Block in Höhe deiner doppelten Dornen.",
+  "up": "Dornen ⟦thorns:3⟧. Erhalte Block in Höhe deiner doppelten Dornen.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Dein Block verfällt nicht mehr zu Beginn deines Zuges.",
+  "up": "Dein Block verfällt nicht mehr zu Beginn deines Zuges."
+ },
+ "flue": {
+  "base": "Brand ⟦burn:3⟧. Erhalte Block in Höhe des Brands des Gegners.",
+  "up": "Brand ⟦burn:5⟧. Erhalte Block in Höhe des Brands des Gegners."
+ },
+ "poker": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Zweimal, wenn der Gegner brennt.",
+  "up": "Verursache ⟦dmg:8⟧ Schaden. Zweimal, wenn der Gegner brennt."
+ },
+ "fan": {
+  "base": "Verdopple den Brand des Gegners.",
+  "up": "Verdopple den Brand des Gegners.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Verursache ⟦dmg:3⟧ Schaden. Erhalte ⟦blk:3⟧ Block.",
+  "up": "Verursache ⟦dmg:5⟧ Schaden. Erhalte ⟦blk:5⟧ Block."
+ },
+ "dough": {
+  "base": "Nimm 2 Lebkuchen auf die Hand.",
+  "up": "Nimm 3 Lebkuchen auf die Hand."
+ },
+ "rollingpin": {
+  "base": "Verursache ⟦dmg:6⟧ Schaden. Nimm einen Lebkuchen auf die Hand.",
+  "up": "Verursache ⟦dmg:9⟧ Schaden. Nimm einen Lebkuchen auf die Hand."
+ },
+ "glaze": {
+  "base": "Erhalte ⟦blk:6⟧ Block. Alle Lebkuchen sind bis zum Ende des Kampfes verbessert.",
+  "up": "Erhalte ⟦blk:9⟧ Block. Alle Lebkuchen sind bis zum Ende des Kampfes verbessert."
+ },
+ "gingerhouse": {
+  "base": "Jeder Lebkuchen, den du spielst, fügt dem Gegner 4 Schaden mehr zu.",
+  "up": "Jeder Lebkuchen, den du spielst, fügt dem Gegner 4 Schaden mehr zu."
+ },
+ "fair": {
+  "base": "Verursache 3 Schaden für jeden in diesem Kampf gegessenen Lebkuchen.",
+  "up": "Verursache 4 Schaden für jeden in diesem Kampf gegessenen Lebkuchen.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Erhalte ⟦blk:5⟧ Block. Schärfe 1 Karte auf deiner Hand.",
+  "up": "Erhalte ⟦blk:7⟧ Block. Schärfe 2 Karten auf deiner Hand."
+ },
+ "gritsparks": {
+  "base": "Verursache ⟦dmg:4⟧ Schaden, +2 für jede verbesserte Karte auf deiner Hand.",
+  "up": "Verursache ⟦dmg:6⟧ Schaden, +3 für jede verbesserte Karte auf deiner Hand.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Schärfe alle Karten auf deiner Hand.",
+  "up": "Ziehe 1 Karte. Schärfe alle Karten auf deiner Hand."
+ },
+ "apprentice": {
+  "base": "Zu Beginn jedes Zuges schärfst du 2 weitere Karten auf deiner Hand.",
+  "up": "Zu Beginn jedes Zuges schärfst du 2 weitere Karten auf deiner Hand."
+ },
+ "steelring": {
+  "base": "Verursache 3 Schaden für jede verbesserte Karte in Deck, Hand und Ablage.",
+  "up": "Verursache 4 Schaden für jede verbesserte Karte in Deck, Hand und Ablage.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Kumpels Wut +1. Kumpel beißt sofort zu.",
+  "up": "Kumpels Wut +2. Kumpel beißt sofort zu."
+ },
+ "heel": {
+  "base": "Erhalte 4 Block plus so viel wie Kumpels Wut.",
+  "up": "Erhalte 6 Block plus so viel wie Kumpels Wut.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Kumpels Wut +3.",
+  "up": "Kumpels Wut +4."
+ },
+ "wolfhound": {
+  "base": "Am Ende jedes Zuges beißt Kumpel ein weiteres Mal.",
+  "up": "Am Ende jedes Zuges beißt Kumpel ein weiteres Mal."
+ },
+ "howl": {
+  "base": "Verdopple Kumpels Wut. Er beißt sofort zu.",
+  "up": "Verdopple Kumpels Wut. Er beißt sofort zu.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Preis 2. Verursache ⟦dmg:11⟧ Schaden.",
+  "up": "Preis 2. Verursache ⟦dmg:15⟧ Schaden.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Erhalte ⟦blk:5⟧ Block. Heile 3 HP.",
+  "up": "Erhalte ⟦blk:7⟧ Block. Heile 4 HP."
+ },
+ "wormwood": {
+  "base": "Preis 3. +2 Energie.",
+  "up": "Preis 2. +2 Energie.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Preis 4. Der Gegner schläft ein und setzt seinen nächsten Zug aus.",
+  "up": "Preis 2. Der Gegner schläft ein und setzt seinen nächsten Zug aus.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Heile so viele HP, wie du in diesem Kampf als Preis gezahlt hast.",
+  "up": "Heile so viele HP, wie du in diesem Kampf als Preis gezahlt hast.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Bewirkt nichts.",
+  "up": "Bewirkt nichts."
+ },
+ "icy": {
+  "base": "Nicht spielbar. Schmilzt am Ende deines Zuges.",
+  "up": "Nicht spielbar. Schmilzt am Ende deines Zuges."
+ },
+ "sealwax": {
+  "base": "Nicht spielbar. Versiegelt einen Platz auf deiner Hand.",
+  "up": "Nicht spielbar. Versiegelt einen Platz auf deiner Hand."
+ },
+ "dread": {
+  "base": "Nicht spielbar. Ist er am Ende deines Zuges auf deiner Hand: −2 HP.",
+  "up": "Nicht spielbar. Ist er am Ende deines Zuges auf deiner Hand: −2 HP."
+ },
+ "ash": {
+  "base": "Nicht spielbar. Ist sie am Ende deines Zuges auf deiner Hand: −3 HP.",
+  "up": "Nicht spielbar. Ist sie am Ende deines Zuges auf deiner Hand: −3 HP."
+ },
+ "stale": {
+  "base": "Bewirkt nichts.",
+  "up": "Bewirkt nichts."
+ }
+}
