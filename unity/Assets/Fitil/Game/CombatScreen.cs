@@ -43,7 +43,44 @@ namespace Fitil.Game
         bool dying;
         float animSpeed = Settings.AnimSpeed;   // скорость нарисованных движений (2 — быстрые анимации)
         public bool Busy => busy;
-        float eTrailTarget = 1, hTrailTarget = 1;
+        // Полоса здоровья (hpMove в game.js, hpmove в style.css): заливка доходит до нового значения за 0.28 с,
+        // светлый след потерянного здоровья ждёт 0.26 с и догоняет её за 0.52 с; в быстром бою всё вдвое скорее
+        sealed class Gauge
+        {
+            public Image Fill, Trail;
+            float fFrom, fTo, tFrom, tTo, t0 = -10, k = 1;
+            bool init;
+
+            float FillNow(float now) => Mathf.Lerp(fFrom, fTo, Anim.EaseOut(Mathf.Clamp01((now - t0) / (0.28f * k))));
+            float TrailNow(float now) => Mathf.Lerp(tFrom, tTo, Anim.EaseOut(Mathf.Clamp01((now - t0 - 0.26f * k) / (0.52f * k))));
+
+            public void Set(float v, float speed)
+            {
+                var now = Time.time;
+                if (!init) { init = true; fFrom = fTo = tFrom = tTo = v; Step(); return; }
+                if (Mathf.Abs(v - fTo) < 0.0005f) return;
+                var f = FillNow(now);
+                var t = Mathf.Max(TrailNow(now), f);
+                k = 1 / Mathf.Max(0.1f, speed);
+                fFrom = f; fTo = v;
+                tFrom = v < t ? t : v; tTo = v;   // лечение следа не оставляет
+                t0 = now;
+            }
+
+            public void Step()
+            {
+                if (!Fill) return;
+                var now = Time.time;
+                var f = FillNow(now);
+                Fill.rectTransform.anchorMax = new Vector2(f, 1);
+                Fill.enabled = f > 0.001f;
+                if (!Trail) return;
+                var t = TrailNow(now);
+                Trail.rectTransform.anchorMax = new Vector2(t, 1);
+                Trail.enabled = t > f + 0.001f;
+            }
+        }
+        readonly Gauge eBar = new Gauge(), hBar = new Gauge();
         readonly System.Random uiRnd = new System.Random();
 
         public static CombatScreen Show(Defs defs, RunState run, string enemyId, string tier, CombatSetup setup, Action<CombatEnd> done)
@@ -558,16 +595,16 @@ namespace Fitil.Game
         void ApplySnap(CombatSnap s)
         {
             var ef = s.EMax > 0 ? Mathf.Clamp01((float)Math.Max(0, s.EHp) / s.EMax) : 0;
-            SetFill(eFill, ef);
-            eTrailTarget = ef;
+            eBar.Fill = eFill; eBar.Trail = eTrail;
+            eBar.Set(ef, animSpeed);
             eHpText.text = $"{Math.Max(0, s.EHp)}/{s.EMax}";
             eBlock.SetActive(s.EBlock > 0);
             eBlockText.text = s.EBlock.ToString();
             BlockPop((RectTransform)eBlock.transform, ref prevEBlock, s.EBlock);
 
             var hf = s.MaxHp > 0 ? Mathf.Clamp01((float)Math.Max(0, s.Hp) / s.MaxHp) : 0;
-            SetFill(hFill, hf);
-            hTrailTarget = hf;
+            hBar.Fill = hFill; hBar.Trail = hTrail;
+            hBar.Set(hf, animSpeed);
             hHpText.text = $"{Math.Max(0, s.Hp)}/{s.MaxHp}";
             // порог как в веб-версии: четверть здоровья и меньше
             var low = s.Hp > 0 && s.Hp <= s.MaxHp * 0.25f;
@@ -624,29 +661,12 @@ namespace Fitil.Game
             prev = now;
         }
 
-        static void SetFill(Image img, float f)
-        {
-            var rt = img.rectTransform;
-            rt.anchorMax = new Vector2(f, 1);
-            img.enabled = f > 0.001f;
-        }
-
         void Update()
         {
-            StepTrail(eTrail, eTrailTarget);
-            StepTrail(hTrail, hTrailTarget);
+            eBar.Step();
+            hBar.Step();
         }
 
-        static void StepTrail(Image trail, float target)
-        {
-            if (!trail) return;
-            var rt = trail.rectTransform;
-            var cur = rt.anchorMax.x;
-            // след догоняет заливку с задержкой, как .trail в style.css
-            cur = cur > target ? Mathf.MoveTowards(cur, target, Time.deltaTime * 0.9f) : target;
-            rt.anchorMax = new Vector2(cur, 1);
-            trail.enabled = cur > 0.001f;
-        }
 
         void RenderAll()
         {

@@ -107,6 +107,7 @@ namespace Fitil.Game
                 cam.backgroundColor = Ui.Night;
                 DontDestroyOnLoad(cam.gameObject);
             }
+            gameObject.AddComponent<PressFx>();
             if (!FindAnyObjectByType<EventSystem>())
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
