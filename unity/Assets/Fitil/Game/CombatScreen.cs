@@ -592,8 +592,12 @@ namespace Fitil.Game
         }
 
         // ================= отрисовка состояния =================
+        // Матрёшка: каждая следующая меньше прежней на 0.15, уменьшается от ног за 0.35 с (--nest в style.css)
+        float nestWant = 1, nestNow = 1;
+
         void ApplySnap(CombatSnap s)
         {
+            nestWant = 1 - 0.15f * s.ELayer;
             var ef = s.EMax > 0 ? Mathf.Clamp01((float)Math.Max(0, s.EHp) / s.EMax) : 0;
             eBar.Fill = eFill; eBar.Trail = eTrail;
             eBar.Set(ef, animSpeed);
@@ -665,6 +669,11 @@ namespace Fitil.Game
         {
             eBar.Step();
             hBar.Step();
+            if (nestNow != nestWant)
+            {
+                nestNow = Mathf.MoveTowards(nestNow, nestWant, Time.deltaTime * 0.15f / 0.35f);
+                if (live) live.transform.localScale = new Vector3(nestNow, nestNow, 1);
+            }
         }
 
 
@@ -794,8 +803,18 @@ namespace Fitil.Game
         }
 
         // ================= рука =================
+        bool glide;   // рука перерисована из-за выбора карты: карты плавно переходят на новые места
+
         void RenderHand()
         {
+            // прежние места карт: выбранная поднимается, а отпущенная опускается за 0.18 с (.card.inhand: transition), а не прыгает
+            List<(Vector2 at, Vector3 scale, Quaternion rot)> was = null;
+            if (glide && cards.Count == C.Hand.Count)
+            {
+                was = new List<(Vector2, Vector3, Quaternion)>();
+                foreach (var c in cards) was.Add(c ? (c.Rect.anchoredPosition, c.Rect.localScale, c.Rect.localRotation) : (Vector2.zero, Vector3.one, Quaternion.identity));
+            }
+            glide = false;
             Ui.Clear(hand);
             cards.Clear();
             var n = C.Hand.Count;
@@ -832,6 +851,7 @@ namespace Fitil.Game
                     rt.anchoredPosition = new Vector2(left + W / 2, -(20 + hgt / 2) - lift);
                     rt.localRotation = Quaternion.Euler(0, 0, -rot);
                 }
+                if (was != null) v.gameObject.AddComponent<Glide>().From(was[i].at, was[i].scale, was[i].rot);
                 v.SetPlayable(C.CantPlay(C.Hand[i]) == null);
                 var touch = v.gameObject.AddComponent<CardTouch>();
                 touch.Screen = this;
@@ -859,6 +879,7 @@ namespace Fitil.Game
             if (busy) return;
             selected = i >= 0 && i < C.Hand.Count && selected != i ? i : -1;
             if (selected >= 0) Sound.Sfx("draw");
+            glide = true;
             RenderHand();
         }
 
@@ -886,6 +907,13 @@ namespace Fitil.Game
             ApplySnap(C.Snap());
             RenderEnemyStatus();
             Say("start");
+        }
+
+        /// <summary>Для снимков: матрёшка уже раскрылась дважды и стала меньше.</summary>
+        public void TourNest()
+        {
+            C.Enemy.Layer = 2;
+            ApplySnap(C.Snap());
         }
 
         /// <summary>Для покадровой сверки с веб-версией: эффект карты через 2 секунды после начала боя.</summary>

@@ -102,6 +102,39 @@ namespace Fitil.Game
 
     /// <summary>Появление снизу (rise в style.css): элемент поднимается на 40 точек и проявляется.
     /// Сдвиг добавляется к месту, которое задал макет, поэтому работает и внутри колонок и строк.</summary>
+    /// <summary>Плавный переход с прежнего места, размера и наклона на нынешние за Dur секунд (transition: transform в CSS).</summary>
+    public sealed class Glide : MonoBehaviour
+    {
+        public float Dur = 0.18f;
+        Vector2 at0, at1;
+        Vector3 sc0, sc1;
+        Quaternion r0, r1;
+        float t;
+
+        public void From(Vector2 at, Vector3 scale, Quaternion rot)
+        {
+            var rt = (RectTransform)transform;
+            at0 = at; sc0 = scale; r0 = rot;
+            at1 = rt.anchoredPosition; sc1 = rt.localScale; r1 = rt.localRotation;
+            Apply(0);
+        }
+
+        void Apply(float k)
+        {
+            var rt = (RectTransform)transform;
+            rt.anchoredPosition = Vector2.LerpUnclamped(at0, at1, k);
+            rt.localScale = Vector3.LerpUnclamped(sc0, sc1, k);
+            rt.localRotation = Quaternion.SlerpUnclamped(r0, r1, k);
+        }
+
+        void Update()
+        {
+            t += Time.unscaledDeltaTime;
+            if (t >= Dur) { Apply(1); Destroy(this); return; }
+            Apply(Anim.Ease(t / Dur));
+        }
+    }
+
     public sealed class RiseIn : MonoBehaviour
     {
         public float Dur = 0.4f, Delay, From = 40;

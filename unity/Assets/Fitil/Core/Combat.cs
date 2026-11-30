@@ -40,7 +40,7 @@ namespace Fitil.Core
     /// по очереди: полоски здоровья и защита берутся отсюда, чтобы меняться вместе с ударами.</summary>
     public struct CombatSnap
     {
-        public int Hp, MaxHp, Block, Energy, Flame, Gold, EHp, EMax, EBlock;
+        public int Hp, MaxHp, Block, Energy, Flame, Gold, EHp, EMax, EBlock, ELayer;
     }
 
     public sealed class EnemyState
@@ -104,7 +104,7 @@ namespace Fitil.Core
         public CombatSnap Snap() => new CombatSnap
         {
             Hp = Run.Hp, MaxHp = Run.MaxHp, Block = BlockNow, Energy = EnergyNow, Flame = FlameNow, Gold = Run.Gold,
-            EHp = Enemy?.Hp ?? 0, EMax = Enemy?.Max ?? 0, EBlock = Enemy?.Block ?? 0,
+            EHp = Enemy?.Hp ?? 0, EMax = Enemy?.Max ?? 0, EBlock = Enemy?.Block ?? 0, ELayer = Enemy?.Layer ?? 0,
         };
         /// <summary>Эффект боя. hit — бой ждёт его удара (снаряд долетел), как await FX.play в веб-версии: N = 1.</summary>
         void Fx(string kind, string target = null, bool hit = false) => E(Ev.Fx, kind, target, null, hit ? 1 : 0);

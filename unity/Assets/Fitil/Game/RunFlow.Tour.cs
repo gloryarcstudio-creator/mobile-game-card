@@ -77,6 +77,9 @@ namespace Fitil.Game
                     var c = Run.Deck[0];
                     Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
                 }));
+            // матрёшка: после двух раскрытий стоит меньше прежней
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var ms in new[] { 200, 1500 }) steps.Add(("69_nest_t" + ms, () => { Fight("matryoshka", "fight"); combat.TourNest(); }));
             // смена экрана: прежний вид фона тает поверх нового
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var ms in new[] { 120, 300 }) steps.Add(("68_bg_ghost_t" + ms, () => Fight(foe, "fight")));
