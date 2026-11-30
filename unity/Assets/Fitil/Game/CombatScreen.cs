@@ -764,7 +764,8 @@ namespace Fitil.Game
             var sum = lay.spacing * (n - 1);
             // ширина по содержимому: строка, которой тесно, сжимает значки и обрезает подписи
             for (var i = 0; i < n; i++) { w[i] = Mathf.Ceil(LayoutUtility.GetPreferredWidth((RectTransform)row.GetChild(i))); sum += w[i]; }
-            if (sum <= max) return h0 / 2;
+            // в плотном виде ряд шире своей рамки: тогда значки ставятся вручную и в одну строку, иначе строка их сожмёт
+            if (sum <= max && sum <= row.rect.width) return h0 / 2;
             lay.enabled = false;
             var h = ((RectTransform)row.GetChild(0)).rect.height;
             var line = 0;

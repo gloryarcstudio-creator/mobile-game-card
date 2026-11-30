@@ -315,8 +315,10 @@ namespace Fitil.Game
             var hgt = w * CardView.Ratio;
             var rows = Mathf.Max(1, (sorted.Count + cols - 1) / cols);
             var gridH = rows * (hgt + rowGap) - rowGap;
-            var closeY = Mathf.Min(top + gridH + 38, 860 - 14 - 50);
-            var view = Ui.Node("view", root).Box(8, top - 8, 384, closeY - 6 - (top - 8));
+            // у длинной колоды кнопка висит поверх сетки, а карты прокручиваются под ней до самого низа экрана (как в веб-версии)
+            var longList = top + gridH + 38 > 767;
+            var closeY = longList ? 767 : top + gridH + 38;
+            var view = Ui.Node("view", root).Box(8, top - 8, 384, longList ? 860 - (top - 8) : closeY - 6 - (top - 8));
             view.gameObject.AddComponent<RectMask2D>();
             var hitImg = view.gameObject.AddComponent<Image>();
             hitImg.color = new Color(0, 0, 0, 0);
@@ -324,7 +326,7 @@ namespace Fitil.Game
             content.anchorMin = new Vector2(0, 1);
             content.anchorMax = new Vector2(1, 1);
             content.pivot = new Vector2(0.5f, 1);
-            content.sizeDelta = new Vector2(0, gridH + 16);
+            content.sizeDelta = new Vector2(0, gridH + 16 + (longList ? 100 : 0));
             var x0 = (384 - (cols * w + (cols - 1) * gap)) / 2;
             content.anchoredPosition = Vector2.zero;
             var scroll = view.gameObject.AddComponent<ScrollRect>();
