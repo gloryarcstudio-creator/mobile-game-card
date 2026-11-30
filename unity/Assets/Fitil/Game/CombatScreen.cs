@@ -1068,6 +1068,15 @@ namespace Fitil.Game
             RenderHeroStatus();
         }
 
+        /// <summary>Для снимка: полная рука (10 карт).</summary>
+        public void TourFullHand()
+        {
+            var ids = defs.Cards.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList();
+            for (var i = 0; C.Hand.Count < Balance.HandMax && i < ids.Count; i += 7) C.Hand.Add(new CardInst { Id = ids[i] });
+            ApplySnap(C.Snap());
+            RenderHand();
+        }
+
         public void TourNest()
         {
             C.Enemy.Layer = 2;

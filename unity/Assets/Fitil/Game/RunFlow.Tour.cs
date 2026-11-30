@@ -82,8 +82,11 @@ namespace Fitil.Game
                 foreach (var ms in new[] { 1560, 1640, 1720 }) steps.Add(("70_card_fly_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
+            {
+                steps.Add(("72_hand10_t1500", () => { Fight(foe, "fight"); combat.TourFullHand(); }));
                 steps.Add(("71_statuses_t1500", () => { Fight(foe, "fight"); combat.TourStatuses(); }));
                 foreach (var ms in new[] { 200, 1500 }) steps.Add(("69_nest_t" + ms, () => { Fight("matryoshka", "fight"); combat.TourNest(); }));
+            }
             // смена экрана: прежний вид фона тает поверх нового
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var ms in new[] { 120, 300 }) steps.Add(("68_bg_ghost_t" + ms, () => Fight(foe, "fight")));
@@ -98,6 +101,16 @@ namespace Fitil.Game
                     var onHero = Array.IndexOf(FxOnHero, k) >= 0;
                     steps.Add(("66_fx_" + k + "_t2350", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourFx(k, onHero ? null : "enemy")); }));
                 }
+            // много талисманов: полоса значков в бою и длинный список (в самом конце, чтобы не менять прежние кадры)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+            {
+                steps.Add(("73_relics12_fight_t1500", () =>
+                {
+                    foreach (var id in defs.Relics.Keys.OrderBy(k => k, StringComparer.Ordinal).Take(12)) if (!Run.Relics.Contains(id)) Run.Relics.Add(id);
+                    Fight(foe, "fight");
+                }));
+                steps.Add(("74_relics12_list", () => { Map(); Hud.ShowRelics(G); }));
+            }
             return steps;
         }
     }
