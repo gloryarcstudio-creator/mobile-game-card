@@ -88,16 +88,26 @@ namespace Fitil.Game
         }
 
         /// <summary>Список талисманов: картинка, название, редкость и что делает.</summary>
-        public static void ShowRelics(RunGame g)
+        public static void ShowRelics(RunGame g) => ShowRelics(g.Defs, g.Run);
+
+        public static void ShowRelics(Defs defs, RunState run)
         {
-            var layer = Overlay.Open(out var root);
-            var col = Ui.Node("list", root).Box(16, 40, 368, 780);
-            col.Column(9, TextAnchor.UpperCenter);
-            var head = Ui.Label("title", col, Loc.Tr("Талисманы") + " · " + g.Run.Relics.Count, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
+            // длинный список прокручивается, а красная «Закрыть» висит поверх него у нижнего края (как в веб-версии)
+            Menus.Window(out var layer);
+            var outer = Ui.Node("list", layer);
+            outer.anchorMin = Vector2.zero;
+            outer.anchorMax = Vector2.one;
+            outer.offsetMin = new Vector2(0, 12);
+            outer.offsetMax = new Vector2(0, -16);
+            outer.Column(5, TextAnchor.UpperCenter, 16, 16, 0, 0);
+            Ui.Node("gap", outer).Pref(1, 15);
+            var head = Ui.Label("title", outer, Loc.Tr("Талисманы") + " · " + run.Relics.Count, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
             head.Pref(368, 44);
-            foreach (var id in g.Run.Relics)
+            var col = Menus.ScrollList(outer, 368);
+            col.GetComponent<VerticalLayoutGroup>().spacing = 9;
+            foreach (var id in run.Relics)
             {
-                var r = g.Defs.Relics[id];
+                var r = defs.Relics[id];
                 // плитка с окошком для значка (.rrow): та же картинка и масштаб, что у услуг лавки, строка не ниже 68
                 var rt = Ui.Node("row", col);
                 rt.Line(10, TextAnchor.MiddleLeft, 20, 14, 5, 5);
@@ -120,8 +130,19 @@ namespace Fitil.Game
                 d.lineSpacing = 0.95f;
                 d.Pref(248);
             }
-            Ui.Push(col, Loc.Tr("Закрыть"), () => UnityEngine.Object.Destroy(layer), false, 20, 130, 50);
+            Ui.Node("gap", col).Pref(1, 76);
+            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 22, 124, 50);
+            var crt = (RectTransform)close.transform;
+            crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0);
+            crt.pivot = new Vector2(0.5f, 0.5f);
+            crt.sizeDelta = new Vector2(124, 50);
+            crt.anchoredPosition = new Vector2(0, 70);
         }
+
+        /// <summary>Цвет каймы талисмана по редкости (.relic.rt-*).</summary>
+        public static Color32 TierRim(string tier) => tier == "common" ? new Color32(0xB8, 0xB2, 0xA4, 0xFF) : tier == "uncommon" ? new Color32(0x7A, 0xD0, 0x8A, 0xFF)
+            : tier == "rare" ? new Color32(0x6F, 0xB8, 0xFF, 0xFF) : tier == "epic" ? new Color32(0xC5, 0x8C, 0xFF, 0xFF) : tier == "legendary" ? new Color32(0xFF, 0xB3, 0x47, 0xFF)
+            : tier == "class" ? new Color32(0x5F, 0xD0, 0xC0, 0xFF) : (Color32)Ui.GoldHi;
 
         // ================= панель героя =================
         /// <summary>Портрет, здоровье, имя, энергия и кнопка «Колода» с числом карт.</summary>

@@ -187,17 +187,34 @@ namespace Fitil.Game
             var relics = Ui.Node("relics", bar.transform);
             relics.Box(14, 8.5f, 260, 29);
             var x = 0f;
-            foreach (var id in C.Run.Relics)
+            // последние талисманы и кнопка «+N» со всем списком (relicIcons(6)); кайма по редкости, нажатие говорит, что талисман делает
+            var all = C.Run.Relics;
+            var skip = all.Count > 6 ? all.Count - 5 : 0;
+            for (var i = skip; i < all.Count; i++)
             {
-                // талисман в кружке с каймой (.topbar.slim .relic 29×29)
-                var chip = Ui.Img("r " + id, relics, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF)).Outline(Ui.Gold, 1f);
+                var id = all[i];
+                var def = defs.Relics.TryGetValue(id, out var rd) ? rd : null;
+                var chip = Ui.Img("r " + id, relics, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF)).Outline(def != null ? Hud.TierRim(def.Tier) : (Color32)Ui.Gold, 1.2f);
                 chip.rectTransform.Box(x, 0, 29, 29);
                 var r = Ui.Img("ic", chip.transform, "r2/" + id);
                 r.preserveAspect = true;
                 r.rectTransform.Fill();
                 r.rectTransform.offsetMin = new Vector2(3, 3);
                 r.rectTransform.offsetMax = new Vector2(-3, -3);
-                x += 33;
+                if (def != null)
+                {
+                    var hit = Ui.Hit("tip", chip.transform, () => { Sound.Sfx("click"); Tip.Show(chip.rectTransform, def.Desc, def.Name); });
+                    ((RectTransform)hit.transform).Fill();
+                }
+                x += 37;
+            }
+            if (skip > 0)
+            {
+                var m = Ui.Img("more", relics, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF)).Outline(Ui.Gold, 1.2f);
+                m.rectTransform.Box(x, 0, 29, 29);
+                Ui.Label("n", m.transform, "+" + skip, 13, Ui.GoldHi, TextAnchor.MiddleCenter, true).rectTransform.Fill();
+                var hit = Ui.Hit("relics", m.transform, () => { Sound.Sfx("click"); Hud.ShowRelics(defs, C.Run); });
+                ((RectTransform)hit.transform).Fill();
             }
             var max = defs.MaxSteps;
             stepText = Ui.Label("step", bar.transform, StepLabel(max), 15, Ui.GoldHi, TextAnchor.MiddleRight, true).Shadow();
@@ -473,9 +490,16 @@ namespace Fitil.Game
             }
         }
 
-        RectTransform Chip(Transform row, string icon, string text, Color color, int size = 13, float h = 22, string tip = null, bool withTitle = false)
+        static Color32 H(int rgb) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 0xFF);
+
+        RectTransform Chip(Transform row, string icon, string text, Color color, int size = 13, float h = 22, string tip = null, bool withTitle = false, Color32? bg = null)
         {
-            var plate = Ui.Round("chip", row, new Color32(20, 24, 38, 215)).Radius(Mathf.Min(14, h * 0.4f));
+            // статусы (.estatus i, .hstatus i): цветная плашка по смыслу с тёмной каймой, подпись обычным шрифтом
+            var status = bg != null;
+            var hero = status && row == hStatus;
+            if (status) { size = hero ? 13 : 12; h = hero ? 27 : 23; }
+            var plate = Ui.Round("chip", row, status ? (Color)bg.Value : new Color32(20, 24, 38, 215)).Radius(status ? 8 : Mathf.Min(14, h * 0.4f));
+            if (status) plate.Outline(Ui.Ink, 1.5f);
             if (!string.IsNullOrEmpty(tip))
             {
                 plate.raycastTarget = true;
@@ -486,7 +510,7 @@ namespace Fitil.Game
                 b.onClick.AddListener(() => { Sound.Sfx("click"); Tip.Show(plate.rectTransform, tip, title); });
             }
             var lay = plate.gameObject.AddComponent<HorizontalLayoutGroup>();
-            lay.padding = new RectOffset(4, 8, 1, 1);
+            lay.padding = status ? new RectOffset(hero ? 8 : 7, hero ? 8 : 7, 1, 1) : new RectOffset(4, 8, 1, 1);
             lay.spacing = 3;
             lay.childAlignment = TextAnchor.MiddleCenter;
             lay.childControlWidth = true;
@@ -502,12 +526,12 @@ namespace Fitil.Game
                     var im = Ui.Img("i", plate.transform, sp, Color.white);
                     im.preserveAspect = true;
                     var ie = im.gameObject.AddComponent<LayoutElement>();
-                    ie.preferredWidth = ie.preferredHeight = h - 2;
+                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) : h - 2;
                 }
             }
             if (!string.IsNullOrEmpty(text))
             {
-                var t = Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true).Shadow(1f);
+                var t = status ? Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft) : Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true).Shadow(1f);
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
             }
             ChipChanged(row, icon, text, plate.rectTransform);
@@ -740,7 +764,7 @@ namespace Fitil.Game
                     var c = (RectTransform)row.GetChild(i);
                     c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f);
                     c.sizeDelta = new Vector2(w[i], h);
-                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 2));   // ряды плотнее, чтобы вторые ряды врага и героя не встретились
+                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 3));   // row-gap 3
                     x += w[i] + lay.spacing;
                 }
                 from = to;
@@ -851,28 +875,28 @@ namespace Fitil.Game
             ChipScope(eStatus);
             var e = C.Enemy;
             var ed = defs.Enemies[C.Id];
-            if (e.Str != 0) Chip(eStatus, "st/enemy_strength", Loc.Tr("Сила {n}", ("n", e.Str)), Ui.Orange, tip: Gl("Сила врага"), withTitle: true);
+            if (e.Str != 0) Chip(eStatus, "st/enemy_strength", Loc.Tr("Сила {n}", ("n", e.Str)), Ui.Paper, tip: Gl("Сила врага"), withTitle: true, bg: H(0x7A2F2A));
             RageGlow(e.Raged && !dying && e.Hp > 0);
-            if (e.Raged) Chip(eStatus, "st/enemy_strength", Loc.Tr("Ярость"), Ui.Red, tip: Gl("Ярость босса"), withTitle: true);
-            if (e.Weak > 0) Chip(eStatus, "st/weak", Loc.Tr("Ослаблен {n}", ("n", e.Weak)), Ui.Violet, tip: Gl("Ослаблен"), withTitle: true);
-            if (e.Vuln > 0) Chip(eStatus, "st/vulnerable", Loc.Tr("Уязвим {n}", ("n", e.Vuln)), Ui.Violet, tip: Gl("Уязвим"), withTitle: true);
-            if (e.Burn > 0) Chip(eStatus, "st/burn", Loc.Tr("Поджог {n}", ("n", e.Burn)), Ui.Orange, tip: Gl("Поджог"), withTitle: true);
-            if (e.Thorns > 0) Chip(eStatus, "st/thorns", Loc.Tr("Колючки {n}", ("n", e.Thorns)), Ui.Paper, tip: Loc.Tr("Каждый ваш удар по врагу ранит вас на {n}", ("n", e.Thorns)), withTitle: true);
-            if (e.Nest > 0) Chip(eStatus, null, Loc.Tr("Матрёшка ×{n}", ("n", e.Nest)), Ui.Paper, tip: Loc.Tr("Когда её HP кончится, она раскроется и выпустит новую, поменьше. Осталось внутри: {n}.", ("n", e.Nest)), withTitle: true);
-            if (ed.Boil > 0) Chip(eStatus, null, Loc.Tr("Кипит +{n}", ("n", e.Boil)), e.Boil > 0 ? Ui.Orange : Ui.Paper, tip: Loc.Tr("Каждый пропущенный удар добавляет +1 урона его следующей атаке (до +5). После своего хода он остывает. Поджог его не злит."), withTitle: true);
-            if (ed.Tally > 0) Chip(eStatus, null, Loc.Tr("Ку-ку {a}/{b}", ("a", C.PlayedTurn % ed.Tally), ("b", ed.Tally)), Ui.Paper, tip: Loc.Tr("Каждая {n}-я карта за ход: кукушка кукует и бьёт вас на 3.", ("n", ed.Tally)), withTitle: true);
-            if (ed.Plating) Chip(eStatus, null, Loc.Tr("Латы"), Ui.Paper, tip: Loc.Tr("Латы: защита не сгорает, а копится от хода к ходу. Поджог бьёт прямо по HP."), withTitle: true);
-            if (ed.Alarm > 0) Chip(eStatus, null, Loc.Tr("Колотушка +{n}", ("n", ed.Alarm)), Ui.Paper, tip: Loc.Tr("Каждый ваш Навык даёт сторожу {n} защиты до конца вашего хода. Бейте до хитростей.", ("n", ed.Alarm)), withTitle: true);
-            if (e.Mist > 0) Chip(eStatus, null, Loc.Tr("Туман ≤{n}", ("n", e.Mist)), Ui.Blue, tip: Loc.Tr("Пока туман, любой удар по ней наносит не больше {n} урона. Поджог проходит. Туман рассеется, когда она снова сходит.", ("n", e.Mist)), withTitle: true);
+            if (e.Raged) Chip(eStatus, "st/enemy_strength", Loc.Tr("Ярость"), new Color32(0xFF, 0xE2, 0xC4, 0xFF), tip: Gl("Ярость босса"), withTitle: true, bg: H(0xA3261C));
+            if (e.Weak > 0) Chip(eStatus, "st/weak", Loc.Tr("Ослаблен {n}", ("n", e.Weak)), Ui.Paper, tip: Gl("Ослаблен"), withTitle: true, bg: H(0x4A3466));
+            if (e.Vuln > 0) Chip(eStatus, "st/vulnerable", Loc.Tr("Уязвим {n}", ("n", e.Vuln)), Ui.Paper, tip: Gl("Уязвим"), withTitle: true, bg: H(0x9A4A2A));
+            if (e.Burn > 0) Chip(eStatus, "st/burn", Loc.Tr("Поджог {n}", ("n", e.Burn)), Ui.Paper, tip: Gl("Поджог"), withTitle: true, bg: H(0x8A3A1A));
+            if (e.Thorns > 0) Chip(eStatus, "st/thorns", Loc.Tr("Колючки {n}", ("n", e.Thorns)), Ui.Paper, tip: Loc.Tr("Каждый ваш удар по врагу ранит вас на {n}", ("n", e.Thorns)), withTitle: true, bg: H(0x3A6A5A));
+            if (e.Nest > 0) Chip(eStatus, null, Loc.Tr("Матрёшка ×{n}", ("n", e.Nest)), Ui.Paper, tip: Loc.Tr("Когда её HP кончится, она раскроется и выпустит новую, поменьше. Осталось внутри: {n}.", ("n", e.Nest)), withTitle: true, bg: H(0x2F4A6A));
+            if (ed.Boil > 0) Chip(eStatus, null, Loc.Tr("Кипит +{n}", ("n", e.Boil)), Ui.Paper, tip: Loc.Tr("Каждый пропущенный удар добавляет +1 урона его следующей атаке (до +5). После своего хода он остывает. Поджог его не злит."), withTitle: true, bg: e.Boil > 0 ? H(0x8A3A1A) : H(0x2F4A6A));
+            if (ed.Tally > 0) Chip(eStatus, null, Loc.Tr("Ку-ку {a}/{b}", ("a", C.PlayedTurn % ed.Tally), ("b", ed.Tally)), Ui.Paper, tip: Loc.Tr("Каждая {n}-я карта за ход: кукушка кукует и бьёт вас на 3.", ("n", ed.Tally)), withTitle: true, bg: H(0x2F4A6A));
+            if (ed.Plating) Chip(eStatus, null, Loc.Tr("Латы"), Ui.Paper, tip: Loc.Tr("Латы: защита не сгорает, а копится от хода к ходу. Поджог бьёт прямо по HP."), withTitle: true, bg: H(0x2F4A6A));
+            if (ed.Alarm > 0) Chip(eStatus, null, Loc.Tr("Колотушка +{n}", ("n", ed.Alarm)), Ui.Paper, tip: Loc.Tr("Каждый ваш Навык даёт сторожу {n} защиты до конца вашего хода. Бейте до хитростей.", ("n", ed.Alarm)), withTitle: true, bg: H(0x2F4A6A));
+            if (e.Mist > 0) Chip(eStatus, null, Loc.Tr("Туман ≤{n}", ("n", e.Mist)), Ui.Paper, tip: Loc.Tr("Пока туман, любой удар по ней наносит не больше {n} урона. Поджог проходит. Туман рассеется, когда она снова сходит.", ("n", e.Mist)), withTitle: true, bg: H(0x4A3466));
             var bi = ed.Pattern.FindIndex(p => p.K == "boom");
             if (bi >= 0)
             {
                 var L = ed.Pattern.Count;
                 var left = ((bi - (e.Pi % L)) + L) % L + 1;
-                Chip(eStatus, null, Loc.Tr("Фитиль {n}", ("n", left)), Ui.Orange, tip: Loc.Tr("Через {n} {n|ход|хода|ходов} шутиха взорвётся: сильно ударит и исчезнет. Победите её раньше, если успеете.", ("n", left)), withTitle: true);
+                Chip(eStatus, null, Loc.Tr("Фитиль {n}", ("n", left)), Ui.Paper, tip: Loc.Tr("Через {n} {n|ход|хода|ходов} шутиха взорвётся: сильно ударит и исчезнет. Победите её раньше, если успеете.", ("n", left)), withTitle: true, bg: H(0x8A3A1A));
             }
-            if (e.Stun > 0) Chip(eStatus, "st/asleep", Loc.Tr("Спит"), Ui.Violet, tip: Gl("Спит"), withTitle: true);
-            if (C.Stolen > 0) Chip(eStatus, "st/steal", Loc.Tr("Украдено {n}", ("n", C.Stolen)), Ui.GoldHi, tip: Gl("Кража"), withTitle: true);
+            if (e.Stun > 0) Chip(eStatus, "st/asleep", Loc.Tr("Спит"), Ui.Paper, tip: Gl("Спит"), withTitle: true, bg: H(0x4A3466));
+            if (C.Stolen > 0) Chip(eStatus, "st/steal", Loc.Tr("Украдено {n}", ("n", C.Stolen)), Ui.Paper, tip: Gl("Кража"), withTitle: true, bg: H(0x8A6A2A));
         }
 
         void RenderHeroStatus()
@@ -882,17 +906,17 @@ namespace Fitil.Game
             Ui.Clear(hStatus);
             ChipScope(hStatus);
             var res = C.Str + C.TmpStr;
-            if (res != 0) Chip(hStatus, "st/resolve", Loc.Tr("Решимость {n}", ("n", res)), Ui.Orange, tip: Gl("Решимость") + (C.TmpStr != 0 ? " " + Loc.Tr("До конца хода: {n}.", ("n", C.TmpStr)) : ""), withTitle: true);
-            if (C.ThornsNow > 0) Chip(hStatus, "st/thorns", Loc.Tr("Шипы {n}", ("n", C.ThornsNow)), Ui.Blue, tip: Gl("Шипы"), withTitle: true);
+            if (res != 0) Chip(hStatus, "st/resolve", Loc.Tr("Решимость {n}", ("n", res)), Ui.Paper, tip: Gl("Решимость") + (C.TmpStr != 0 ? " " + Loc.Tr("До конца хода: {n}.", ("n", C.TmpStr)) : ""), withTitle: true, bg: H(0x8A3A1A));
+            if (C.ThornsNow > 0) Chip(hStatus, "st/thorns", Loc.Tr("Шипы {n}", ("n", C.ThornsNow)), Ui.Paper, tip: Gl("Шипы"), withTitle: true, bg: H(0x3A6A5A));
             if (C.DogNow > 0)
-                Chip(hStatus, "r2/dogfriend", C.DogNow.ToString(), Ui.Orange, tip: Gl("Дружок") + " " + Loc.Tr("Злость {n}: укус на {d}", ("n", C.DogNow), ("d", C.DogDmg))
-                    + (C.Charms.TryGetValue("wolfhound", out var wolf) && wolf > 0 ? ", " + Loc.Tr("{n} {n|раз|раза|раз} за ход", ("n", 1 + wolf)) : "") + ".");
-            if (C.Glazed) Chip(hStatus, "c/glaze", "", Ui.Paper, tip: CardName("glaze") + ": " + Loc.Tr("до конца боя все Пряники улучшены"));
-            if (C.Paid > 0) Chip(hStatus, "st/price", Loc.Tr("Цена {n}", ("n", C.Paid)), Ui.Red, tip: Gl("Цена") + " " + Loc.Tr("В этом бою уже отдано {n} HP.", ("n", C.Paid)), withTitle: true);
-            if (C.PWeak > 0) Chip(hStatus, "st/weak", Loc.Tr("Слабость {n}", ("n", C.PWeak)), Ui.Violet, tip: Gl("Слабость"), withTitle: true);
-            if (C.Frail > 0) Chip(hStatus, "st/frail", Loc.Tr("Хрупкость {n}", ("n", C.Frail)), Ui.Violet, tip: Gl("Хрупкость"), withTitle: true);
-            if (C.Deliveries.Count > 0) Chip(hStatus, "st/delivery", Loc.Tr("Доставка {n}", ("n", C.Deliveries.Count)), Ui.Paper, tip: Gl("Доставка") + " " + Loc.Tr("В пути: {list}.", ("list", string.Join(", ", C.Deliveries.Select(x => x.Name)))), withTitle: true);
-            foreach (var kv in C.Charms) Chip(hStatus, "c/" + kv.Key, kv.Value.ToString(), Ui.Violet, tip: CardName(kv.Key) + ": " + CharmTip(kv.Key, kv.Value));
+                Chip(hStatus, "r2/dogfriend", C.DogNow.ToString(), Ui.Paper, tip: Gl("Дружок") + " " + Loc.Tr("Злость {n}: укус на {d}", ("n", C.DogNow), ("d", C.DogDmg))
+                    + (C.Charms.TryGetValue("wolfhound", out var wolf) && wolf > 0 ? ", " + Loc.Tr("{n} {n|раз|раза|раз} за ход", ("n", 1 + wolf)) : "") + ".", bg: H(0x8A5A32));
+            if (C.Glazed) Chip(hStatus, "c/glaze", "", Ui.Paper, tip: CardName("glaze") + ": " + Loc.Tr("до конца боя все Пряники улучшены"), bg: H(0x4A3466));
+            if (C.Paid > 0) Chip(hStatus, "st/price", Loc.Tr("Цена {n}", ("n", C.Paid)), Ui.Paper, tip: Gl("Цена") + " " + Loc.Tr("В этом бою уже отдано {n} HP.", ("n", C.Paid)), withTitle: true, bg: H(0x6A2A3A));
+            if (C.PWeak > 0) Chip(hStatus, "st/weak", Loc.Tr("Слабость {n}", ("n", C.PWeak)), Ui.Paper, tip: Gl("Слабость"), withTitle: true, bg: H(0x4A3466));
+            if (C.Frail > 0) Chip(hStatus, "st/frail", Loc.Tr("Хрупкость {n}", ("n", C.Frail)), Ui.Paper, tip: Gl("Хрупкость"), withTitle: true, bg: H(0x4A3466));
+            if (C.Deliveries.Count > 0) Chip(hStatus, "st/delivery", Loc.Tr("Доставка {n}", ("n", C.Deliveries.Count)), Ui.Paper, tip: Gl("Доставка") + " " + Loc.Tr("В пути: {list}.", ("list", string.Join(", ", C.Deliveries.Select(x => x.Name)))), withTitle: true, bg: H(0x8A6A2A));
+            foreach (var kv in C.Charms) Chip(hStatus, "c/" + kv.Key, kv.Value.ToString(), Ui.Paper, tip: CardName(kv.Key) + ": " + CharmTip(kv.Key, kv.Value), bg: H(0x4A3466));
         }
 
         // ================= рука =================
