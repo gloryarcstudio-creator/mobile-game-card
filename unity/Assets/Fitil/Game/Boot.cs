@@ -495,7 +495,20 @@ namespace Fitil.Game
             };
             var path = Json.Str(Json.Get(Json.Obj(Json.Get(Json.Obj(Json.Get(Data.Raw, "storyText")), Defs.StoryId)), "pathRule"));
             if (path != null) rules.Add(path.Replace("{total}", Defs.MaxSteps.ToString()));
-            foreach (var r in rules) Ui.Label("rule", page, "•  " + r, 15, Ui.Ink, TextAnchor.UpperLeft).Pref(328);
+            // список правил: точка слева, строки продолжения стоят под текстом, а не под точкой (ul с отступом)
+            var list = Ui.Node("rules", page);
+            list.Column(4, TextAnchor.UpperLeft, 0, 0, 3, 0);
+            list.Pref(328);
+            foreach (var r in rules)
+            {
+                var row = Ui.Node("rule", list);
+                row.Line(0, TextAnchor.UpperLeft);
+                row.Pref(328);
+                Ui.Label("dot", row, "  •", 15, Ui.Ink, TextAnchor.UpperLeft).Pref(18);
+                var rl = Ui.Label("text", row, r, 15, Ui.Ink, TextAnchor.UpperLeft);
+                rl.lineSpacing = 1.05f;
+                rl.Pref(310);
+            }
             Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68);
         }
 

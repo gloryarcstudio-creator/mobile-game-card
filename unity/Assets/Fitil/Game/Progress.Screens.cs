@@ -248,7 +248,7 @@ namespace Fitil.Game
 
             var text = Ui.Node("text", rt);
             text.Column(3, TextAnchor.MiddleLeft);
-            var TextW = done ? 156f : 170f;   // печать шире пустого круга
+            var TextW = done ? 142f : 170f;   // печать шире пустого круга
             text.Pref(TextW);
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
             // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
