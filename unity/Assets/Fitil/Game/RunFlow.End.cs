@@ -245,14 +245,21 @@ namespace Fitil.Game
             // .btn.rv: над названием плашка «Реклама» (.adtag), ниже мелкая подпись
             Button Rv(string name, string small, bool fight, string snap, int size, float h)
             {
-                var b = Ui.Push(col, Loc.Tr(name) + "\n<size=13>" + Loc.Tr(small) + "</size>", () => Revive(snap, fight), false, size, 300, h);
-                if (!ad) return b;
-                // подпись уступает плашке место сверху
+                var b = Ui.Push(col, Loc.Tr(name), () => Revive(snap, fight), false, size, 300, h);
+                // мелкая подпись обычным шрифтом под названием (.btn.rv small: var(--body) 13px, opacity .85)
                 var lbl = b.GetComponentInChildren<Text>();
-                lbl.lineSpacing = 0.8f;   // .btn.rv: line-height 1.1, иначе название мельчает
                 var tx = lbl.rectTransform;
-                tx.offsetMax = new Vector2(tx.offsetMax.x, tx.offsetMax.y - 12);
-                tx.offsetMin = new Vector2(tx.offsetMin.x, tx.offsetMin.y - 4);
+                tx.offsetMin = new Vector2(tx.offsetMin.x, 30);
+                tx.offsetMax = new Vector2(tx.offsetMax.x, ad ? -20 : -8);
+                var sm = Ui.Label("small", b.transform, Loc.Tr(small), 13, new Color(1f, 0.957f, 0.839f, 0.85f), TextAnchor.UpperCenter).Shadow(1f);
+                sm.raycastTarget = false;
+                sm.rectTransform.anchorMin = Vector2.zero;
+                sm.rectTransform.anchorMax = new Vector2(1, 0);
+                sm.rectTransform.pivot = new Vector2(0.5f, 0);
+                sm.rectTransform.sizeDelta = new Vector2(-16, 18);
+                sm.rectTransform.anchoredPosition = new Vector2(0, 13);
+                sm.Fit(10);
+                if (!ad) return b;
                 var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.raycastTarget = false;
                 var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);

@@ -38,7 +38,7 @@ namespace Fitil.Game
             col.offsetMax = new Vector2(0, -14);
             col.Column(8, TextAnchor.UpperCenter, 14, 14, 0, 0);
             var head = Ui.Node("head", col);
-            head.Pref(372, 42);
+            head.Pref(372, 40);
             var ic = Ui.Img("icon", head, "r2/" + icon);
             ic.preserveAspect = true;
             ic.rectTransform.Box(10, 5, 32, 32);
@@ -52,8 +52,8 @@ namespace Fitil.Game
             var x = Ui.CloseBtn(head, () => { Sound.Sfx("click"); close(); }, 44);
             ((RectTransform)x.transform).Box(328, -1, 44, 44);
             // .achbar: margin-top 14 (между блоками колонки уже 8); у статистики полосы нет, место под шапкой то же
-            Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 7);
-            if (got >= 0) Bar(col, got, total, 368, 24, true);
+            Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 9);
+            if (got >= 0) Bar(col, got, total, 368, 21, true);
             var list = Menus.ScrollList(col, 372);
             var tabs = Ui.Node("tabs", col);
             tabs.Line(0, TextAnchor.MiddleCenter, 14, 14, 0, 0);
@@ -681,12 +681,12 @@ namespace Fitil.Game
                 var slot = Ui.Node("slot", rt);
                 if (kind == "r") slot.Box(14.9f, 16, 58, 58); else slot.Box(9.9f, 11, 68, 68);
                 CxPic(slot, kind, id, defs, on, kind == "r" ? 8 : 3);
-                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 12, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter);
+                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter);
                 n.lineSpacing = 0.9f;
-                n.rectTransform.Box(3, 82, 81.75f, kind == "h" ? 16 : 30);
+                n.rectTransform.Box(6, 82, 75.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px: длинные названия встают в две строки
                 // длинное название через дефис переносится после него, как в веб-версии (overflow-wrap)
-                if (on && n.preferredWidth > 81 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
-                n.Fit(10);
+                if (on && n.preferredWidth > 75 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
+                n.Fit(11);
             }
             box.raycastTarget = true;
             var b = box.gameObject.AddComponent<Button>();
