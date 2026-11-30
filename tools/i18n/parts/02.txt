@@ -1,5 +1,5 @@
 141 ¦ 'No', ¦ 'Não', ¦ 'Aus', ¦ 'Non',
-142 ¦ 'Jugar carta', ¦ 'Jogar carta', ¦ 'Karte spielen', ¦ 'Jouer une carte',
+142 ¦ 'Jugar carta', ¦ 'Jogar carta', ¦ 'Karte spielen', ¦ 'Jouer carte',
 143 ¦ '2 toques', ¦ '2 toques', ¦ '2-mal tippen', ¦ '2 touches',
 144 ¦ '1 toque', ¦ '1 toque', ¦ '1-mal tippen', ¦ '1 touche',
 145 ¦ 'Camino', ¦ 'Caminho', ¦ 'Weg', ¦ 'Chemin',

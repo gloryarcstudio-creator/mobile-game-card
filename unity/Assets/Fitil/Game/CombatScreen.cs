@@ -148,6 +148,7 @@ namespace Fitil.Game
             BuildHeroBar();
 
             hStatus = Ui.Node("hstatus", root).Box(8, 530, 384, 24, 0);
+            CenterPivot(hStatus);
             Row(hStatus, TextAnchor.MiddleCenter);   // .hstatus: justify-content center
 
             hand = Ui.Node("hand", root).Box(0, 560, 400, 200, 0);
@@ -299,6 +300,7 @@ namespace Fitil.Game
             eBlock = Badge(root, "eblk", 30, 426, out eBlockText, 1);
 
             eStatus = Ui.Node("estatus", root).Box(4, 459, 392, 22);
+            CenterPivot(eStatus);
             Row(eStatus, TextAnchor.MiddleCenter);
         }
 
@@ -748,6 +750,15 @@ namespace Fitil.Game
             if (!row) return 0;
             var ext = WrapLines(row, max, down);
             return ext;
+        }
+
+        // Опорная точка ряда статусов в его середине: плотный вид сжимает ряд к середине экрана,
+        // и сдвиг не теряется, когда появление врага возвращает ряд на место.
+        static void CenterPivot(RectTransform rt)
+        {
+            var d = new Vector2(0.5f, 0.5f) - rt.pivot;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition += Vector2.Scale(rt.sizeDelta, d);
         }
 
         /// <summary>Раскладывает значки по рядам и возвращает, насколько они вышли за середину первого ряда.</summary>

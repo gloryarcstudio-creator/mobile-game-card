@@ -129,5 +129,5 @@
 136 ¦ 'Animaciones', ¦ 'Animações', ¦ 'Animationen', ¦ 'Animations',
 137 ¦ 'Normales', ¦ 'Normais', ¦ 'Normal', ¦ 'Normales',
 138 ¦ 'Rápidas', ¦ 'Rápidas', ¦ 'Schnell', ¦ 'Rapides',
-139 ¦ 'Nevada', ¦ 'Nevasca', ¦ 'Schneefall', ¦ 'Chute de neige',
+139 ¦ 'Nevada', ¦ 'Nevasca', ¦ 'Schneefall', ¦ 'Neige',
 140 ¦ 'Sí', ¦ 'Sim', ¦ 'An', ¦ 'Oui',
