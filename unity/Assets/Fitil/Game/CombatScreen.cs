@@ -740,7 +740,7 @@ namespace Fitil.Game
                     var c = (RectTransform)row.GetChild(i);
                     c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f);
                     c.sizeDelta = new Vector2(w[i], h);
-                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 4));
+                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 2));   // ряды плотнее, чтобы вторые ряды врага и героя не встретились
                     x += w[i] + lay.spacing;
                 }
                 from = to;
