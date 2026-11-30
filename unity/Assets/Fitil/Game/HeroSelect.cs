@@ -351,9 +351,9 @@ namespace Fitil.Game
             Ui.Node("gap", col).Pref(1, 14);
             var h2 = Ui.Label("h2", col, h.Name + " · " + h.Role, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
             h2.fontStyle = FontStyle.Bold;
-            h2.Pref(372, 36);
+            h2.Pref(372, 28);
             var list = Menus.ScrollList(col, 372);
-            void Hint(string t) => Ui.Label("hint", list, t, 14, new Color(1, 1, 1, 0.75f)).Pref(356, 36);
+            void Hint(string t) => Ui.Label("hint", list, t, 14, new Color(1, 1, 1, 0.75f)).Pref(372, 36);
             void Cards(System.Collections.Generic.List<CardInst> cards)
             {
                 // .grid в окне: по три маленькие карты в ряд, ряд по центру
@@ -362,7 +362,7 @@ namespace Fitil.Game
                 {
                     var line = Ui.Node("line", list);
                     line.Line(gap, TextAnchor.MiddleCenter);
-                    line.Pref(356, w * CardView.Ratio);
+                    line.Pref(372, w * CardView.Ratio);
                     foreach (var c in cards.Skip(i).Take(3))
                     {
                         var slot = Ui.Node("slot", line);
@@ -384,7 +384,7 @@ namespace Fitil.Game
                 // .rrow в оформлении skin: плитка с окошком для значка, за названием цветная метка редкости
                 var rt = Ui.Node("rrow", list);
                 rt.Line(14, TextAnchor.MiddleLeft, 22, 22, 8, 8);
-                rt.Pref(356, -1, 68);
+                rt.Pref(372, -1, 68);
                 var frame = Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
                 if (!frame.sprite) frame.color = new Color32(0x26, 0x2D, 0x45, 0xEE);
                 var ic = Ui.Img("icon", rt, "r2/" + rid);
@@ -392,14 +392,14 @@ namespace Fitil.Game
                 ic.Pref(50, 46);
                 var text = Ui.Node("text", rt);
                 text.Column(2, TextAnchor.MiddleLeft);
-                text.Pref(246);
+                text.Pref(262);
                 var nm = Ui.Label("name", text, r.Name, 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-                nm.Pref(246, 21);
-                Hud.TierTag(nm, 246, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
+                nm.Pref(262, 21);
+                Hud.TierTag(nm, 262, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
                 var d = Ui.Label("desc", text, r.Desc, 14, Ui.Paper, TextAnchor.MiddleLeft);
                 d.lineSpacing = 0.95f;
-                d.Pref(246);
+                d.Pref(262);
             }
             Hint(Loc.Tr("Стартовая колода") + " · " + h.Deck.Count);
             Cards(h.Deck.Select(k => new CardInst { Id = k }).ToList());
