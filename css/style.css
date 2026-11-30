@@ -1,4 +1,10 @@
 /* Фитиль — стили. Логический экран 400×860, масштабируется под телефон. */
+/* Буквы, которых нет в Neucha из Google Fonts (португальские, итальянские, польские, турецкие):
+   дорисованы в tools/fonts/extend_neucha.py, файл нужен только для них. */
+@font-face {
+  font-family: 'NeuchaX'; font-display: swap; src: url('../assets/fonts/neucha-ext.woff') format('woff');
+  unicode-range: U+C3, U+CC, U+D2, U+D5, U+E3, U+EC, U+F2, U+F5, U+104-107, U+118-119, U+11E-11F, U+130, U+141-144, U+15A-15F, U+179-17C;
+}
 :root {
   --ink: #17121f;
   --gold: #d8a94a;
@@ -12,7 +18,7 @@
   --atk: #7a2f2a;
   --skill: #2d4a6b;
   --title: 'Kurale', Georgia, serif;
-  --body: 'Neucha', 'Comic Sans MS', sans-serif;
+  --body: 'NeuchaX', 'Neucha', 'Comic Sans MS', sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: #0d1018; overflow: hidden; touch-action: pan-x pan-y; /* v160: без увеличения щипком; вернуть как было: manipulation */ user-select: none; -webkit-user-select: none; }
