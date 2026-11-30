@@ -158,33 +158,115 @@ namespace Fitil.Game
             return t;
         }
 
-        /// <summary>Подбор кегля для текста без пробелов: самый крупный, при котором строки входят в рамку по высоте.</summary>
+        /// <summary>Подбор кегля и перенос строк для текста без пробелов (японский, китайский): самый крупный кегль,
+        /// при котором строки входят в рамку. Строки режет сам: знак препинания не уходит в начало строки,
+        /// открывающая скобка не остаётся в конце, числа и латинские слова не рвутся.</summary>
         public sealed class SolidFit : MonoBehaviour
         {
+            const string NoStart = "。、，．.,！？!?：；:;」』）)】》”’…‥・ー％%";
+            const string NoEnd = "「『（(【《“‘";
             Text t;
-            string seenText;
+            string source, shown;
             Vector2 seenSize;
             int seenMax = -1;
+            bool mine;
+            readonly List<string> units = new List<string>();
+            readonly List<float> widths = new List<float>();
 
             void LateUpdate()
             {
                 if (!t) { t = GetComponent<Text>(); if (!t) return; }
+                if (t.horizontalOverflow == HorizontalWrapMode.Overflow && !mine) return;   // строка в одну линию ужимается своим кодом
                 var size = t.rectTransform.rect.size;
-                if (ReferenceEquals(seenText, t.text) && seenSize == size && seenMax == t.resizeTextMaxSize) return;
-                seenText = t.text; seenSize = size; seenMax = t.resizeTextMaxSize;
-                if (t.horizontalOverflow == HorizontalWrapMode.Overflow) return;   // строка в одну линию ужимается своим кодом
-                if (size.x <= 0 || size.y <= 0) { seenMax = -1; return; }
+                if (t.text != shown) source = t.text;
+                else if (seenSize == size && seenMax == t.resizeTextMaxSize) return;
+                if (size.x <= 0 || size.y <= 0 || !t.font) return;
+                seenSize = size; seenMax = t.resizeTextMaxSize;
                 t.resizeTextForBestFit = false;
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                mine = true;
+                Split(source ?? "");
                 var min = Mathf.Max(1, t.resizeTextMinSize);
-                var pick = min;
+                var text = source ?? "";
                 for (var fs = Mathf.Max(min, t.resizeTextMaxSize); fs >= min; fs--)
                 {
                     t.fontSize = fs;
+                    text = Wrap(fs, size.x - 1f);
                     var gs = t.GetGenerationSettings(new Vector2(size.x, 0));
-                    var h = t.cachedTextGeneratorForLayout.GetPreferredHeight(t.text, gs) / t.pixelsPerUnit;
-                    if (h <= size.y + 0.5f) { pick = fs; break; }
+                    var h = t.cachedTextGeneratorForLayout.GetPreferredHeight(text, gs) / t.pixelsPerUnit;
+                    if (h <= size.y + 0.5f) break;
                 }
-                t.fontSize = pick;
+                shown = text;
+                t.text = text;
+            }
+
+            static bool Glue(char c) => c < 0x250 && (char.IsLetterOrDigit(c) || c == '+' || c == '-' || c == '−' || c == '×' || c == '/' || c == '\'' || c == '’');
+
+            // Куски, которые нельзя рвать: метка оформления, число или латинское слово, один знак.
+            void Split(string s)
+            {
+                units.Clear();
+                for (var i = 0; i < s.Length;)
+                {
+                    var j = i + 1;
+                    if (s[i] == '<') { var e = s.IndexOf('>', i); if (e > i) j = e + 1; }
+                    else if (Glue(s[i])) while (j < s.Length && Glue(s[j])) j++;
+                    else if (char.IsHighSurrogate(s[i]) && j < s.Length) j++;
+                    units.Add(s.Substring(i, j - i));
+                    i = j;
+                }
+            }
+
+            static bool Tag(string u) => u.Length > 1 && u[0] == '<' && u[u.Length - 1] == '>';
+
+            string Wrap(int fs, float width)
+            {
+                var plain = new System.Text.StringBuilder();
+                foreach (var u in units) if (!Tag(u)) plain.Append(u);
+                t.font.RequestCharactersInTexture(plain.ToString(), fs, t.fontStyle);
+                widths.Clear();
+                foreach (var u in units)
+                {
+                    var w = 0f;
+                    if (!Tag(u)) foreach (var c in u) if (t.font.GetCharacterInfo(c, out var ci, fs, t.fontStyle)) w += ci.advance; else w += fs;
+                    widths.Add(w);
+                }
+                var sb = new System.Text.StringBuilder();
+                var line = 0f;
+                var lineStart = 0;       // место в sb, где началась строка
+                var lastBreak = -1;      // место в sb перед последним видимым куском этой строки
+                var lastW = 0f;
+                for (var i = 0; i < units.Count; i++)
+                {
+                    var u = units[i];
+                    if (u == "\n") { sb.Append(u); line = 0; lineStart = sb.Length; lastBreak = -1; continue; }
+                    if (Tag(u)) { sb.Append(u); continue; }
+                    if (line > 0 && line + widths[i] > width && u != " ")
+                    {
+                        var prevOpens = lastBreak >= 0 && sb.Length > lastBreak && NoEnd.IndexOf(sb[lastBreak]) >= 0;
+                        if ((NoStart.IndexOf(u[0]) >= 0 || prevOpens) && lastBreak > lineStart)
+                        {
+                            // знак препинания не начинает строку: вниз уходит и кусок перед ним
+                            sb.Insert(lastBreak, '\n');
+                            lineStart = lastBreak + 1;
+                            line = lastW;
+                        }
+                        else
+                        {
+                            while (sb.Length > lineStart && sb[sb.Length - 1] == ' ') sb.Length--;
+                            sb.Append('\n');
+                            lineStart = sb.Length;
+                            line = 0;
+                        }
+                        lastBreak = -1;
+                    }
+                    if (u == " " && line == 0) continue;
+                    lastBreak = sb.Length;
+                    lastW = widths[i];
+                    sb.Append(u);
+                    line += widths[i];
+                }
+                return sb.ToString();
             }
         }
 
