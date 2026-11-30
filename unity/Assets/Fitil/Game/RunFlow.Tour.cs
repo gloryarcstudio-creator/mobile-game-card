@@ -111,6 +111,20 @@ namespace Fitil.Game
                 }));
                 steps.Add(("74_relics12_list", () => { Map(); Hud.ShowRelics(G); }));
             }
+            // статусы на других языках: подписи длиннее
+            if (Tour.Lang == "en" || Tour.Lang == "uk")
+                steps.Add(("75_statuses_t1500", () => { Fight(foe, "fight"); combat.TourStatuses(); }));
+            if (Tour.Lang == null || Tour.Lang == "ru")
+            {
+                steps.Add(("76_charms_t1500", () => { Fight(foe, "fight"); combat.TourCharms(); }));
+                steps.Add(("77_deck40", () =>
+                {
+                    var ids = defs.Cards.Keys.OrderBy(k => k, StringComparer.Ordinal).ToList();
+                    for (var i = 0; Run.Deck.Count < 40 && i < ids.Count; i += 3) Run.Deck.Add(new CardInst { Id = ids[i], Up = i % 2 == 0 });
+                    Map();
+                    ShowDeck(Run.Deck, Loc.Tr("Колода") + " · " + Run.Deck.Count, null);
+                }));
+            }
             return steps;
         }
     }

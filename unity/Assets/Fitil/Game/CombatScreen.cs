@@ -1123,6 +1123,16 @@ namespace Fitil.Game
             RenderHeroStatus();
         }
 
+        /// <summary>Для снимка: чары, Дружок, украденное и туман (значки без подписи и с короткой подписью).</summary>
+        public void TourCharms()
+        {
+            C.Charms["mittens"] = 4; C.Charms["inkpen"] = 2; C.Charms["eveninglamp"] = 1;
+            C.DogNow = 5; C.Stolen = 12; C.Enemy.Mist = 6; C.Str = 2;
+            ApplySnap(C.Snap());
+            RenderEnemyStatus();
+            RenderHeroStatus();
+        }
+
         /// <summary>Для снимка: полная рука (10 карт).</summary>
         public void TourFullHand()
         {
