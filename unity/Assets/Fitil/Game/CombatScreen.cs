@@ -263,13 +263,14 @@ namespace Fitil.Game
             // пузырь с фонарём, как у ежа в лавке, но отражён: хвостик смотрит на врага (.saybub 172 в ширину)
             var sb = Ui.Node("say", root).Box(10, 108, 172, 52);
             sayBubble = sb.gameObject;
-            sb.Column(0, TextAnchor.MiddleCenter, 13, 13, 9, 8);
+            // поля как в веб-версии (v107: padding 9px 18px 8px), иначе строка встаёт на завитки рамки
+            sb.Column(0, TextAnchor.MiddleCenter, 18, 18, 9, 8);
             sb.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             var sf = Ui.Frame(sb, "ui2/bubble", 0.33f, 0, 18.2f, 0, 20.8f);
             if (sf.sprite) sf.rectTransform.localScale = new Vector3(-1, 1, 1);
             else { sf.sprite = Ui.RoundSprite; sf.type = Image.Type.Sliced; sf.color = new Color32(250, 240, 214, 242); }
             sayText = Ui.Label("text", sb, "", 15, Ui.Ink);
-            sayText.Pref(146);
+            sayText.Pref(136);
             sayBubble.SetActive(false);
 
             var plate = Ui.Round("nameplate", root, new Color32(20, 24, 38, 150)).Radius(12);
