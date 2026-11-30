@@ -99,6 +99,11 @@ namespace Fitil.Game
                 case SystemLanguage.Italian: return "it";
                 case SystemLanguage.Polish: return "pl";
                 case SystemLanguage.Turkish: return "tr";
+                case SystemLanguage.Japanese: return "ja";
+                case SystemLanguage.Korean: return "ko";
+                case SystemLanguage.Chinese:
+                case SystemLanguage.ChineseSimplified:
+                case SystemLanguage.ChineseTraditional: return "zh";
                 default: return "en";
             }
         }

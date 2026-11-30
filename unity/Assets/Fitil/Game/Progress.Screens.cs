@@ -195,7 +195,7 @@ namespace Fitil.Game
                 lr.localEulerAngles = new Vector3(0, 0, -ang);
             }
             var d = DateTimeOffset.FromUnixTimeMilliseconds((long)ts).ToLocalTime().DateTime;
-            var date = Ui.Label("date", body, d.ToString(Loc.Lang == "en" ? "MM'/'dd" : Loc.Lang == "es" || Loc.Lang == "pt" || Loc.Lang == "fr" || Loc.Lang == "it" ? "dd'/'MM" : "dd'.'MM", System.Globalization.CultureInfo.InvariantCulture), 10, ink, TextAnchor.MiddleCenter, true);
+            var date = Ui.Label("date", body, d.ToString(Loc.Lang == "en" || Loc.Lang == "ja" || Loc.Lang == "ko" || Loc.Lang == "zh" ? "MM'/'dd" : Loc.Lang == "es" || Loc.Lang == "pt" || Loc.Lang == "fr" || Loc.Lang == "it" ? "dd'/'MM" : "dd'.'MM", System.Globalization.CultureInfo.InvariantCulture), 10, ink, TextAnchor.MiddleCenter, true);
             date.horizontalOverflow = HorizontalWrapMode.Overflow;
             date.rectTransform.Fill();
             if (!waves) return body;   // на плашке линий гашения нет: они заходили бы на звёзды у названия

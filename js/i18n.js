@@ -14,8 +14,8 @@
    Язык выбирается в настройках и хранится в lastray.settings.lang. Если его там нет,
    берётся язык телефона (русский или украинский), иначе английский. */
 (function () {
-  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська', es: 'Español', pt: 'Português', de: 'Deutsch', fr: 'Français', it: 'Italiano', pl: 'Polski', tr: 'Türkçe' };
-  const LOCALE = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL', tr: 'tr-TR' };
+  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська', es: 'Español', pt: 'Português', de: 'Deutsch', fr: 'Français', it: 'Italiano', pl: 'Polski', tr: 'Türkçe', ja: '日本語', ko: '한국어', zh: '简体中文' };
+  const LOCALE = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL', tr: 'tr-TR', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN' };
   // языки с тремя формами слова по числу; у остальных две (во французском и португальском ноль тоже «один»)
   const SLAVIC = { ru: 1, uk: 1 };
 
@@ -58,8 +58,8 @@
     logo: (lang === 'ru' || lang === 'uk') ? lang : 'en',
     gender: () => true, // пол героя: true — героиня
     missing: new Set(),  // ключи без перевода (для проверки)
-    dict: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {}, it: {}, pl: {}, tr: {} },
-    data: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {}, it: {}, pl: {}, tr: {} },
+    dict: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {}, it: {}, pl: {}, tr: {}, ja: {}, ko: {}, zh: {} },
+    data: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {}, it: {}, pl: {}, tr: {}, ja: {}, ko: {}, zh: {} },
   };
 
   // подстановка значений, форм слова по числу и по полу героя

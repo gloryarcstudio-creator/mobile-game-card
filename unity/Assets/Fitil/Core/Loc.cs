@@ -14,10 +14,10 @@ namespace Fitil.Core
 {
     public static class Loc
     {
-        public static readonly string[] Langs = { "en", "ru", "uk", "es", "pt", "de", "fr", "it", "pl", "tr" };
+        public static readonly string[] Langs = { "en", "ru", "uk", "es", "pt", "de", "fr", "it", "pl", "tr", "ja", "ko", "zh" };
         public static readonly Dictionary<string, string> LangNames = new Dictionary<string, string>
         {
-            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська", ["es"] = "Español", ["pt"] = "Português", ["de"] = "Deutsch", ["fr"] = "Français", ["it"] = "Italiano", ["pl"] = "Polski", ["tr"] = "Türkçe",
+            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська", ["es"] = "Español", ["pt"] = "Português", ["de"] = "Deutsch", ["fr"] = "Français", ["it"] = "Italiano", ["pl"] = "Polski", ["tr"] = "Türkçe", ["ja"] = "日本語", ["ko"] = "한국어", ["zh"] = "简体中文",
         };
 
         public static string Lang { get; private set; } = "ru";
@@ -170,7 +170,7 @@ namespace Fitil.Core
         }
 
         /// <summary>Имя культуры текущего языка: запись чисел и дат.</summary>
-        public static string CultureName => Lang == "en" ? "en-US" : Lang == "uk" ? "uk-UA" : Lang == "es" ? "es-ES" : Lang == "pt" ? "pt-BR" : Lang == "de" ? "de-DE" : Lang == "fr" ? "fr-FR" : Lang == "it" ? "it-IT" : Lang == "pl" ? "pl-PL" : Lang == "tr" ? "tr-TR" : "ru-RU";
+        public static string CultureName => Lang == "en" ? "en-US" : Lang == "uk" ? "uk-UA" : Lang == "es" ? "es-ES" : Lang == "pt" ? "pt-BR" : Lang == "de" ? "de-DE" : Lang == "fr" ? "fr-FR" : Lang == "it" ? "it-IT" : Lang == "pl" ? "pl-PL" : Lang == "tr" ? "tr-TR" : Lang == "ja" ? "ja-JP" : Lang == "ko" ? "ko-KR" : Lang == "zh" ? "zh-CN" : "ru-RU";
 
         /// <summary>Число в записи текущего языка: 1,000 / 1 000.</summary>
         public static string Num(long n)

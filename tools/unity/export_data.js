@@ -15,7 +15,7 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'unity', 'Assets', 'Fitil', 'Resources', 'Data'));
-const FILES = ['js/i18n.js', 'js/lang/en.js', 'js/lang/uk.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/de.js', 'js/lang/fr.js', 'js/lang/it.js', 'js/lang/pl.js', 'js/lang/tr.js', 'js/data.js', 'js/story.js', 'js/lore.js', 'js/achievements.js'];
+const FILES = ['js/i18n.js', 'js/lang/en.js', 'js/lang/uk.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/de.js', 'js/lang/fr.js', 'js/lang/it.js', 'js/lang/pl.js', 'js/lang/tr.js', 'js/lang/ja.js', 'js/lang/ko.js', 'js/lang/zh.js', 'js/data.js', 'js/story.js', 'js/lore.js', 'js/achievements.js'];
 
 function sandbox(lang) {
   const store = { 'lastray.settings': JSON.stringify({ lang }) };
@@ -67,7 +67,7 @@ function glossRu() {
 fs.mkdirSync(OUT, { recursive: true });
 const report = { functionFields: {}, functionStrings: {}, counts: {} };
 
-for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr']) {
+for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr', 'ja', 'ko', 'zh']) {
   const w = sandbox(lang);
   const D = w.Data;
   const fnFields = new Set();
@@ -131,5 +131,5 @@ for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr'])
 
 fs.writeFileSync(path.join(OUT, 'export_report.json'), JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report.counts));
-for (const l of ['en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr']) console.log(`${l}: строк-функций ${report.functionStrings[l].length}`);
+for (const l of ['en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr', 'ja', 'ko', 'zh']) console.log(`${l}: строк-функций ${report.functionStrings[l].length}`);
 console.log(`поля-функции (ru): ${report.functionFields.ru.length}`);
