@@ -29,17 +29,31 @@ namespace Fitil.Game
         public static void Remember(Sprite sp) { prevSprite = sp; prevFeet = 0; prevY = float.NaN; }
 
         /// <summary>Поставить поверх нового фона after тающий прежний, если вид изменился.</summary>
-        public static void Ghost(RectTransform parent, Transform after, Sprite now, bool standing)
+        public static void Ghost(RectTransform parent, Transform after, Sprite now, bool standing, GroundBg peer = null)
         {
             if (!prevSprite || !now || !parent.gameObject.activeInHierarchy) return;
-            if (prevSprite == now && float.IsNaN(prevY) == !standing) return;
+            // обычная картинка: вид тот же, если та же картинка и прежняя тоже стояла целиком
+            if (!peer && prevSprite == now && float.IsNaN(prevY) == !standing) return;
             var g = Ui.Node("bgghost", parent).Fill().gameObject.AddComponent<GroundBg>();
             g.sprite = prevSprite;
             g.feet = prevFeet;
             g.lastY = prevY;
             g.ghost = true;
+            g.peer = peer;
+            if (peer) peer.myGhost = g;
             g.raycastTarget = false;
             g.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
+        }
+
+        GroundBg peer;     // новый фон под призраком
+        GroundBg myGhost;  // призрак над новым фоном: нужен ли он, решается, когда новый фон узнал своё место
+
+        // та же картинка встала почти так же (сдвиг до 24 точек): таять нечему
+        bool SameView()
+        {
+            if (!peer || peer.sprite != sprite) return false;
+            if (float.IsNaN(peer.lastY) || float.IsNaN(lastY)) return float.IsNaN(peer.lastY) && float.IsNaN(lastY);
+            return Mathf.Abs(peer.lastY - lastY) <= 24;
         }
 
         void Update()
@@ -64,7 +78,7 @@ namespace Fitil.Game
             g.color = g.sprite ? Color.white : (Color)Ui.Night;
             BgLights.Make(g.rectTransform, art, g);
             if (g.sprite) Glow.VignetteOn(g.rectTransform);
-            Ghost(parent, g.transform, g.sprite, stand);
+            Ghost(parent, g.transform, g.sprite, stand, g);
             prevSprite = g.sprite; prevFeet = g.feet; prevY = float.NaN;
             return g;
         }
@@ -101,13 +115,23 @@ namespace Fitil.Game
         void LateUpdate()
         {
             if (ghost) return;
-            if (sprite) { prevSprite = sprite; prevFeet = feet; prevY = lastY; }
             var y = StandY();
+            if (myGhost)
+            {
+                // первый кадр нового фона: если вид тот же, призрак убирается ещё до показа
+                var g = myGhost;
+                myGhost = null;
+                var was = lastY;
+                lastY = y;
+                if (g.SameView()) { g.gameObject.SetActive(false); Destroy(g.gameObject); }
+                lastY = was;
+            }
             if (float.IsNaN(y) != float.IsNaN(lastY) || (!float.IsNaN(y) && Mathf.Abs(y - lastY) > 0.25f))
             {
                 lastY = y;
                 SetVerticesDirty();
             }
+            if (sprite) { prevSprite = sprite; prevFeet = feet; prevY = lastY; }
         }
 
         protected override void OnRectTransformDimensionsChange()
