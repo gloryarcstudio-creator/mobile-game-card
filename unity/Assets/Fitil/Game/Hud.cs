@@ -531,8 +531,13 @@ namespace Fitil.Game
         public static GameObject Open(out RectTransform root)
         {
             // окно поверх экрана сплошное (#overlay #080a12, v141): надписи экрана под ним не проступают
-            var shade = Ui.Img("overlay", Boot.Instance.Top, null, new Color32(0x08, 0x0A, 0x12, 0xFF));
+            // окно проявляется за 0.2 с (#overlay.show: fadein); перерисовка уже открытого окна не мигает
+            var top = Boot.Instance.Top;
+            var redraw = false;
+            for (var i = 0; i < top.childCount && !redraw; i++) redraw = top.GetChild(i).name == "overlay";
+            var shade = Ui.Img("overlay", top, null, new Color32(0x08, 0x0A, 0x12, 0xFF));
             shade.raycastTarget = true;
+            if (!redraw) RiseIn.On(shade, 0.2f).From = 0;
             // подложка шире безопасной зоны: закрывает и вырез камеры
             shade.rectTransform.Fill();
             shade.rectTransform.offsetMin = new Vector2(-400, -400);
