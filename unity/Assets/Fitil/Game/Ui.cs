@@ -152,7 +152,40 @@ namespace Fitil.Game
             t.resizeTextMaxSize = t.fontSize;
             t.resizeTextMinSize = min;
             t.verticalOverflow = VerticalWrapMode.Truncate;
+            // В японском и китайском нет пробелов: встроенный подбор кегля считает всю фразу одним словом
+            // и ужимает её до минимума. Для них кегль подбирает SolidFit по высоте рамки.
+            if (Fitil.Core.Loc.Lang == "ja" || Fitil.Core.Loc.Lang == "zh") t.gameObject.AddComponent<SolidFit>();
             return t;
+        }
+
+        /// <summary>Подбор кегля для текста без пробелов: самый крупный, при котором строки входят в рамку по высоте.</summary>
+        public sealed class SolidFit : MonoBehaviour
+        {
+            Text t;
+            string seenText;
+            Vector2 seenSize;
+            int seenMax = -1;
+
+            void LateUpdate()
+            {
+                if (!t) { t = GetComponent<Text>(); if (!t) return; }
+                var size = t.rectTransform.rect.size;
+                if (ReferenceEquals(seenText, t.text) && seenSize == size && seenMax == t.resizeTextMaxSize) return;
+                seenText = t.text; seenSize = size; seenMax = t.resizeTextMaxSize;
+                if (t.horizontalOverflow == HorizontalWrapMode.Overflow) return;   // строка в одну линию ужимается своим кодом
+                if (size.x <= 0 || size.y <= 0) { seenMax = -1; return; }
+                t.resizeTextForBestFit = false;
+                var min = Mathf.Max(1, t.resizeTextMinSize);
+                var pick = min;
+                for (var fs = Mathf.Max(min, t.resizeTextMaxSize); fs >= min; fs--)
+                {
+                    t.fontSize = fs;
+                    var gs = t.GetGenerationSettings(new Vector2(size.x, 0));
+                    var h = t.cachedTextGeneratorForLayout.GetPreferredHeight(t.text, gs) / t.pixelsPerUnit;
+                    if (h <= size.y + 0.5f) { pick = fs; break; }
+                }
+                t.fontSize = pick;
+            }
         }
 
         /// <summary>Тень под текстом, как text-shadow в веб-версии.</summary>
