@@ -176,7 +176,7 @@ namespace Fitil.Game
             ico.preserveAspect = true;
             ico.Pref(36, 36);
             Ui.Label("label", row, label, 17, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(70, 30);
-            var val = Ui.Label("val", row, "", 15, Ui.GoldHi, TextAnchor.MiddleRight, true);
+            var val = Ui.Label("val", row, "", 14, Ui.GoldHi, TextAnchor.MiddleRight);   // .sval
             var s = Slider(row, 150);
             val.transform.SetAsLastSibling();
             val.Pref(32, 30);
@@ -203,16 +203,16 @@ namespace Fitil.Game
             var hit = rt.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
             var s = rt.gameObject.AddComponent<Slider>();
-            var track = Ui.Round("track", rt, new Color32(0x1A, 0x15, 0x20, 0xFF));
+            var track = Ui.Round("track", rt, new Color32(0x2A, 0x23, 0x33, 0xFF)).Radius(4);
             track.rectTransform.anchorMin = new Vector2(0, 0.5f);
             track.rectTransform.anchorMax = new Vector2(1, 0.5f);
-            track.rectTransform.sizeDelta = new Vector2(0, 10);
-            track.Outline(new Color32(0x8A, 0x7A, 0xA8, 0xFF), 1f);
+            track.rectTransform.sizeDelta = new Vector2(0, 18);
+            track.Outline(Ui.Ink, 2f);
             var area = Ui.Node("fill area", rt);
             area.anchorMin = new Vector2(0, 0.5f);
             area.anchorMax = new Vector2(1, 0.5f);
-            area.sizeDelta = new Vector2(0, 10);
-            var fill = Ui.Round("fill", area, Ui.Gold);
+            area.sizeDelta = new Vector2(0, 18);
+            var fill = Ui.Round("fill", area, new Color32(0xD8, 0xA9, 0x4A, 0xFF)).Radius(4);
             fill.rectTransform.sizeDelta = Vector2.zero;
             var harea = Ui.Node("handle area", rt);
             harea.Fill();
@@ -220,7 +220,7 @@ namespace Fitil.Game
             harea.offsetMax = new Vector2(-10, 0);
             var handle = Ui.Round("handle", harea, new Color32(0xC9, 0xCC, 0xD8, 0xFF));
             // Slider сам растягивает ручку на всю высоту строки (32): sizeDelta по высоте — добавка к ней, а не размер
-            handle.rectTransform.sizeDelta = new Vector2(20, -2);
+            handle.rectTransform.sizeDelta = new Vector2(22, 0);
             handle.raycastTarget = true;
             handle.Outline(Ui.Ink, 1.5f);
             s.fillRect = fill.rectTransform;

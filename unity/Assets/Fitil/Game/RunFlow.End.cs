@@ -219,7 +219,7 @@ namespace Fitil.Game
             BookPic(page, "story_lose", 170, true);
             Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
             Spacer(col, 16);
-            var ad = Store.NoAds ? "" : "▶ ";
+            var ad = Store.NoAds ? "" : "<size=15>\u00A0</size>\n";   // строка под плашку
             var fightSnap = snapFight;
             var stepSnap = snapStep;
             var busy = false;
@@ -242,9 +242,24 @@ namespace Fitil.Game
                     Hud.Toast(Loc.Tr("Ещё одна попытка!"));
                 }, Loc.Tr(fight ? "Бой начнётся заново" : "Вернуться на развилку перед боем"));
             }
-            var again = Ui.Push(col, ad + Loc.Tr("Начать бой заново") + "\n<size=13>" + Loc.Tr("с теми же HP и колодой, что перед боем") + "</size>", () => Revive(fightSnap, true), false, 24, 300, 82);
-            if (stepSnap != null)
-                Ui.Push(col, ad + Loc.Tr("Вернуться до боя") + "\n<size=13>" + Loc.Tr("снова на развилке перед этим боем") + "</size>", () => Revive(stepSnap, false), false, 20, 300, 81);
+            // .btn.rv: над названием плашка «Реклама» (.adtag), ниже мелкая подпись
+            Button Rv(string name, string small, bool fight, string snap, int size, float h)
+            {
+                var b = Ui.Push(col, ad + Loc.Tr(name) + "\n<size=13>" + Loc.Tr(small) + "</size>", () => Revive(snap, fight), false, size, 300, h);
+                if (ad.Length == 0) return b;
+                var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
+                pill.raycastTarget = false;
+                var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
+                pl.rectTransform.Fill();
+                var prt = pill.rectTransform;
+                prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1);
+                prt.pivot = new Vector2(0.5f, 1);
+                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
+                prt.anchoredPosition = new Vector2(0, -5);
+                return b;
+            }
+            Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24, 82);
+            if (stepSnap != null) Rv("Вернуться до боя", "снова на развилке перед этим боем", false, stepSnap, 20, 81);
             Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40);
         }
 

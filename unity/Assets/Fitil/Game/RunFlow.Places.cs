@@ -114,7 +114,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", plate.transform, "i/coin");
             coin.preserveAspect = true;
             coin.rectTransform.Box(6, 2, 22, 22);
-            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
+            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1f);
             t.rectTransform.Box(30, 0, 36, 26);
             if (item.Sold) plate.gameObject.SetActive(false);
         }
@@ -160,7 +160,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", cost, "i/coin");
             coin.preserveAspect = true;
             coin.Pref(18, 18);
-            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(1f);
+            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter).Shadow(1f);
             price.Pref(34, 20);
             var hit = row.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);

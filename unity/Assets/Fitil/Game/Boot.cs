@@ -438,7 +438,7 @@ namespace Fitil.Game
             var col = Ui.Node("intro", Safe).Box(0, 84, 400, 760);
             col.Column(26, TextAnchor.UpperCenter);
             var page = Ui.Node("page", col);
-            page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 20);
+            page.Column(9, TextAnchor.UpperCenter, 22, 22, 14, 20);
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
             var h1 = Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
@@ -449,7 +449,7 @@ namespace Fitil.Game
             // на картинке вступления нарисована Ива: другим героям вместо неё — сам герой
             var pic = cls == "lamp" ? Ui.Art("pic/story_intro") : null;
             var art = Ui.Node("art", page);
-            art.Pref(318, 220);
+            art.Pref(328, 220);
             art.gameObject.AddComponent<RectMask2D>();
             var img = Ui.Img("pic", art, pic ? pic : Ui.Art("h/" + cls), Color.white);
             img.rectTransform.Fill();
@@ -472,7 +472,7 @@ namespace Fitil.Game
             }
             var story = Ui.Label("story", page, Defs.StoryHero("intro", cls) ?? "", 17, Ui.Ink, TextAnchor.UpperLeft);
             story.lineSpacing = 1.05f;
-            story.Pref(318);
+            story.Pref(328);
             var rules = new List<string>
             {
                 Loc.Tr("<b>Огонёк.</b> Каждый даёт атакам +{b} урона. На {m} Огоньках лампа бьёт врага на {d}.", ("b", Balance.FlameBonus), ("m", Balance.FlameMax), ("d", Balance.BurstDmg)),
@@ -480,7 +480,7 @@ namespace Fitil.Game
             };
             var path = Json.Str(Json.Get(Json.Obj(Json.Get(Json.Obj(Json.Get(Data.Raw, "storyText")), Defs.StoryId)), "pathRule"));
             if (path != null) rules.Add(path.Replace("{total}", Defs.MaxSteps.ToString()));
-            foreach (var r in rules) Ui.Label("rule", page, "•  " + r, 15, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
+            foreach (var r in rules) Ui.Label("rule", page, "•  " + r, 15, Ui.Ink, TextAnchor.UpperLeft).Pref(328);
             Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68);
         }
 
