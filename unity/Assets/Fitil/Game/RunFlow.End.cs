@@ -219,7 +219,7 @@ namespace Fitil.Game
             BookPic(page, "story_lose", 170, true);
             Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
             Spacer(col, 16);
-            var ad = Store.NoAds ? "" : "<size=15>\u00A0</size>\n";   // строка под плашку
+            var ad = !Store.NoAds;
             var fightSnap = snapFight;
             var stepSnap = snapStep;
             var busy = false;
@@ -245,8 +245,11 @@ namespace Fitil.Game
             // .btn.rv: над названием плашка «Реклама» (.adtag), ниже мелкая подпись
             Button Rv(string name, string small, bool fight, string snap, int size, float h)
             {
-                var b = Ui.Push(col, ad + Loc.Tr(name) + "\n<size=13>" + Loc.Tr(small) + "</size>", () => Revive(snap, fight), false, size, 300, h);
-                if (ad.Length == 0) return b;
+                var b = Ui.Push(col, Loc.Tr(name) + "\n<size=13>" + Loc.Tr(small) + "</size>", () => Revive(snap, fight), false, size, 300, h);
+                if (!ad) return b;
+                // подпись уступает плашке место сверху
+                var tx = b.GetComponentInChildren<Text>().rectTransform;
+                tx.offsetMax = new Vector2(tx.offsetMax.x, tx.offsetMax.y - 14);
                 var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.raycastTarget = false;
                 var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
