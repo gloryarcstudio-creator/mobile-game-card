@@ -248,8 +248,11 @@ namespace Fitil.Game
                 var b = Ui.Push(col, Loc.Tr(name) + "\n<size=13>" + Loc.Tr(small) + "</size>", () => Revive(snap, fight), false, size, 300, h);
                 if (!ad) return b;
                 // подпись уступает плашке место сверху
-                var tx = b.GetComponentInChildren<Text>().rectTransform;
-                tx.offsetMax = new Vector2(tx.offsetMax.x, tx.offsetMax.y - 14);
+                var lbl = b.GetComponentInChildren<Text>();
+                lbl.lineSpacing = 0.8f;   // .btn.rv: line-height 1.1, иначе название мельчает
+                var tx = lbl.rectTransform;
+                tx.offsetMax = new Vector2(tx.offsetMax.x, tx.offsetMax.y - 12);
+                tx.offsetMin = new Vector2(tx.offsetMin.x, tx.offsetMin.y - 4);
                 var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.raycastTarget = false;
                 var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
@@ -258,7 +261,7 @@ namespace Fitil.Game
                 prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1);
                 prt.pivot = new Vector2(0.5f, 1);
                 prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
-                prt.anchoredPosition = new Vector2(0, -5);
+                prt.anchoredPosition = new Vector2(0, -3);
                 return b;
             }
             Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24, 82);

@@ -51,7 +51,9 @@ namespace Fitil.Game
             t.Fit(13);
             var x = Ui.CloseBtn(head, () => { Sound.Sfx("click"); close(); }, 44);
             ((RectTransform)x.transform).Box(328, -1, 44, 44);
-            if (got >= 0) Bar(col, got, total, 372, 24, true);
+            // .achbar: margin-top 14 (между блоками колонки уже 8); у статистики полосы нет, место под шапкой то же
+            Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 7);
+            if (got >= 0) Bar(col, got, total, 368, 24, true);
             var list = Menus.ScrollList(col, 372);
             var tabs = Ui.Node("tabs", col);
             tabs.Line(0, TextAnchor.MiddleCenter, 14, 14, 0, 0);
@@ -67,8 +69,10 @@ namespace Fitil.Game
         {
             var bar = Ui.Round("bar", parent, number ? (Color)new Color32(0x24, 0x1D, 0x2E, 0xFF) : new Color32(0x12, 0x0F, 0x19, 0xFF));
             bar.Pref(w, h);
+            if (number) bar.Radius(4).Outline(Ui.Ink, 2f);   // .achbar: border 2px solid var(--ink)
             var k = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
-            if (k > 0)
+            // светлая кромка большой полосы видна и на нуле (.achbar i::after выступает на 2px)
+            if (k > 0 || number)
             {
                 // большая полоса с числом — красная со светлой кромкой (.achbar i), малая под достижением — золотая (.abar i)
                 var fill = Ui.Round("fill", bar.transform, number ? (Color)new Color32(0xBC, 0x44, 0x3A, 0xFF) : new Color32(0xD9, 0xA8, 0x4A, 0xFF));
@@ -77,7 +81,7 @@ namespace Fitil.Game
                     var cap = Ui.Img("cap", fill.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
                     cap.rectTransform.anchorMin = new Vector2(1, 0);
                     cap.rectTransform.anchorMax = new Vector2(1, 1);
-                    cap.rectTransform.pivot = new Vector2(1, 0.5f);
+                    cap.rectTransform.pivot = new Vector2(k > 0 ? 1 : 0, 0.5f);
                     cap.rectTransform.sizeDelta = new Vector2(2.5f, 0);
                     cap.rectTransform.anchoredPosition = Vector2.zero;
                 }
@@ -245,7 +249,7 @@ namespace Fitil.Game
             var text = Ui.Node("text", rt);
             text.Column(3, TextAnchor.MiddleLeft);
             text.Pref(done ? 179 : 233);
-            Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? Ui.GoldHi : Ui.Paper, TextAnchor.MiddleLeft, true).LineHeight(1.08f).Pref(done ? 179 : 233);
+            Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */.Pref(done ? 179 : 233);
             var desc = (Json.Str(Json.Get(a, "desc")) ?? "").Replace("{p}", "<color=#F3D27C>" + Fmt(p) + "/" + Fmt(goal) + "</color>");
             var d = Ui.Label("desc", text, desc, 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft);
             d.lineSpacing = 0.95f;
