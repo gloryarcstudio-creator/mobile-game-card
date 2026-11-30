@@ -309,7 +309,7 @@ namespace Fitil.Game
                 Save(P("next"));
                 After(p, hp0, Run.Gold);
                 Ui.Clear(col);
-                Delay(0.8f, Next);
+                Delay(Settings.Fast ? 0.38f : 0.8f, Next);
             }, noHeal);
             Ui.Scroll(col, Loc.Tr("Наточить карту"), Loc.Tr("Улучшить карту"), () => Prompt(DeckPrompt.Upgrade, 0, ok => { if (ok) { Save(P("next")); AfterPrompt(DeckPrompt.Upgrade, Next); } }));
             Ui.Scroll(col, Loc.Tr("Сжечь карту"), Loc.Tr("Убрать карту из колоды"), () => Prompt(DeckPrompt.Remove, 0, ok => { if (ok) { Save(P("next")); AfterPrompt(DeckPrompt.Remove, Next); } }));

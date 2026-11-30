@@ -474,7 +474,7 @@ namespace Fitil.Game
             if (dGold == 0) return;
             // монеты — следом за здоровьем, чтобы числа не легли одно на другое
             var gy = y;
-            Boot.Instance.StartCoroutine(Later(dHp != 0 ? 0.64f : 0, () =>
+            Boot.Instance.StartCoroutine(Later(dHp != 0 ? (Settings.Fast ? 0.32f : 0.64f) : 0, () =>
             {
                 if (!bar) return;
                 if (dGold > 0) fx.Play("gold", "hero");   // звон монет звучит в самом эффекте

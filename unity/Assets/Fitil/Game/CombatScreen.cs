@@ -22,7 +22,7 @@ namespace Fitil.Game
         bool busy;
         int evAt;
         int selected = -1;
-        float speed = Settings.Fast ? 0.5f : 0.85f;   // доля длительности пауз из боя (настройка «Анимации: быстрые» — вдвое короче)
+        float speed = Settings.Fast ? 0.5f : 1f;   // доля длительности пауз из боя (настройка «Анимации: быстрые» — вдвое короче)
 
         RectTransform root, back, hand, fxLayer, intentRow, eStatus, hStatus;
         RectTransform enemyBox, heroBar;
@@ -1210,7 +1210,9 @@ namespace Fitil.Game
                         RelicPop(e.A, e.B == "enemy");
                         break;
                     case Ev.Say:
-                        Say(e.A);
+                        // первая реплика боя звучит не сразу, а когда враг встал на место (setTimeout 700 в startCombat)
+                        if (!saidFirst) { saidFirst = true; var kind = e.A; StartCoroutine(LaterDo(Settings.Fast ? 0.3f : 0.7f, () => Say(kind))); }
+                        else Say(e.A);
                         break;
                     case Ev.Fx:
                         {
@@ -1520,8 +1522,14 @@ namespace Fitil.Game
         };
 
         /// <summary>Всплывающая надпись над врагом или героем (floatText в game.js).</summary>
-        void Float(string target, string text, string cls, Dictionary<string, float> recent)
+        void Float(string target, string text, string cls, Dictionary<string, float> recent, bool late = false)
         {
+            // «Ярость» выходит чуть позже числа урона, чтобы не лечь на него (setTimeout 380 в rageCheck)
+            if (!late && (cls ?? "").Contains("ragef"))
+            {
+                StartCoroutine(LaterDo(Settings.Fast ? 0.16f : 0.38f, () => Float(target, text, cls, recent, true)));
+                return;
+            }
             var key = target ?? "hero";
             var now = Time.time;
             var stack = recent.TryGetValue(key, out var at) && now - at < 0.35f;
@@ -1632,6 +1640,13 @@ namespace Fitil.Game
 
         // ================= реплики врага (js/lore.js SAY) =================
         Coroutine sayCo;
+        bool saidFirst;
+        IEnumerator LaterDo(float s, Action fn)
+        {
+            yield return new WaitForSeconds(s);
+            if (this) fn();
+        }
+
         bool Say(string kind)
         {
             var line = Settings.Lines ? LineOf(C.Id, kind) : null;   // «Реплики врагов: скрывать»
