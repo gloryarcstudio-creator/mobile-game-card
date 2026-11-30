@@ -523,10 +523,14 @@ namespace Fitil.Game
                 var sp = Ui.Art(icon);
                 if (sp)
                 {
-                    var im = Ui.Img("i", plate.transform, sp, Color.white);
+                    // значок статуса обрезан кругом и увеличен, чтобы тёмная рамка картинки не съедала рисунок (.st-ico: clip-path, scale 1.34)
+                    var hole = status && icon.StartsWith("st/") ? Ui.Img("m", plate.transform, Ui.Circle, Color.white) : null;
+                    if (hole) hole.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                    var im = Ui.Img("i", hole ? hole.transform : plate.transform, sp, Color.white);
                     im.preserveAspect = true;
-                    var ie = im.gameObject.AddComponent<LayoutElement>();
-                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) : h - 2;
+                    if (hole) { im.rectTransform.Fill(); im.rectTransform.localScale = new Vector3(1.48f, 1.48f, 1); }
+                    var ie = (hole ? hole.gameObject : im.gameObject).AddComponent<LayoutElement>();
+                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) * (hole ? 0.9f : 1f) : h - 2;
                 }
             }
             if (!string.IsNullOrEmpty(text))
@@ -737,19 +741,28 @@ namespace Fitil.Game
         // (flex-wrap): у врага ряды растут вниз, у героя вверх. Раскладка идёт кадром позже отрисовки,
         // когда старые значки уже убраны.
         int wrapAt = -1;
-        void WrapChips(RectTransform row, float max, bool down)
+        float WrapChips(RectTransform row, float max, bool down)
         {
-            if (!row) return;
+            if (!row) return 0;
+            var ext = WrapLines(row, max, down);
+            return ext;
+        }
+
+        /// <summary>Раскладывает значки по рядам и возвращает, насколько они вышли за середину первого ряда.</summary>
+        float WrapLines(RectTransform row, float max, bool down)
+        {
             var lay = row.GetComponent<HorizontalLayoutGroup>();
             lay.enabled = true;
             var n = row.childCount;
-            if (n < 2) return;
+            if (n < 1) return 0;
+            var h0 = ((RectTransform)row.GetChild(0)).rect.height;
+            if (n < 2) return h0 / 2;
             LayoutRebuilder.ForceRebuildLayoutImmediate(row);
             var w = new float[n];
             var sum = lay.spacing * (n - 1);
             // ширина по содержимому: строка, которой тесно, сжимает значки и обрезает подписи
             for (var i = 0; i < n; i++) { w[i] = Mathf.Ceil(LayoutUtility.GetPreferredWidth((RectTransform)row.GetChild(i))); sum += w[i]; }
-            if (sum <= max) return;
+            if (sum <= max) return h0 / 2;
             lay.enabled = false;
             var h = ((RectTransform)row.GetChild(0)).rect.height;
             var line = 0;
@@ -769,6 +782,7 @@ namespace Fitil.Game
                 }
                 from = to;
             }
+            return (line - 1) * (h + 3) + h / 2;
         }
 
         void Update()
@@ -776,8 +790,17 @@ namespace Fitil.Game
             if (wrapAt >= 0 && Time.frameCount >= wrapAt)
             {
                 wrapAt = -1;
-                WrapChips(eStatus, 392, true);
-                WrapChips(hStatus, 384, false);
+                eStatus.localScale = hStatus.localScale = Vector3.one;
+                var eb = eStatus.position.y - WrapChips(eStatus, 392, true) * eStatus.lossyScale.y;
+                var ht = hStatus.position.y + WrapChips(hStatus, 384, false) * hStatus.lossyScale.y;
+                // ряды врага и героя встретились: значки становятся плотнее (#screen[data-dense])
+                if (eStatus.childCount > 0 && hStatus.childCount > 0 && eb < ht + 3 * eStatus.lossyScale.y)
+                {
+                    const float k = 0.85f;
+                    eStatus.localScale = hStatus.localScale = new Vector3(k, k, 1);
+                    WrapChips(eStatus, 392 / k, true);
+                    WrapChips(hStatus, 384 / k, false);
+                }
             }
             eBar.Step();
             hBar.Step();
