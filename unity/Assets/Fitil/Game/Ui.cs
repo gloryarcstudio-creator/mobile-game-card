@@ -98,6 +98,8 @@ namespace Fitil.Game
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
+            // японский и китайский: строки режет SolidFit (знак препинания не начинает строку)
+            if (Fitil.Core.Loc.Lang == "ja" || Fitil.Core.Loc.Lang == "zh") t.gameObject.AddComponent<SolidFit>();
             return t;
         }
 
@@ -154,7 +156,9 @@ namespace Fitil.Game
             t.verticalOverflow = VerticalWrapMode.Truncate;
             // В японском и китайском нет пробелов: встроенный подбор кегля считает всю фразу одним словом
             // и ужимает её до минимума. Для них кегль подбирает SolidFit по высоте рамки.
-            if (Fitil.Core.Loc.Lang == "ja" || Fitil.Core.Loc.Lang == "zh") t.gameObject.AddComponent<SolidFit>();
+            var solid = t.GetComponent<SolidFit>();
+            if (!solid && (Fitil.Core.Loc.Lang == "ja" || Fitil.Core.Loc.Lang == "zh")) solid = t.gameObject.AddComponent<SolidFit>();
+            if (solid) solid.Fit = true;
             return t;
         }
 
@@ -170,6 +174,10 @@ namespace Fitil.Game
             Vector2 seenSize;
             int seenMax = -1;
             bool mine;
+            /// <summary>Подбирать и кегль (метки с Ui.Fit); без этого только перенос строк.</summary>
+            public bool Fit;
+            float maxW;
+            int waitFrame = -1;
             readonly List<string> units = new List<string>();
             readonly List<float> widths = new List<float>();
 
@@ -178,26 +186,55 @@ namespace Fitil.Game
                 if (!t) { t = GetComponent<Text>(); if (!t) return; }
                 if (t.horizontalOverflow == HorizontalWrapMode.Overflow && !mine) return;   // строка в одну линию ужимается своим кодом
                 var size = t.rectTransform.rect.size;
-                if (t.text != shown) source = t.text;
-                else if (seenSize == size && seenMax == t.resizeTextMaxSize) return;
-                if (size.x <= 0 || size.y <= 0 || !t.font) return;
+                if (mine && seenSize == size && seenMax == t.resizeTextMaxSize && t.text == shown) return;
+                // ширину метки может задавать вёрстка по самому тексту: тогда рамка обновится только после кадра
+                var fitter = GetComponent<ContentSizeFitter>();
+                if (fitter && fitter.horizontalFit != ContentSizeFitter.FitMode.Unconstrained) return;   // метка в одну строку по ширине текста
+                var group = transform.parent ? transform.parent.GetComponent<HorizontalOrVerticalLayoutGroup>() : null;
+                var led = group && group.childControlWidth;
+                if (t.text != shown)
+                {
+                    // текст, который печатается по букве, растёт в той же рамке: её ширину не сбрасываем
+                    var grows = source != null && source.Length > 0 && t.text.StartsWith(source, StringComparison.Ordinal);
+                    source = t.text;
+                    if (!grows) maxW = 0;
+                    if (led && mine && !grows)
+                    {
+                        // новый текст в рамке от старого: кадр ждём, пока вёрстка даст ширину
+                        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+                        mine = false;
+                        shown = source;
+                        waitFrame = Time.frameCount;
+                        return;
+                    }
+                }
+                else if (waitFrame == Time.frameCount) return;
+                else if (seenSize == size && seenMax == t.resizeTextMaxSize && mine) return;
+                if (size.x <= 0 || !t.font || (Fit && size.y <= 0)) return;
                 seenSize = size; seenMax = t.resizeTextMaxSize;
-                t.resizeTextForBestFit = false;
+                var width = size.x;
+                if (led) { maxW = Mathf.Max(maxW, width); width = maxW; }
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
                 mine = true;
                 Split(source ?? "");
-                var min = Mathf.Max(1, t.resizeTextMinSize);
-                var text = source ?? "";
-                for (var fs = Mathf.Max(min, t.resizeTextMaxSize); fs >= min; fs--)
+                string text;
+                if (!Fit) text = Wrap(t.fontSize, width - 1f);
+                else
                 {
-                    t.fontSize = fs;
-                    text = Wrap(fs, size.x - 1f);
-                    var gs = t.GetGenerationSettings(new Vector2(size.x, 0));
-                    var h = t.cachedTextGeneratorForLayout.GetPreferredHeight(text, gs) / t.pixelsPerUnit;
-                    if (h <= size.y + 0.5f) break;
+                    t.resizeTextForBestFit = false;
+                    var min = Mathf.Max(1, t.resizeTextMinSize);
+                    text = source ?? "";
+                    for (var fs = Mathf.Max(min, t.resizeTextMaxSize); fs >= min; fs--)
+                    {
+                        t.fontSize = fs;
+                        text = Wrap(fs, width - 1f);
+                        var gs = t.GetGenerationSettings(new Vector2(width, 0));
+                        var h = t.cachedTextGeneratorForLayout.GetPreferredHeight(text, gs) / t.pixelsPerUnit;
+                        if (h <= size.y + 0.5f) break;
+                    }
                 }
                 shown = text;
-                t.text = text;
+                if (t.text != text) t.text = text;
             }
 
             static bool Glue(char c) => c < 0x250 && (char.IsLetterOrDigit(c) || c == '+' || c == '-' || c == '−' || c == '×' || c == '/' || c == '\'' || c == '’');
