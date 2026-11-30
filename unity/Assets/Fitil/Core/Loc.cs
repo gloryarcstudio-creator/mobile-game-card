@@ -14,10 +14,10 @@ namespace Fitil.Core
 {
     public static class Loc
     {
-        public static readonly string[] Langs = { "en", "ru", "uk" };
+        public static readonly string[] Langs = { "en", "ru", "uk", "es" };
         public static readonly Dictionary<string, string> LangNames = new Dictionary<string, string>
         {
-            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська",
+            ["en"] = "English", ["ru"] = "Русский", ["uk"] = "Українська", ["es"] = "Español",
         };
 
         public static string Lang { get; private set; } = "ru";
@@ -59,9 +59,10 @@ namespace Fitil.Core
         public static string Plural(double n, IList<string> forms)
         {
             var x = Math.Abs((long)Math.Truncate(n));
-            if (Lang == "en")
+            // три формы только в русском и украинском; во французском и португальском ноль тоже «один»
+            if (Lang != "ru" && Lang != "uk")
             {
-                var j = x == 1 ? 0 : 1;
+                var j = x == 1 || (x == 0 && (Lang == "fr" || Lang == "pt")) ? 0 : 1;
                 return j < forms.Count ? forms[j] : forms[0];
             }
             var a = x % 10;
@@ -160,10 +161,13 @@ namespace Fitil.Core
             }
         }
 
+        /// <summary>Имя культуры текущего языка: запись чисел и дат.</summary>
+        public static string CultureName => Lang == "en" ? "en-US" : Lang == "uk" ? "uk-UA" : Lang == "es" ? "es-ES" : Lang == "pt" ? "pt-BR" : Lang == "de" ? "de-DE" : Lang == "fr" ? "fr-FR" : "ru-RU";
+
         /// <summary>Число в записи текущего языка: 1,000 / 1 000.</summary>
         public static string Num(long n)
         {
-            var culture = Lang == "en" ? "en-US" : Lang == "uk" ? "uk-UA" : "ru-RU";
+            var culture = CultureName;
             return n.ToString("#,0", CultureInfo.GetCultureInfo(culture));
         }
     }

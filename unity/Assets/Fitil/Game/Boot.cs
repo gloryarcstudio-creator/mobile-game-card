@@ -92,6 +92,7 @@ namespace Fitil.Game
                 case SystemLanguage.Russian: return "ru";
                 case SystemLanguage.Ukrainian: return "uk";
                 case SystemLanguage.Belarusian: return "ru";
+                case SystemLanguage.Spanish: return "es";
                 default: return "en";
             }
         }

@@ -1,6 +1,6 @@
-/* Языки игры: английский, русский, украинский.
+/* Языки игры: английский, русский, украинский, испанский, португальский, немецкий, французский.
    Тексты в коде написаны по-русски, и русский текст служит ключом перевода.
-   Переводы лежат в js/lang/en.js и js/lang/uk.js.
+   Переводы лежат в js/lang/<язык>.js (новый файл собирает tools/i18n/split.py из en.js).
 
    tr('Уровень {n}', { n: 5 }) — строка интерфейса на текущем языке.
    В строке можно писать:
@@ -14,8 +14,10 @@
    Язык выбирается в настройках и хранится в lastray.settings.lang. Если его там нет,
    берётся язык телефона (русский или украинский), иначе английский. */
 (function () {
-  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська' };
-  const LOCALE = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA' };
+  const LANGS = { en: 'English', ru: 'Русский', uk: 'Українська', es: 'Español' };
+  const LOCALE = { en: 'en-US', ru: 'ru-RU', uk: 'uk-UA', es: 'es-ES', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR' };
+  // языки с тремя формами слова по числу; у остальных две (во французском и португальском ноль тоже «один»)
+  const SLAVIC = { ru: 1, uk: 1 };
 
   function detect() {
     try {
@@ -39,7 +41,7 @@
   // форма слова для числа: one / few / many (в английском one / other)
   function plural(n, forms) {
     n = Math.abs(Math.trunc(+n || 0));
-    if (lang === 'en') return forms[n === 1 ? 0 : 1] != null ? forms[n === 1 ? 0 : 1] : forms[0];
+    if (!SLAVIC[lang]) { const j = (n === 1 || (n === 0 && (lang === 'fr' || lang === 'pt'))) ? 0 : 1; return forms[j] != null ? forms[j] : forms[0]; }
     const a = n % 10; const b = n % 100;
     const i = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2;
     return forms[i] != null ? forms[i] : forms[forms.length - 1];
@@ -49,8 +51,8 @@
     lang, LANGS, locale: LOCALE[lang],
     gender: () => true, // пол героя: true — героиня
     missing: new Set(),  // ключи без перевода (для проверки)
-    dict: { en: {}, uk: {} },
-    data: { en: {}, uk: {} },
+    dict: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {} },
+    data: { en: {}, uk: {}, es: {}, pt: {}, de: {}, fr: {} },
   };
 
   // подстановка значений, форм слова по числу и по полу героя

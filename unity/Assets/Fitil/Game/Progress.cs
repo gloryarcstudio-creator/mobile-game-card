@@ -582,7 +582,7 @@ namespace Fitil.Game
         {
             get
             {
-                try { return CultureInfo.GetCultureInfo(Loc.Lang == "uk" ? "uk-UA" : Loc.Lang == "en" ? "en-US" : "ru-RU"); }
+                try { return CultureInfo.GetCultureInfo(Loc.CultureName); }
                 catch (Exception) { return CultureInfo.InvariantCulture; }
             }
         }
