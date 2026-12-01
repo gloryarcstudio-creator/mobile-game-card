@@ -384,7 +384,7 @@ namespace Fitil.Game
             if (place >= 2) box.Box(35, 860 - (place == 3 ? 5 : 16) - th, 330, th, 0);
             else box.Box(35, low ? 6 : 10, 330, th);
             box.SetAsLastSibling();
-            var cg = box.gameObject.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(box.gameObject);
             cg.blocksRaycasts = false;
             cg.alpha = 0;
             var bg = Ui.Frame(box, "ui2/tile", 0.452f, 8.1f, 13.6f, 5.4f, 7.7f);
@@ -414,7 +414,7 @@ namespace Fitil.Game
             host.anchoredPosition = new Vector2(low ? 290 : 288.5f, low ? 0.5f : 2f);
             stampScale = low ? 0.75f : 0.93f;
             stamp = Stamp(host, Now, Vector2.zero, stampScale, false);
-            stampCg = stamp.gameObject.AddComponent<CanvasGroup>();
+            stampCg = Ui.Cg(stamp.gameObject);
             StampIn(0);
             return cg;
         }

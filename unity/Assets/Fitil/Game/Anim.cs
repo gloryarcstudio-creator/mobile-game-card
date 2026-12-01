@@ -146,7 +146,7 @@ namespace Fitil.Game
         {
             var r = c.gameObject.AddComponent<RiseIn>();
             r.Dur = dur; r.Delay = delay;
-            r.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            r.cg = c.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(c.gameObject);
             r.cg.alpha = 0;
             return r;
         }
@@ -181,7 +181,7 @@ namespace Fitil.Game
         {
             var b = c.gameObject.AddComponent<Breath>();
             b.From = from; b.To = to; b.Period = period; b.ScaleFrom = scaleFrom; b.ScaleTo = scaleTo;
-            b.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            b.cg = c.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(c.gameObject);
             b.cg.blocksRaycasts = false;
             b.cg.interactable = false;
             b.Apply();
@@ -247,7 +247,7 @@ namespace Fitil.Game
         {
             var f = c.gameObject.AddComponent<Flicker>();
             f.Period = period; f.FadeIn = fadeIn;
-            f.cg = c.gameObject.GetComponent<CanvasGroup>() ?? c.gameObject.AddComponent<CanvasGroup>();
+            f.cg = c.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(c.gameObject);
             f.cg.blocksRaycasts = false;
             f.cg.interactable = false;
             f.cg.alpha = 0;

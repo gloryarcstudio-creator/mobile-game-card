@@ -53,7 +53,7 @@ namespace Fitil.Game
                 rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
                 rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = new Vector2(x + cw / 2, -(196 + cw * CardView.Ratio / 2));
-                var cg = v.gameObject.AddComponent<CanvasGroup>();
+                var cg = Ui.Cg(v.gameObject);
                 if (item.Sold) { cg.alpha = 0.25f; cg.blocksRaycasts = false; }
                 var catcher = v.gameObject.AddComponent<Image>();
                 catcher.color = new Color(0, 0, 0, 0);
@@ -167,7 +167,7 @@ namespace Fitil.Game
             var b = row.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => buy());
-            if (item.Sold) { var cg = row.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.3f; cg.blocksRaycasts = false; }
+            if (item.Sold) { var cg = Ui.Cg(row.gameObject); cg.alpha = 0.3f; cg.blocksRaycasts = false; }
         }
 
         /// <summary>Покупка: logic — действие лавки (false — не вышло, сообщение уже в Notes), потом экран заново.</summary>
@@ -218,7 +218,7 @@ namespace Fitil.Game
                     fr.pivot = new Vector2(0.5f, 0.5f);
                     fr.anchoredPosition += new Vector2(46, -46);
                     var fhome = fr.anchoredPosition;
-                    var fcg = r.gameObject.AddComponent<CanvasGroup>();
+                    var fcg = Ui.Cg(r.gameObject);
                     fcg.alpha = 0;
                     fcg.blocksRaycasts = false;
                     Anim.Run(Boot.Instance, Settings.Fast ? 0.4f : 0.6f, q =>

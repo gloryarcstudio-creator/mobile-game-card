@@ -328,7 +328,7 @@ namespace Fitil.Game
             if (old) Object.Destroy(old.gameObject);
             var box = Ui.Node("moment", top);
             box.At(new Vector2(0.5f, 0.5f), new Vector2(0, 34), new Vector2(372, 320));
-            var cg = box.gameObject.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(box.gameObject);
             cg.blocksRaycasts = false;
             cg.interactable = false;
             cg.alpha = 0;
@@ -374,7 +374,7 @@ namespace Fitil.Game
         {
             var dur = Settings.Fast ? 0.7f : 1.4f;
             var home = body.anchoredPosition;
-            var bodyFade = gone ? body.gameObject.AddComponent<CanvasGroup>() : null;
+            var bodyFade = gone ? Ui.Cg(body.gameObject) : null;
             for (float age = 0; age < dur && box; age += Time.unscaledDeltaTime)
             {
                 var k = age / dur;
@@ -455,7 +455,7 @@ namespace Fitil.Game
 
         static IEnumerator Fade(GameObject go, float life)
         {
-            var cg = go.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(go);
             var key = go.GetInstanceID();
             cg.blocksRaycasts = false;
             // toast в style.css: за первые 12% от 1,5 с проявляется и поднимается на 10 точек

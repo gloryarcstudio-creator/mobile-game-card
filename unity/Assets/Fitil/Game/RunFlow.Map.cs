@@ -183,7 +183,7 @@ namespace Fitil.Game
         IEnumerator Pick(RectTransform card, int i)
         {
             foreach (Transform sib in card.parent)
-                if (sib != card && sib.name.StartsWith("enc ")) sib.gameObject.AddComponent<CanvasGroup>().alpha = 0.35f;
+                if (sib != card && sib.name.StartsWith("enc ")) Ui.Cg(sib.gameObject).alpha = 0.35f;
             for (float t = 0; t < 0.2f && card; t += Time.deltaTime)
             {
                 card.localScale = Vector3.one * (1 + 0.07f * Mathf.Sin(Mathf.Min(1, t / 0.12f) * Mathf.PI / 2));

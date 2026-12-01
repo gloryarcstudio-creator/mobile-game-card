@@ -255,6 +255,11 @@ namespace Fitil.Game
                 foreach (var rt in encs) taps.Add(rt.name + ": " + Tap(rt, false));
                 if (encs.Count > 0)
                 {
+                    // причина сбоя выбора пути (до исправления): вторую CanvasGroup Unity на объект не ставит и отдаёт null
+                    var had = encs[0].GetComponent<CanvasGroup>();
+                    var second = encs[0].gameObject.AddComponent<CanvasGroup>();
+                    taps.Add("canvas group: была " + (had ? "да" : "нет") + ", вторая " + (second ? "добавилась" : "null"));
+                    if (second && had) UnityEngine.Object.Destroy(second);
                     taps.Add("tap " + encs[0].name + ": " + Tap(encs[0], true));
                     yield return new WaitForSecondsRealtime(1.5f);
                     var left = 0;

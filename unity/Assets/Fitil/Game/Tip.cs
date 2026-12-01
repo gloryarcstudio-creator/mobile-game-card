@@ -82,7 +82,7 @@ namespace Fitil.Game
             Diamond(inner.rectTransform, ax, ay + (below ? -1.6f : 1.6f), 11);
 
             open = box.gameObject.AddComponent<Tip>();
-            open.group = box.gameObject.AddComponent<CanvasGroup>();
+            open.group = Ui.Cg(box.gameObject);
             open.group.blocksRaycasts = false;
             open.group.interactable = false;
             open.group.alpha = 0;

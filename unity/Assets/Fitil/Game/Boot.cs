@@ -597,7 +597,7 @@ namespace Fitil.Game
         void Awake()
         {
             rt = (RectTransform)transform;
-            cg = gameObject.AddComponent<CanvasGroup>();
+            cg = Ui.Cg(gameObject);
             cg.blocksRaycasts = false;
             cg.alpha = 0;
         }

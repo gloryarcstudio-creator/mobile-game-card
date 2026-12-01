@@ -60,7 +60,7 @@ namespace Fitil.Game
             var bg = Ui.Img("black", root, null, new Color32(0x05, 0x06, 0x0B, 0xFF));
             bg.rectTransform.Fill();
             bg.raycastTarget = true;
-            fade = root.gameObject.AddComponent<CanvasGroup>();
+            fade = Ui.Cg(root.gameObject);
             var tap = root.gameObject.AddComponent<Button>();
             tap.transition = Selectable.Transition.None;
             tap.targetGraphic = bg;
@@ -119,7 +119,7 @@ namespace Fitil.Game
             var old = new List<GameObject>();
             foreach (Transform c in band) old.Add(c.gameObject);
             var layer = Ui.Node("layer", band).Fill();
-            var cg = layer.gameObject.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(layer.gameObject);
             cg.alpha = 0;
             var img = Ui.Img("img", layer, sprite, Color.white);
             var rt = img.rectTransform;

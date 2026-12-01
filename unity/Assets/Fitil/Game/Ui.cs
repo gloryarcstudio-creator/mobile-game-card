@@ -535,7 +535,7 @@ namespace Fitil.Game
             }
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = frame;
-            var cg = rt.gameObject.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(rt.gameObject);
             if (off) cg.alpha = 0.45f;
             b.onClick.AddListener(() => { if (off) why?.Invoke(); else onClick?.Invoke(); });
             if (off && why == null) b.interactable = false;
@@ -582,6 +582,14 @@ namespace Fitil.Game
             }
             b.Pref(w, h);
             return b;
+        }
+
+        /// <summary>CanvasGroup объекта: уже стоящая или новая. Второй CanvasGroup на объект Unity не добавляет и возвращает
+        /// null, а группу часто уже поставила анимация появления (RiseIn). Из-за этого на телефоне не выбирался путь на карте.</summary>
+        public static CanvasGroup Cg(GameObject go)
+        {
+            var cg = go.GetComponent<CanvasGroup>();
+            return cg ? cg : go.AddComponent<CanvasGroup>();
         }
 
         /// <summary>Тёмная рамка с золотой каймой, как у кнопок (ui2/btn_dark): в веб-версии ею обведены плашки выбора героя,

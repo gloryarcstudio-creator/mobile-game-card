@@ -93,7 +93,7 @@ namespace Fitil.Game
             mist.sizeDelta = new Vector2(560, 200);
             mistHome = new Vector2(-80, -(feet - 150));
             mist.anchoredPosition = mistHome;
-            mistCg = mist.gameObject.AddComponent<CanvasGroup>();
+            mistCg = Ui.Cg(mist.gameObject);
             mistCg.blocksRaycasts = false;
             mistCg.alpha = 0;
             mistForce = force;

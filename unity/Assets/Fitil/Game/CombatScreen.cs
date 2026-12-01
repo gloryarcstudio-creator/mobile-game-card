@@ -108,7 +108,7 @@ namespace Fitil.Game
             foreach (Transform ch in root)
             {
                 if (ch.name != "intent" && ch.name != "nameplate" && ch.name != "hp" && ch.name != "eblk" && ch.name != "estatus") continue;
-                var cg = ch.gameObject.GetComponent<CanvasGroup>() ?? ch.gameObject.AddComponent<CanvasGroup>();
+                var cg = ch.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(ch.gameObject);
                 parts.Add(((RectTransform)ch, ((RectTransform)ch).anchoredPosition, cg));
             }
             var still = enemyImg.color;
@@ -481,7 +481,7 @@ namespace Fitil.Game
             {
                 if (intent)
                 {
-                    var cg = plate.gameObject.AddComponent<CanvasGroup>();
+                    var cg = Ui.Cg(plate.gameObject);
                     Anim.Run(this, 0.5f, p =>
                     {
                         if (!plate) return;
@@ -1093,7 +1093,7 @@ namespace Fitil.Game
             if (type == "atk") { to = MidOf(enemyBox); s1 = 0.4f; }
             else if (type == "skill" || type == "charm") { to = MidOf(faceRt); s1 = 0.26f; }
             else { to = from + rt.parent.TransformVector(new Vector3(0, 330, 0)); s1 = 0.6f; }
-            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? v.gameObject.AddComponent<CanvasGroup>();
+            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(v.gameObject);
             cg.blocksRaycasts = false;
             var k = 1 / Mathf.Max(0.1f, animSpeed);
             float dur = 0.22f * k, fadeAt = 0.1f * k, fade = 0.12f * k;
@@ -1214,7 +1214,7 @@ namespace Fitil.Game
             var s0 = rt.localScale.x;
             var r0 = rt.localRotation;
             var r1 = Quaternion.Euler(0, 0, -24);
-            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? v.gameObject.AddComponent<CanvasGroup>();
+            var cg = v.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(v.gameObject);
             cg.blocksRaycasts = false;
             float dur = 0.2f * k, fadeAt = 0.06f * k, fade = 0.14f * k;
             for (var t = 0f; t < dur && rt; t += Time.deltaTime)
@@ -1553,7 +1553,7 @@ namespace Fitil.Game
                 var rt = list[i].Rect;
                 var home = rt.anchoredPosition;
                 var rot = rt.localEulerAngles.z > 180 ? rt.localEulerAngles.z - 360 : rt.localEulerAngles.z;
-                var cg = rt.gameObject.GetComponent<CanvasGroup>() ?? rt.gameObject.AddComponent<CanvasGroup>();
+                var cg = rt.gameObject.GetComponent<CanvasGroup>() ?? Ui.Cg(rt.gameObject);
                 cg.alpha = 0;
                 rt.anchoredPosition = home + new Vector2(-200, -160);
                 rt.localRotation = Quaternion.Euler(0, 0, 30);
@@ -1747,7 +1747,7 @@ namespace Fitil.Game
             box.sizeDelta = new Vector2(46, 46);
             var from = onEnemy ? new Vector2(300, -170) : new Vector2(42, -(Boot.Instance.Safe.rect.height - 120));
             box.anchoredPosition = from;
-            var cg = box.gameObject.AddComponent<CanvasGroup>();
+            var cg = Ui.Cg(box.gameObject);
             cg.blocksRaycasts = false;
             var img = Ui.Img("i", box, sprite, Color.white);
             img.preserveAspect = true;
@@ -1800,7 +1800,7 @@ namespace Fitil.Game
             sayText.text = line;
             sayBubble.SetActive(true);
             // saypop: пузырь вырастает из 0,6 и проявляется за четверть секунды
-            var sayCg = sayBubble.GetComponent<CanvasGroup>() ?? sayBubble.AddComponent<CanvasGroup>();
+            var sayCg = sayBubble.GetComponent<CanvasGroup>() ?? Ui.Cg(sayBubble);
             sayCg.blocksRaycasts = false;
             var sayRt = (RectTransform)sayBubble.transform;
             Anim.Run(this, 0.25f, p =>

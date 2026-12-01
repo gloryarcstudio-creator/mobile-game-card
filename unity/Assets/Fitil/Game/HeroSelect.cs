@@ -233,7 +233,7 @@ namespace Fitil.Game
             for (var i = 0; i < info.childCount; i++)
             {
                 var ch = info.GetChild(i);
-                var cg = ch.GetComponent<CanvasGroup>() ?? ch.gameObject.AddComponent<CanvasGroup>();
+                var cg = ch.GetComponent<CanvasGroup>() ?? Ui.Cg(ch.gameObject);
                 cg.alpha = 0;
                 if (ch != big) fades.Add(cg);
             }
@@ -305,7 +305,7 @@ namespace Fitil.Game
             var t = Ui.Label("t", plate.transform, text, 34, Ui.GoldHi, TextAnchor.MiddleCenter, true);
             t.rectTransform.Fill();
             t.rectTransform.offsetMin = new Vector2(0, 4);
-            if (!on) plate.gameObject.AddComponent<CanvasGroup>().alpha = 0.3f;
+            if (!on) Ui.Cg(plate.gameObject).alpha = 0.3f;
         }
 
         void SetDiff(int d)
