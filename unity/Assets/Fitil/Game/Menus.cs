@@ -70,7 +70,8 @@ namespace Fitil.Game
         /// <summary>Настройки. back — куда вернуться по крестику (null — просто закрыть).</summary>
         public static void ShowSettings(Action back = null)
         {
-            var col = Panel(Loc.Tr("Настройки"), 162, () => { if (back != null) back(); else Close(); }, out _);
+            // языков тринадцать (пять рядов): окно стоит выше, чем раньше, чтобы низ рамки остался на экране
+            var col = Panel(Loc.Tr("Настройки"), 114, () => { if (back != null) back(); else Close(); }, out _);
 
             // четыре круглых кнопки: достижения, справочник, статистика, сброс
             var icons = Ui.Node("sicons", col);
@@ -96,7 +97,7 @@ namespace Fitil.Game
                 {
                     row = Ui.Node("trow", col);
                     row.Line(4, TextAnchor.MiddleLeft);
-                    row.Pref(304, 30);
+                    row.Pref(304, 24);   // .langrow: кружок 20 и шаг рядов 4
                 }
                 var key = Loc.Langs[li];
                 var name = Loc.LangNames[key];
