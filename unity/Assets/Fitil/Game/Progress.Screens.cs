@@ -343,20 +343,20 @@ namespace Fitil.Game
         {
             // строки в общей тёмной рамке, между ними тонкие черты (.statlist: строка 36, название 16, число 17)
             var box = Ui.Node("statlist", list);
-            box.Column(0, TextAnchor.UpperCenter, 16, 16, 10, 10);
-            box.Pref(360);
+            box.Column(0, TextAnchor.UpperCenter, 18, 18, 10, 10);
+            box.Pref(366);   // .statp .statlist: поля листа 3, внутри 18
             var bg = Ui.Round("bg", box, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             bg.rectTransform.Fill();
             bg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             var first = true;
             foreach (var (k, v) in rows)
             {
-                if (!first) Ui.Img("rule", box, null, new Color(1, 1, 1, 0.1f)).Pref(328, 1);
+                if (!first) Ui.Img("rule", box, null, new Color(1, 1, 1, 0.1f)).Pref(330, 1);
                 first = false;
                 var row = Ui.Node("dl", box);
                 row.Line(8, TextAnchor.MiddleLeft, 0, 0, 2, 2);
-                row.Pref(328, -1, 35);
-                Ui.Label("dt", row, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft).Pref(216);
+                row.Pref(330, -1, 35);
+                Ui.Label("dt", row, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft).Pref(218);
                 Ui.Label("dd", row, v, 17, Ui.GoldHi, TextAnchor.MiddleRight, true).Pref(104);
             }
         }

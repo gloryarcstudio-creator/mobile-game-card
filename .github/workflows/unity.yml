@@ -243,7 +243,7 @@ jobs:
           for l in es pt de fr it pl tr ja ko zh; do tour2 "$l" "screens_$l"; done
           cp player_ru.log screens/player.log
           # другие пропорции экрана: старый телефон 9:16, узкий высокий 9:22 и планшет 3:4 — короткий обход главных экранов
-          export TOUR_ONLY=00_title,01_heroes,04_achievements,07_store,10_map,11_fight,15_event,16_shop,17_rest,19_reward,20_boss_fight,24_deck,30_defeat,31_victory,32_summary_win
+          export TOUR_ONLY=00_title,01_heroes,02_settings,04_achievements,07_store,10_map,11_fight,15_event,16_shop,17_rest,19_reward,20_boss_fight,24_deck,30_defeat,31_victory,32_summary_win
           TW=450 TH=800 tour2 ru screens_916
           TW=360 TH=880 tour2 ru screens_922
           TW=600 TH=800 tour2 ru screens_34
