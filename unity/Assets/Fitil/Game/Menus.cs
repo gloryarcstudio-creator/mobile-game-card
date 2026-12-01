@@ -329,15 +329,15 @@ namespace Fitil.Game
                 ? "Прогресс сохранён до начала этого боя. Если выйти, бой начнётся заново."
                 : "Прогресс сохранён. Можно выйти и вернуться позже."), 14, new Color(1, 1, 1, 0.8f)).Pref(270);
             Ui.Node("gap", col).Pref(1, 0);
-            Ui.Push(col, Loc.Tr("Вернуться в игру"), Close, false, 20, 260, 52);
-            Ui.Push(col, Loc.Tr("Справочник"), () => ShowGlossary(ShowPause), true, 18, 260, 48);
-            Ui.Push(col, Loc.Tr("Настройки"), () => ShowSettings(ShowPause), true, 18, 260, 48);
+            Ui.Push(col, Loc.Tr("Вернуться в игру"), Close, false, 20, 260, 50);
+            Ui.Push(col, Loc.Tr("Справочник"), () => ShowGlossary(ShowPause), true, 20, 260, 50);
+            Ui.Push(col, Loc.Tr("Настройки"), () => ShowSettings(ShowPause), true, 20, 260, 50);
             Ui.Push(col, Loc.Tr("Главное меню"), () =>
             {
                 if (flow.FightBusy) { Hud.Toast(Loc.Tr("Дождись конца хода")); return; }
                 Close();
                 flow.Quit();
-            }, true, 18, 260, 48);
+            }, true, 20, 260, 50);
         }
 
         // ================= справочник =================
