@@ -283,6 +283,10 @@ namespace Fitil.Game
                 var s = MakeSheet(Loc.Tr("Статистика"), "hourglass", () => Close(back));
                 if (tab == "sum")
                 {
+                    // рамка списка шире обычных строк (.statp .statlist: поля 3): у листа итогов поля уже, строки по центру
+                    var slg = s.List.GetComponent<VerticalLayoutGroup>();
+                    slg.padding.left = slg.padding.right = 3;
+                    slg.childAlignment = TextAnchor.UpperCenter;
                     Group(s.List, Loc.Tr("Всего"));
                     Dl(s.List, new[]
                     {
