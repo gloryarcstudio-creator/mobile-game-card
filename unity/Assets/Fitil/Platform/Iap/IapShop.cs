@@ -28,6 +28,20 @@ namespace Fitil.Platform.Iap
             Store.Shop = new IapShop();
         }
 
+        // Площадку называем сами. Без имени Unity IAP берёт её из файла BillingMode, который пишет редактор; в сборке
+        // на сервере его не было, и на телефоне включался тестовый магазин Unity (окно «FakeStore») вместо Google Play.
+        static StoreController MakeStore()
+        {
+            var name = Application.platform == RuntimePlatform.Android ? "GooglePlay"
+                : Application.platform == RuntimePlatform.IPhonePlayer ? "AppleAppStore" : null;
+            if (name != null)
+            {
+                try { return UnityIAPServices.StoreController(name); }
+                catch (Exception e) { Debug.LogWarning("Магазин " + name + " не создан: " + e.Message); }
+            }
+            return UnityIAPServices.StoreController();
+        }
+
         StoreController store;
         List<ProductDefinition> defs;
         bool connected, connecting;
@@ -44,7 +58,7 @@ namespace Fitil.Platform.Iap
             foreach (var id in storeIds) defs.Add(new ProductDefinition(id, ProductType.NonConsumable));
             if (store == null)
             {
-                store = UnityIAPServices.StoreController();
+                store = MakeStore();
                 store.OnPurchasePending += Pending;
                 store.OnPurchaseConfirmed += Confirmed;
                 store.OnPurchaseFailed += Failed;
