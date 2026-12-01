@@ -397,7 +397,7 @@ namespace Fitil.Game
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
                 nm.Pref(264, 21);
                 Hud.TierTag(nm, 264, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
-                var d = Ui.Label("desc", text, r.Desc, 14, Ui.Paper, TextAnchor.MiddleLeft);
+                var d = Ui.Label("desc", text, r.Desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.88f), TextAnchor.MiddleLeft);
                 d.lineSpacing = 0.95f;
                 d.Pref(264);
             }
