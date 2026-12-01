@@ -103,10 +103,10 @@ namespace Fitil.Game
             if (Store.Test) Ui.Label("note", list, Loc.Tr("Тестовая версия: покупки не настоящие, деньги не списываются."), 13, Soft).Pref(366, 40);
 
             var btns = Ui.Node("btns", col);
-            btns.Line(10, TextAnchor.MiddleCenter);
+            btns.Line(26, TextAnchor.MiddleCenter);   // #app.skin .clsbtns gap 26
             btns.Pref(372, 52);
-            Ui.Push(btns, Loc.Tr("Назад"), () => { Sound.Sfx("click"); back(); }, true, 18, 150, 48);
-            Ui.Push(btns, Loc.Tr("Восстановить покупки"), () =>
+            var backBtn = Ui.Push(btns, Loc.Tr("Назад"), () => { Sound.Sfx("click"); back(); }, true, 17, 150, 44);
+            var restoreBtn = Ui.Push(btns, Loc.Tr("Восстановить покупки"), () =>
             {
                 Sound.Sfx("click");
                 if (restoring) return;
@@ -117,7 +117,12 @@ namespace Fitil.Game
                     restoring = false;
                     Hud.Toast(n > 0 ? Loc.Tr("Покупки восстановлены: {n}", ("n", n)) : Loc.Tr("Покупок пока нет"));
                 });
-            }, true, 16, 210, 48);
+            }, true, 17, 210, 44);
+            // кнопки по ширине надписи, как в веб-версии (.scr-store .clsbtns .btn.ghost: поля 14); вдвоём не шире ряда
+            var backW = Mathf.Ceil(backBtn.GetComponentInChildren<Text>().preferredWidth) + 28;
+            var restoreW = Mathf.Ceil(restoreBtn.GetComponentInChildren<Text>().preferredWidth) + 28;
+            backBtn.Pref(backW, 44);
+            restoreBtn.Pref(Mathf.Min(restoreW, 372 - 26 - backW), 44);
             if (Store.Test)
             {
                 var reset = Ui.Hit("reset", col, () => { Store.ResetTest(); Hud.Toast(Loc.Tr("Тестовые покупки сброшены")); Again(); });
@@ -128,7 +133,7 @@ namespace Fitil.Game
 
         static bool restoring, buyBusy;
 
-        const float TextW = 186;
+        const float TextW = 180;   // .stext в веб-версии
 
         /// <summary>Плитка товара (.sitem): слева картинка, столбик текста, справа цена. Возвращает плитку и столбик.</summary>
         static RectTransform Item(RectTransform list, out RectTransform text)
@@ -156,13 +161,13 @@ namespace Fitil.Game
         {
             if (owned)
             {
-                Ui.Label("owned", row, Loc.Tr("Куплено") + " ✓", 16, new Color32(0x8D, 0xE0, 0x8F, 0xFF), TextAnchor.MiddleCenter, true).Pref(78);
+                Ui.Label("owned", row, Loc.Tr("Куплено") + " ✓", 16, new Color32(0x8D, 0xE0, 0x8F, 0xFF), TextAnchor.MiddleCenter, true).Pref(84);
                 return;
             }
             // зелёная кнопка цены (.btn.price). Цена площадки бывает длинной («4 990,00 ₸»): шрифт меньше, чтобы влезла
             var price = Store.PriceOf(id);
             var bg = Ui.Round("price", row, new Color32(0x3F, 0x82, 0x45, 0xFF)).Outline(Ui.Ink, 1.5f);
-            bg.Pref(78, 44);
+            bg.Pref(84, 50);   // .btn.price 84×50
             bg.raycastTarget = true;
             var shine = Ui.Round("shine", bg.transform, new Color(1, 1, 1, 0.12f));
             shine.rectTransform.Fill();
