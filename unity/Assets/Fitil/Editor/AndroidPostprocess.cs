@@ -57,6 +57,24 @@ namespace Fitil.EditorTools
                 Debug.LogWarning("AndroidPostprocess: отметки согласия не записаны: " + e.Message);
             }
             KeepRules(path);
+            DensitySplit(path);
+        }
+
+        /// <summary>Набор AAB делится по плотности экрана: телефон получает только свои значки. Unity по умолчанию
+        /// пишет density { enableSplit = false }, и Play Console показывает совет «разделение по разрешению экрана».</summary>
+        static void DensitySplit(string path)
+        {
+            var file = Path.Combine(path, "..", "launcher", "build.gradle");
+            try
+            {
+                if (!File.Exists(file)) { Debug.LogWarning("AndroidPostprocess: нет файла " + file); return; }
+                var text = File.ReadAllText(file);
+                var re = new System.Text.RegularExpressions.Regex(@"(density\s*\{\s*enableSplit\s*=\s*)false");
+                if (!re.IsMatch(text)) { Debug.Log("AndroidPostprocess: деление по плотности уже включено или блок не найден"); return; }
+                File.WriteAllText(file, re.Replace(text, "$1true"));
+                Debug.Log("AndroidPostprocess: деление набора по плотности экрана включено");
+            }
+            catch (System.Exception e) { Debug.LogWarning("AndroidPostprocess: деление по плотности не включено: " + e.Message); }
         }
 
         static void Attr(XmlDocument doc, XmlElement e, string local, string value)
