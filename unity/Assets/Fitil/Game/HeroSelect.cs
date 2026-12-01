@@ -357,12 +357,12 @@ namespace Fitil.Game
             void Cards(System.Collections.Generic.List<CardInst> cards)
             {
                 // .grid в окне: по три маленькие карты в ряд, ряд по центру
-                const float w = 92, gap = 10;
+                const float w = 90, gap = 8;   // .card.mini 90px, .grid gap 16px 8px
                 for (var i = 0; i < cards.Count; i += 3)
                 {
                     var line = Ui.Node("line", list);
                     line.Line(gap, TextAnchor.MiddleCenter);
-                    line.Pref(372, w * CardView.Ratio);
+                    line.Pref(372, w * CardView.Ratio + 8);   // вместе с шагом списка выходит 16 между рядами
                     foreach (var c in cards.Skip(i).Take(3))
                     {
                         var slot = Ui.Node("slot", line);
@@ -383,7 +383,7 @@ namespace Fitil.Game
                 var r = defs.Relics[rid];
                 // .rrow в оформлении skin: плитка с окошком для значка, за названием цветная метка редкости
                 var rt = Ui.Node("rrow", list);
-                rt.Line(14, TextAnchor.MiddleLeft, 22, 22, 8, 8);
+                rt.Line(13, TextAnchor.MiddleLeft, 20, 16, 8, 8);
                 rt.Pref(372, -1, 68);
                 var frame = Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
                 if (!frame.sprite) frame.color = new Color32(0x26, 0x2D, 0x45, 0xEE);
@@ -392,14 +392,14 @@ namespace Fitil.Game
                 ic.Pref(50, 46);
                 var text = Ui.Node("text", rt);
                 text.Column(2, TextAnchor.MiddleLeft);
-                text.Pref(262);
+                text.Pref(264);
                 var nm = Ui.Label("name", text, r.Name, 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-                nm.Pref(262, 21);
-                Hud.TierTag(nm, 262, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
+                nm.Pref(264, 21);
+                Hud.TierTag(nm, 264, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
                 var d = Ui.Label("desc", text, r.Desc, 14, Ui.Paper, TextAnchor.MiddleLeft);
                 d.lineSpacing = 0.95f;
-                d.Pref(262);
+                d.Pref(264);
             }
             Hint(Loc.Tr("Стартовая колода") + " · " + h.Deck.Count);
             Cards(h.Deck.Select(k => new CardInst { Id = k }).ToList());
