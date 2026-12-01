@@ -289,6 +289,7 @@ jobs:
           PY
           cp screens/log.txt pub/
           cp screens/overflow*.txt pub/ 2>/dev/null || true
+          cp screens/taps.txt pub/ 2>/dev/null || true
           echo "$GITHUB_SHA" > pub/commit.txt
           cd pub
           git init -q

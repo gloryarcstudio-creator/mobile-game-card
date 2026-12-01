@@ -236,6 +236,37 @@ namespace Fitil.Game
                 });
             }
 
+            // проба касаний: старт забега настоящими нажатиями (вступление, «В путь», табличка на карте пути).
+            // Пишет в taps.txt, во что попадает касание: так видно, если что-то невидимое лежит поверх кнопок.
+            if (only == null)
+            {
+                var taps = new List<string>();
+                Menus.Close();
+                try { boot.ShowIntro("lamp", () => { boot.Clear(); new RunFlow(boot.Defs, "lamp", 1).Start(); }); }
+                catch (Exception e) { taps.Add("intro: " + e); }
+                yield return new WaitForSecondsRealtime(1.5f);
+                var go = FindLabel(Loc.Tr("В путь"));
+                taps.Add("go: " + (go ? Tap(go, true) : "кнопка не найдена"));
+                yield return new WaitForSecondsRealtime(2.5f);
+                var encs = new List<RectTransform>();
+                foreach (var rt in boot.GetComponentsInChildren<RectTransform>())
+                    if (rt.name.StartsWith("enc ")) encs.Add(rt);
+                taps.Add("enc count: " + encs.Count);
+                foreach (var rt in encs) taps.Add(rt.name + ": " + Tap(rt, false));
+                if (encs.Count > 0)
+                {
+                    taps.Add("tap " + encs[0].name + ": " + Tap(encs[0], true));
+                    yield return new WaitForSecondsRealtime(1.5f);
+                    var left = 0;
+                    foreach (var rt in boot.GetComponentsInChildren<RectTransform>())
+                        if (rt.name.StartsWith("enc ")) left++;
+                    taps.Add(left == 0 ? "after tap: путь продолжился" : "after tap: таблички остались (" + left + ")");
+                    ScreenCapture.CaptureScreenshot(Path.Combine(dir, "78_tap_map.png"));
+                    yield return new WaitForSecondsRealtime(0.35f);
+                }
+                File.WriteAllLines(Path.Combine(dir, "taps.txt"), taps.ToArray());
+            }
+
             Menus.Close();
             try { boot.ShowTitle(); } catch (Exception e) { log.Add("title: " + e); }
             File.WriteAllLines(Path.Combine(dir, "overflow.txt"), audit.ToArray());
@@ -244,6 +275,39 @@ namespace Fitil.Game
             running = false;
             if (Wanted) { Application.Quit(); yield break; }
             Application.OpenURL("file://" + dir.Replace('\\', '/'));
+        }
+            static RectTransform FindLabel(string text)
+        {
+            foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
+                if (t.isActiveAndEnabled && t.text == text) return t.rectTransform;
+            return null;
+        }
+
+        static string PathOf(Transform t)
+        {
+            var s = t.name;
+            for (var i = 0; i < 4 && t.parent; i++) { t = t.parent; s = t.name + "/" + s; }
+            return s;
+        }
+
+        /// <summary>Касание в середину элемента через систему событий, как от пальца: что под точкой и кто получит нажатие.</summary>
+        static string Tap(RectTransform target, bool click)
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            if (!es) return "нет EventSystem";
+            var canvas = target.GetComponentInParent<Canvas>();
+            canvas = canvas ? canvas.rootCanvas : null;
+            var cam = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            var sp = RectTransformUtility.WorldToScreenPoint(cam, target.TransformPoint(target.rect.center));
+            var ped = new UnityEngine.EventSystems.PointerEventData(es) { position = sp, button = UnityEngine.EventSystems.PointerEventData.InputButton.Left };
+            var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+            es.RaycastAll(ped, hits);
+            if (hits.Count == 0) return "точка " + sp + ": под ней ничего";
+            var top = hits[0].gameObject;
+            var handler = UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerClickHandler>(top);
+            var res = "точка " + sp + ", сверху " + PathOf(top.transform) + ", нажатие получит " + (handler ? PathOf(handler.transform) : "никто");
+            if (click && handler) UnityEngine.EventSystems.ExecuteEvents.Execute(handler, ped, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+            return res;
         }
     }
 }
