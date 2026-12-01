@@ -136,7 +136,7 @@ namespace Fitil.Game
                 var gs = title.GetGenerationSettings(Vector2.zero);
                 float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit;
                 if (W(name) <= titleW) break;                                  // вся строка входит
-                if (words.Length < 2 || title.fontSize * 2 * 1.04f > titleH * 1.06f) continue;   // две строки в плашку не входят
+                if (words.Length < 2 || title.fontSize * 2 * 1.04f > titleH * 1.13f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
                 // делим на две строки там, где они ровнее всего, и проверяем обе
                 var best = 0; var bestW = float.MaxValue;
                 for (var i = 1; i < words.Length; i++)
@@ -176,9 +176,11 @@ namespace Fitil.Game
             }
             if (hasGem)
             {
-                var gem = Ui.Img("gem", transform, null, gemColor).Outline(Ui.Ink, Mathf.Max(0.5f, em * 0.08f));
+                // .gem: сторона .62em подписи типа (.78em карты) вместе с каймой .12em; у легендарной .75em
+                var gemSide = em * 0.78f * ((cd.Rarity == "legendary" ? 0.75f : 0.62f) - 0.24f);
+                var gem = Ui.Img("gem", transform, null, gemColor).Outline(Ui.Ink, em * 0.78f * 0.12f);
                 gem.rectTransform.anchorMin = gem.rectTransform.anchorMax = ty.rectTransform.anchorMin;
-                gem.rectTransform.sizeDelta = new Vector2(em * 0.56f, em * 0.56f);
+                gem.rectTransform.sizeDelta = new Vector2(gemSide, gemSide);
                 gem.rectTransform.anchoredPosition = new Vector2(-(textW + gemW) / 2 + em * 0.4f, 0);
                 gem.rectTransform.localEulerAngles = new Vector3(0, 0, 45);
             }
