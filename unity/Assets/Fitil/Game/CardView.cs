@@ -136,7 +136,7 @@ namespace Fitil.Game
                 var gs = title.GetGenerationSettings(Vector2.zero);
                 float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit;
                 if (W(name) <= titleW) break;                                  // вся строка входит
-                if (words.Length < 2 || title.fontSize * 2 * 1.04f > titleH * 1.13f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
+                if (words.Length < 2 || title.fontSize * 2 * 1.04f > titleH * 1.16f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
                 // делим на две строки там, где они ровнее всего, и проверяем обе
                 var best = 0; var bestW = float.MaxValue;
                 for (var i = 1; i < words.Length; i++)
