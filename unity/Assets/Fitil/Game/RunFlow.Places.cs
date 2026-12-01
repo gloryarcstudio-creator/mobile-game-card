@@ -276,6 +276,9 @@ namespace Fitil.Game
             bg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             // плашка по ширине текста, как в веб-версии; длинный текст переносится в пределах 320
             var t = Ui.Label("text", plate, text, 19, Ui.Paper).Shadow(2f);
+            // плашка рассчитана на две строки: текст длиннее (японский, китайский) мельчает, а не уходит под кнопку
+            var one = t.preferredWidth;
+            if (one > 620) t.fontSize = Mathf.Max(13, Mathf.FloorToInt(19 * 620 / one));
             t.Pref(Mathf.Min(320, t.preferredWidth + 2));
             return t;
         }
