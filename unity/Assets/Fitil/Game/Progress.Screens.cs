@@ -23,7 +23,7 @@ namespace Fitil.Game
         }
 
         /// <summary>Окно .achp: значок и заголовок, крестик, полоса прогресса (got ≥ 0), список и строка вкладок.</summary>
-        static Sheet MakeSheet(string title, string icon, Action close, int got = -1, int total = 0)
+        static Sheet MakeSheet(string title, string icon, Action close, int got = -1, int total = 0, float listW = 372)
         {
             Menus.Window(out var layer);
             // фон окна (.achp): фиолетовое свечение сверху, книзу темнее. Картинка выше экрана, чтобы центр перехода был у верхнего края.
@@ -36,7 +36,8 @@ namespace Fitil.Game
             col.anchorMax = Vector2.one;
             col.offsetMin = new Vector2(0, 12);
             col.offsetMax = new Vector2(0, -14);
-            col.Column(8, TextAnchor.UpperCenter, 14, 14, 0, 0);
+            // у статистики список во всю ширину окна (.statp .achlist): строки забегов 380
+            col.Column(8, TextAnchor.UpperCenter, listW > 372 ? 0 : 14, listW > 372 ? 0 : 14, 0, 0);
             var head = Ui.Node("head", col);
             head.Pref(372, 40);
             var ic = Ui.Img("icon", head, "r2/" + icon);
@@ -54,7 +55,7 @@ namespace Fitil.Game
             // .achbar: margin-top 14 (между блоками колонки уже 8); у статистики полосы нет, место под шапкой то же
             Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 9);
             if (got >= 0) Bar(col, got, total, 368, 21, true);
-            var list = Menus.ScrollList(col, 372);
+            var list = Menus.ScrollList(col, listW);
             var tabs = Ui.Node("tabs", col);
             tabs.Line(0, TextAnchor.MiddleCenter, 14, 14, 0, 0);
             tabs.Pref(382, 66);
@@ -280,13 +281,11 @@ namespace Fitil.Game
             double Best(string k) => list.Aggregate(0.0, (m, r) => Math.Max(m, Num(r, k)));
             void Render()
             {
-                var s = MakeSheet(Loc.Tr("Статистика"), "hourglass", () => Close(back));
+                var s = MakeSheet(Loc.Tr("Статистика"), "hourglass", () => Close(back), -1, 0, 400);
                 if (tab == "sum")
                 {
                     // рамка списка шире обычных строк (.statp .statlist: поля 3): у листа итогов поля уже, строки по центру
-                    var slg = s.List.GetComponent<VerticalLayoutGroup>();
-                    slg.padding.left = slg.padding.right = 3;
-                    slg.childAlignment = TextAnchor.UpperCenter;
+                    s.List.GetComponent<VerticalLayoutGroup>().childAlignment = TextAnchor.UpperCenter;
                     Group(s.List, Loc.Tr("Всего"));
                     Dl(s.List, new[]
                     {
@@ -307,16 +306,22 @@ namespace Fitil.Game
                 }
                 else if (open >= 0 && open < list.Count)
                 {
-                    Ui.Push(s.List, "← " + Loc.Tr("Все забеги"), () => { open = -1; Render(); }, true, 16, 180, 40);
-                    SummaryCard(s.List, list[open], Boot.Instance.Defs);
+                    // .cxback: небольшая кнопка слева по ширине подписи; карточка итогов 380, как строки
+                    var blg = s.List.GetComponent<VerticalLayoutGroup>();
+                    blg.padding.left = blg.padding.right = 10;
+                    blg.spacing = 12;
+                    var bb = Ui.Push(s.List, "← " + Loc.Tr("Все забеги"), () => { open = -1; Render(); }, true, 16, 136, 39);
+                    var bl = bb.GetComponentInChildren<Text>();
+                    if (bl) bb.GetComponent<LayoutElement>().preferredWidth = Mathf.Clamp(bl.preferredWidth + 44, 110, 260);
+                    SummaryCard(s.List, list[open], Boot.Instance.Defs, 380);
                 }
                 else if (list.Count == 0)
-                    Ui.Label("empty", s.List, Loc.Tr("Здесь появятся итоги законченных забегов."), 16, Soft).Pref(360, 80);
+                    Ui.Label("empty", s.List, Loc.Tr("Здесь появятся итоги законченных забегов."), 16, Soft).Pref(388, 80);
                 else
                 {
                     var lg = s.List.GetComponent<VerticalLayoutGroup>();
                     lg.spacing = 13;                   // рамки строк выступают за строку
-                    lg.padding = new RectOffset(4, 4, 14, 14);
+                    lg.padding = new RectOffset(10, 10, 4, 14);
                     for (var i = 0; i < list.Count; i++) { var k = i; RunRow(s.List, list[i], maxSteps, () => { open = k; Render(); }); RiseIn.On(s.List.GetChild(s.List.childCount - 1), 0.3f, Mathf.Min(i, 8) * 0.04f); }
                 }
                 var sub = list.Count > 1 ? Loc.Tr("последние {n}", ("n", list.Count)) : list.Count == 1 ? Loc.Tr("последний") : Loc.Tr("пока нет");
@@ -374,8 +379,8 @@ namespace Fitil.Game
             var diff = data.Difficulties[Mathf.Clamp(Json.Int(Json.Get(r, "diff"), 1), 0, data.Difficulties.Count - 1)];
             // .runrow в оформлении skin: рамка ui2/row2 с окошком для лица героя, как у строк базы знаний
             var rt = Ui.Node("runrow", list);
-            rt.Line(12, TextAnchor.MiddleLeft, 20, 30, 6, 6);
-            rt.Pref(364, -1, 68);
+            rt.Line(12, TextAnchor.MiddleLeft, 21, 30, 6, 6);
+            rt.Pref(380, -1, 72);
             var frame = Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
             if (!frame.sprite) frame.color = win ? RowDone : RowBg;
             var port = Ui.Node("port", rt);
@@ -389,21 +394,21 @@ namespace Fitil.Game
 
             var text = Ui.Node("text", rt);
             text.Column(1, TextAnchor.MiddleLeft);
-            text.Pref(150);
+            text.Pref(163);
             var nm = Ui.Label("name", text, data.Classes[cls].Name, 18, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleLeft, true);
-            nm.Pref(142);
+            nm.Pref(158);
             var small = new Color32(0xC9, 0xC0, 0xD8, 0xFF);
             var lvl = Loc.Tr("Уровень {a} из {b}", ("a", Json.Int(Json.Get(r, "lvl"))), ("b", maxSteps)) + " · " + FmtTime(Num(r, "ms"));
-            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Pref(142);
+            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Pref(158);
             var lv = Ui.Label("lvl", text, lvl, 13, small, TextAnchor.MiddleLeft);
             lv.horizontalOverflow = HorizontalWrapMode.Overflow;
-            lv.Pref(142);
+            lv.Pref(158);
 
             var res = Ui.Node("res", rt);
             res.Column(3, TextAnchor.UpperRight);   // метка и дата в верхних двух строках: третья строка слева может быть длинной
-            res.Pref(88, 54);
+            res.Pref(88, 46);
             var pill = Ui.Round("em", res, win ? new Color32(0xDE, 0xB6, 0x5B, 0xFF) : new Color32(0x46, 0x2E, 0x37, 0xFF)).Radius(5);
-            pill.rectTransform.Pref(88, 23);
+            pill.rectTransform.Pref(88, 26);
             Ui.Label("t", pill.transform, win ? Loc.Tr("Доставлено") : Loc.Tr("Поражение"), 13,
                 win ? new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true).rectTransform.Fill();
             Ui.Label("date", res, FmtDate(Num(r, "at")), 13, new Color32(0xA8, 0x9C, 0xBC, 0xFF), TextAnchor.MiddleRight).Pref(88);
@@ -419,7 +424,7 @@ namespace Fitil.Game
         }
 
         /// <summary>Карточка итогов забега (summaryHTML): герой и исход, восемь плиток с числами, талисманы.</summary>
-        public static RectTransform SummaryCard(RectTransform parent, Dictionary<string, object> rec, Defs defs)
+        public static RectTransform SummaryCard(RectTransform parent, Dictionary<string, object> rec, Defs defs, float w = 360)
         {
             var data = defs.Data;
             var cls = Json.Str(Json.Get(rec, "cls"));
@@ -431,21 +436,25 @@ namespace Fitil.Game
             var card = cardBg.rectTransform;
             RiseIn.On(card, 0.5f);   // .sumcard: rise .5s
             card.Column(8, TextAnchor.UpperLeft, 17, 17, 17, 15);
-            card.Pref(360);
+            card.Pref(w);
+            var inner = w - 34;
+            var tileW = (inner - 6) / 2;
+            var resW = w > 360 ? 115f : 112f;
+            var whoW = inner - 64 - 20 - resW;
 
             var head = Ui.Node("head", card);
             head.Line(10, TextAnchor.MiddleLeft);
-            head.Pref(326, 64);
+            head.Pref(inner, 64);
             Ui.Portrait("face", head, cls, 64, 64).Pref(64, 64);
             var who = Ui.Node("who", head);
             who.Column(0, TextAnchor.MiddleLeft);
-            who.Pref(130);
-            Ui.Label("name", who, data.Classes[cls].Name, 22, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleLeft, true).Shadow(1f).Pref(130, 26);
-            Ui.Label("diff", who, diff.Name, 14, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Pref(130, 16);
-            Ui.Label("date", who, FmtDate(Num(rec, "at")), 14, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Pref(130, 16);
+            who.Pref(whoW);
+            Ui.Label("name", who, data.Classes[cls].Name, 22, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleLeft, true).Shadow(1f).Pref(whoW, 26);
+            Ui.Label("diff", who, diff.Name, 14, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Pref(whoW, 16);
+            Ui.Label("date", who, FmtDate(Num(rec, "at")), 14, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Pref(whoW, 16);
             // исход забега: наклонённая плашка (.sumres), золотая у победы и тёмно-красная у поражения
             var res = Ui.Round("res", head, win ? (Color)new Color32(0xDE, 0xB6, 0x5B, 0xFF) : new Color32(0x46, 0x2E, 0x37, 0xFF)).Outline(win ? Ui.Ink : (Color)new Color32(0xA0, 0x5A, 0x5A, 0xFF), 1.2f);
-            res.Pref(112, 48);
+            res.Pref(resW, w > 360 ? 53 : 48);
             var rl = Ui.Label("t", res.transform, win ? Loc.Tr("Письмо доставлено") : Loc.Tr("Тени настигли"), 15, win ? (Color)new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true);
             rl.rectTransform.Fill();
             rl.rectTransform.offsetMin = new Vector2(8, 4);
@@ -455,7 +464,7 @@ namespace Fitil.Game
 
             string Foe(string k) { var id = Json.Str(Json.Get(rec, k)); return id != null && defs.Enemies.TryGetValue(id, out var e) ? e.Name : null; }
             var last = win ? (Foe("fin") is string f ? Loc.Tr("Финальный бой: {name}", ("name", f)) : null) : (Foe("by") is string b ? Loc.Tr("Последний бой: {name}", ("name", b)) : null);
-            if (last != null) Ui.Label("last", card, last, 14, Soft, TextAnchor.MiddleLeft).Pref(326);
+            if (last != null) Ui.Label("last", card, last, w > 360 ? 15 : 14, Soft, TextAnchor.MiddleLeft).Pref(inner);
 
             var maxSteps = defs.MaxSteps;
             int N(string k) => Json.Int(Json.Get(rec, k));
@@ -475,7 +484,7 @@ namespace Fitil.Game
             {
                 var line = Ui.Node("tiles", card);
                 line.Line(6, TextAnchor.UpperLeft);
-                line.Pref(326);
+                line.Pref(inner);
                 var tall = tiles[i].Item3 != null || tiles[i + 1].Item3 != null;
                 for (var j = i; j < i + 2; j++)
                 {
@@ -490,24 +499,24 @@ namespace Fitil.Game
                     mid.rectTransform.offsetMin = new Vector2(1.2f, 1.2f);
                     mid.rectTransform.offsetMax = new Vector2(-1.2f, -1.2f);
                     tr.Column(0, TextAnchor.UpperLeft, 8, 8, 5, 6);
-                    tr.Pref(160, -1, tall ? 70 : 55);
-                    Ui.Label("k", tr, label, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(142, 15);
-                    Ui.Label("v", tr, value, 23, Ui.GoldHi, TextAnchor.MiddleLeft, true).Pref(142, 26);
-                    if (sub != null) Ui.Label("s", tr, sub, 13, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Fit(9).Pref(142, 15);
+                    tr.Pref(tileW, -1, tall ? 70 : 55);
+                    Ui.Label("k", tr, label, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(tileW - 18, 15);
+                    Ui.Label("v", tr, value, 23, Ui.GoldHi, TextAnchor.MiddleLeft, true).Pref(tileW - 18, 26);
+                    if (sub != null) Ui.Label("s", tr, sub, 13, new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.MiddleLeft).Fit(9).Pref(tileW - 18, 15);
                 }
             }
 
             var relics = (Json.Arr(Json.Get(rec, "relics")) ?? new List<object>()).Select(x => Json.Str(x)).Where(r => r != null && defs.Relics.ContainsKey(r)).ToList();
-            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(326);
+            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
             // значки мельче, когда их больше трёх рядов (v170)
             var size = relics.Count <= 24 ? 34f : relics.Count <= 40 ? 28 : relics.Count <= 60 ? 22 : 18;
-            var perRow = Mathf.Max(1, (int)((326 + 4) / (size + 4)));
+            var perRow = Mathf.Max(1, (int)((inner + 4) / (size + 4)));
             var pad = size >= 34 ? 4 : 2;
             for (var i = 0; i < relics.Count; i += perRow)
             {
                 var line = Ui.Node("relics", card);
                 line.Line(4, TextAnchor.MiddleLeft);
-                line.Pref(326, size);
+                line.Pref(inner, size);
                 foreach (var r in relics.Skip(i).Take(perRow))
                 {
                     // кружок .sumr: тёмная подложка с золотой каймой, внутри значок
@@ -526,7 +535,7 @@ namespace Fitil.Game
                 N("fallen") > 0 ? Loc.Tr("Ушли в Тень: {n}", ("n", N("fallen"))) : null,
                 N("revives") > 0 ? Loc.Tr("Повторных боёв: {n}", ("n", N("revives"))) : null,
             }.Where(x => x != null).ToList();
-            if (notes.Count > 0) Ui.Label("note", card, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(326);
+            if (notes.Count > 0) Ui.Label("note", card, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
             return card;
         }
 
