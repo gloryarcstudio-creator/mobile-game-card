@@ -16,6 +16,7 @@ namespace Fitil.Game
             public RectTransform Col, Art, Box, Scrolls;
             public LayoutElement ArtSize;
             public float ArtH, MinH = 84;
+            public bool Stand;
             public EnemyAnim Live;
             public Text Title, Text, Note;
         }
@@ -24,7 +25,7 @@ namespace Fitil.Game
         /// Если ответов много, картинка становится ниже, и все свитки остаются над панелью героя.</summary>
         Scene StoryScene(Page p, string art, bool pic, float top, float artW, float artH, string title, string text, string note = null, float gap = 16, bool stand = false)
         {
-            var sc = new Scene { ArtH = artH, MinH = stand ? 140 : 84 };
+            var sc = new Scene { ArtH = artH, MinH = stand ? 140 : 84, Stand = stand };
             // собеседник (stand) стоит на снегу: столбик прижат к низу, над панелью героя, как .scr-talk в веб-версии (отступы 66 и 104)
             sc.Col = Ui.Node("scene", p.Root).Box(0, top, 400, (stand ? 756 : 768) - top);
             sc.Col.Column(0, stand ? TextAnchor.LowerCenter : TextAnchor.UpperCenter);
@@ -93,7 +94,7 @@ namespace Fitil.Game
             }
             Spacer(sc.Col, gap);
             sc.Scrolls = Ui.Node("scrolls", sc.Col);
-            sc.Scrolls.Column(13, TextAnchor.UpperCenter);
+            sc.Scrolls.Column(stand ? 11 : 13, TextAnchor.UpperCenter);   // .scr-talk .scrolls:has(small): gap 11
             sc.Scrolls.Pref(400);
             return sc;
         }
@@ -118,7 +119,7 @@ namespace Fitil.Game
                 var why = a.why;
                 // первый знак \u0001 или \u0002 — метка ответа за рекламу (.adtag): плашка слева в строке названия
                 var tag = a.text.Length > 0 && a.text[0] <= '\u0002' ? a.text[0] : '\0';
-                var b = Ui.Scroll(sc.Scrolls, tag != '\0' ? new string('\u00A0', 11) + a.text.Substring(1) : a.text, a.hint, a.pick, a.off, why != null ? () => { Sound.Sfx("deny"); Hud.Toast(Loc.Tr(why)); } : (Action)null, a.glow);
+                var b = Ui.Scroll(sc.Scrolls, tag != '\0' ? new string('\u00A0', 11) + a.text.Substring(1) : a.text, a.hint, a.pick, a.off, why != null ? () => { Sound.Sfx("deny"); Hud.Toast(Loc.Tr(why)); } : (Action)null, a.glow, 320, sc.Stand);
                 if (tag == '\0') continue;
                 var free = tag == '\u0002';
                 var pill = Ui.Bordered("adtag", b.transform, free ? new Color32(0x4F, 0x9A, 0x54, 0xFF) : new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);

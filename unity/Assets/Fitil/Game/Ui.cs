@@ -494,17 +494,17 @@ namespace Fitil.Game
 
         /// <summary>Свиток-ответ (.scroll): название и пояснение мелким шрифтом. Погашенный ответ с причиной
         /// нажимается и говорит причину (why), без причины не нажимается.</summary>
-        public static Button Scroll(Transform parent, string text, string hint, Action onClick, bool off = false, Action why = null, bool glow = false, float width = 320)
+        public static Button Scroll(Transform parent, string text, string hint, Action onClick, bool off = false, Action why = null, bool glow = false, float width = 320, bool compact = false)
         {
             var rt = Node("scroll", parent);
             var hasHint = !string.IsNullOrEmpty(hint);
             // высота свитка с пояснением — 55, как в веб-версии: строки Unity выше, поэтому они сдвинуты друг к другу
             rt.Column(hasHint ? -3 : 1, TextAnchor.MiddleCenter, 40, 40, hasHint ? 6 : 8, hasHint ? 10 : 7);
-            rt.Pref(width, -1, hasHint ? 57 : 43);   // свиток с пояснением в веб-версии занимает 57 по высоте (шаг 70 при зазоре 13)
+            rt.Pref(width, -1, hasHint ? (compact ? 55 : 57) : 43);   // в разговоре и встрече свитки ниже (.scr-talk .scroll: 18px, высота 55)   // свиток с пояснением в веб-версии занимает 57 по высоте (шаг 70 при зазоре 13)
             var frame = Frame(rt, "ui2/scroll", 0.5f, 20, 7.5f, 20, 6);
             frame.raycastTarget = true;
             if (glow) frame.Outline(new Color(1f, 0.82f, 0.43f, 0.75f), 2.5f);
-            var t = Label("text", rt, text, 18, Ui.Ink, TextAnchor.MiddleCenter, true);
+            var t = Label("text", rt, text, compact ? 18 : 19, Ui.Ink, TextAnchor.MiddleCenter, true);   // .scroll 19px, в разговоре 18px
             t.lineSpacing = 0.9f;
             t.LineHeight(1.08f);   // .scroll: line-height 1.05
             // длинный ответ делится на две ровные строки (text-wrap: balance), а не оставляет одно слово на второй
