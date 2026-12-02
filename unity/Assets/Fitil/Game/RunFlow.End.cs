@@ -83,17 +83,17 @@ namespace Fitil.Game
             var p = Open();
             Hud.ToastTop = 512;
             Bars(p);
-            var col = Ui.Node("trophy", p.Root).Box(0, 96, 400, 660);
-            col.Column(12, TextAnchor.UpperCenter);
+            var col = Ui.Node("trophy", p.Root).Box(0, 69, 400, 690);   // лента на 70, как в веб-версии
+            col.Column(9, TextAnchor.UpperCenter);
             col.SetAsFirstSibling();
             Ui.Ribbon(col, Loc.Tr("Трофей босса"));
-            Ui.Label("hint", col, Loc.Tr("Выбери один талисман"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Pref(380, 36);
+            Ui.Label("hint", col, Loc.Tr("Выбери один талисман"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Pref(380, 38);
             foreach (var id in opts)
             {
                 var r = defs.Relics[id];
                 var rowBtn = Ui.Node("relic", col);
                 // плитка с окошком для значка (.brelic): та же картинка и масштаб, что у услуг лавки
-                rowBtn.Line(10, TextAnchor.MiddleLeft, 20, 14, 6, 6);
+                rowBtn.Line(10, TextAnchor.MiddleLeft, 20, 14, 4, 4);
                 rowBtn.Pref(356, -1, 68);
                 RiseIn.On(rowBtn, 0.4f, opts.IndexOf(id) * 0.12f);   // .brelic: rise .4s, плитки идут через 120 мс
                 var frame = Ui.Frame(rowBtn, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
@@ -106,7 +106,7 @@ namespace Fitil.Game
                 ic.rectTransform.offsetMin = new Vector2(5, 0);
                 ic.rectTransform.offsetMax = new Vector2(-5, 0);
                 var text = Ui.Node("text", rowBtn);
-                text.Column(1, TextAnchor.MiddleLeft);
+                text.Column(0, TextAnchor.MiddleLeft);
                 text.Pref(248);
                 Ui.Label("name", text, r.Name, 19, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).Pref(248);
                 var d = Ui.Label("desc", text, r.Desc, 15, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft).Shadow(1f);
@@ -122,8 +122,10 @@ namespace Fitil.Game
                     Reward("boss");
                 });
             }
-            Spacer(col, 6);
-            Ui.Push(col, Loc.Tr("Не брать"), () => Reward("boss"), true, 18, 160, 46);
+            Spacer(col, 0);
+            var skip = Ui.Push(col, Loc.Tr("Не брать"), () => Reward("boss"), true, 20, 125, 50);
+            var skipT = skip.GetComponentInChildren<Text>();
+            if (skipT) skip.GetComponent<LayoutElement>().preferredWidth = Mathf.Clamp(skipT.preferredWidth + 42, 125, 300);
         }
 
         // ================= финалы =================
@@ -215,10 +217,14 @@ namespace Fitil.Game
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
-            Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f).Pref(250);
+            var title = Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f);
+            // строка заголовка в веб-версии 32: у шрифта своя высота строки больше, книга выходила на 12 выше
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            var titleH = title.cachedTextGeneratorForLayout.GetPreferredHeight(title.text, title.GetGenerationSettings(new Vector2(250, 0))) / title.pixelsPerUnit;
+            title.Pref(250, Mathf.Max(32, titleH - 12));
             BookPic(page, "story_lose", 170, true);
             Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
-            Spacer(col, 16);
+            Spacer(col, 6);   // от книги до первой кнопки 26, как в веб-версии
             var ad = !Store.NoAds;
             var fightSnap = snapFight;
             var stepSnap = snapStep;
