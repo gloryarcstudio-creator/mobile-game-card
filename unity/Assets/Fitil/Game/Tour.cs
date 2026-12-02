@@ -123,6 +123,18 @@ namespace Fitil.Game
             var boot = Boot.Instance;
             var log = new List<string>();
             var audit = new List<string>();
+            // все ошибки и исключения игры за время обхода, с именем шага: в errors.txt. Обход открывает экраны напрямую,
+            // и сбой внутри обработчика нажатия или сопрограммы иначе остался бы только в журнале игры.
+            var errors = new List<string>();
+            var stepNow = "start";
+            Application.LogCallback onLog = (msg, stack, type) =>
+            {
+                if (type != LogType.Exception && type != LogType.Error && type != LogType.Assert) return;
+                var first = (stack ?? "").Split('\n')[0];
+                var line = stepNow + " | " + type + " | " + msg.Replace("\n", " ") + (first.Length > 0 ? " | " + first : "");
+                if (errors.Count < 300 && !errors.Contains(line)) errors.Add(line);
+            };
+            Application.logMessageReceived += onLog;
 
             // короткий обход для других пропорций экрана: ключ -tourOnly со списком шагов через запятую
             var only = Arg("-tourOnly")?.Split(',');
@@ -139,6 +151,7 @@ namespace Fitil.Game
                     if (c.name == "overlay" || c.name == "moment" || c.name == "achtoast") UnityEngine.Object.Destroy(c.gameObject);
                 }
                 yield return null;
+                stepNow = name;
                 Mark(name);
                 try { show(); }
                 catch (Exception e) { log.Add(name + ": " + e); Debug.LogError("Tour " + name + ": " + e); }
@@ -241,6 +254,7 @@ namespace Fitil.Game
             if (only == null)
             {
                 var taps = new List<string>();
+                stepNow = "taps";
                 Menus.Close();
                 try { boot.ShowIntro("lamp", () => { boot.Clear(); new RunFlow(boot.Defs, "lamp", 1).Start(); }); }
                 catch (Exception e) { taps.Add("intro: " + e); }
@@ -268,6 +282,28 @@ namespace Fitil.Game
                     taps.Add(left == 0 ? "after tap: путь продолжился" : "after tap: таблички остались (" + left + ")");
                     ScreenCapture.CaptureScreenshot(Path.Combine(dir, "78_tap_map.png"));
                     yield return new WaitForSecondsRealtime(0.35f);
+
+                    // дальше настоящими нажатиями: меню в углу, «Вернуться в игру», в бою «Конец хода»
+                    yield return new WaitForSecondsRealtime(2.5f);
+                    var cur = RunFlow.Current;
+                    taps.Add("after choice: " + (cur == null ? "забега нет" : cur.InFight ? "бой" : "не бой"));
+                    var menu = FindButton("menu");
+                    taps.Add("menu: " + (menu ? Tap(menu, true) : "кнопка не найдена"));
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    var back = FindLabel(Loc.Tr("Вернуться в игру"));
+                    taps.Add("resume: " + (back ? Tap(back, true) : "окно паузы не открылось"));
+                    yield return new WaitForSecondsRealtime(1.2f);
+                    taps.Add("pause closed: " + (FindLabel(Loc.Tr("Вернуться в игру")) ? "нет" : "да"));
+                    if (cur != null && cur.InFight)
+                    {
+                        var end = FindButton("end");
+                        taps.Add("end turn: " + (end ? Tap(end, true) : "кнопка не найдена"));
+                        yield return new WaitForSecondsRealtime(5f);
+                        ScreenCapture.CaptureScreenshot(Path.Combine(dir, "79_tap_end_turn.png"));
+                        yield return new WaitForSecondsRealtime(0.35f);
+                        var end2 = FindButton("end");
+                        taps.Add("after end turn: " + (end2 ? "бой идёт, " + Tap(end2, false) : "кнопки конца хода нет"));
+                    }
                 }
                 File.WriteAllLines(Path.Combine(dir, "taps.txt"), taps.ToArray());
             }
@@ -275,6 +311,8 @@ namespace Fitil.Game
             Menus.Close();
             try { boot.ShowTitle(); } catch (Exception e) { log.Add("title: " + e); }
             File.WriteAllLines(Path.Combine(dir, "overflow.txt"), audit.ToArray());
+            Application.logMessageReceived -= onLog;
+            File.WriteAllLines(Path.Combine(dir, "errors.txt"), errors.Count > 0 ? errors.ToArray() : new[] { "ok" });
             File.WriteAllLines(Path.Combine(dir, "log.txt"), log.Count > 0 ? log.ToArray() : new[] { "ok" });
             Hud.Toast("Снимки готовы: папка Screens");
             running = false;
@@ -285,6 +323,13 @@ namespace Fitil.Game
         {
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
                 if (t.isActiveAndEnabled && t.text == text) return t.rectTransform;
+            return null;
+        }
+
+        static RectTransform FindButton(string name)
+        {
+            foreach (var b in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None))
+                if (b.isActiveAndEnabled && b.name == name) return (RectTransform)b.transform;
             return null;
         }
 
