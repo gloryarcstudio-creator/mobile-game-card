@@ -134,10 +134,10 @@ namespace Fitil.Game
             var p = Open();
             Boot.Instance.Corner("end");
             if (dim) Night(p);
-            var col = Ui.Node("end", p.Root).Box(0, ribbon != null ? 40 : 78, 400, 800);   // книга на 144 с лентой и на 128 без неё, как в веб-версии
+            var col = Ui.Node("end", p.Root).Box(0, ribbon != null ? 40 : 81, 400, 800);   // книга на 144 с лентой и на 128 без неё, как в веб-версии
             col.Column(10, TextAnchor.UpperCenter);
             if (ribbon != null) Ui.Ribbon(col, ribbon);
-            Spacer(col, 30);
+            Spacer(col, ribbon != null ? 17 : 30);   // под лентой книга ближе: в веб-версии от ленты до книги 46
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
@@ -301,7 +301,6 @@ namespace Fitil.Game
             Ui.Ribbon(col, Loc.Tr("Итоги забега"));
             Progress.SummaryCard(col, rec, defs);
             // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns)
-            Spacer(col, 4);
             Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68);
             Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40);
         }
