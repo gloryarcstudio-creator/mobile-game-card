@@ -294,15 +294,44 @@ namespace Fitil.Game
                     taps.Add("resume: " + (back ? Tap(back, true) : "окно паузы не открылось"));
                     yield return new WaitForSecondsRealtime(1.2f);
                     taps.Add("pause closed: " + (FindLabel(Loc.Tr("Вернуться в игру")) ? "нет" : "да"));
+                    // до боя: разговор с врагом или встреча, нажимаем первую доступную кнопку ответа, пока не начнётся бой
+                    for (var n = 0; n < 5 && cur != null && !cur.InFight; n++)
+                    {
+                        RectTransform pick = null;
+                        foreach (var bt in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None))
+                        {
+                            if (!bt.isActiveAndEnabled || !bt.interactable || bt.name == "menu" || bt.name == "gear") continue;
+                            var r = (RectTransform)bt.transform;
+                            if (!Tap(r, false).EndsWith(PathOf(r))) continue;   // под точкой другая кнопка или кнопка закрыта
+                            if (pick == null || r.position.y > pick.position.y) pick = r;   // верхняя на экране
+                        }
+                        taps.Add("before fight " + n + ": " + (pick ? Tap(pick, true) : "кнопок нет"));
+                        if (!pick) break;
+                        yield return new WaitForSecondsRealtime(3f);
+                    }
                     if (cur != null && cur.InFight)
                     {
+                        yield return new WaitForSecondsRealtime(3f);
+                        int Hand() { var k = 0; foreach (var rt in boot.GetComponentsInChildren<RectTransform>()) if (rt.name.StartsWith("card ") && rt.parent && rt.parent.name == "hand") k++; return k; }
+                        RectTransform First() { foreach (var rt in boot.GetComponentsInChildren<RectTransform>()) if (rt.name.StartsWith("card ") && rt.parent && rt.parent.name == "hand") return rt; return null; }
+                        taps.Add("hand: " + Hand());
+                        var c1 = First();
+                        if (c1)
+                        {
+                            taps.Add("card tap 1: " + Tap(c1, true));
+                            yield return new WaitForSecondsRealtime(0.6f);
+                            c1 = First();
+                            if (c1) taps.Add("card tap 2: " + Tap(c1, true));
+                            yield return new WaitForSecondsRealtime(3f);
+                            taps.Add("hand after card: " + Hand());
+                        }
                         var end = FindButton("end");
                         taps.Add("end turn: " + (end ? Tap(end, true) : "кнопка не найдена"));
                         yield return new WaitForSecondsRealtime(5f);
                         ScreenCapture.CaptureScreenshot(Path.Combine(dir, "79_tap_end_turn.png"));
                         yield return new WaitForSecondsRealtime(0.35f);
                         var end2 = FindButton("end");
-                        taps.Add("after end turn: " + (end2 ? "бой идёт, " + Tap(end2, false) : "кнопки конца хода нет"));
+                        taps.Add("after end turn: " + (end2 ? "бой идёт, " + Tap(end2, false) : "кнопки конца хода нет") + ", hand " + Hand());
                     }
                 }
                 File.WriteAllLines(Path.Combine(dir, "taps.txt"), taps.ToArray());
