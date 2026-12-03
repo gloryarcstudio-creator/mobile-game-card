@@ -302,7 +302,10 @@ namespace Fitil.Game
                         {
                             if (!bt.isActiveAndEnabled || !bt.interactable || bt.name == "menu" || bt.name == "gear") continue;
                             var r = (RectTransform)bt.transform;
-                            if (!Tap(r, false).EndsWith(PathOf(r))) continue;   // под точкой другая кнопка или кнопка закрыта
+                            // подсказки верхней и нижней полос не ответы: без этого проба нажимала лампу в полосе и до боя не доходила
+                            var where = PathOf(r);
+                            if (where.Contains("/topbar/") || where.Contains("/herobar/")) continue;
+                            if (!Tap(r, false).EndsWith(where)) continue;   // под точкой другая кнопка или кнопка закрыта
                             if (pick == null || r.position.y > pick.position.y) pick = r;   // верхняя на экране
                         }
                         taps.Add("before fight " + n + ": " + (pick ? Tap(pick, true) : "кнопок нет"));
