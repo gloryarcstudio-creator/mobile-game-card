@@ -147,7 +147,9 @@ namespace Fitil.Game
                 if (bestW <= titleW) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
             }
 
-            cost = Ui.Label("cost", transform, "", Mathf.RoundToInt(em * 1.55f), Color.white, TextAnchor.MiddleCenter, true).Shadow(1.5f, 1f);
+            cost = Ui.Label("cost", transform, "", Mathf.RoundToInt(em * 1.55f), Color.white, TextAnchor.MiddleCenter, true)
+                // тёмный ореол вокруг цифры (text-shadow 0 0 .2em #000 в веб-версии): на маленьких картах одна тень снизу цифру не держала
+                .Outline(new Color(0, 0, 0, 0.7f), Mathf.Clamp(em * 0.08f, 0.7f, 1.6f)).Shadow(Mathf.Clamp(em * 0.1f, 1f, 1.8f), 1f);
             cost.rectTransform.Frac(L.G[0], L.G[1], L.G[2], L.G[3]);
 
             descEm = em;
