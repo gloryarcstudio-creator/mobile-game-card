@@ -71,7 +71,7 @@ namespace Fitil.Game
                 if (art != null && art.StartsWith("e/")) LiveIn(sc, art.Substring(2));
             }
 
-            Spacer(sc.Col, stand ? 52 : 34);
+            Spacer(sc.Col, stand ? 52 : 26);   // событие: плашка на 368, как в веб-версии (было на 8 ниже)
             sc.Box = Ui.Node("box", sc.Col);
             sc.Box.Column(5, TextAnchor.UpperCenter, 28, 28, 16, 15);
             sc.Box.Pref(348);

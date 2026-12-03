@@ -64,7 +64,7 @@ namespace Fitil.Game
             }
 
             // талисман и услуги
-            var list = Ui.Node("services", root).Box(21, 404, 358, 300);
+            var list = Ui.Node("services", root).Box(18, 394, 364, 300);   // .shop-services: 393, поля 18
             list.Column(8, TextAnchor.UpperCenter);
             if (shop.Relic != null)
             {
@@ -133,25 +133,19 @@ namespace Fitil.Game
             ic.rectTransform.Fill();
             ic.rectTransform.offsetMin = new Vector2(5, 0);
             ic.rectTransform.offsetMax = new Vector2(-5, 0);
-            if (tier == null)
             {
-                var t = Ui.Label("text", row, "<color=#" + Ui.Hex(Ui.GoldHi) + ">" + title + "</color>\n<size=13>" + desc + "</size>", 15, Ui.Paper, TextAnchor.MiddleLeft).Shadow(1f);
-                t.lineSpacing = 0.95f;
-                t.Pref(208);
-            }
-            else
-            {
-                // талисман: за названием цветная метка редкости (.rtier)
+                // название шрифтом заголовков (.svc b), у талисмана за ним цветная метка редкости (.rtier)
                 var col = Ui.Node("text", row);
                 col.Column(0, TextAnchor.MiddleLeft);
-                col.Pref(208);
-                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1f);
+                col.Pref(214);
+                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-                nm.Pref(208, 19);
-                Hud.TierTag(nm, 208, tier, Hud.TierLabel(tier));
-                var ds = Ui.Label("desc", col, desc, 13, Ui.Paper, TextAnchor.UpperLeft).Shadow(1f);
+                if (nm.preferredWidth > (tier != null ? 150 : 214)) nm.fontSize = 13;
+                nm.Pref(214, 21);
+                if (tier != null) Hud.TierTag(nm, 214, tier, Hud.TierLabel(tier));
+                var ds = Ui.Label("desc", col, desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.85f), TextAnchor.UpperLeft).Shadow(1f);
                 ds.lineSpacing = 0.95f;
-                ds.Pref(208);
+                ds.Pref(214);
             }
             // цена: монета над числом
             var cost = Ui.Node("price", row);
