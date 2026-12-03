@@ -66,6 +66,7 @@ jobs:
           python3 -I tools/unity/fetch_sdks.py
           # файл-пустышка нужен был только чтобы скрипт скачал пакеты Firebase
           rm -f unity/Assets/google-services.json unity/Assets/GoogleService-Info.plist
+          rm -rf unity/Assets/Plugins/Android/FirebaseApp.androidlib
           cp unity/sdk_local.example.txt unity/sdk_local.txt
           test -d unity/Assets/Tenjin && ls unity/SdkCache/*.tgz
           rm -rf unity/Tests

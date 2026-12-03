@@ -81,6 +81,64 @@ def secret_file(env, path):
     return True
 
 
+ANDROID_PACKAGE = 'com.protekgames.lastray'
+
+
+def firebase_android_resources(path):
+    """Настройки Firebase для Android как ресурсы приложения (google-services.xml).
+
+    Редактор Firebase делает этот файл сам при импорте google-services.json, но при сборке в GitHub он его не создавал:
+    приложение собиралось без google_app_id, Firebase на телефоне не запускался и событий не было ни в Firebase,
+    ни в Google Analytics. Поэтому файл собирается здесь, до запуска Unity. Значения в журнал не печатаются.
+    """
+    from xml.sax.saxutils import escape
+    with open(path, encoding='utf-8-sig') as f:
+        cfg = json.load(f)
+    client = None
+    for c in cfg.get('client', []):
+        if c.get('client_info', {}).get('android_client_info', {}).get('package_name') == ANDROID_PACKAGE:
+            client = c
+            break
+    if client is None:
+        raise RuntimeError('в google-services.json нет приложения с пакетом %s: файл взят из другого проекта Firebase '
+                           'или приложение в него не добавлено' % ANDROID_PACKAGE)
+    info = cfg.get('project_info', {})
+    vals = {}
+    if info.get('project_number'):
+        vals['gcm_defaultSenderId'] = info['project_number']
+    if info.get('storage_bucket'):
+        vals['google_storage_bucket'] = info['storage_bucket']
+    if info.get('project_id'):
+        vals['project_id'] = info['project_id']
+    if info.get('firebase_url'):
+        vals['firebase_database_url'] = info['firebase_url']
+    keys = [k.get('current_key') for k in client.get('api_key', []) if k.get('current_key')]
+    if keys:
+        vals['google_api_key'] = keys[0]
+        vals['google_crash_reporting_api_key'] = keys[0]
+    app_id = client.get('client_info', {}).get('mobilesdk_app_id')
+    if not app_id:
+        raise RuntimeError('в google-services.json у приложения %s нет mobilesdk_app_id' % ANDROID_PACKAGE)
+    vals['google_app_id'] = app_id
+    for o in client.get('oauth_client', []):
+        if o.get('client_type') == 3 and o.get('client_id'):
+            vals['default_web_client_id'] = o['client_id']
+            break
+    lib = os.path.join(ROOT, 'Assets', 'Plugins', 'Android', 'FirebaseApp.androidlib')
+    os.makedirs(os.path.join(lib, 'res', 'values'), exist_ok=True)
+    with open(os.path.join(lib, 'res', 'values', 'google-services.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n')
+        for k in sorted(vals):
+            f.write('  <string name="%s" translatable="false">%s</string>\n' % (k, escape(str(vals[k]))))
+        f.write('</resources>\n')
+    with open(os.path.join(lib, 'AndroidManifest.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android"'
+                ' package="com.google.firebase.app.unity" android:versionCode="1" android:versionName="1.0">\n</manifest>\n')
+    with open(os.path.join(lib, 'project.properties'), 'w', encoding='utf-8') as f:
+        f.write('target=android-9\nandroid.library=true\n')
+    print('Firebase: приложение %s в файле настроек найдено, ресурсы Android записаны (%d значений)' % (ANDROID_PACKAGE, len(vals)))
+
+
 def firebase():
     android = secret_file('FIREBASE_GOOGLE_SERVICES_JSON', os.path.join(ROOT, 'Assets', 'google-services.json'))
     ios = secret_file('FIREBASE_GOOGLE_SERVICE_INFO_PLIST', os.path.join(ROOT, 'Assets', 'GoogleService-Info.plist'))
@@ -102,6 +160,8 @@ def firebase():
     if not need:
         print('Firebase: для сборки %s файла настроек нет, пакеты не ставятся' % (target or 'без платформы'))
         return
+    if target == 'Android':
+        firebase_android_resources(os.path.join(ROOT, 'Assets', 'google-services.json'))
     os.makedirs(CACHE, exist_ok=True)
     last = None
     for ver in FIREBASE_VERSIONS:
