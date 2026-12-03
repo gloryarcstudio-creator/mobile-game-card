@@ -72,7 +72,7 @@ namespace Fitil.Game
                 Service(list, "r2/" + r.Id, r.Name, r.Desc, shop.Relic, () => ShopAct(shop, last, () => G.BuyRelic(shop)), r.Tier ?? "common");
             }
             var tea = Math.Min(12, Run.MaxHp - Run.Hp);
-            Service(list, "r2/thermos", Loc.Tr("Горячий сбитень"), Loc.Tr("Восстановить {n} HP", ("n", tea > 0 ? tea : 12)), shop.Tea, () => ShopAct(shop, last, () => G.BuyTea(shop) >= 0));
+            Service(list, "c/tea", Loc.Tr("Горячий сбитень"), Loc.Tr("Восстановить {n} HP", ("n", tea > 0 ? tea : 12)), shop.Tea, () => ShopAct(shop, last, () => G.BuyTea(shop) >= 0));
             Service(list, "r2/whetstone", Loc.Tr("лавка::Заточка"), Loc.Tr("Улучшить карту"), shop.Up, () =>
             {
                 if (!G.CanAfford(shop.Up)) { Sound.Sfx("deny"); Hud.Flush(G); return; }
