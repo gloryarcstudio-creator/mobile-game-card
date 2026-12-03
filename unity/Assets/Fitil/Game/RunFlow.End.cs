@@ -1,0 +1,331 @@
+// Награда за бой, трофей босса и финалы забега (goReward, goBossRelic, goVictory, endRun в game.js).
+using System;
+using System.Collections.Generic;
+using Fitil.Core;
+using Fitil.Platform;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace Fitil.Game
+{
+    public sealed partial class RunFlow
+    {
+        // ================= награда =================
+        void Reward(string tier)
+        {
+            var hp0 = Run.Hp;
+            var gold0 = Run.Gold;
+            var rw = G.MakeReward(tier);
+            Save(new Pending { T = "reward", Reward = rw });
+            if (tier != "boss") { Sound.Sfx("win"); Sound.Music(MapTrack); }
+            var p = RenderReward(rw);
+            Hud.Gain(p.Bar, Run.Hp - hp0, Run.Gold - gold0);
+            Hud.Flush(G);
+        }
+
+        Page RenderReward(Reward rw)
+        {
+            var p = Open();
+            Hud.ToastTop = 512;
+            Bars(p);
+            var col = Ui.Node("reward", p.Root).Box(0, 70, 400, 686);   // лента на 70, как .ribbon в веб-версии
+            col.Column(13, TextAnchor.UpperCenter);
+            col.SetAsFirstSibling();   // лента уходит под верхнюю панель, как в веб-версии
+            Ui.Ribbon(col, rw.Boss ? Loc.Tr("Босс повержен!") : Loc.Tr("Победа!"));
+            var loot = Ui.Node("loot", col);
+            loot.Line(6, TextAnchor.MiddleCenter, 10, 16, 3, 3);
+            var lootBg = Ui.Bordered("bg", loot, new Color32(0x1A, 0x1E, 0x30, 0xFF), new Color32(0x8A, 0x70, 0x40, 0xFF), 18);
+            lootBg.rectTransform.Fill();
+            lootBg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var coin = Ui.Img("coin", loot, "i/coin");
+            coin.preserveAspect = true;
+            coin.Pref(30, 30);
+            Ui.Label("n", loot, RunGame.Coins(rw.Gold) + (rw.Healed > 0 ? " · +" + rw.Healed + " HP" : ""), 22, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1.5f).Pref(-1, 32);
+
+            var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Outline(new Color(0.04f, 0.06f, 0.14f, 0.75f), 1.5f);
+            hint.Pref(380, 30);
+
+            var n = rw.Ids.Count;
+            var w = n >= 4 ? 92f : 118f;
+            var gap = n >= 4 ? 6f : 12f;
+            var row = Ui.Node("cards", col);
+            row.Pref(400, w * CardView.Ratio + 8);
+            var x0 = 200 - (n * w + (n - 1) * gap) / 2;
+            for (var i = 0; i < n; i++)
+            {
+                var id = rw.Ids[i];
+                var v = CardView.Make(row, new CardInst { Id = id }, defs, null, w);
+                var rt = v.Rect;
+                rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(x0 + w / 2 + i * (w + gap), -(4 + w * CardView.Ratio / 2));
+                RiseIn.On(rt, 0.4f, i * 0.12f);   // .card.reward: rise .4s, карты идут через 120 мс
+                var catcher = v.gameObject.AddComponent<Image>();
+                catcher.color = new Color(0, 0, 0, 0);
+                var b = v.gameObject.AddComponent<Button>();
+                b.transition = Selectable.Transition.None;
+                b.onClick.AddListener(() => { Sound.Sfx("card"); G.TakeCard(id); Hud.Flush(G); Next(); });
+            }
+            Spacer(col, 14);
+            Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50);
+            return p;
+        }
+
+        // ================= трофей босса =================
+        void BossRelic(List<string> saved = null)
+        {
+            var opts = saved ?? G.BossRelicOptions();
+            if (saved == null) { Sound.Sfx("win"); Sound.Music(MapTrack); }
+            if (opts.Count == 0) { Reward("boss"); return; }
+            Save(new Pending { T = "bossrelic", Opts = opts });
+            foreach (var r in opts) Progress.Codex("r", r);
+            var p = Open();
+            Hud.ToastTop = 512;
+            Bars(p);
+            var col = Ui.Node("trophy", p.Root).Box(0, 69, 400, 690);   // лента на 70, как в веб-версии
+            col.Column(9, TextAnchor.UpperCenter);
+            col.SetAsFirstSibling();
+            Ui.Ribbon(col, Loc.Tr("Трофей босса"));
+            Ui.Label("hint", col, Loc.Tr("Выбери один талисман"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Pref(380, 38);
+            foreach (var id in opts)
+            {
+                var r = defs.Relics[id];
+                var rowBtn = Ui.Node("relic", col);
+                // плитка с окошком для значка (.brelic): та же картинка и масштаб, что у услуг лавки
+                rowBtn.Line(10, TextAnchor.MiddleLeft, 20, 14, 4, 4);
+                rowBtn.Pref(356, -1, 68);
+                RiseIn.On(rowBtn, 0.4f, opts.IndexOf(id) * 0.12f);   // .brelic: rise .4s, плитки идут через 120 мс
+                var frame = Ui.Frame(rowBtn, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
+                frame.raycastTarget = true;
+                var slot = Ui.Node("slot", rowBtn);
+                slot.Pref(54, 42);
+                var ic = Ui.Img("icon", slot, "r2/" + id);
+                ic.preserveAspect = true;
+                ic.rectTransform.Fill();
+                ic.rectTransform.offsetMin = new Vector2(5, 0);
+                ic.rectTransform.offsetMax = new Vector2(-5, 0);
+                var text = Ui.Node("text", rowBtn);
+                text.Column(0, TextAnchor.MiddleLeft);
+                text.Pref(248);
+                Ui.Label("name", text, r.Name, 19, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).Pref(248);
+                var d = Ui.Label("desc", text, r.Desc, 15, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft).Shadow(1f);
+                d.lineSpacing = 0.95f;
+                d.Pref(248);
+                var b = rowBtn.gameObject.AddComponent<Button>();
+                b.transition = Selectable.Transition.None;
+                b.targetGraphic = frame;
+                b.onClick.AddListener(() =>
+                {
+                    G.AddRelic(id);   // звук и крупный показ талисмана — в RunFlow.ShowRelic
+                    Hud.Flush(G);
+                    Reward("boss");
+                });
+            }
+            Spacer(col, 0);
+            var skip = Ui.Push(col, Loc.Tr("Не брать"), () => Reward("boss"), true, 20, 125, 50);
+            var skipT = skip.GetComponentInChildren<Text>();
+            if (skipT) skip.GetComponent<LayoutElement>().preferredWidth = Mathf.Clamp(skipT.preferredWidth + 42, 125, 300);
+        }
+
+        // ================= финалы =================
+        /// <summary>Книга финала: картинка, заголовок, рассказ и строка итогов; под ней кнопка в главное меню.</summary>
+        Page Book(string pic, string ribbon, string title, string story, string stats, bool dim, Dictionary<string, object> rec)
+        {
+            tourRec = rec;
+            var p = Open();
+            Boot.Instance.Corner("end");
+            if (dim) Night(p);
+            var col = Ui.Node("end", p.Root).Box(0, ribbon != null ? 40 : 81, 400, 800);   // книга на 144 с лентой и на 128 без неё, как в веб-версии
+            col.Column(10, TextAnchor.UpperCenter);
+            if (ribbon != null) Ui.Ribbon(col, ribbon);
+            Spacer(col, ribbon != null ? 17 : 30);   // под лентой книга ближе: в веб-версии от ленты до книги 46
+            var page = Ui.Node("page", col);
+            page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
+            page.Pref(372);
+            Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f).Pref(250);
+            BookPic(page, pic, 220, dim);
+            Ui.Label("story", page, story, 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
+            var st = Ui.Label("stats", page, stats, 15, new Color32(0x5A, 0x2A, 0x26, 0xFF));
+            st.Pref(318);
+            // строка итогов переносится между частями, а точка-разделитель в конце строки не висит (tidyStats в веб-версии)
+            var parts = stats.Split(new[] { " · " }, StringSplitOptions.None);
+            if (parts.Length > 1 && st.preferredWidth > 318)
+            {
+                var best = stats; var bestDiff = float.MaxValue;
+                for (var i = 1; i < parts.Length; i++)
+                {
+                    var a = string.Join(" · ", parts, 0, i); var b = string.Join(" · ", parts, i, parts.Length - i);
+                    st.text = a; var wa = st.preferredWidth;
+                    st.text = b; var wb = st.preferredWidth;
+                    if (wa <= 318 && wb <= 318 && Mathf.Abs(wa - wb) < bestDiff) { bestDiff = Mathf.Abs(wa - wb); best = a + "\n" + b; }
+                }
+                st.text = best;
+            }
+            Spacer(col, 14);
+            if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68);
+            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);
+            return p;
+        }
+
+        /// <summary>Синие сумерки за книгой на экранах поражения (#bg::after в веб-версии).</summary>
+        static void Night(Page p) => Ui.Img("night", p.Back, null, new Color32(8, 10, 30, 175)).rectTransform.Fill();
+
+        public string DiffName => G.Diff.Name;
+
+        void Victory()
+        {
+            var fin = Run.Final;
+            var pic = fin == null ? "story_win" : fin.StartsWith("dk_") ? "ending_darkhero" : "ending_" + fin;
+            if (!Ui.Art("pic/" + pic)) pic = "story_win";
+            var saved = Run.FinalDark ?? Run.Forgiven;
+            var story = defs.StoryHero("winText", Run.Cls) ?? defs.StoryStr("winText") ?? "";
+            if (saved != null)
+            {
+                var dark = G.Lore.Dark(saved);
+                var s = Json.Str(Json.Get(dark, "saved"));
+                if (!string.IsNullOrEmpty(s)) story += " " + Loc.Tr(s);
+            }
+            var stats = string.Join(" · ", new[] { DiffName, Loc.Tr("Побед: {n}", ("n", Run.Fights)), Loc.Tr("Карт в колоде: {n}", ("n", Run.Deck.Count)), Loc.Tr("Талисманов: {n}", ("n", Run.Relics.Count)) });
+            ClearSave(defs);
+            ended = true;
+            var rec = Progress.Victory(G, defs.MaxSteps);
+            Sound.Music("title");
+            Sound.Sfx("victory");
+            var page = Book(pic, defs.StoryStr("winRibbon"), defs.StoryStr("winTitle"), story, stats, false, rec);
+            // праздник: хлопушки у ленты и звёзды над книгой, когда экран уже проявился
+            FxPlayer.Warm("fanfare");
+            Delay(0.52f, () => { if (page.Root) Hud.FxOn(page.Root).Play("fanfare", null); });
+        }
+
+        /// <summary>Поражение: можно начать бой заново или вернуться на развилку перед ним (за рекламу,
+        /// с «Без рекламы» сразу), или закончить забег.</summary>
+        void Defeat(string enemy, string tier)
+        {
+            if (snapFight == null) { EndRun(); return; }
+            lastFoe = enemy;
+            Save(new Pending { T = "defeat", Enemy = enemy, Tier = tier, Fight = snapFight });
+            Sound.Music(null);
+            Sound.Sfx("defeat");
+            var p = Open();
+            Boot.Instance.Corner("end");
+            Night(p);
+            var col = Ui.Node("end", p.Root).Box(0, 104, 400, 750);
+            col.Column(10, TextAnchor.UpperCenter);
+            var page = Ui.Node("page", col);
+            page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
+            page.Pref(372);
+            Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            var title = Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f);
+            // строка заголовка в веб-версии 32: у шрифта своя высота строки больше, книга выходила на 12 выше
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            var titleH = title.cachedTextGeneratorForLayout.GetPreferredHeight(title.text, title.GetGenerationSettings(new Vector2(250, 0))) / title.pixelsPerUnit;
+            title.Pref(250, Mathf.Max(32, titleH - 12));
+            BookPic(page, "story_lose", 170, true);
+            Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
+            Spacer(col, 6);   // от книги до первой кнопки 26, как в веб-версии
+            var ad = !Store.NoAds;
+            var fightSnap = snapFight;
+            var stepSnap = snapStep;
+            var busy = false;
+            void Revive(string snap, bool fight)
+            {
+                if (busy) return;
+                busy = true;
+                Store.Ad(Boot.Instance, seen =>
+                {
+                    busy = false;
+                    if (!seen) { Hud.Toast(Store.AdNote ?? Loc.Tr("Реклама не досмотрена")); return; }
+                    var r = RunSave.FromSnap(defs, snap);
+                    if (r == null) { EndRun(); return; }
+                    var prevSt = new Dictionary<string, long>(Run.St);
+                    G.Run = r;
+                    Progress.KeepSt(r, prevSt);
+                    Progress.Revive(r);
+                    Sound.Sfx("heal");
+                    if (fight) Fight(enemy, tier); else Map();
+                    Hud.Toast(Loc.Tr("Ещё одна попытка!"));
+                }, Loc.Tr(fight ? "Бой начнётся заново" : "Вернуться на развилку перед боем"));
+            }
+            // .btn.rv: над названием плашка «Реклама» (.adtag), ниже мелкая подпись
+            Button Rv(string name, string small, bool fight, string snap, int size, float h)
+            {
+                var b = Ui.Push(col, Loc.Tr(name), () => Revive(snap, fight), false, size, 300, h);
+                // мелкая подпись обычным шрифтом под названием (.btn.rv small: var(--body) 13px, opacity .85)
+                var lbl = b.GetComponentInChildren<Text>();
+                var tx = lbl.rectTransform;
+                tx.offsetMin = new Vector2(tx.offsetMin.x, 30);
+                tx.offsetMax = new Vector2(tx.offsetMax.x, ad ? -20 : -8);
+                var sm = Ui.Label("small", b.transform, Loc.Tr(small), 13, new Color(1f, 0.957f, 0.839f, 0.85f), TextAnchor.UpperCenter).Shadow(1f);
+                sm.raycastTarget = false;
+                sm.rectTransform.anchorMin = Vector2.zero;
+                sm.rectTransform.anchorMax = new Vector2(1, 0);
+                sm.rectTransform.pivot = new Vector2(0.5f, 0);
+                sm.rectTransform.sizeDelta = new Vector2(-16, 18);
+                sm.rectTransform.anchoredPosition = new Vector2(0, 13);
+                sm.Fit(10);
+                if (!ad) return b;
+                var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
+                pill.raycastTarget = false;
+                var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
+                pl.rectTransform.Fill();
+                var prt = pill.rectTransform;
+                prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1);
+                prt.pivot = new Vector2(0.5f, 1);
+                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
+                prt.anchoredPosition = new Vector2(0, -3);
+                return b;
+            }
+            Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24, 82);
+            if (stepSnap != null) Rv("Вернуться до боя", "снова на развилке перед этим боем", false, stepSnap, 20, 81);
+            Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40);
+        }
+
+        /// <summary>Конец забега без второй попытки: книга поражения.</summary>
+        void EndRun()
+        {
+            snapFight = null;
+            snapStep = null;
+            ClearSave(defs);
+            ended = true;
+            var rec = Progress.Loss(G, lastFoe, defs.MaxSteps);
+            Sound.Music(null);
+            Sound.Sfx("defeat");
+            var story = defs.StoryHero("loseText", Run.Cls) ?? defs.StoryStr("loseText") ?? "";
+            var stats = string.Join(" · ", new[] { DiffName, Loc.Tr("Уровень") + " " + Loc.Tr("{a} из {b}", ("a", Run.Step + 1), ("b", defs.MaxSteps)), Loc.Tr("Побед: {n}", ("n", Run.Fights)) });
+            Book("story_lose", null, defs.StoryStr("loseTitle"), story, stats, true, rec);
+        }
+
+        /// <summary>Итоги забега (goSummary): карточка итогов, «Новый забег» и «Главное меню».</summary>
+        void Summary(Dictionary<string, object> rec)
+        {
+            var p = Open();
+            Boot.Instance.Corner("end");
+            var col = Ui.Node("summary", p.Root).Box(0, 44, 400, 800);
+            col.Column(12, TextAnchor.UpperCenter);
+            Ui.Ribbon(col, Loc.Tr("Итоги забега"));
+            Progress.SummaryCard(col, rec, defs);
+            // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns)
+            Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68);
+            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40);
+        }
+
+        static void BookPic(RectTransform page, string pic, float h, bool dim)
+        {
+            var art = Ui.Node("art", page);
+            art.Pref(318, h);
+            art.gameObject.AddComponent<RectMask2D>();
+            var img = Ui.Img("pic", art, "pic/" + pic);
+            img.rectTransform.Fill();
+            if (img.sprite)
+            {
+                var fit = img.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = (float)img.sprite.texture.width / img.sprite.texture.height;
+                if (dim) img.color = new Color(0.62f, 0.62f, 0.66f);
+            }
+            else img.color = new Color32(0x1C, 0x27, 0x40, 0xFF);
+        }
+    }
+}

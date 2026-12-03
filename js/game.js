@@ -3970,7 +3970,7 @@
     screen.querySelectorAll('[style*="url("]').forEach((x) => { const m = /url\(["']?([^"')]+)/.exec(x.getAttribute('style')); if (m) urls.add(m[1]); });
     // и рамки интерфейса (кнопки, панели, пергамент): без них первые экраны стояли голым текстом на фоне
     for (const n of app.style) {
-      if (!n.startsWith('--ui-') || (n.startsWith('--ui-logo_') && n !== `--ui-logo_${window.I18N ? window.I18N.lang : 'ru'}`)) continue;
+      if (!n.startsWith('--ui-') || (n.startsWith('--ui-logo_') && n !== `--ui-logo_${window.I18N ? window.I18N.logo : 'ru'}`)) continue;
       const m = /url\(["']?([^"')]+)/.exec(app.style.getPropertyValue(n)); if (m) urls.add(m[1]);
     }
     let left = 0; let gone = false;

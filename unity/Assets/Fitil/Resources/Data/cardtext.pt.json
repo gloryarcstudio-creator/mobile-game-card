@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Cause ⟦dmg:6⟧ de dano.",
+  "up": "Cause ⟦dmg:9⟧ de dano."
+ },
+ "guard": {
+  "base": "Ganhe ⟦blk:5⟧ de Bloqueio.",
+  "up": "Ganhe ⟦blk:8⟧ de Bloqueio."
+ },
+ "kindle": {
+  "base": "+1 Chama. Compre 1 carta.",
+  "up": "+1 Chama. Compre 2 cartas."
+ },
+ "spark": {
+  "base": "Cause ⟦dmg:3⟧ de dano. +1 Chama.",
+  "up": "Cause ⟦dmg:5⟧ de dano. +1 Chama."
+ },
+ "sparks": {
+  "base": "Cause ⟦dmg:3⟧ de dano 3 vezes.",
+  "up": "Cause ⟦dmg:4⟧ de dano 3 vezes."
+ },
+ "cloak": {
+  "base": "Ganhe ⟦blk:8⟧ de Bloqueio.",
+  "up": "Ganhe ⟦blk:11⟧ de Bloqueio."
+ },
+ "tea": {
+  "base": "Recupere 6 HP.",
+  "up": "Recupere 9 HP."
+ },
+ "wind": {
+  "base": "Compre 2 cartas.",
+  "up": "Compre 3 cartas."
+ },
+ "oil": {
+  "base": "+2 Chamas.",
+  "up": "+2 Chamas."
+ },
+ "mirror": {
+  "base": "Ganhe ⟦blk:5⟧ de Bloqueio. +1 Chama.",
+  "up": "Ganhe ⟦blk:8⟧ de Bloqueio. +1 Chama."
+ },
+ "heavy": {
+  "base": "Cause ⟦dmg:13⟧ de dano.",
+  "up": "Cause ⟦dmg:18⟧ de dano."
+ },
+ "wax": {
+  "base": "Ganhe ⟦blk:6⟧ de Bloqueio. O inimigo fica Fraco por 1 turno.",
+  "up": "Ganhe ⟦blk:8⟧ de Bloqueio. O inimigo fica Fraco por 2 turnos."
+ },
+ "ember": {
+  "base": "Cause ⟦dmg:5⟧ de dano. Queimadura ⟦burn:3⟧.",
+  "up": "Cause ⟦dmg:7⟧ de dano. Queimadura ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Cause ⟦dmg:5⟧ de dano. Ganhe ⟦blk:5⟧ de Bloqueio.",
+  "up": "Cause ⟦dmg:7⟧ de dano. Ganhe ⟦blk:7⟧ de Bloqueio."
+ },
+ "payback": {
+  "base": "Cause dano igual ao seu Bloqueio.",
+  "up": "Cause dano igual ao seu Bloqueio.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Cause ⟦dmg:4⟧ de dano. +5 moedas.",
+  "up": "Cause ⟦dmg:6⟧ de dano. +8 moedas."
+ },
+ "snowball": {
+  "base": "Cause ⟦dmg:5⟧ de dano. O dano dela cresce 3 nesta luta.",
+  "up": "Cause ⟦dmg:7⟧ de dano. O dano dela cresce 4 nesta luta.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Sequência: ⟦dmg:3⟧ de dano, +3 para cada carta jogada antes neste turno.",
+  "up": "Sequência: ⟦dmg:3⟧ de dano, +4 para cada carta jogada antes neste turno.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Cause ⟦dmg:6⟧ de dano. O inimigo perde 1 de Força.",
+  "up": "Cause ⟦dmg:9⟧ de dano. O inimigo perde 1 de Força."
+ },
+ "heavybag": {
+  "base": "Cause ⟦dmg:10⟧ de dano. Ganhe ⟦blk:6⟧ de Bloqueio.",
+  "up": "Cause ⟦dmg:13⟧ de dano. Ganhe ⟦blk:8⟧ de Bloqueio."
+ },
+ "sbiten": {
+  "base": "Recupere 3 HP. Compre 1 carta.",
+  "up": "Recupere 5 HP. Compre 1 carta."
+ },
+ "sledram": {
+  "base": "Cause ⟦dmg:5⟧ de dano. Entrega: +1 de energia.",
+  "up": "Cause ⟦dmg:8⟧ de dano. Entrega: +1 de energia."
+ },
+ "hornblow": {
+  "base": "Ganhe ⟦blk:5⟧ de Bloqueio. +2 de Determinação neste turno.",
+  "up": "Ganhe ⟦blk:7⟧ de Bloqueio. +3 de Determinação neste turno."
+ },
+ "patch": {
+  "base": "Ganhe ⟦blk:6⟧ de Bloqueio. Consuma os Estorvos da sua mão.",
+  "up": "Ganhe ⟦blk:9⟧ de Bloqueio. Consuma os Estorvos da sua mão."
+ },
+ "snowstorm": {
+  "base": "Cause ⟦dmg:2⟧ de dano 5 vezes. O inimigo fica Fraco por 1 turno.",
+  "up": "Cause ⟦dmg:3⟧ de dano 5 vezes. O inimigo fica Fraco por 1 turno."
+ },
+ "icelantern": {
+  "base": "O inimigo fica Vulnerável por 1 turno. Compre 1 carta. +1 Chama.",
+  "up": "O inimigo fica Vulnerável por 2 turnos. Compre 1 carta. +1 Chama.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Cause ⟦dmg:6⟧ de dano. Duas vezes se o inimigo estiver Vulnerável.",
+  "up": "Cause ⟦dmg:8⟧ de dano. Duas vezes se o inimigo estiver Vulnerável."
+ },
+ "carbon": {
+  "base": "Repita a carta anterior jogada neste turno.",
+  "up": "Repita a carta anterior jogada neste turno.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "No fim do seu turno, ganhe 3 de Bloqueio para cada energia não gasta.",
+  "up": "No fim do seu turno, ganhe 4 de Bloqueio para cada energia não gasta."
+ },
+ "kindling": {
+  "base": "Queimadura ⟦burn:4⟧. Compre 1 carta.",
+  "up": "Queimadura ⟦burn:6⟧. Compre 1 carta."
+ },
+ "stamp": {
+  "base": "Cause ⟦dmg:6⟧ de dano. O inimigo fica Vulnerável por 1 turno.",
+  "up": "Cause ⟦dmg:8⟧ de dano. O inimigo fica Vulnerável por 2 turnos.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "O inimigo fica Vulnerável por 2 turnos. Compre 1 carta.",
+  "up": "O inimigo fica Vulnerável por 3 turnos. Compre 1 carta.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 de Determinação até o fim da luta.",
+  "up": "+2 de Determinação até o fim da luta."
+ },
+ "cocoa": {
+  "base": "+2 de Determinação neste turno.",
+  "up": "+3 de Determinação neste turno."
+ },
+ "prickly": {
+  "base": "Ganhe ⟦blk:4⟧ de Bloqueio. Espinhos ⟦thorns:2⟧.",
+  "up": "Ganhe ⟦blk:6⟧ de Bloqueio. Espinhos ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "O inimigo perde 2 de Força. Ganhe ⟦blk:4⟧ de Bloqueio.",
+  "up": "O inimigo perde 3 de Força. Ganhe ⟦blk:6⟧ de Bloqueio."
+ },
+ "parcel": {
+  "base": "Entrega: +2 de energia.",
+  "up": "Entrega: +2 de energia e 1 carta."
+ },
+ "telegram": {
+  "base": "Entrega: compre 2 cartas.",
+  "up": "Entrega: compre 3 cartas."
+ },
+ "surprise": {
+  "base": "Entrega: cause ⟦dmg:14⟧ de dano.",
+  "up": "Entrega: cause ⟦dmg:20⟧ de dano."
+ },
+ "umbrella": {
+  "base": "Ganhe ⟦blk:7⟧ de Bloqueio.",
+  "up": "Ganhe ⟦blk:10⟧ de Bloqueio."
+ },
+ "blotter": {
+  "base": "Compre 1 carta. Consuma os Estorvos da sua mão e compre mais 1 carta para cada um.",
+  "up": "Compre 2 cartas. Consuma os Estorvos da sua mão e compre mais 1 carta para cada um."
+ },
+ "mittens": {
+  "base": "No início de cada turno, ganhe 3 de Bloqueio.",
+  "up": "No início de cada turno, ganhe 5 de Bloqueio."
+ },
+ "inkpen": {
+  "base": "Cada Habilidade que você joga causa 2 de dano ao inimigo.",
+  "up": "Cada Habilidade que você joga causa 3 de dano ao inimigo."
+ },
+ "palm": {
+  "base": "Gaste todas as Chamas. 7 de dano para cada uma.",
+  "up": "Gaste todas as Chamas. 9 de dano para cada uma.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "O inimigo fica Fraco por 2 turnos. Compre 1 carta.",
+  "up": "O inimigo fica Fraco por 3 turnos. Compre 2 cartas."
+ },
+ "blaze": {
+  "base": "Queimadura ⟦burn:8⟧. +1 Chama.",
+  "up": "Queimadura ⟦burn:11⟧. +1 Chama."
+ },
+ "breath": {
+  "base": "+2 de energia.",
+  "up": "+2 de energia. Compre 1 carta."
+ },
+ "lullaby": {
+  "base": "O inimigo adormece e perde o próximo turno.",
+  "up": "O inimigo adormece e perde o próximo turno."
+ },
+ "lastword": {
+  "base": "Cause ⟦dmg:10⟧ de dano. Se isso derrotar o inimigo: +3 de HP máx.",
+  "up": "Cause ⟦dmg:14⟧ de dano. Se isso derrotar o inimigo: +4 de HP máx."
+ },
+ "secret": {
+  "base": "Cause ⟦dmg:8⟧ de dano. A cada turno na sua mão: +4 de dano.",
+  "up": "Cause ⟦dmg:11⟧ de dano. A cada turno na sua mão: +5 de dano.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ de dano para cada carta jogada neste turno, incluindo esta.",
+  "up": "⟦dmg:5⟧ de dano para cada carta jogada neste turno, incluindo esta.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Clarão da lâmpada sem gastar Chamas.",
+  "up": "Clarão da lâmpada sem gastar Chamas. +1 Chama."
+ },
+ "drift": {
+  "base": "Dobre o seu Bloqueio.",
+  "up": "Dobre o seu Bloqueio.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Espinhos ⟦thorns:5⟧ até o fim da luta.",
+  "up": "Espinhos ⟦thorns:7⟧ até o fim da luta."
+ },
+ "drafts": {
+  "base": "Consuma todas as outras cartas da sua mão. +1 Chama para cada uma.",
+  "up": "Consuma todas as outras cartas da sua mão. +1 Chama para cada uma."
+ },
+ "eveninglamp": {
+  "base": "No início de cada turno, +1 Chama.",
+  "up": "No início de cada turno, +1 Chama."
+ },
+ "stubborn": {
+  "base": "No início de cada turno, +1 de Determinação.",
+  "up": "No início de cada turno, +1 de Determinação."
+ },
+ "compass": {
+  "base": "Compre 1 carta a mais a cada turno.",
+  "up": "Compre 1 carta a mais a cada turno."
+ },
+ "hearth": {
+  "base": "No início de cada turno, Queimadura ⟦burn:3⟧.",
+  "up": "No início de cada turno, Queimadura ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "A cada terceira carta jogada em um turno: +1 Chama.",
+  "up": "A cada terceira carta jogada em um turno: +1 Chama."
+ },
+ "avalanche": {
+  "base": "Cause 2 de dano para cada carta no seu descarte.",
+  "up": "Cause 3 de dano para cada carta no seu descarte.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Entrega: +1 de energia, 2 cartas e 15 moedas.",
+  "up": "Entrega: +1 de energia, 2 cartas e 25 moedas."
+ },
+ "aurora": {
+  "base": "No início de cada turno, +1 de energia.",
+  "up": "No início de cada turno, +1 de energia."
+ },
+ "returnaddr": {
+  "base": "Devolva à sua mão as últimas 2 cartas do seu descarte.",
+  "up": "Devolva à sua mão as últimas 3 cartas do seu descarte."
+ },
+ "frostbite": {
+  "base": "O inimigo fica Vulnerável por 2 turnos, Fraco por 2 turnos e perde 2 de Força.",
+  "up": "O inimigo fica Vulnerável por 2 turnos, Fraco por 2 turnos e perde 2 de Força.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Entrega: jogue de graça as 2 cartas do topo do seu baralho.",
+  "up": "Entrega: jogue de graça as 3 cartas do topo do seu baralho."
+ },
+ "starfall": {
+  "base": "Cause ⟦dmg:4⟧ de dano 3 vezes. +1 Chama depois de cada golpe.",
+  "up": "Cause ⟦dmg:5⟧ de dano 3 vezes. +1 Chama depois de cada golpe."
+ },
+ "iceprison": {
+  "base": "Ganhe ⟦blk:10⟧ de Bloqueio. O inimigo perde 4 de Força e fica Fraco por 3 turnos.",
+  "up": "Ganhe ⟦blk:14⟧ de Bloqueio. O inimigo perde 4 de Força e fica Fraco por 3 turnos."
+ },
+ "bonfire": {
+  "base": "Queimadura ⟦burn:10⟧. Recupere 4 HP.",
+  "up": "Queimadura ⟦burn:14⟧. Recupere 6 HP."
+ },
+ "registered": {
+  "base": "Cause ⟦dmg:6⟧ de dano. A cada turno na sua mão, o dano dela dobra (até ×8).",
+  "up": "Cause ⟦dmg:9⟧ de dano. A cada turno na sua mão, o dano dela dobra (até ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Até o fim do turno, todas as cartas custam 0. Compre 2 cartas.",
+  "up": "Até o fim do turno, todas as cartas custam 0. Compre 2 cartas."
+ },
+ "lastlight": {
+  "base": "Cause ⟦dmg:30⟧ de dano e provoque um Clarão da lâmpada.",
+  "up": "Cause ⟦dmg:30⟧ de dano e provoque um Clarão da lâmpada."
+ },
+ "firebird": {
+  "base": "No início de cada turno, +2 Chamas e Queimadura ⟦burn:3⟧.",
+  "up": "No início de cada turno, +2 Chamas e Queimadura ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "No início de cada turno, o inimigo perde 2 de Força e você ganha 8 de Bloqueio.",
+  "up": "No início de cada turno, o inimigo perde 2 de Força e você ganha 8 de Bloqueio."
+ },
+ "firefly": {
+  "base": "+1 Chama.",
+  "up": "+1 Chama. Compre 1 carta."
+ },
+ "lampglass": {
+  "base": "Ganhe 3 de Bloqueio mais 2 para cada Chama.",
+  "up": "Ganhe 5 de Bloqueio mais 3 para cada Chama.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Cause ⟦dmg:10⟧ de dano. Clarão da lâmpada sem gastar Chamas.",
+  "up": "Cause ⟦dmg:14⟧ de dano. Clarão da lâmpada sem gastar Chamas."
+ },
+ "urgent": {
+  "base": "Cause ⟦dmg:3⟧ de dano. Compre 1 carta.",
+  "up": "Cause ⟦dmg:5⟧ de dano. Compre 1 carta."
+ },
+ "express": {
+  "base": "Ganhe ⟦blk:4⟧ de Bloqueio. Entrega: +1 de energia e 2 cartas.",
+  "up": "Ganhe ⟦blk:7⟧ de Bloqueio. Entrega: +1 de energia e 2 cartas."
+ },
+ "rushmail": {
+  "base": "Sequência: +1 de energia a cada 2 cartas jogadas antes desta neste turno. Compre 2 cartas.",
+  "up": "Sequência: +1 de energia a cada 2 cartas jogadas antes desta neste turno. Compre 3 cartas.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Ganhe ⟦blk:13⟧ de Bloqueio. O inimigo perde 1 de Força.",
+  "up": "Ganhe ⟦blk:17⟧ de Bloqueio. O inimigo perde 2 de Força."
+ },
+ "hedge": {
+  "base": "Espinhos ⟦thorns:2⟧. Ganhe Bloqueio igual ao dobro dos seus Espinhos.",
+  "up": "Espinhos ⟦thorns:3⟧. Ganhe Bloqueio igual ao dobro dos seus Espinhos.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Seu Bloqueio não some mais no início do seu turno.",
+  "up": "Seu Bloqueio não some mais no início do seu turno."
+ },
+ "flue": {
+  "base": "Queimadura ⟦burn:3⟧. Ganhe Bloqueio igual à Queimadura do inimigo.",
+  "up": "Queimadura ⟦burn:5⟧. Ganhe Bloqueio igual à Queimadura do inimigo."
+ },
+ "poker": {
+  "base": "Cause ⟦dmg:6⟧ de dano. Duas vezes se o inimigo estiver em chamas.",
+  "up": "Cause ⟦dmg:8⟧ de dano. Duas vezes se o inimigo estiver em chamas."
+ },
+ "fan": {
+  "base": "Dobre a Queimadura do inimigo.",
+  "up": "Dobre a Queimadura do inimigo.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Cause ⟦dmg:3⟧ de dano. Ganhe ⟦blk:3⟧ de Bloqueio.",
+  "up": "Cause ⟦dmg:5⟧ de dano. Ganhe ⟦blk:5⟧ de Bloqueio."
+ },
+ "dough": {
+  "base": "Adicione 2 Pães de mel à sua mão.",
+  "up": "Adicione 3 Pães de mel à sua mão."
+ },
+ "rollingpin": {
+  "base": "Cause ⟦dmg:6⟧ de dano. Adicione um Pão de mel à sua mão.",
+  "up": "Cause ⟦dmg:9⟧ de dano. Adicione um Pão de mel à sua mão."
+ },
+ "glaze": {
+  "base": "Ganhe ⟦blk:6⟧ de Bloqueio. Todos os Pães de mel ficam melhorados até o fim da luta.",
+  "up": "Ganhe ⟦blk:9⟧ de Bloqueio. Todos os Pães de mel ficam melhorados até o fim da luta."
+ },
+ "gingerhouse": {
+  "base": "Cada Pão de mel que você joga causa mais 4 de dano ao inimigo.",
+  "up": "Cada Pão de mel que você joga causa mais 4 de dano ao inimigo."
+ },
+ "fair": {
+  "base": "Cause 3 de dano para cada Pão de mel comido nesta luta.",
+  "up": "Cause 4 de dano para cada Pão de mel comido nesta luta.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Ganhe ⟦blk:5⟧ de Bloqueio. Afie 1 carta da sua mão.",
+  "up": "Ganhe ⟦blk:7⟧ de Bloqueio. Afie 2 cartas da sua mão."
+ },
+ "gritsparks": {
+  "base": "Cause ⟦dmg:4⟧ de dano, +2 para cada carta melhorada na sua mão.",
+  "up": "Cause ⟦dmg:6⟧ de dano, +3 para cada carta melhorada na sua mão.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Afie todas as cartas da sua mão.",
+  "up": "Compre 1 carta. Afie todas as cartas da sua mão."
+ },
+ "apprentice": {
+  "base": "No início de cada turno, afie mais 2 cartas da sua mão.",
+  "up": "No início de cada turno, afie mais 2 cartas da sua mão."
+ },
+ "steelring": {
+  "base": "Cause 3 de dano para cada carta melhorada no seu baralho, mão e descarte.",
+  "up": "Cause 4 de dano para cada carta melhorada no seu baralho, mão e descarte.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Raiva do Amigão +1. O Amigão morde na hora.",
+  "up": "Raiva do Amigão +2. O Amigão morde na hora."
+ },
+ "heel": {
+  "base": "Ganhe 4 de Bloqueio mais o valor da Raiva do Amigão.",
+  "up": "Ganhe 6 de Bloqueio mais o valor da Raiva do Amigão.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Raiva do Amigão +3.",
+  "up": "Raiva do Amigão +4."
+ },
+ "wolfhound": {
+  "base": "No fim de cada turno, o Amigão morde mais uma vez.",
+  "up": "No fim de cada turno, o Amigão morde mais uma vez."
+ },
+ "howl": {
+  "base": "Dobre a Raiva do Amigão. Ele morde na hora.",
+  "up": "Dobre a Raiva do Amigão. Ele morde na hora.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Preço 2. Cause ⟦dmg:11⟧ de dano.",
+  "up": "Preço 2. Cause ⟦dmg:15⟧ de dano.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Ganhe ⟦blk:5⟧ de Bloqueio. Recupere 3 HP.",
+  "up": "Ganhe ⟦blk:7⟧ de Bloqueio. Recupere 4 HP."
+ },
+ "wormwood": {
+  "base": "Preço 3. +2 de energia.",
+  "up": "Preço 2. +2 de energia.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Preço 4. O inimigo adormece e perde o próximo turno.",
+  "up": "Preço 2. O inimigo adormece e perde o próximo turno.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Recupere tanto HP quanto você pagou de Preço nesta luta.",
+  "up": "Recupere tanto HP quanto você pagou de Preço nesta luta.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Não faz nada.",
+  "up": "Não faz nada."
+ },
+ "icy": {
+  "base": "Não pode ser jogada. Derrete no fim do seu turno.",
+  "up": "Não pode ser jogada. Derrete no fim do seu turno."
+ },
+ "sealwax": {
+  "base": "Não pode ser jogada. Lacra um espaço na sua mão.",
+  "up": "Não pode ser jogada. Lacra um espaço na sua mão."
+ },
+ "dread": {
+  "base": "Não pode ser jogada. Se estiver na sua mão no fim do seu turno: −2 HP.",
+  "up": "Não pode ser jogada. Se estiver na sua mão no fim do seu turno: −2 HP."
+ },
+ "ash": {
+  "base": "Não pode ser jogada. Se estiver na sua mão no fim do seu turno: −3 HP.",
+  "up": "Não pode ser jogada. Se estiver na sua mão no fim do seu turno: −3 HP."
+ },
+ "stale": {
+  "base": "Não faz nada.",
+  "up": "Não faz nada."
+ }
+}

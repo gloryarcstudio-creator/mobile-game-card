@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń.",
+  "up": "Zadaj ⟦dmg:9⟧ pkt. obrażeń."
+ },
+ "guard": {
+  "base": "Zyskaj ⟦blk:5⟧ pkt. Bloku.",
+  "up": "Zyskaj ⟦blk:8⟧ pkt. Bloku."
+ },
+ "kindle": {
+  "base": "+1 Płomyk. Dobierz 1 kartę.",
+  "up": "+1 Płomyk. Dobierz 2 karty."
+ },
+ "spark": {
+  "base": "Zadaj ⟦dmg:3⟧ pkt. obrażeń. +1 Płomyk.",
+  "up": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. +1 Płomyk."
+ },
+ "sparks": {
+  "base": "Zadaj ⟦dmg:3⟧ pkt. obrażeń 3 razy.",
+  "up": "Zadaj ⟦dmg:4⟧ pkt. obrażeń 3 razy."
+ },
+ "cloak": {
+  "base": "Zyskaj ⟦blk:8⟧ pkt. Bloku.",
+  "up": "Zyskaj ⟦blk:11⟧ pkt. Bloku."
+ },
+ "tea": {
+  "base": "Odzyskaj 6 HP.",
+  "up": "Odzyskaj 9 HP."
+ },
+ "wind": {
+  "base": "Dobierz 2 karty.",
+  "up": "Dobierz 3 karty."
+ },
+ "oil": {
+  "base": "+2 Płomyki.",
+  "up": "+2 Płomyki."
+ },
+ "mirror": {
+  "base": "Zyskaj ⟦blk:5⟧ pkt. Bloku. +1 Płomyk.",
+  "up": "Zyskaj ⟦blk:8⟧ pkt. Bloku. +1 Płomyk."
+ },
+ "heavy": {
+  "base": "Zadaj ⟦dmg:13⟧ pkt. obrażeń.",
+  "up": "Zadaj ⟦dmg:18⟧ pkt. obrażeń."
+ },
+ "wax": {
+  "base": "Zyskaj ⟦blk:6⟧ pkt. Bloku. Wróg jest Osłabiony na 1 turę.",
+  "up": "Zyskaj ⟦blk:8⟧ pkt. Bloku. Wróg jest Osłabiony na 2 tury."
+ },
+ "ember": {
+  "base": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. Podpalenie ⟦burn:3⟧.",
+  "up": "Zadaj ⟦dmg:7⟧ pkt. obrażeń. Podpalenie ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. Zyskaj ⟦blk:5⟧ pkt. Bloku.",
+  "up": "Zadaj ⟦dmg:7⟧ pkt. obrażeń. Zyskaj ⟦blk:7⟧ pkt. Bloku."
+ },
+ "payback": {
+  "base": "Zadaj obrażenia równe twojemu Blokowi.",
+  "up": "Zadaj obrażenia równe twojemu Blokowi.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Zadaj ⟦dmg:4⟧ pkt. obrażeń. +5 monet.",
+  "up": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. +8 monet."
+ },
+ "snowball": {
+  "base": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. W tej walce jej obrażenia rosną o 3.",
+  "up": "Zadaj ⟦dmg:7⟧ pkt. obrażeń. W tej walce jej obrażenia rosną o 4.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Seria: ⟦dmg:3⟧ pkt. obrażeń, +3 za każdą kartę zagraną wcześniej w tej turze.",
+  "up": "Seria: ⟦dmg:3⟧ pkt. obrażeń, +4 za każdą kartę zagraną wcześniej w tej turze.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Wróg traci 1 pkt. Siły.",
+  "up": "Zadaj ⟦dmg:9⟧ pkt. obrażeń. Wróg traci 1 pkt. Siły."
+ },
+ "heavybag": {
+  "base": "Zadaj ⟦dmg:10⟧ pkt. obrażeń. Zyskaj ⟦blk:6⟧ pkt. Bloku.",
+  "up": "Zadaj ⟦dmg:13⟧ pkt. obrażeń. Zyskaj ⟦blk:8⟧ pkt. Bloku."
+ },
+ "sbiten": {
+  "base": "Odzyskaj 3 HP. Dobierz 1 kartę.",
+  "up": "Odzyskaj 5 HP. Dobierz 1 kartę."
+ },
+ "sledram": {
+  "base": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. Dostawa: +1 energii.",
+  "up": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Dostawa: +1 energii."
+ },
+ "hornblow": {
+  "base": "Zyskaj ⟦blk:5⟧ pkt. Bloku. +2 Determinacji w tej turze.",
+  "up": "Zyskaj ⟦blk:7⟧ pkt. Bloku. +3 Determinacji w tej turze."
+ },
+ "patch": {
+  "base": "Zyskaj ⟦blk:6⟧ pkt. Bloku. Spal Zawady z ręki.",
+  "up": "Zyskaj ⟦blk:9⟧ pkt. Bloku. Spal Zawady z ręki."
+ },
+ "snowstorm": {
+  "base": "Zadaj ⟦dmg:2⟧ pkt. obrażeń 5 razy. Wróg jest Osłabiony na 1 turę.",
+  "up": "Zadaj ⟦dmg:3⟧ pkt. obrażeń 5 razy. Wróg jest Osłabiony na 1 turę."
+ },
+ "icelantern": {
+  "base": "Wróg jest Podatny na 1 turę. Dobierz 1 kartę. +1 Płomyk.",
+  "up": "Wróg jest Podatny na 2 tury. Dobierz 1 kartę. +1 Płomyk.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Dwa razy, jeśli wróg jest Podatny.",
+  "up": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Dwa razy, jeśli wróg jest Podatny."
+ },
+ "carbon": {
+  "base": "Powtórz poprzednią kartę zagraną w tej turze.",
+  "up": "Powtórz poprzednią kartę zagraną w tej turze.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "Na końcu tury zyskaj 3 pkt. Bloku za każdą niewydaną energię.",
+  "up": "Na końcu tury zyskaj 4 pkt. Bloku za każdą niewydaną energię."
+ },
+ "kindling": {
+  "base": "Podpalenie ⟦burn:4⟧. Dobierz 1 kartę.",
+  "up": "Podpalenie ⟦burn:6⟧. Dobierz 1 kartę."
+ },
+ "stamp": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Wróg jest Podatny na 1 turę.",
+  "up": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Wróg jest Podatny na 2 tury.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "Wróg jest Podatny na 2 tury. Dobierz 1 kartę.",
+  "up": "Wróg jest Podatny na 3 tury. Dobierz 1 kartę.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 Determinacji do końca walki.",
+  "up": "+2 Determinacji do końca walki."
+ },
+ "cocoa": {
+  "base": "+2 Determinacji w tej turze.",
+  "up": "+3 Determinacji w tej turze."
+ },
+ "prickly": {
+  "base": "Zyskaj ⟦blk:4⟧ pkt. Bloku. Kolce ⟦thorns:2⟧.",
+  "up": "Zyskaj ⟦blk:6⟧ pkt. Bloku. Kolce ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "Wróg traci 2 pkt. Siły. Zyskaj ⟦blk:4⟧ pkt. Bloku.",
+  "up": "Wróg traci 3 pkt. Siły. Zyskaj ⟦blk:6⟧ pkt. Bloku."
+ },
+ "parcel": {
+  "base": "Dostawa: +2 energii.",
+  "up": "Dostawa: +2 energii i 1 karta."
+ },
+ "telegram": {
+  "base": "Dostawa: dobierz 2 karty.",
+  "up": "Dostawa: dobierz 3 karty."
+ },
+ "surprise": {
+  "base": "Dostawa: zadaj ⟦dmg:14⟧ pkt. obrażeń.",
+  "up": "Dostawa: zadaj ⟦dmg:20⟧ pkt. obrażeń."
+ },
+ "umbrella": {
+  "base": "Zyskaj ⟦blk:7⟧ pkt. Bloku.",
+  "up": "Zyskaj ⟦blk:10⟧ pkt. Bloku."
+ },
+ "blotter": {
+  "base": "Dobierz 1 kartę. Spal Zawady z ręki i za każdą dobierz jeszcze 1 kartę.",
+  "up": "Dobierz 2 karty. Spal Zawady z ręki i za każdą dobierz jeszcze 1 kartę."
+ },
+ "mittens": {
+  "base": "Na początku każdej tury zyskaj 3 pkt. Bloku.",
+  "up": "Na początku każdej tury zyskaj 5 pkt. Bloku."
+ },
+ "inkpen": {
+  "base": "Każda zagrana Umiejętność zadaje wrogowi 2 pkt. obrażeń.",
+  "up": "Każda zagrana Umiejętność zadaje wrogowi 3 pkt. obrażeń."
+ },
+ "palm": {
+  "base": "Wydaj wszystkie Płomyki. 7 pkt. obrażeń za każdy.",
+  "up": "Wydaj wszystkie Płomyki. 9 pkt. obrażeń za każdy.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "Wróg jest Osłabiony na 2 tury. Dobierz 1 kartę.",
+  "up": "Wróg jest Osłabiony na 3 tury. Dobierz 2 karty."
+ },
+ "blaze": {
+  "base": "Podpalenie ⟦burn:8⟧. +1 Płomyk.",
+  "up": "Podpalenie ⟦burn:11⟧. +1 Płomyk."
+ },
+ "breath": {
+  "base": "+2 energii.",
+  "up": "+2 energii. Dobierz 1 kartę."
+ },
+ "lullaby": {
+  "base": "Wróg zasypia i pomija swoją następną turę.",
+  "up": "Wróg zasypia i pomija swoją następną turę."
+ },
+ "lastword": {
+  "base": "Zadaj ⟦dmg:10⟧ pkt. obrażeń. Jeśli to pokona wroga: +3 do maks. HP.",
+  "up": "Zadaj ⟦dmg:14⟧ pkt. obrażeń. Jeśli to pokona wroga: +4 do maks. HP."
+ },
+ "secret": {
+  "base": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Za każdą turę w ręce: +4 obrażeń.",
+  "up": "Zadaj ⟦dmg:11⟧ pkt. obrażeń. Za każdą turę w ręce: +5 obrażeń.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ pkt. obrażeń za każdą kartę zagraną w tej turze, łącznie z tą.",
+  "up": "⟦dmg:5⟧ pkt. obrażeń za każdą kartę zagraną w tej turze, łącznie z tą.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Błysk lampy bez wydawania Płomyków.",
+  "up": "Błysk lampy bez wydawania Płomyków. +1 Płomyk."
+ },
+ "drift": {
+  "base": "Podwój swój Blok.",
+  "up": "Podwój swój Blok.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Kolce ⟦thorns:5⟧ do końca walki.",
+  "up": "Kolce ⟦thorns:7⟧ do końca walki."
+ },
+ "drafts": {
+  "base": "Spal wszystkie pozostałe karty z ręki. +1 Płomyk za każdą.",
+  "up": "Spal wszystkie pozostałe karty z ręki. +1 Płomyk za każdą."
+ },
+ "eveninglamp": {
+  "base": "Na początku każdej tury +1 Płomyk.",
+  "up": "Na początku każdej tury +1 Płomyk."
+ },
+ "stubborn": {
+  "base": "Na początku każdej tury +1 Determinacji.",
+  "up": "Na początku każdej tury +1 Determinacji."
+ },
+ "compass": {
+  "base": "W każdej turze dobierz o 1 kartę więcej.",
+  "up": "W każdej turze dobierz o 1 kartę więcej."
+ },
+ "hearth": {
+  "base": "Na początku każdej tury Podpalenie ⟦burn:3⟧.",
+  "up": "Na początku każdej tury Podpalenie ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Co trzecia karta zagrana w turze: +1 Płomyk.",
+  "up": "Co trzecia karta zagrana w turze: +1 Płomyk."
+ },
+ "avalanche": {
+  "base": "Zadaj 2 pkt. obrażeń za każdą kartę na stosie odrzuconych.",
+  "up": "Zadaj 3 pkt. obrażeń za każdą kartę na stosie odrzuconych.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Dostawa: +1 energii, 2 karty i 15 monet.",
+  "up": "Dostawa: +1 energii, 2 karty i 25 monet."
+ },
+ "aurora": {
+  "base": "Na początku każdej tury +1 energii.",
+  "up": "Na początku każdej tury +1 energii."
+ },
+ "returnaddr": {
+  "base": "Weź na rękę 2 ostatnie karty ze stosu odrzuconych.",
+  "up": "Weź na rękę 3 ostatnie karty ze stosu odrzuconych."
+ },
+ "frostbite": {
+  "base": "Wróg jest Podatny na 2 tury, Osłabiony na 2 tury i traci 2 pkt. Siły.",
+  "up": "Wróg jest Podatny na 2 tury, Osłabiony na 2 tury i traci 2 pkt. Siły.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Dostawa: zagraj za darmo 2 wierzchnie karty z talii.",
+  "up": "Dostawa: zagraj za darmo 3 wierzchnie karty z talii."
+ },
+ "starfall": {
+  "base": "Zadaj ⟦dmg:4⟧ pkt. obrażeń 3 razy. +1 Płomyk po każdym ciosie.",
+  "up": "Zadaj ⟦dmg:5⟧ pkt. obrażeń 3 razy. +1 Płomyk po każdym ciosie."
+ },
+ "iceprison": {
+  "base": "Zyskaj ⟦blk:10⟧ pkt. Bloku. Wróg traci 4 pkt. Siły i jest Osłabiony na 3 tury.",
+  "up": "Zyskaj ⟦blk:14⟧ pkt. Bloku. Wróg traci 4 pkt. Siły i jest Osłabiony na 3 tury."
+ },
+ "bonfire": {
+  "base": "Podpalenie ⟦burn:10⟧. Odzyskaj 4 HP.",
+  "up": "Podpalenie ⟦burn:14⟧. Odzyskaj 6 HP."
+ },
+ "registered": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Za każdą turę w ręce obrażenia się podwajają (do ×8).",
+  "up": "Zadaj ⟦dmg:9⟧ pkt. obrażeń. Za każdą turę w ręce obrażenia się podwajają (do ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Do końca tury wszystkie karty kosztują 0. Dobierz 2 karty.",
+  "up": "Do końca tury wszystkie karty kosztują 0. Dobierz 2 karty."
+ },
+ "lastlight": {
+  "base": "Zadaj ⟦dmg:30⟧ pkt. obrażeń i wywołaj Błysk lampy.",
+  "up": "Zadaj ⟦dmg:30⟧ pkt. obrażeń i wywołaj Błysk lampy."
+ },
+ "firebird": {
+  "base": "Na początku każdej tury +2 Płomyki i Podpalenie ⟦burn:3⟧.",
+  "up": "Na początku każdej tury +2 Płomyki i Podpalenie ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "Na początku każdej tury wróg traci 2 pkt. Siły, a ty zyskujesz 8 pkt. Bloku.",
+  "up": "Na początku każdej tury wróg traci 2 pkt. Siły, a ty zyskujesz 8 pkt. Bloku."
+ },
+ "firefly": {
+  "base": "+1 Płomyk.",
+  "up": "+1 Płomyk. Dobierz 1 kartę."
+ },
+ "lampglass": {
+  "base": "Zyskaj 3 pkt. Bloku i jeszcze 2 za każdy Płomyk.",
+  "up": "Zyskaj 5 pkt. Bloku i jeszcze 3 za każdy Płomyk.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Zadaj ⟦dmg:10⟧ pkt. obrażeń. Błysk lampy bez wydawania Płomyków.",
+  "up": "Zadaj ⟦dmg:14⟧ pkt. obrażeń. Błysk lampy bez wydawania Płomyków."
+ },
+ "urgent": {
+  "base": "Zadaj ⟦dmg:3⟧ pkt. obrażeń. Dobierz 1 kartę.",
+  "up": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. Dobierz 1 kartę."
+ },
+ "express": {
+  "base": "Zyskaj ⟦blk:4⟧ pkt. Bloku. Dostawa: +1 energii i 2 karty.",
+  "up": "Zyskaj ⟦blk:7⟧ pkt. Bloku. Dostawa: +1 energii i 2 karty."
+ },
+ "rushmail": {
+  "base": "Seria: +1 energii za każde 2 karty zagrane przed tą w tej turze. Dobierz 2 karty.",
+  "up": "Seria: +1 energii za każde 2 karty zagrane przed tą w tej turze. Dobierz 3 karty.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Zyskaj ⟦blk:13⟧ pkt. Bloku. Wróg traci 1 pkt. Siły.",
+  "up": "Zyskaj ⟦blk:17⟧ pkt. Bloku. Wróg traci 2 pkt. Siły."
+ },
+ "hedge": {
+  "base": "Kolce ⟦thorns:2⟧. Zyskaj Blok równy podwojonym Kolcom.",
+  "up": "Kolce ⟦thorns:3⟧. Zyskaj Blok równy podwojonym Kolcom.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Twój Blok nie znika już na początku tury.",
+  "up": "Twój Blok nie znika już na początku tury."
+ },
+ "flue": {
+  "base": "Podpalenie ⟦burn:3⟧. Zyskaj Blok równy Podpaleniu wroga.",
+  "up": "Podpalenie ⟦burn:5⟧. Zyskaj Blok równy Podpaleniu wroga."
+ },
+ "poker": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Dwa razy, jeśli wróg płonie.",
+  "up": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Dwa razy, jeśli wróg płonie."
+ },
+ "fan": {
+  "base": "Podwój Podpalenie wroga.",
+  "up": "Podwój Podpalenie wroga.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Zadaj ⟦dmg:3⟧ pkt. obrażeń. Zyskaj ⟦blk:3⟧ pkt. Bloku.",
+  "up": "Zadaj ⟦dmg:5⟧ pkt. obrażeń. Zyskaj ⟦blk:5⟧ pkt. Bloku."
+ },
+ "dough": {
+  "base": "Dodaj 2 Pierniki do ręki.",
+  "up": "Dodaj 3 Pierniki do ręki."
+ },
+ "rollingpin": {
+  "base": "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Dodaj Piernik do ręki.",
+  "up": "Zadaj ⟦dmg:9⟧ pkt. obrażeń. Dodaj Piernik do ręki."
+ },
+ "glaze": {
+  "base": "Zyskaj ⟦blk:6⟧ pkt. Bloku. Wszystkie Pierniki są ulepszone do końca walki.",
+  "up": "Zyskaj ⟦blk:9⟧ pkt. Bloku. Wszystkie Pierniki są ulepszone do końca walki."
+ },
+ "gingerhouse": {
+  "base": "Każdy zagrany Piernik zadaje wrogowi dodatkowo 4 pkt. obrażeń.",
+  "up": "Każdy zagrany Piernik zadaje wrogowi dodatkowo 4 pkt. obrażeń."
+ },
+ "fair": {
+  "base": "Zadaj 3 pkt. obrażeń za każdy Piernik zjedzony w tej walce.",
+  "up": "Zadaj 4 pkt. obrażeń za każdy Piernik zjedzony w tej walce.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Zyskaj ⟦blk:5⟧ pkt. Bloku. Naostrz 1 kartę w ręce.",
+  "up": "Zyskaj ⟦blk:7⟧ pkt. Bloku. Naostrz 2 karty w ręce."
+ },
+ "gritsparks": {
+  "base": "Zadaj ⟦dmg:4⟧ pkt. obrażeń, +2 za każdą ulepszoną kartę w ręce.",
+  "up": "Zadaj ⟦dmg:6⟧ pkt. obrażeń, +3 za każdą ulepszoną kartę w ręce.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Naostrz wszystkie karty w ręce.",
+  "up": "Dobierz 1 kartę. Naostrz wszystkie karty w ręce."
+ },
+ "apprentice": {
+  "base": "Na początku każdej tury naostrz jeszcze 2 karty w ręce.",
+  "up": "Na początku każdej tury naostrz jeszcze 2 karty w ręce."
+ },
+ "steelring": {
+  "base": "Zadaj 3 pkt. obrażeń za każdą ulepszoną kartę w talii, ręce i na stosie odrzuconych.",
+  "up": "Zadaj 4 pkt. obrażeń za każdą ulepszoną kartę w talii, ręce i na stosie odrzuconych.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Złość Kumpla +1. Kumpel gryzie od razu.",
+  "up": "Złość Kumpla +2. Kumpel gryzie od razu."
+ },
+ "heel": {
+  "base": "Zyskaj 4 pkt. Bloku i jeszcze tyle, ile wynosi Złość Kumpla.",
+  "up": "Zyskaj 6 pkt. Bloku i jeszcze tyle, ile wynosi Złość Kumpla.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Złość Kumpla +3.",
+  "up": "Złość Kumpla +4."
+ },
+ "wolfhound": {
+  "base": "Na końcu każdej tury Kumpel gryzie o jeden raz więcej.",
+  "up": "Na końcu każdej tury Kumpel gryzie o jeden raz więcej."
+ },
+ "howl": {
+  "base": "Podwój Złość Kumpla. Gryzie od razu.",
+  "up": "Podwój Złość Kumpla. Gryzie od razu.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Cena 2. Zadaj ⟦dmg:11⟧ pkt. obrażeń.",
+  "up": "Cena 2. Zadaj ⟦dmg:15⟧ pkt. obrażeń.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Zyskaj ⟦blk:5⟧ pkt. Bloku. Odzyskaj 3 HP.",
+  "up": "Zyskaj ⟦blk:7⟧ pkt. Bloku. Odzyskaj 4 HP."
+ },
+ "wormwood": {
+  "base": "Cena 3. +2 energii.",
+  "up": "Cena 2. +2 energii.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Cena 4. Wróg zasypia i pomija swoją następną turę.",
+  "up": "Cena 2. Wróg zasypia i pomija swoją następną turę.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Odzyskaj tyle HP, ile oddano jako Cenę w tej walce.",
+  "up": "Odzyskaj tyle HP, ile oddano jako Cenę w tej walce.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Nic nie robi.",
+  "up": "Nic nie robi."
+ },
+ "icy": {
+  "base": "Nie można zagrać. Topnieje na końcu twojej tury.",
+  "up": "Nie można zagrać. Topnieje na końcu twojej tury."
+ },
+ "sealwax": {
+  "base": "Nie można zagrać. Pieczętuje miejsce w ręce.",
+  "up": "Nie można zagrać. Pieczętuje miejsce w ręce."
+ },
+ "dread": {
+  "base": "Nie można zagrać. Jeśli jest w ręce na końcu twojej tury: −2 HP.",
+  "up": "Nie można zagrać. Jeśli jest w ręce na końcu twojej tury: −2 HP."
+ },
+ "ash": {
+  "base": "Nie można zagrać. Jeśli jest w ręce na końcu tury: −3 HP.",
+  "up": "Nie można zagrać. Jeśli jest w ręce na końcu tury: −3 HP."
+ },
+ "stale": {
+  "base": "Nic nie robi.",
+  "up": "Nic nie robi."
+ }
+}

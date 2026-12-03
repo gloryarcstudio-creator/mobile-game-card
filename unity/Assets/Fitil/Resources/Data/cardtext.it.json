@@ -1,0 +1,538 @@
+{
+ "strike": {
+  "base": "Infliggi ⟦dmg:6⟧ danni.",
+  "up": "Infliggi ⟦dmg:9⟧ danni."
+ },
+ "guard": {
+  "base": "Ottieni ⟦blk:5⟧ Blocco.",
+  "up": "Ottieni ⟦blk:8⟧ Blocco."
+ },
+ "kindle": {
+  "base": "+1 Fiamma. Pesca 1 carta.",
+  "up": "+1 Fiamma. Pesca 2 carte."
+ },
+ "spark": {
+  "base": "Infliggi ⟦dmg:3⟧ danni. +1 Fiamma.",
+  "up": "Infliggi ⟦dmg:5⟧ danni. +1 Fiamma."
+ },
+ "sparks": {
+  "base": "Infliggi ⟦dmg:3⟧ danni 3 volte.",
+  "up": "Infliggi ⟦dmg:4⟧ danni 3 volte."
+ },
+ "cloak": {
+  "base": "Ottieni ⟦blk:8⟧ Blocco.",
+  "up": "Ottieni ⟦blk:11⟧ Blocco."
+ },
+ "tea": {
+  "base": "Recupera 6 HP.",
+  "up": "Recupera 9 HP."
+ },
+ "wind": {
+  "base": "Pesca 2 carte.",
+  "up": "Pesca 3 carte."
+ },
+ "oil": {
+  "base": "+2 Fiamme.",
+  "up": "+2 Fiamme."
+ },
+ "mirror": {
+  "base": "Ottieni ⟦blk:5⟧ Blocco. +1 Fiamma.",
+  "up": "Ottieni ⟦blk:8⟧ Blocco. +1 Fiamma."
+ },
+ "heavy": {
+  "base": "Infliggi ⟦dmg:13⟧ danni.",
+  "up": "Infliggi ⟦dmg:18⟧ danni."
+ },
+ "wax": {
+  "base": "Ottieni ⟦blk:6⟧ Blocco. Il nemico è Indebolito per 1 turno.",
+  "up": "Ottieni ⟦blk:8⟧ Blocco. Il nemico è Indebolito per 2 turni."
+ },
+ "ember": {
+  "base": "Infliggi ⟦dmg:5⟧ danni. Bruciatura ⟦burn:3⟧.",
+  "up": "Infliggi ⟦dmg:7⟧ danni. Bruciatura ⟦burn:4⟧."
+ },
+ "snowkick": {
+  "base": "Infliggi ⟦dmg:5⟧ danni. Ottieni ⟦blk:5⟧ Blocco.",
+  "up": "Infliggi ⟦dmg:7⟧ danni. Ottieni ⟦blk:7⟧ Blocco."
+ },
+ "payback": {
+  "base": "Infliggi danni pari al tuo Blocco.",
+  "up": "Infliggi danni pari al tuo Blocco.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "luckycoin": {
+  "base": "Infliggi ⟦dmg:4⟧ danni. +5 monete.",
+  "up": "Infliggi ⟦dmg:6⟧ danni. +8 monete."
+ },
+ "snowball": {
+  "base": "Infliggi ⟦dmg:5⟧ danni. In questo scontro il suo danno cresce di 3.",
+  "up": "Infliggi ⟦dmg:7⟧ danni. In questo scontro il suo danno cresce di 4.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "flurry": {
+  "base": "Serie: ⟦dmg:3⟧ danni, +3 per ogni carta giocata prima in questo turno.",
+  "up": "Serie: ⟦dmg:3⟧ danni, +4 per ogni carta giocata prima in questo turno.",
+  "dynamic": [
+   "played"
+  ]
+ },
+ "icethrow": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Il nemico perde 1 Forza.",
+  "up": "Infliggi ⟦dmg:9⟧ danni. Il nemico perde 1 Forza."
+ },
+ "heavybag": {
+  "base": "Infliggi ⟦dmg:10⟧ danni. Ottieni ⟦blk:6⟧ Blocco.",
+  "up": "Infliggi ⟦dmg:13⟧ danni. Ottieni ⟦blk:8⟧ Blocco."
+ },
+ "sbiten": {
+  "base": "Recupera 3 HP. Pesca 1 carta.",
+  "up": "Recupera 5 HP. Pesca 1 carta."
+ },
+ "sledram": {
+  "base": "Infliggi ⟦dmg:5⟧ danni. Consegna: +1 energia.",
+  "up": "Infliggi ⟦dmg:8⟧ danni. Consegna: +1 energia."
+ },
+ "hornblow": {
+  "base": "Ottieni ⟦blk:5⟧ Blocco. +2 Determinazione in questo turno.",
+  "up": "Ottieni ⟦blk:7⟧ Blocco. +3 Determinazione in questo turno."
+ },
+ "patch": {
+  "base": "Ottieni ⟦blk:6⟧ Blocco. Consuma gli Ingombri che hai in mano.",
+  "up": "Ottieni ⟦blk:9⟧ Blocco. Consuma gli Ingombri che hai in mano."
+ },
+ "snowstorm": {
+  "base": "Infliggi ⟦dmg:2⟧ danni 5 volte. Il nemico è Indebolito per 1 turno.",
+  "up": "Infliggi ⟦dmg:3⟧ danni 5 volte. Il nemico è Indebolito per 1 turno."
+ },
+ "icelantern": {
+  "base": "Il nemico è Vulnerabile per 1 turno. Pesca 1 carta. +1 Fiamma.",
+  "up": "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta. +1 Fiamma.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "cancel": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Due volte se il nemico è Vulnerabile.",
+  "up": "Infliggi ⟦dmg:8⟧ danni. Due volte se il nemico è Vulnerabile."
+ },
+ "carbon": {
+  "base": "Ripeti la carta giocata prima in questo turno.",
+  "up": "Ripeti la carta giocata prima in questo turno.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "nightshift": {
+  "base": "Alla fine del tuo turno ottieni 3 Blocco per ogni energia non spesa.",
+  "up": "Alla fine del tuo turno ottieni 4 Blocco per ogni energia non spesa."
+ },
+ "kindling": {
+  "base": "Bruciatura ⟦burn:4⟧. Pesca 1 carta.",
+  "up": "Bruciatura ⟦burn:6⟧. Pesca 1 carta."
+ },
+ "stamp": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Il nemico è Vulnerabile per 1 turno.",
+  "up": "Infliggi ⟦dmg:8⟧ danni. Il nemico è Vulnerabile per 2 turni.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "redseal": {
+  "base": "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta.",
+  "up": "Il nemico è Vulnerabile per 3 turni. Pesca 1 carta.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "whistle": {
+  "base": "+1 Determinazione fino alla fine dello scontro.",
+  "up": "+2 Determinazione fino alla fine dello scontro."
+ },
+ "cocoa": {
+  "base": "+2 Determinazione in questo turno.",
+  "up": "+3 Determinazione in questo turno."
+ },
+ "prickly": {
+  "base": "Ottieni ⟦blk:4⟧ Blocco. Spine ⟦thorns:2⟧.",
+  "up": "Ottieni ⟦blk:6⟧ Blocco. Spine ⟦thorns:3⟧."
+ },
+ "frostlace": {
+  "base": "Il nemico perde 2 Forza. Ottieni ⟦blk:4⟧ Blocco.",
+  "up": "Il nemico perde 3 Forza. Ottieni ⟦blk:6⟧ Blocco."
+ },
+ "parcel": {
+  "base": "Consegna: +2 energia.",
+  "up": "Consegna: +2 energia e 1 carta."
+ },
+ "telegram": {
+  "base": "Consegna: pesca 2 carte.",
+  "up": "Consegna: pesca 3 carte."
+ },
+ "surprise": {
+  "base": "Consegna: infliggi ⟦dmg:14⟧ danni.",
+  "up": "Consegna: infliggi ⟦dmg:20⟧ danni."
+ },
+ "umbrella": {
+  "base": "Ottieni ⟦blk:7⟧ Blocco.",
+  "up": "Ottieni ⟦blk:10⟧ Blocco."
+ },
+ "blotter": {
+  "base": "Pesca 1 carta. Consuma gli Ingombri che hai in mano e pesca 1 carta in più per ciascuno.",
+  "up": "Pesca 2 carte. Consuma gli Ingombri che hai in mano e pesca 1 carta in più per ciascuno."
+ },
+ "mittens": {
+  "base": "All’inizio di ogni turno ottieni 3 Blocco.",
+  "up": "All’inizio di ogni turno ottieni 5 Blocco."
+ },
+ "inkpen": {
+  "base": "Ogni Abilità che giochi infligge 2 danni al nemico.",
+  "up": "Ogni Abilità che giochi infligge 3 danni al nemico."
+ },
+ "palm": {
+  "base": "Spendi tutte le Fiamme. 7 danni per ciascuna.",
+  "up": "Spendi tutte le Fiamme. 9 danni per ciascuna.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "shadow": {
+  "base": "Il nemico è Indebolito per 2 turni. Pesca 1 carta.",
+  "up": "Il nemico è Indebolito per 3 turni. Pesca 2 carte."
+ },
+ "blaze": {
+  "base": "Bruciatura ⟦burn:8⟧. +1 Fiamma.",
+  "up": "Bruciatura ⟦burn:11⟧. +1 Fiamma."
+ },
+ "breath": {
+  "base": "+2 energia.",
+  "up": "+2 energia. Pesca 1 carta."
+ },
+ "lullaby": {
+  "base": "Il nemico si addormenta e salta il suo prossimo turno.",
+  "up": "Il nemico si addormenta e salta il suo prossimo turno."
+ },
+ "lastword": {
+  "base": "Infliggi ⟦dmg:10⟧ danni. Se sconfigge il nemico: +3 HP max.",
+  "up": "Infliggi ⟦dmg:14⟧ danni. Se sconfigge il nemico: +4 HP max."
+ },
+ "secret": {
+  "base": "Infliggi ⟦dmg:8⟧ danni. Ogni turno in mano: +4 danni.",
+  "up": "Infliggi ⟦dmg:11⟧ danni. Ogni turno in mano: +5 danni.",
+  "dynamic": [
+   "c.grow"
+  ]
+ },
+ "finale": {
+  "base": "⟦dmg:4⟧ danni per ogni carta giocata in questo turno, inclusa questa.",
+  "up": "⟦dmg:5⟧ danni per ogni carta giocata in questo turno, inclusa questa.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "flashpoint": {
+  "base": "Bagliore della lampada senza spendere Fiamme.",
+  "up": "Bagliore della lampada senza spendere Fiamme. +1 Fiamma."
+ },
+ "drift": {
+  "base": "Raddoppia il tuo Blocco.",
+  "up": "Raddoppia il tuo Blocco.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "pockethog": {
+  "base": "Spine ⟦thorns:5⟧ fino alla fine dello scontro.",
+  "up": "Spine ⟦thorns:7⟧ fino alla fine dello scontro."
+ },
+ "drafts": {
+  "base": "Consuma tutte le altre carte in mano. +1 Fiamma per ciascuna.",
+  "up": "Consuma tutte le altre carte in mano. +1 Fiamma per ciascuna."
+ },
+ "eveninglamp": {
+  "base": "All’inizio di ogni turno, +1 Fiamma.",
+  "up": "All’inizio di ogni turno, +1 Fiamma."
+ },
+ "stubborn": {
+  "base": "All’inizio di ogni turno, +1 Determinazione.",
+  "up": "All’inizio di ogni turno, +1 Determinazione."
+ },
+ "compass": {
+  "base": "Pesca 1 carta in più a ogni turno.",
+  "up": "Pesca 1 carta in più a ogni turno."
+ },
+ "hearth": {
+  "base": "All’inizio di ogni turno, Bruciatura ⟦burn:3⟧.",
+  "up": "All’inizio di ogni turno, Bruciatura ⟦burn:4⟧."
+ },
+ "rhythm": {
+  "base": "Ogni terza carta giocata in un turno: +1 Fiamma.",
+  "up": "Ogni terza carta giocata in un turno: +1 Fiamma."
+ },
+ "avalanche": {
+  "base": "Infliggi 2 danni per ogni carta negli scarti.",
+  "up": "Infliggi 3 danni per ogni carta negli scarti.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "moneyorder": {
+  "base": "Consegna: +1 energia, 2 carte e 15 monete.",
+  "up": "Consegna: +1 energia, 2 carte e 25 monete."
+ },
+ "aurora": {
+  "base": "All’inizio di ogni turno, +1 energia.",
+  "up": "All’inizio di ogni turno, +1 energia."
+ },
+ "returnaddr": {
+  "base": "Riprendi in mano le ultime 2 carte dagli scarti.",
+  "up": "Riprendi in mano le ultime 3 carte dagli scarti."
+ },
+ "frostbite": {
+  "base": "Il nemico è Vulnerabile per 2 turni, Indebolito per 2 turni e perde 2 Forza.",
+  "up": "Il nemico è Vulnerabile per 2 turni, Indebolito per 2 turni e perde 2 Forza.",
+  "dynamic": [
+   "vulnNum"
+  ]
+ },
+ "poste": {
+  "base": "Consegna: gioca gratis le prime 2 carte del mazzo.",
+  "up": "Consegna: gioca gratis le prime 3 carte del mazzo."
+ },
+ "starfall": {
+  "base": "Infliggi ⟦dmg:4⟧ danni 3 volte. +1 Fiamma dopo ogni colpo.",
+  "up": "Infliggi ⟦dmg:5⟧ danni 3 volte. +1 Fiamma dopo ogni colpo."
+ },
+ "iceprison": {
+  "base": "Ottieni ⟦blk:10⟧ Blocco. Il nemico perde 4 Forza ed è Indebolito per 3 turni.",
+  "up": "Ottieni ⟦blk:14⟧ Blocco. Il nemico perde 4 Forza ed è Indebolito per 3 turni."
+ },
+ "bonfire": {
+  "base": "Bruciatura ⟦burn:10⟧. Recupera 4 HP.",
+  "up": "Bruciatura ⟦burn:14⟧. Recupera 6 HP."
+ },
+ "registered": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Ogni turno in mano il danno raddoppia (fino a ×8).",
+  "up": "Infliggi ⟦dmg:9⟧ danni. Ogni turno in mano il danno raddoppia (fino a ×8).",
+  "dynamic": [
+   "c.mult"
+  ]
+ },
+ "chimes": {
+  "base": "Fino alla fine del turno tutte le carte costano 0. Pesca 2 carte.",
+  "up": "Fino alla fine del turno tutte le carte costano 0. Pesca 2 carte."
+ },
+ "lastlight": {
+  "base": "Infliggi ⟦dmg:30⟧ danni e scatena un Bagliore della lampada.",
+  "up": "Infliggi ⟦dmg:30⟧ danni e scatena un Bagliore della lampada."
+ },
+ "firebird": {
+  "base": "All’inizio di ogni turno, +2 Fiamme e Bruciatura ⟦burn:3⟧.",
+  "up": "All’inizio di ogni turno, +2 Fiamme e Bruciatura ⟦burn:3⟧."
+ },
+ "eternalwinter": {
+  "base": "All’inizio di ogni turno il nemico perde 2 Forza e tu ottieni 8 Blocco.",
+  "up": "All’inizio di ogni turno il nemico perde 2 Forza e tu ottieni 8 Blocco."
+ },
+ "firefly": {
+  "base": "+1 Fiamma.",
+  "up": "+1 Fiamma. Pesca 1 carta."
+ },
+ "lampglass": {
+  "base": "Ottieni 3 Blocco più 2 per ogni Fiamma.",
+  "up": "Ottieni 5 Blocco più 3 per ogni Fiamma.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "beam": {
+  "base": "Infliggi ⟦dmg:10⟧ danni. Bagliore della lampada senza spendere Fiamme.",
+  "up": "Infliggi ⟦dmg:14⟧ danni. Bagliore della lampada senza spendere Fiamme."
+ },
+ "urgent": {
+  "base": "Infliggi ⟦dmg:3⟧ danni. Pesca 1 carta.",
+  "up": "Infliggi ⟦dmg:5⟧ danni. Pesca 1 carta."
+ },
+ "express": {
+  "base": "Ottieni ⟦blk:4⟧ Blocco. Consegna: +1 energia e 2 carte.",
+  "up": "Ottieni ⟦blk:7⟧ Blocco. Consegna: +1 energia e 2 carte."
+ },
+ "rushmail": {
+  "base": "Serie: +1 energia ogni 2 carte giocate prima di questa in questo turno. Pesca 2 carte.",
+  "up": "Serie: +1 energia ogni 2 carte giocate prima di questa in questo turno. Pesca 3 carte.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "icewall": {
+  "base": "Ottieni ⟦blk:13⟧ Blocco. Il nemico perde 1 Forza.",
+  "up": "Ottieni ⟦blk:17⟧ Blocco. Il nemico perde 2 Forza."
+ },
+ "hedge": {
+  "base": "Spine ⟦thorns:2⟧. Ottieni Blocco pari al doppio delle tue Spine.",
+  "up": "Spine ⟦thorns:3⟧. Ottieni Blocco pari al doppio delle tue Spine.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "standfast": {
+  "base": "Il tuo Blocco non svanisce più all’inizio del turno.",
+  "up": "Il tuo Blocco non svanisce più all’inizio del turno."
+ },
+ "flue": {
+  "base": "Bruciatura ⟦burn:3⟧. Ottieni Blocco pari alla Bruciatura del nemico.",
+  "up": "Bruciatura ⟦burn:5⟧. Ottieni Blocco pari alla Bruciatura del nemico."
+ },
+ "poker": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Due volte se il nemico brucia.",
+  "up": "Infliggi ⟦dmg:8⟧ danni. Due volte se il nemico brucia."
+ },
+ "fan": {
+  "base": "Raddoppia la Bruciatura del nemico.",
+  "up": "Raddoppia la Bruciatura del nemico.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "gingerbread": {
+  "base": "Infliggi ⟦dmg:3⟧ danni. Ottieni ⟦blk:3⟧ Blocco.",
+  "up": "Infliggi ⟦dmg:5⟧ danni. Ottieni ⟦blk:5⟧ Blocco."
+ },
+ "dough": {
+  "base": "Aggiungi 2 Pan di zenzero alla mano.",
+  "up": "Aggiungi 3 Pan di zenzero alla mano."
+ },
+ "rollingpin": {
+  "base": "Infliggi ⟦dmg:6⟧ danni. Aggiungi un Pan di zenzero alla mano.",
+  "up": "Infliggi ⟦dmg:9⟧ danni. Aggiungi un Pan di zenzero alla mano."
+ },
+ "glaze": {
+  "base": "Ottieni ⟦blk:6⟧ Blocco. Tutti i Pan di zenzero sono potenziati fino alla fine dello scontro.",
+  "up": "Ottieni ⟦blk:9⟧ Blocco. Tutti i Pan di zenzero sono potenziati fino alla fine dello scontro."
+ },
+ "gingerhouse": {
+  "base": "Ogni Pan di zenzero che giochi infligge altri 4 danni al nemico.",
+  "up": "Ogni Pan di zenzero che giochi infligge altri 4 danni al nemico."
+ },
+ "fair": {
+  "base": "Infliggi 3 danni per ogni Pan di zenzero mangiato in questo scontro.",
+  "up": "Infliggi 4 danni per ogni Pan di zenzero mangiato in questo scontro.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "hone": {
+  "base": "Ottieni ⟦blk:5⟧ Blocco. Affila 1 carta in mano.",
+  "up": "Ottieni ⟦blk:7⟧ Blocco. Affila 2 carte in mano."
+ },
+ "gritsparks": {
+  "base": "Infliggi ⟦dmg:4⟧ danni, +2 per ogni carta potenziata in mano.",
+  "up": "Infliggi ⟦dmg:6⟧ danni, +3 per ogni carta potenziata in mano.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "oselok": {
+  "base": "Affila tutte le carte in mano.",
+  "up": "Pesca 1 carta. Affila tutte le carte in mano."
+ },
+ "apprentice": {
+  "base": "All’inizio di ogni turno affila altre 2 carte in mano.",
+  "up": "All’inizio di ogni turno affila altre 2 carte in mano."
+ },
+ "steelring": {
+  "base": "Infliggi 3 danni per ogni carta potenziata nel mazzo, in mano e negli scarti.",
+  "up": "Infliggi 4 danni per ogni carta potenziata nel mazzo, in mano e negli scarti.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "sic": {
+  "base": "Rabbia di Amichetto +1. Amichetto morde subito.",
+  "up": "Rabbia di Amichetto +2. Amichetto morde subito."
+ },
+ "heel": {
+  "base": "Ottieni 4 Blocco più la Rabbia di Amichetto.",
+  "up": "Ottieni 6 Blocco più la Rabbia di Amichetto.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bone": {
+  "base": "Rabbia di Amichetto +3.",
+  "up": "Rabbia di Amichetto +4."
+ },
+ "wolfhound": {
+  "base": "Alla fine di ogni turno Amichetto morde una volta in più.",
+  "up": "Alla fine di ogni turno Amichetto morde una volta in più."
+ },
+ "howl": {
+  "base": "Raddoppia la Rabbia di Amichetto. Morde subito.",
+  "up": "Raddoppia la Rabbia di Amichetto. Morde subito.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "bitterroot": {
+  "base": "Prezzo 2. Infliggi ⟦dmg:11⟧ danni.",
+  "up": "Prezzo 2. Infliggi ⟦dmg:15⟧ danni.",
+  "price": [
+   2,
+   2
+  ]
+ },
+ "chamomile": {
+  "base": "Ottieni ⟦blk:5⟧ Blocco. Recupera 3 HP.",
+  "up": "Ottieni ⟦blk:7⟧ Blocco. Recupera 4 HP."
+ },
+ "wormwood": {
+  "base": "Prezzo 3. +2 energia.",
+  "up": "Prezzo 2. +2 energia.",
+  "price": [
+   3,
+   2
+  ]
+ },
+ "sleepgrass": {
+  "base": "Prezzo 4. Il nemico si addormenta e salta il suo prossimo turno.",
+  "up": "Prezzo 2. Il nemico si addormenta e salta il suo prossimo turno.",
+  "price": [
+   4,
+   2
+  ]
+ },
+ "livingwater": {
+  "base": "Recupera tanti HP quanti ne hai ceduti come Prezzo in questo scontro.",
+  "up": "Recupera tanti HP quanti ne hai ceduti come Prezzo in questo scontro.",
+  "dynamic": [
+   "state"
+  ]
+ },
+ "blot": {
+  "base": "Non fa nulla.",
+  "up": "Non fa nulla."
+ },
+ "icy": {
+  "base": "Non si può giocare. Si scioglie alla fine del tuo turno.",
+  "up": "Non si può giocare. Si scioglie alla fine del tuo turno."
+ },
+ "sealwax": {
+  "base": "Non si può giocare. Sigilla un posto nella mano.",
+  "up": "Non si può giocare. Sigilla un posto nella mano."
+ },
+ "dread": {
+  "base": "Non si può giocare. Se è in mano alla fine del tuo turno: −2 HP.",
+  "up": "Non si può giocare. Se è in mano alla fine del tuo turno: −2 HP."
+ },
+ "ash": {
+  "base": "Non si può giocare. Se è in mano alla fine del turno: −3 HP.",
+  "up": "Non si può giocare. Se è in mano alla fine del turno: −3 HP."
+ },
+ "stale": {
+  "base": "Non fa nulla.",
+  "up": "Non fa nulla."
+ }
+}
