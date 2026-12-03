@@ -1,0 +1,369 @@
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | K
+09_map_toast | out 5 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | A
+11_fight | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+11_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+11_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+11_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 6 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 6 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+20_boss_fight | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+20_boss_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+20_boss_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+20_boss_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+26_fight_toast | out 4 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | A
+26_fight_toast | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+26_fight_toast | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | K
+26_fight_toast | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+26_fight_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+27_fight_select | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+27_fight_select | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+28_fight_hit | out 4 of title 75x9 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+28_fight_hit | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+28_fight_hit | out 7 of card kindle 90x155 | Safe area/Safe/combat/hand/card kindle/cost | 1
+37_quick_reward_gain | out 20 of herobar 400x92 | Safe area/Safe/run/herobar/float | +19 altın
+38_quick_combat_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+38_quick_combat_toast | out 7 of card strike 88x156 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 12 of card strike 82x159, off 3 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t600 | out 17 of card guard 78x161 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 23 of card spark 72x164 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t750 | out 6 of card guard 119x134 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 7 of card guard 119x134 | Safe area/Safe/combat/hand/card guard/type | Beceri
+60_motion_start_t750 | out 3 of card lampglass 111x140 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+60_motion_start_t750 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+60_motion_start_t950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+60_motion_start_t950 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+60_motion_start_t950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1580 | out 8 of card strike 121x132 | Safe area/Safe/combat/fx/card strike/cost | 1
+61_motion_hit_t1580 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 4 of card strike 121x132 | Safe area/Safe/combat/fx/card strike/type | Saldırı
+61_motion_hit_t1580 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+61_motion_hit_t1680 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+61_motion_hit_t1680 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+61_motion_hit_t1680 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Beceri
+61_motion_hit_t2200 | out 4 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/cost | 1
+61_motion_hit_t2200 | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t2200 | out 6 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+62_motion_enemy_t1900 | out 10 of card guard 53x38 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+62_motion_enemy_t1900 | out 7 of card guard 53x38 | Safe area/Safe/combat/hand/card guard/type | Beceri
+32_summary_win | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | K
+32_summary_win | out 5 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | A
+63_motion_low_t1500 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+63_motion_low_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 6 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+63_motion_low_t1950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+63_motion_low_t1950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+63_motion_low_t1950 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+64_motion_chest_t300 | out 12 of herobar 400x92 | Safe area/Safe/run/herobar/float | +38 altın
+64_motion_chest_t800 | out 27 of herobar 400x92 | Safe area/Safe/run/herobar/float | +42 altın
+65_motion_fallen_t1200 | out 7 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | 3 Blok ve her Alev için 2 Blok daha kaza
+65_motion_fallen_t1200 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+65_motion_fallen_t1200 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Lamba Camı
+65_motion_fallen_t1200 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+75_statuses_t1500 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Saldırı
+75_statuses_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+75_statuses_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+75_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+44_cx_cards | off 2738 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | Büyü
+44_cx_cards | off 1527 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | Her turun başında +1 Kararlılık.
+44_cx_cards | off 3460 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | 5 Blok kazan. Elindeki 1 kart bile.
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | Beceri
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | Beceri
+44_cx_cards | off 19 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | 5 hasar ver. Bu dövüşte hasarı 3 artar.
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | Beceri
+44_cx_cards | off 472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | 6 hasar ver. Düşman 1 tur Savunmasız olu
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | Beceri
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | Saldırı
+44_cx_cards | off 3806 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | Dost’un Hiddeti +1. Dost hemen ısırır.
+44_cx_cards | off 3474 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | Büyü
+44_cx_cards | off 776 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | Teslimat: +2 enerji.
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | Hiçbir şey yapmaz.
+44_cx_cards | off 176 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | 5 Blok kazan. Bu tur +2 Kararlılık.
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | Beceri
+44_cx_cards | off 3810 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | 4 Blok ve Dost’un Hiddeti kadar Blok dah
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | Beceri
+44_cx_cards | off 176 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | 6 Blok kazan. Elindeki Yükleri tüket.
+44_cx_cards | off 1085 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | Düşman uykuya dalar ve sonraki turunu at
+44_cx_cards | off 1549 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | Büyü
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | Saldırı
+44_cx_cards | off 2153 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | Büyü
+44_cx_cards | off 3460 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | Elindeki tüm kartları bile. Tükenir.
+44_cx_cards | off 1689 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | Teslimat: +1 enerji, 2 kart ve 15 altın.
+44_cx_cards | off 1850 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | Saldırı
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | Yük
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | Saldırı
+44_cx_cards | off 2329 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | +1 Alev. Tükenir.
+44_cx_cards | off 1389 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | Elindeki diğer tüm kartları tüket. Her b
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | Saldırı
+44_cx_cards | off 1229 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | Bu dahil, bu tur oynanan her kart için 4
+44_cx_cards | off 3262 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | Bu dövüşte yenen her Zencefilli kurabiye
+44_cx_cards | off 1549 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | Büyü
+44_cx_cards | off 1398 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | Büyü
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | Beceri
+44_cx_cards | off 935 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | 1 kart çek. Elindeki Yükleri tüket ve he
+44_cx_cards | off 2921 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | Düşmanın Yanığını ikiye katla. Tükenir.
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | Beceri
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | Saldırı
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | Saldırı
+44_cx_cards | off 475 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | Yanık 4. 1 kart çek.
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | 8 hasar ver. Elde kaldığı her tur: +4 ha
+44_cx_cards | off 629 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | 4 Blok kazan. Dikenler 2.
+44_cx_cards | off 3609 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | Destendeki, elindeki ve ıskartadaki her 
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | Beceri
+44_cx_cards | off 2718 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | Blokun artık tur başında kaybolmaz.
+44_cx_cards | off 2133 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | Her turun başında düşman 2 Güç kaybeder,
+44_cx_cards | off 1981 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | 30 hasar ver ve bir Lamba Parıltısı teti
+44_cx_cards | off 1700 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | Büyü
+44_cx_cards | off 1376 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | Her turun başında +1 Alev.
+44_cx_cards | off 1084 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | Düşman 2 tur Zayıf olur. 1 kart çek.
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | Beceri
+44_cx_cards | off 3259 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | Oynadığın her Zencefilli kurabiye düşman
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | Beceri
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | Beceri
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | Beceri
+44_cx_cards | off 21 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | 6 hasar ver. Düşman 1 Güç kaybeder.
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | Beceri
+44_cx_cards | off 332 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | Düşman 1 tur Savunmasız olur. 1 kart çek
+44_cx_cards | off 4656 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | Oynanamaz. Turunun sonunda elindeyse: −3
+44_cx_cards | off 2520 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | 3 hasar ver. 1 kart çek.
+44_cx_cards | off 4148 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | Bedel 3. +2 enerji.
+44_cx_cards | off 777 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | Teslimat: 2 kart çek.
+44_cx_cards | off 3806 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | Dost’un Hiddeti +3. Tükenir.
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | Saldırı
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | Saldırı
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | Beceri
+44_cx_cards | off 1381 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | Blokunu ikiye katla.
+44_cx_cards | off 4500 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | Oynanamaz. Elinde bir yeri mühürler.
+44_cx_cards | off 3820 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | Büyü
+44_cx_cards | off 2923 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | Yanık 3. Düşmanın Yanığı kadar Blok kaza
+44_cx_cards | off 2131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | Her turun başında +2 Alev ve Yanık 3.
+44_cx_cards | off 927 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | Tüm Alevleri harca. Her biri için 7 hasa
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | Beceri
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | Yük
+44_cx_cards | off 4502 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | Oynanamaz. Turunun sonunda erir.
+44_cx_cards | off 178 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | 3 HP yenile. 1 kart çek. Tükenir.
+44_cx_cards | off 2932 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | Saldırı
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | Beceri
+44_cx_cards | off 492 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | Büyü
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | Beceri
+44_cx_cards | off 1077 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | Yanık 8. +1 Alev.
+44_cx_cards | off 323 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | 5 kez 2 hasar ver. Düşman 1 tur Zayıf ol
+44_cx_cards | off 321 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | 6 hasar ver. Düşman Savunmasızsa iki kez
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | Beceri
+44_cx_cards | off 1832 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | 3 kez 4 hasar ver. Her vuruştan sonra +1
+44_cx_cards | off 948 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | Beceri
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | Saldırı
+44_cx_cards | off 24 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | Seri: 3 hasar, bu tur daha önce oynanan 
+44_cx_cards | off 4154 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | 5 Blok kazan. 3 HP yenile.
+44_cx_cards | off 474 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | Turunun sonunda harcanmayan her enerji i
+44_cx_cards | off 780 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | 7 Blok kazan. Elde kalır.
+44_cx_cards | off 4141 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | Bedel 2. 11 hasar ver.
+44_cx_cards | off 1993 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | Tur sonuna kadar tüm kartlar 0’a mal olu
+44_cx_cards | off 3974 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | Beceri
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | Yük
+44_cx_cards | off 3110 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | 6 hasar ver. Eline bir Zencefilli kurabi
+44_cx_cards | off 4647 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | Hiçbir şey yapmaz.
+44_cx_cards | off 1549 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | Büyü
+44_cx_cards | off 1985 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | Yanık 10. 4 HP yenile.
+44_cx_cards | off 484 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | Düşman 2 tur Savunmasız olur. 1 kart çek
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | Saldırı
+44_cx_cards | off 1686 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | Iskartadaki son 2 kartı eline al.
+44_cx_cards | off 1237 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | Alev harcamadan Lamba Parıltısı. Tükenir
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | Beceri
+44_cx_cards | off 3456 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | Her turun başında elindeki 2 kartı daha 
+44_cx_cards | off 3279 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | Büyü
+44_cx_cards | off 1527 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | Her turun başında Yanık 3.
+44_cx_cards | off 327 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | Bu tur oynanan önceki kartı tekrarla.
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | Saldırı
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | Beceri
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | Saldırı
+44_cx_cards | off 1078 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | +2 enerji. Tükenir.
+44_cx_cards | off 1679 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | Her turun başında +1 enerji.
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | Beceri
+44_cx_cards | off 4165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | Saldırı
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | Saldırı
+44_cx_cards | off 769 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | Teslimat: 14 hasar ver.
+44_cx_cards | off 1842 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | Teslimat: destenin en üstündeki 2 kartı 
+44_cx_cards | off 1531 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | Bir turda oynadığın her üçüncü kart: +1 
+44_cx_cards | off 3802 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | Her turun sonunda Dost bir kez daha ısır
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | Beceri
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | Yük
+44_cx_cards | off 2542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | Saldırı
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | Beceri
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | Beceri
+44_cx_cards | off 4320 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | Beceri
+44_cx_cards | off 2153 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | Büyü
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | Beceri
+44_cx_cards | off 923 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | Her turun başında 3 Blok kazan.
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | Beceri
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | Beceri
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | Beceri
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | Beceri
+44_cx_cards | off 1986 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | 6 hasar ver. Elde kaldığı her tur hasarı
+44_cx_cards | off 945 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | Büyü
+44_cx_cards | off 793 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | Saldırı
+44_cx_cards | off 945 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | Büyü
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | Beceri
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | Beceri
+44_cx_cards | off 629 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | Dövüş sonuna kadar +1 Kararlılık. Tükeni
+44_cx_cards | off 3455 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | 4 hasar ver, elindeki her geliştirilmiş 
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | Yük
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | Beceri
+44_cx_cards | off 2730 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | 13 Blok kazan. Düşman 1 Güç kaybeder.
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | 10 hasar ver. Bu düşmanı yenerse: +3 mak
+44_cx_cards | off 2727 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | Dikenler 2. Dikenlerinin iki katı kadar 
+44_cx_cards | off 189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | Saldırı
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | Beceri
+44_cx_cards | off 1529 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | Her tur 1 kart fazla çek.
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | Beceri
+44_cx_cards | off 3116 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | Eline 2 Zencefilli kurabiye ekle.
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | Saldırı
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | Beceri
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | Yük
+44_cx_cards | off 3114 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | 3 hasar ver. 3 Blok kazan. Tükenir.
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | Saldırı
+44_cx_cards | off 1250 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | Beceri
+44_cx_cards | off 2533 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | 4 Blok kazan. Teslimat: +1 enerji ve 2 k
+44_cx_cards | off 2338 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | 3 Blok ve her Alev için 2 Blok daha kaza
+44_cx_cards | off 633 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | Düşman 2 Güç kaybeder. 4 Blok kazan.
+44_cx_cards | off 4155 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | Bedel 4. Düşman uykuya dalar ve sonraki 
+44_cx_cards | off 1384 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | Dövüş sonuna kadar Dikenler 5. Tükenir.
+44_cx_cards | off 3121 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | 6 Blok kazan. Tüm Zencefilli kurabiyeler
+44_cx_cards | off 171 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | 5 hasar ver. Teslimat: +1 enerji.
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | Beceri
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | Saldırı
+44_cx_cards | off 3624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | Saldırı
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | Beceri
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | Saldırı
+44_cx_cards | off 1680 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | Iskartadaki her kart için 2 hasar ver.
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | Beceri
+44_cx_cards | off 2915 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | 6 hasar ver. Düşman yanıyorsa iki kez.
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | Beceri
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | Beceri
+44_cx_cards | off 927 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | Oynadığın her Beceri düşmana 2 hasar ver
+44_cx_cards | off 4505 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | Oynanamaz. Turunun sonunda elindeyse: −2
+44_cx_cards | off 1549 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | Büyü
+44_cx_cards | off 1843 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | Düşman 2 tur Savunmasız, 2 tur Zayıf olu
+44_cx_cards | off 624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | Bu tur +2 Kararlılık.
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | Beceri
+44_cx_cards | off 19 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | 10 hasar ver. 6 Blok kazan.
+44_cx_cards | off 3960 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | Dost’un Hiddetini ikiye katla. Hemen ısı
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | Beceri
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | Beceri
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | Saldırı
+44_cx_cards | off 2533 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | Seri: bu tur bundan önce oynanan her 2 k
+44_cx_cards | off 2332 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | 10 hasar ver. Alev harcamadan Lamba Parı
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | Beceri
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | Beceri
+44_cx_cards | off 1841 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | 10 Blok kazan. Düşman 4 Güç kaybeder ve 
+44_cx_cards | off 4308 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | Bu dövüşte Bedel olarak verdiğin kadar H
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | Beceri
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 8 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+59_hero_cards | off 6 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Alev. 1 kart çek.
+59_hero_cards | off 4 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | 5 Blok kazan.

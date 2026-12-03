@@ -1,0 +1,412 @@
+03_glossary | off 982 | Top area/Top/overlay/inner/panel/scroll/content/dt | 首领护符
+03_glossary | off 1168 | Top area/Top/overlay/inner/panel/scroll/content/dt | 敌人的招数
+03_glossary | off 579 | Top area/Top/overlay/inner/panel/scroll/content/dd | 牌像在篝火旁一样被升级，直到战斗结束。战 斗后恢复原样。磨利已升级的牌可获得2点
+03_glossary | off 834 | Top area/Top/overlay/inner/panel/scroll/content/dt | 偷窃
+03_glossary | off 1331 | Top area/Top/overlay/inner/panel/scroll/content/dd | 休息、小铺、宝箱、事件或相遇之后，前路只 有战斗：下一个岔路口全是敌人。
+03_glossary | off 1259 | Top area/Top/overlay/inner/panel/scroll/content/dd | 卡牌和护符分五种稀有度：普通（灰色宝石 ）、罕见（绿色）、稀有（蓝色）、史诗（紫
+03_glossary | off 149 | Top area/Top/overlay/inner/panel/scroll/content/dt | 连击
+03_glossary | off 500 | Top area/Top/overlay/inner/panel/scroll/content/dt | 磨利
+03_glossary | off 486 | Top area/Top/overlay/inner/panel/scroll/content/dd | 姜饼师在战斗中现烤。姜饼费用为0，能攻击 并提供格挡，打出后消耗。战斗结束后姜饼
+03_glossary | out 78 of content 318x2272, off 1602 | Top area/Top/overlay/inner/panel/scroll/content/dd | 每位英雄都有自己的牌库、特性，以及只有他 才能获得的卡牌和护符。适合其流派的通用
+03_glossary | off 262 | Top area/Top/overlay/inner/panel/scroll/content/dd | 打出后，这张牌在本场战斗中不再出现。
+03_glossary | off 333 | Top area/Top/overlay/inner/panel/scroll/content/dt | 咒符
+03_glossary | off 847 | Top area/Top/overlay/inner/panel/scroll/content/dd | 有些敌人会偷金币。打败小偷，金币就会回 来。
+03_glossary | off 593 | Top area/Top/overlay/inner/panel/scroll/content/dt | 小友
+03_glossary | off 1280 | Top area/Top/overlay/inner/panel/scroll/content/dt | 喘息
+03_glossary | off 1485 | Top area/Top/overlay/inner/panel/scroll/content/dt | 英雄
+03_glossary | off 718 | Top area/Top/overlay/inner/panel/scroll/content/dd | 打出这张牌需要付出等量HP。格挡无法抵挡。 最后一点HP不能支付。
+03_glossary | off 16 | Top area/Top/overlay/inner/panel/scroll/content/dd | 首领的HP降到一半时会陷入狂怒：获得力量和 格挡。请为那一刻留一手强招。
+03_glossary | off 1354 | Top area/Top/overlay/inner/panel/scroll/content/dt | 对话
+03_glossary | off 365 | Top area/Top/overlay/inner/panel/scroll/content/dd | 打出一次，效果持续到战斗结束。生效中的咒 符显示在手牌上方。
+03_glossary | off 78 | Top area/Top/overlay/inner/panel/scroll/content/dd | 牌的效果将在你的下回合开始时生效。
+03_glossary | off 407 | Top area/Top/overlay/inner/panel/scroll/content/dt | 姜饼
+03_glossary | off 760 | Top area/Top/overlay/inner/panel/scroll/content/dt | 累赘
+03_glossary | off 4 | Top area/Top/overlay/inner/panel/scroll/content/dd | 敌人将跳过下一回合。
+03_glossary | off 223 | Top area/Top/overlay/inner/panel/scroll/content/dt | 保留
+03_glossary | off 686 | Top area/Top/overlay/inner/panel/scroll/content/dt | 代价
+03_glossary | off 39 | Top area/Top/overlay/inner/panel/scroll/content/dt | 沉睡
+03_glossary | off 162 | Top area/Top/overlay/inner/panel/scroll/content/dd | 本回合在它之前每打出一张牌，这张牌就更 强。
+03_glossary | off 1032 | Top area/Top/overlay/inner/panel/scroll/content/dd | 击败阶段首领后，可以从三个强力护符中选一 个。其中很多都有代价。
+03_glossary | off 811 | Top area/Top/overlay/inner/panel/scroll/content/dd | 敌人会往牌库里塞入墨渍、冰碴、火漆和未送 达的信。它们在战斗后消失。
+03_glossary | out 79 of content 318x2272, off 1603 | Top area/Top/overlay/inner/panel/scroll/content/dd | 有些敌人会在战斗前对英雄说话：有的可以劝 服、赶走或激怒，被打败的敌人有时还会求
+03_glossary | off 207 | Top area/Top/overlay/inner/panel/scroll/content/dd | 回合结束时不会被弃掉，而是留在手中。
+03_glossary | off 278 | Top area/Top/overlay/inner/panel/scroll/content/dt | 消耗
+03_glossary | off 94 | Top area/Top/overlay/inner/panel/scroll/content/dt | 投递
+03_glossary | off 1056 | Top area/Top/overlay/inner/panel/scroll/content/dt | 稀有度
+03_glossary | off 908 | Top area/Top/overlay/inner/panel/scroll/content/dt | 升级
+03_glossary | off 672 | Top area/Top/overlay/inner/panel/scroll/content/dd | 牧羊女的狗。你的回合结束时，它按怒气值撕 咬敌人。口令能让它更愤怒，或让它立刻撕
+03_glossary | off 940 | Top area/Top/overlay/inner/panel/scroll/content/dd | 在篝火、铁匠处和小铺里可以升级卡牌。升级 后的牌带有加号标记。
+03_glossary | off 1333 | Top area/Top/overlay/inner/panel/scroll/content/dd | 很多敌人都有自己的花招：套娃会打开，茶炊 会沸腾，雾会削弱打击，爆竹会爆炸。招数
+04_achievements | out 30 of ink 44x72, off 2594 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 2921 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1729 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 走遍路上的所有事件： 1/9。
+04_achievements | out 6 of text 142x44 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 送达信件：10/10。
+04_achievements | off 530 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用扫烟囱的福马送达信 件。
+04_achievements | out 30 of ink 44x72, off 2267 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2594 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败黄昏之狼。
+04_achievements | off 639 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用姜饼师格鲁尼娅送达 信件。
+04_achievements | out 30 of ink 44x72, off 1831 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1947 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 叫醒36/60个瞌睡宝 箱。
+04_achievements | off 748 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用磨刀匠萨瓦送达信 件。
+04_achievements | out 30 of ink 44x72, off 196 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 6 of text 142x44, off 2491 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败黄昏钟表匠。
+04_achievements | out 30 of ink 44x72, off 2158 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 632 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 1177 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1950 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★
+04_achievements | out 30 of ink 44x72, off 1722 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 850 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 2485 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 2812 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 857 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用牧羊女卢莎送达信 件。
+04_achievements | off 2812 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败空心邮差。
+04_achievements | out 6 of text 142x58, off 1408 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 在“早来的黄昏”难度下 送达信件。
+04_achievements | off 1293 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 在“日常路线”难度下送 达信件。
+04_achievements | out 30 of ink 44x72, off 414 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 1395 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2703 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败桥头巨魔。
+04_achievements | off 3030 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败暗影之王。
+04_achievements | off 1838 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 叫醒10/10个瞌睡宝 箱。
+04_achievements | out 30 of ink 44x72, off 1504 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1075 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用不同的英雄送达信 件：1/5。
+04_achievements | out 30 of ink 44x72, off 523 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 1068 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 2703 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2267 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败火漆巨人。
+04_achievements | out 30 of ink 44x72, off 741 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2059 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★★
+04_achievements | out 30 of ink 44x72, off 2376 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 966 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用草药师乌里扬娜送达 信件。
+04_achievements | out 30 of ink 44x72, off 1613 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 6 of text 142x44, off 93 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 送达信件：12/40。
+04_achievements | off 421 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用守桥人玛尔法送达信 件。
+04_achievements | off 97 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★★
+04_achievements | off 1620 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 在“极夜”难度下送达信 件。
+04_achievements | out 30 of ink 44x72, off 2049 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2158 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败截信喜鹊。
+04_achievements | off 1511 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 在“暴风雪”难度下送达 信件。
+04_achievements | off 2921 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败夜鲸。
+04_achievements | off 203 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用点灯人伊娃送达信 件。
+04_achievements | out 30 of ink 44x72, off 959 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 2056 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 叫醒36/250个瞌睡宝 箱。
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1184 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 在“散步”难度下送达信 件。
+04_achievements | off 2376 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 击败风向鸡。
+04_achievements | out 30 of ink 44x72, off 305 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1841 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★
+04_achievements | out 30 of ink 44x72, off 1286 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 3030 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of text 142x44, off 312 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 用信使季莎送达信件。
+04_achievements | out 30 of ink 44x72, off 87 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72, off 1940 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 技能
+11_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 技能
+11_fight | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | 护窗板
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+18_chest | out 30 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+20_boss_fight | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | 技能
+20_boss_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+20_boss_fight | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 攻击
+26_fight_toast | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_toast | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 攻击
+26_fight_toast | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+27_fight_select | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | 技能
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 技能
+27_fight_select | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | 护窗板
+28_fight_hit | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | 技能
+28_fight_hit | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 6 of card spark 90x155 | Safe area/Safe/combat/hand/card spark/cost | 0
+37_quick_reward_gain | out 22 of herobar 400x92 | Safe area/Safe/run/herobar/float | +13金币
+38_quick_combat_toast | out 11 of card firefly 88x156 | Safe area/Safe/combat/hand/card firefly/cost | 0
+38_quick_combat_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 12 of card guard 84x158 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t600 | out 4 of card guard 93x153 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 5 of card guard 92x154 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 6 of card strike 119x134 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t750 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | 技能
+60_motion_start_t950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t950 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t950 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | 萤火虫
+60_motion_start_t950 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | 技能
+61_motion_hit_t1580 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1580 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | 技能
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 技能
+61_motion_hit_t1580 | out 11 of card guard 85x157 | Safe area/Safe/combat/fx/card guard/cost | 1
+61_motion_hit_t1580 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | 萤火虫
+61_motion_hit_t1680 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 技能
+61_motion_hit_t1680 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 攻击
+61_motion_hit_t1680 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1800 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | 点燃灯芯
+61_motion_hit_t1950 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | 技能
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 6 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/type | 技能
+61_motion_hit_t2200 | out 4 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t2200 | out 9 of card firefly 90x155 | Safe area/Safe/combat/hand/card firefly/cost | 0
+62_motion_enemy_t1900 | out 4 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/cost | 1
+62_motion_enemy_t1900 | out 10 of card firefly 66x56 | Safe area/Safe/combat/hand/card firefly/cost | 0
+62_motion_enemy_t1900 | out 3 of desc 41x8 | Safe area/Safe/combat/hand/card firefly/desc/t | 火苗+1。 消耗。
+62_motion_enemy_t1900 | out 6 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/type | 技能
+62_motion_enemy_t1900 | out 8 of card firefly 66x56 | Safe area/Safe/combat/hand/card firefly/type | 技能
+62_motion_enemy_t1900 | out 4 of title 37x1 | Safe area/Safe/combat/hand/card firefly/title/t | 萤火虫
+63_motion_low_t1500 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | 点燃灯芯
+63_motion_low_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1500 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | 技能
+63_motion_low_t1500 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+63_motion_low_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 技能
+63_motion_low_t1950 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | 灯罩
+63_motion_low_t1950 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 3 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | 获得3点格挡，每 个火苗再加2。
+63_motion_low_t1950 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | 技能
+63_motion_low_t1950 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+64_motion_chest_t800 | out 29 of herobar 400x92 | Safe area/Safe/run/herobar/float | +38金币
+65_motion_fallen_t1200 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+65_motion_fallen_t1200 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 攻击
+65_motion_fallen_t1200 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 技能
+65_motion_fallen_t1200 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+75_statuses_t1500 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+75_statuses_t1500 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | 技能
+75_statuses_t1500 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | 攻击
+41_cx_hero | off 43 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 萨瓦
+41_cx_hero | off 418 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 作为朋友在终章
+41_cx_hero | off 210 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 乌里扬娜
+41_cx_hero | off 478 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 黑暗形态
+41_cx_hero | off 125 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 卢莎
+41_cx_hero | off 318 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 敌人怎么看
+44_cx_cards | off 1225 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | 本回合每打出一张 牌（包括这张）造 成4点伤害。
+44_cx_cards | off 1079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | 敌人睡着，跳过 下一回合。 消 耗。
+44_cx_cards | off 319 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | 造成6点伤害。若敌 人易伤，则打两 次。
+44_cx_cards | off 318 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | 造成2点伤害5次。 敌人虚弱1回合。
+44_cx_cards | off 189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | 攻击
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | 攻击
+44_cx_cards | off 928 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | 抽1张牌。消耗手 中的累赘，每消耗 一张再抽1张牌。
+44_cx_cards | off 1396 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | 咒符
+44_cx_cards | off 4494 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | 没有任何效 果。
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | 技能
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | 敌人易伤2回合、虚 弱2回合，并失去2 点力量。 消耗。
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | 咒符
+44_cx_cards | off 174 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | 恢复3点HP。抽1 张牌。 消耗。
+44_cx_cards | off 3449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | 每回合开始时再 磨利手中2张 牌。
+44_cx_cards | off 3109 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | 将2块姜饼加入手 中。
+44_cx_cards | off 2330 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | 火苗+1。 消耗。
+44_cx_cards | off 2518 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | 造成3点伤害。抽1 张牌。
+44_cx_cards | off 165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | 造成5点伤害。投 递：能量+1。
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | 攻击
+44_cx_cards | off 14 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | 造成10点伤害。获 得6点格挡。
+44_cx_cards | off 1250 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | 技能
+44_cx_cards | off 2918 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | 敌人的灼烧翻 倍。 消耗。
+44_cx_cards | off 2128 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | 每回合开始时火 苗+2，灼烧3。
+44_cx_cards | off 920 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | 每回合开始时获 得3点格挡。
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | 攻击
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | 累赘
+44_cx_cards | off 3472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | 咒符
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | 咒符
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | 攻击
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | 技能
+44_cx_cards | off 4141 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | 代价2。造成11点伤 害。
+44_cx_cards | off 2932 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | 攻击
+44_cx_cards | off 1982 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | 造成6点伤害。每在手 中停留一回合，伤害 翻倍（最多×8）。 保留。
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | 技能
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | 获得10点格挡。敌 人失去4点力量并虚 弱3回合。 消耗。
+44_cx_cards | off 3254 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | 你每打出一块姜 饼，对敌人多造 成4点伤害。
+44_cx_cards | off 4149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | 代价4。敌人睡 着，跳过下一回 合。 消耗。
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | 攻击
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | 技能
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | 技能
+44_cx_cards | off 2711 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | 回合开始时格挡 不再消失。
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | 技能
+44_cx_cards | off 4300 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | 恢复等同于本场 战斗作为代价付 出的HP。 消耗。
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | 技能
+44_cx_cards | off 3106 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | 造成6点伤害。将1 块姜饼加入手中。
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | 不能打出。回 合结束时若在 手中：−2 HP。
+44_cx_cards | off 1850 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | 攻击
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | 技能
+44_cx_cards | off 2721 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | 获得13点格挡。 敌人失去1点力 量。
+44_cx_cards | off 1225 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | 造成10点伤害。若 以此击败敌人：HP 上限+3。 消耗。
+44_cx_cards | off 173 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | 获得5点格挡。本 回合决心+2。
+44_cx_cards | off 3803 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | 获得4点格挡，再 加上等同于小友 怒气的格挡。
+44_cx_cards | off 770 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | 投递：造成14点伤 害。
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | 攻击
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | 咒符
+44_cx_cards | off 776 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | 投递：能量+2。
+44_cx_cards | off 1381 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | 消耗手中其他所 有牌。每张使火 苗+1。
+44_cx_cards | off 1683 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | 将弃牌堆中最后2 张牌收回手中。
+44_cx_cards | off 1983 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | 灼烧10。恢复4点 HP。
+44_cx_cards | off 2526 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | 获得4点格挡。投 递：能量+1和2张 牌。
+44_cx_cards | off 1522 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | 每回合开始时决 心+1。
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | 技能
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | 累赘
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | 技能
+44_cx_cards | off 4645 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | 没有任何效 果。
+44_cx_cards | off 2736 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | 咒符
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | 攻击
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | 技能
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | 技能
+44_cx_cards | off 3974 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | 技能
+44_cx_cards | off 3459 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | 磨利手中所有 牌。 消耗。
+44_cx_cards | off 3452 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | 造成4点伤害，手中 每有一张已升级的 牌+2。
+44_cx_cards | off 490 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | 咒符
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | 技能
+44_cx_cards | off 3818 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | 咒符
+44_cx_cards | off 4320 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | 技能
+44_cx_cards | off 3111 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | 获得6点格挡。直 到战斗结束，所有 姜饼都被升级。
+44_cx_cards | off 1522 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | 每回合开始时灼 烧3。
+44_cx_cards | off 2326 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | 造成10点伤害。不 消耗火苗发动提灯 闪光。
+44_cx_cards | off 1077 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | 能量+2。 消耗。
+44_cx_cards | off 3277 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | 咒符
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | 技能
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | 技能
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | 技能
+44_cx_cards | off 948 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | 技能
+44_cx_cards | off 4147 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | 获得5点格挡。恢 复3点HP。
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | 累赘
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | 攻击
+44_cx_cards | off 4148 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | 代价3。能量+2。
+44_cx_cards | off 2542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | 攻击
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | 技能
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | 攻击
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | 技能
+44_cx_cards | off 626 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | 敌人失去2点力 量。获得4点格 挡。
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | 咒符
+44_cx_cards | off 1985 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | 直到回合结束， 所有牌费用为0。 抽2张牌。 消耗。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | 技能
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | 技能
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | 攻击
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | 技能
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | 累赘
+44_cx_cards | off 2721 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | 荆棘2。获得等同 于荆棘两倍的格 挡。
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | 咒符
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | 咒符
+44_cx_cards | off 467 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | 回合结束时，每 点未用能量获得 3点格挡。
+44_cx_cards | off 1980 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | 造成30点伤害并触 发提灯闪光。 消 耗。
+44_cx_cards | off 1673 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | 每回合开始时能 量+1。
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | 技能
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | 技能
+44_cx_cards | off 3803 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | 小友的怒气+1。 小友立刻撕咬。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | 技能
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | 技能
+44_cx_cards | off 4165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | 攻击
+44_cx_cards | off 1225 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | 造成8点伤害。每在 手中停留一回合： 伤害+4。 保留。
+44_cx_cards | off 2526 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | 连击：本回合在它 之前每打出2张牌， 能量+1。抽2张牌。
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | 技能
+44_cx_cards | off 474 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | 灼烧4。抽1张 牌。
+44_cx_cards | off 922 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | 消耗全部火苗。每 个造成7点伤害。
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | 咒符
+44_cx_cards | off 625 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | 本回合决心+2。
+44_cx_cards | off 1380 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | 格挡翻倍。
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | 技能
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | 技能
+44_cx_cards | off 1829 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | 造成4点伤害3次。 每次命中后火苗 +1。
+44_cx_cards | off 1371 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | 每回合开始时火 苗+1。
+44_cx_cards | off 473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | 敌人易伤2回合。 抽1张牌。
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | 攻击
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | 技能
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | 技能
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | 不能打出。封 住手牌的一个 位置。
+44_cx_cards | off 1382 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | 荆棘5，直到战斗 结束。 消耗。
+44_cx_cards | off 1698 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | 咒符
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | 技能
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | 技能
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | 技能
+44_cx_cards | off 3111 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | 造成3点伤害。获 得3点格挡。 消 耗。
+44_cx_cards | off 1078 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | 灼烧8。火苗+1。
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | 技能
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | 咒符
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | 技能
+44_cx_cards | off 920 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | 你每打出一张技 能，对敌人造成 2点伤害。
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | 攻击
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | 攻击
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | 攻击
+44_cx_cards | off 4647 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | 无法打出。回合 结束时若在手牌 中：−3 HP。
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | 不消耗火苗发动 提灯闪光。 消 耗。
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | 不能打出。回 合结束时融 化。
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | 技能
+44_cx_cards | off 3795 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | 每回合结束时小 友多咬一次。
+44_cx_cards | off 2916 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | 灼烧3。获得等同 于敌人灼烧值的 格挡。
+44_cx_cards | off 2331 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | 获得3点格挡，每 个火苗再加2。
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | 攻击
+44_cx_cards | off 3603 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | 牌库、手牌和弃牌堆 中每有一张已升级的 牌造成3点伤害。
+44_cx_cards | off 324 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | 敌人易伤1回合。 抽1张牌。火苗 +1。
+44_cx_cards | off 3457 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | 获得5点格挡。磨 利手中1张牌。
+44_cx_cards | off 3257 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | 本场战斗每吃掉一 块姜饼造成3点伤 害。
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | 累赘
+44_cx_cards | off 16 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | 造成6点伤害。敌人 失去1点力量。
+44_cx_cards | off 467 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | 造成6点伤害。敌人 易伤1回合。
+44_cx_cards | off 3624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | 攻击
+44_cx_cards | off 2911 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | 造成6点伤害。若敌 人正在燃烧，则打 两次。
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | 攻击
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | 技能
+44_cx_cards | off 780 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | 获得7点格挡。 保留。
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | 技能
+44_cx_cards | off 173 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | 获得6点格挡。消 耗手中的累赘。
+44_cx_cards | off 1522 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | 每回合多抽1张 牌。
+44_cx_cards | off 1677 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | 弃牌堆中每有一张 牌造成2点伤害。
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | 连击：3点伤害，本 回合在它之前每打 出一张牌+3。
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | 攻击
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | 技能
+44_cx_cards | off 324 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | 重复本回合打出 的上一张牌。
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | 投递：免费打出 牌库顶的2张牌。
+44_cx_cards | off 624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | 获得4点格挡。荆 棘2。
+44_cx_cards | off 1077 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | 敌人虚弱2回合。 抽1张牌。
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | 造成5点伤害。本场 战斗中它的伤害每 次增加3。
+44_cx_cards | off 1524 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | 每回合每打出第 三张牌：火苗 +1。
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | 技能
+44_cx_cards | off 2128 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | 每回合开始时敌 人失去2点力量， 你获得8点格挡。
+44_cx_cards | off 776 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | 投递：抽2张牌。
+44_cx_cards | off 3954 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | 小友的怒气翻 倍。它立刻撕 咬。 消耗。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | 技能
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | 技能
+44_cx_cards | off 3806 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | 小友的怒气+3。 消耗。
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | 攻击
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | 技能
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | 技能
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | 技能
+44_cx_cards | off 627 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | 决心+1，直到战 斗结束。 消耗。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | 技能
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | 技能
+44_cx_cards | off 1683 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | 投递：能量+1、2 张牌和15金币。 消耗。
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | 累赘
+44_cx_cards | off 793 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | 攻击
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+59_hero_cards | off 3 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | 造成3点伤害。火苗 +1。
+59_hero_cards | off 5 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | 获得5点格挡。
+59_hero_cards | off 9 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | 火苗+1。抽1张 牌。

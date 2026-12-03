@@ -1,0 +1,184 @@
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+09_map_toast | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | T
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | O
+11_fight | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+11_fight | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+20_boss_fight | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+20_boss_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+20_boss_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+20_boss_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+26_fight_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_toast | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | O
+26_fight_toast | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_toast | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attacco
+27_fight_select | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+27_fight_select | out 7 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+27_fight_select | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+27_fight_select | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Abilità
+28_fight_hit | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Abilità
+28_fight_hit | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+37_quick_reward_gain | out 18 of herobar 400x92 | Safe area/Safe/run/herobar/float | +19 monete
+38_quick_combat_toast | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+38_quick_combat_toast | out 7 of card strike 87x156 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 14 of card guard 82x159, off 6 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 17 of card kindle 78x161 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t600 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 21 of card strike 72x164 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t750 | out 3 of card strike 119x134 | Safe area/Safe/combat/hand/card strike/type | Attacco
+60_motion_start_t750 | out 4 of title 75x13 | Safe area/Safe/combat/hand/card lampglass/title/t | Vetro della lampada
+60_motion_start_t750 | out 6 of card strike 119x134 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t750 | out 3 of card lampglass 111x140 | Safe area/Safe/combat/hand/card lampglass/type | Abilità
+60_motion_start_t750 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 7 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+60_motion_start_t950 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Abilità
+60_motion_start_t950 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t1580 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+61_motion_hit_t1580 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1580 | out 9 of card strike 85x157 | Safe area/Safe/combat/fx/card strike/cost | 1
+61_motion_hit_t1680 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1680 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attacco
+61_motion_hit_t1800 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+61_motion_hit_t1950 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 3 of title 75x14 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+61_motion_hit_t2200 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t2200 | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+62_motion_enemy_t1900 | out 10 of card guard 54x39 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 3 of title 75x14 | Safe area/Safe/combat/hand/card lampglass/title/t | Vetro della lampada
+62_motion_enemy_t1900 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t1900 | out 4 of desc 32x4 | Safe area/Safe/combat/hand/card guard/desc/t | Ottieni 5 Blocco.
+62_motion_enemy_t1900 | out 7 of card guard 54x39 | Safe area/Safe/combat/hand/card guard/type | Abilità
+32_summary_win | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | T
+32_summary_win | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | O
+63_motion_low_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+63_motion_low_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1500 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+63_motion_low_t1950 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+65_motion_fallen_t1200 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+75_statuses_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+75_statuses_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Attacco
+75_statuses_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+41_cx_hero | off 60 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | Savva
+41_cx_hero | off 546 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | Versione oscura
+41_cx_hero | off 350 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | Cosa ne pensano i nemici
+41_cx_hero | off 157 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | Lusha
+41_cx_hero | off 489 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | Da amico nel finale
+41_cx_hero | off 242 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | Uliana
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+59_hero_cards | off 60 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/title/t | Vetro della lampada
+59_hero_cards | off 3 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | Infliggi 3 danni. +1 Fiamma.
+59_hero_cards | off 53 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/cost | 1
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/cost | 0
+59_hero_cards | off 4 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | Ottieni 5 Blocco.
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/title/t | Lucciola
+59_hero_cards | off 9 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Fiamma. Pesca 1 carta.
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/cost | 0
+59_hero_cards | off 56 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/title/t | Scintilla

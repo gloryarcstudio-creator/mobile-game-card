@@ -1,0 +1,18 @@
+go: точка (200.00, 122.00), сверху Canvas/Safe area/Safe/intro/btn, нажатие получит Canvas/Safe area/Safe/intro/btn
+enc count: 3
+enc fight: точка (68.00, 552.00), сверху Safe area/Safe/run/enc fight/frame, нажатие получит Canvas/Safe area/Safe/run/enc fight
+enc fight: точка (200.00, 552.00), сверху Safe area/Safe/run/enc fight/frame, нажатие получит Canvas/Safe area/Safe/run/enc fight
+enc event: точка (332.00, 552.00), сверху Safe area/Safe/run/enc event/frame, нажатие получит Canvas/Safe area/Safe/run/enc event
+canvas group: была да, вторая null
+tap enc fight: точка (68.00, 552.00), сверху Safe area/Safe/run/enc fight/frame, нажатие получит Canvas/Safe area/Safe/run/enc fight
+after tap: путь продолжился
+after choice: бой
+menu: точка (373.00, 713.00), сверху Fitil/Canvas/Corner area/Corner/menu, нажатие получит Fitil/Canvas/Corner area/Corner/menu
+resume: точка (200.00, 451.00), сверху Top/overlay/inner/panel/btn, нажатие получит Top/overlay/inner/panel/btn
+pause closed: да
+hand: 5
+card tap 1: точка (60.00, 197.20), сверху Safe area/Safe/combat/hand/card strike, нажатие получит Safe area/Safe/combat/hand/card strike
+card tap 2: точка (130.00, 202.20), сверху Safe area/Safe/combat/hand/card strike, нажатие получит Safe area/Safe/combat/hand/card strike
+hand after card: 4
+end turn: точка (335.00, 32.00), сверху Safe area/Safe/combat/herobar/end, нажатие получит Safe area/Safe/combat/herobar/end
+after end turn: бой идёт, точка (335.00, 32.00), сверху Safe area/Safe/combat/herobar/end, нажатие получит Safe area/Safe/combat/herobar/end, hand 5

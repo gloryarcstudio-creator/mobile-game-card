@@ -1,0 +1,351 @@
+03_glossary | off 36 | Top area/Top/overlay/inner/panel/scroll/content/dd | 1ポイントにつき敵のダメージ+1。冷気で奪う ことができます。
+03_glossary | off 1797 | Top area/Top/overlay/inner/panel/scroll/content/dd | 多くの敵には独自のしかけがあります：マト リョーシカは開き、サモワールは沸き立ち
+03_glossary | off 375 | Top area/Top/overlay/inner/panel/scroll/content/dt | 保留
+03_glossary | off 1695 | Top area/Top/overlay/inner/panel/scroll/content/dd | カードとお守りには5つのレアリティがあり ます：コモン（灰色の石）、アンコモン（
+03_glossary | off 449 | Top area/Top/overlay/inner/panel/scroll/content/dt | 消滅
+03_glossary | off 1007 | Top area/Top/overlay/inner/panel/scroll/content/dt | おじゃま
+03_glossary | off 1123 | Top area/Top/overlay/inner/panel/scroll/content/dd | 敵は山札にインクのしみ、氷のかけら、封ろ う、届かなかった手紙をまぎれこませます
+03_glossary | off 5 | Top area/Top/overlay/inner/panel/scroll/content/dt | 敵の筋力
+03_glossary | off 503 | Top area/Top/overlay/inner/panel/scroll/content/dt | まじない
+03_glossary | off 578 | Top area/Top/overlay/inner/panel/scroll/content/dt | ジンジャーブレッド
+03_glossary | off 79 | Top area/Top/overlay/inner/panel/scroll/content/dt | ボスの激怒
+03_glossary | off 914 | Top area/Top/overlay/inner/panel/scroll/content/dt | 代償
+03_glossary | off 1734 | Top area/Top/overlay/inner/panel/scroll/content/dt | 会話
+03_glossary | off 1921 | Top area/Top/overlay/inner/panel/scroll/content/dt | ヒーロー
+03_glossary | off 451 | Top area/Top/overlay/inner/panel/scroll/content/dd | 使ったあと、戦闘終了までなくなります。
+03_glossary | out 106 of content 318x2728, off 2086 | Top area/Top/overlay/inner/panel/scroll/content/dd | ヒーローごとに山札、特性、そのヒーローだ けに出るカードとお守りがあります。ビル
+03_glossary | off 802 | Top area/Top/overlay/inner/panel/scroll/content/dt | バディ
+03_glossary | off 332 | Top area/Top/overlay/inner/panel/scroll/content/dd | このターンに先に使ったカード1枚につき、 カードが強くなります。
+03_glossary | off 742 | Top area/Top/overlay/inner/panel/scroll/content/dd | 菓子職人が戦闘中に焼き上げます。ジンジ ャーブレッドはコスト0で、攻撃とブロック
+03_glossary | off 155 | Top area/Top/overlay/inner/panel/scroll/content/dd | 敵は次のターンを飛ばします。
+03_glossary | off 1345 | Top area/Top/overlay/inner/panel/scroll/content/dd | ステージのボスを倒すと、3つの強力なお守 りから1つを選べます。多くには代償があ
+03_glossary | off 573 | Top area/Top/overlay/inner/panel/scroll/content/dd | 一度使うと戦闘終了まで効果が続きます。発 動中のまじないは手札の上に表示されます
+03_glossary | off 1174 | Top area/Top/overlay/inner/panel/scroll/content/dt | 強化
+03_glossary | off 1100 | Top area/Top/overlay/inner/panel/scroll/content/dt | 盗み
+03_glossary | off 176 | Top area/Top/overlay/inner/panel/scroll/content/dd | ボスのHPが半分になると激怒し、筋力とブロ ックを得ます。その時のために強い手を
+03_glossary | off 966 | Top area/Top/overlay/inner/panel/scroll/content/dd | 羊飼いの娘の犬。あなたのターン終了時に、 怒りの数だけ敵にかみつきます。指示を出
+03_glossary | off 1271 | Top area/Top/overlay/inner/panel/scroll/content/dd | たき火、鍛冶屋、お店でカードを強化できま す。強化されたカードにはプラスの印がつ
+03_glossary | off 1510 | Top area/Top/overlay/inner/panel/scroll/content/dt | 敵の技
+03_glossary | off 258 | Top area/Top/overlay/inner/panel/scroll/content/dd | カードの効果は、次のあなたのターン開始時 に発動します。
+03_glossary | off 1132 | Top area/Top/overlay/inner/panel/scroll/content/dd | コインを盗む敵がいます。どろぼうを倒せば コインは戻ります。
+03_glossary | off 172 | Top area/Top/overlay/inner/panel/scroll/content/dt | 睡眠
+03_glossary | off 1757 | Top area/Top/overlay/inner/panel/scroll/content/dd | 休憩、お店、宝箱、イベント、出会いのあと の道は戦闘だけに続きます。次の分かれ道
+03_glossary | off 1266 | Top area/Top/overlay/inner/panel/scroll/content/dt | ボスのお守り
+03_glossary | off 854 | Top area/Top/overlay/inner/panel/scroll/content/dd | カードはたき火のときと同じように、戦闘終 了まで強化されます。戦闘後は元に戻りま
+03_glossary | off 1011 | Top area/Top/overlay/inner/panel/scroll/content/dd | カードを使うには、この数のHPを支払いま す。ブロックでは防げません。最後のHP
+03_glossary | off 387 | Top area/Top/overlay/inner/panel/scroll/content/dd | ターン終了時に捨てられず、手札に残りま す。
+03_glossary | off 1360 | Top area/Top/overlay/inner/panel/scroll/content/dt | レアリティ
+03_glossary | off 227 | Top area/Top/overlay/inner/panel/scroll/content/dt | 配達
+03_glossary | off 690 | Top area/Top/overlay/inner/panel/scroll/content/dt | 研ぎ
+03_glossary | off 300 | Top area/Top/overlay/inner/panel/scroll/content/dt | コンボ
+03_glossary | out 203 of content 318x2728, off 2183 | Top area/Top/overlay/inner/panel/scroll/content/dd | 戦闘の前に、ヒーローに話しかけてくる敵が います。説得したり、追いはらったり、怒
+03_glossary | off 1641 | Top area/Top/overlay/inner/panel/scroll/content/dt | ひと息
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+11_fight | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+11_fight | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+11_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+20_boss_fight | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | アタック
+20_boss_fight | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | スキル
+20_boss_fight | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+26_fight_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+27_fight_select | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+28_fight_hit | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+37_quick_reward_gain | out 22 of herobar 400x92 | Safe area/Safe/run/herobar/float | +13コイン
+38_quick_combat_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+38_quick_combat_toast | out 6 of card strike 88x156 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 10 of card strike 84x158 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 11 of card spark 86x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t600 | out 5 of card lampglass 92x153 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t600 | out 6 of card firefly 93x153 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t600 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t750 | out 3 of card guard 111x140 | Safe area/Safe/combat/hand/card guard/type | スキル
+60_motion_start_t750 | out 7 of card kindle 119x134 | Safe area/Safe/combat/hand/card kindle/type | スキル
+60_motion_start_t750 | out 4 of title 76x8 | Safe area/Safe/combat/hand/card kindle/title/t | 芯に火をともす
+60_motion_start_t750 | out 6 of desc 83x28 | Safe area/Safe/combat/hand/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+60_motion_start_t750 | out 6 of card kindle 119x134 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t750 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t950 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | スキル
+60_motion_start_t950 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t950 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | 芯に火をともす
+60_motion_start_t950 | out 6 of desc 83x27 | Safe area/Safe/combat/hand/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+61_motion_hit_t1580 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1580 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+61_motion_hit_t1580 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+61_motion_hit_t1680 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1680 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t1680 | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | アタック
+61_motion_hit_t1800 | out 6 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | ブロック3を得 る。さらに、とも しび1つにつき2。
+61_motion_hit_t1800 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | ランプのガラス
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t2200 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | スキル
+61_motion_hit_t2200 | out 9 of card firefly 90x155 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t2200 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 5 of desc 52x11 | Safe area/Safe/combat/hand/card spark/desc/t | 3ダメージを与え る。ともしび+1。
+62_motion_enemy_t1900 | out 4 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+62_motion_enemy_t1900 | out 6 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+62_motion_enemy_t1900 | out 4 of desc 82x30 | Safe area/Safe/combat/hand/card lampglass/desc/t | ブロック3を得 る。さらに、とも しび1つにつき2。
+62_motion_enemy_t1900 | out 6 of card spark 71x65 | Safe area/Safe/combat/hand/card spark/type | アタック
+62_motion_enemy_t1900 | out 9 of card spark 71x65 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1500 | out 6 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | ブロック3を得 る。さらに、とも しび1つにつき2。
+63_motion_low_t1500 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | ランプのガラス
+63_motion_low_t1500 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+63_motion_low_t1500 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+63_motion_low_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+63_motion_low_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+63_motion_low_t1950 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+63_motion_low_t1950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+63_motion_low_t1950 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+64_motion_chest_t300 | out 5 of plate 348x60 | Safe area/Safe/run/say/plate/text | 中身：かまどたきの手袋。やけどが 敵にダメージを与えるたびにブロッ ク2を得る。
+64_motion_chest_t800 | out 5 of plate 348x60 | Safe area/Safe/run/say/plate/text | 中身：風見の羽根。ターン終了時に 手札が空なら、次のターンにエナ ジー+1。
+65_motion_fallen_t1200 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+65_motion_fallen_t1200 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+65_motion_fallen_t1200 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+65_motion_fallen_t1200 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | スキル
+75_statuses_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+75_statuses_t1500 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | 芯に火をともす
+75_statuses_t1500 | out 6 of desc 83x27 | Safe area/Safe/combat/hand/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+41_cx_hero | off 19 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/p | イーヴァとフォマはいつも言い争って います。彼のすすが街灯をよごすうえ に、フォ
+44_cx_cards | off 4495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | 使えない。手 札の場所をひ とつふさぐ。
+44_cx_cards | off 624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | ブロック4を得 る。トゲ2。
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | スキル
+44_cx_cards | off 1227 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | このカードを含め、 このターンに使った カード1枚につき4ダ メージ。
+44_cx_cards | off 1225 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | 10ダメージを与え る。これで敵を倒し たら最大HP+3。 消 滅。
+44_cx_cards | off 1524 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | 毎ターン開始時 にやけど3。
+44_cx_cards | off 1524 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | 1ターンに3枚目 のカードごとに ともしび+1。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | スキル
+44_cx_cards | off 3605 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | 山札、手札、捨て札 の強化済みカード1枚 につき3ダメージを与 える。
+44_cx_cards | off 1524 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | 毎ターン、カー ドを1枚多く引 く。
+44_cx_cards | off 3449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | 毎ターン開始時に 手札のカードをさ らに2枚研ぐ。
+44_cx_cards | off 3111 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | ジンジャーブレ ッドを2枚手札に 加える。
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | アタック
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | スキル
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | アタック
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | スキル
+44_cx_cards | off 4165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | アタック
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | スキル
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | スキル
+44_cx_cards | off 3974 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | スキル
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | アタック
+44_cx_cards | off 2916 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | 敵のやけどを2倍 にする。 消滅。
+44_cx_cards | off 4494 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | 何もしない。
+44_cx_cards | off 1384 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | 手札のほかのカード をすべて消滅させ る。1枚につきとも しび+1。
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | おじゃま
+44_cx_cards | off 920 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | スキルを使うた びに敵に2ダ メージ。
+44_cx_cards | off 3452 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | 4ダメージを与える。 手札の強化済みカー ド1枚につき+2。
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | スキル
+44_cx_cards | off 624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | このターン決意 +2。
+44_cx_cards | off 1683 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | 捨て札の最後の2 枚を手札に戻 す。
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | スキル
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | スキル
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | まじない
+44_cx_cards | off 319 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | 6ダメージを与え る。敵が無防備な ら2回。
+44_cx_cards | off 3818 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | まじない
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | まじない
+44_cx_cards | off 2721 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | トゲ2。トゲの2 倍のブロックを 得る。
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | スキル
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | アタック
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | アタック
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | スキル
+44_cx_cards | off 1698 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | まじない
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | スキル
+44_cx_cards | off 4147 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | 代償3。エナジー +2。
+44_cx_cards | off 1988 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | ターン終了まで、す べてのカードのコス トが0。カードを2枚 引く。 消滅。
+44_cx_cards | off 2911 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | 6ダメージを与え る。敵が燃えてい れば2回。
+44_cx_cards | off 2131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | 毎ターン開始時に敵 は筋力を2失い、あな たはブロック8を得 る。
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | 10ダメージを与え る。ブロック6を得 る。
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | スキル
+44_cx_cards | off 1522 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | 毎ターン開始時 に決意+1。
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | まじない
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | スキル
+44_cx_cards | off 923 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | ともしびをすべて 使う。1つにつき7 ダメージ。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | スキル
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | おじゃま
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | アタック
+44_cx_cards | off 1983 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | やけど10。HPを4 回復。
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | まじない
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | スキル
+44_cx_cards | off 2326 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | 10ダメージを与え る。ともしびを使わ ずにランプの閃光。
+44_cx_cards | off 2916 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | やけど3。敵のや けどと同じだけブ ロックを得る。
+44_cx_cards | off 1982 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | 6ダメージを与える。 手札にあるターンご とにダメージが2倍 （最大×8）。 保
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | アタック
+44_cx_cards | off 3805 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | バディの怒り +3。 消滅。
+44_cx_cards | off 1837 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | ブロック10を得る。 敵は筋力を4失い、 弱体3ターン。 消 滅。
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | 5ダメージを与える。 この戦闘中、ダメー ジが3ずつ増える。
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | スキル
+44_cx_cards | off 324 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | このターンに直前 に使ったカードを もう一度使う。
+44_cx_cards | off 3277 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | まじない
+44_cx_cards | off 2542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | アタック
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | まじない
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | アタック
+44_cx_cards | off 1250 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | スキル
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | 使えない。ター ン終了時に手札 にあると −2 HP。
+44_cx_cards | off 948 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | スキル
+44_cx_cards | off 470 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | ターン終了時、残っ たエナジー1につき ブロック3を得る。
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | 敵に無防備2ター ン、弱体2ターン、 筋力−2。 消滅。
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | スキル
+44_cx_cards | off 167 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | 5ダメージを与え る。配達：エナ ジー+1。
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | スキル
+44_cx_cards | off 4149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | 代償4。敵は眠 り、次のターンを 飛ばす。 消滅。
+44_cx_cards | off 3472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | まじない
+44_cx_cards | off 2128 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | 毎ターン開始時 にともしび+2、 やけど3。
+44_cx_cards | off 1980 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | 30ダメージを与 え、ランプの閃光 を起こす。 消滅。
+44_cx_cards | off 2721 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | ブロック13を得 る。敵は筋力を1 失う。
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | アタック
+44_cx_cards | off 4495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | 使えない。 ターン終了時 にとける。
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | スキル
+44_cx_cards | off 490 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | まじない
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | スキル
+44_cx_cards | off 1077 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | やけど8。ともし び+1。
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | スキル
+44_cx_cards | off 1373 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | 毎ターン開始時 にともしび+1。
+44_cx_cards | off 324 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | 敵に無防備1ター ン。カードを1枚引 く。ともしび+1。
+44_cx_cards | off 3257 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | ジンジャーブレッド を使うたびに敵に追 加で4ダメージ。
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | スキル
+44_cx_cards | off 319 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | 2ダメージを5回与 える。敵に弱体1 ターン。
+44_cx_cards | off 4649 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | 使用できない。 ターン終了時に手 札にあると：−3  HP。
+44_cx_cards | off 920 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | 毎ターン開始時 にブロック3を 得る。
+44_cx_cards | off 3111 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | 3ダメージを与え る。ブロック3を 得る。 消滅。
+44_cx_cards | off 1850 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | アタック
+44_cx_cards | off 779 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | ブロック7を得 る。 保留。
+44_cx_cards | off 189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | アタック
+44_cx_cards | off 2713 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | ターン開始時に ブロックが消え なくなる。
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | おじゃま
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | スキル
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | スキル
+44_cx_cards | off 4320 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | スキル
+44_cx_cards | off 2529 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | コンボ：このターンに 先に使ったカード2枚 につきエナジー+1。 カード2枚を引
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | おじゃま
+44_cx_cards | off 1079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | 敵は眠り、次の ターンを飛ば す。 消滅。
+44_cx_cards | off 473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | やけど4。カード を1枚引く。
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | スキル
+44_cx_cards | off 4149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | ブロック5を得 る。HPを3回復。
+44_cx_cards | off 1828 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | 4ダメージを3回与 える。1回ごとにと もしび+1。
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | スキル
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | スキル
+44_cx_cards | off 4141 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | 代償2。11ダメージ を与える。
+44_cx_cards | off 3457 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | ブロック5を得 る。手札のカー ド1枚を研ぐ。
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | スキル
+44_cx_cards | off 2521 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | 3ダメージを与え る。カードを1枚引 く。
+44_cx_cards | off 2932 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | アタック
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | 配達：山札の上 から2枚を無料で 使う。
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | 6ダメージを与え る。敵は筋力を1失 う。
+44_cx_cards | off 627 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | 戦闘終了まで決 意+1。 消滅。
+44_cx_cards | off 3106 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | 6ダメージを与える。 ジンジャーブレッド を1枚手札に加える。
+44_cx_cards | off 1082 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | エナジー+2。 消 滅。
+44_cx_cards | off 1227 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | 8ダメージを与える。 手札にあるターンご とにダメージ+4。 保 留。
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | スキル
+44_cx_cards | off 1677 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | 捨て札のカード1枚 につき2ダメージ。
+44_cx_cards | off 931 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | カード1枚を引く。手 札のおじゃまを消滅 させ、1枚につきさら にカードを1枚引
+44_cx_cards | off 775 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | 配達：カード2枚 を引く。
+44_cx_cards | off 2526 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | ブロック4を得る。 配達：エナジー+1 とカード2枚。
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | スキル
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | アタック
+44_cx_cards | off 475 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | 敵に無防備2ター ン。カードを1枚 引く。
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | アタック
+44_cx_cards | off 4644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | 何も起こらな い。
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | まじない
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | アタック
+44_cx_cards | off 793 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | アタック
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | ともしびを使わ ずにランプの閃 光。 消滅。
+44_cx_cards | off 1683 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | 配達：エナジー +1、カード2枚、15 コイン。 消滅。
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | スキル
+44_cx_cards | off 3803 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | バディの怒り +1。バディがす ぐにかみつく。
+44_cx_cards | off 3457 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | 手札のカードを すべて研ぐ。 消 滅。
+44_cx_cards | off 2331 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | ブロック3を得 る。さらに、とも しび1つにつき2。
+44_cx_cards | off 3114 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | ブロック6を得る。 戦闘終了まですべて のジンジャーブレッ ドが強化される。
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | スキル
+44_cx_cards | off 173 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | ブロック5を得 る。このターン 決意+2。
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | スキル
+44_cx_cards | off 173 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | HPを3回復。カー ドを1枚引く。 消滅。
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | アタック
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | スキル
+44_cx_cards | off 1675 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | 毎ターン開始時 にエナジー+1。
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | スキル
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | スキル
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | アタック
+44_cx_cards | off 469 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | 6ダメージを与え る。敵に無防備1 ターン。
+44_cx_cards | off 19 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | コンボ：3ダメージ。 このターンに先に使 ったカード1枚につき +3。
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | スキル
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | スキル
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | おじゃま
+44_cx_cards | off 1382 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | 戦闘終了までト ゲ5。 消滅。
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | スキル
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | スキル
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | まじない
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | スキル
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | スキル
+44_cx_cards | off 3624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | アタック
+44_cx_cards | off 626 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | 敵は筋力を2失 う。ブロック4を 得る。
+44_cx_cards | off 1396 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | まじない
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | アタック
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | まじない
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | アタック
+44_cx_cards | off 4303 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | この戦闘で代償とし て支払ったHPと同じ だけ回復する。 消 滅。
+44_cx_cards | off 2334 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | ともしび+1。 消 滅。
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | スキル
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | アタック
+44_cx_cards | off 3806 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | ブロック4を得る。 さらにバディの怒り と同じだけ得る。
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | スキル
+44_cx_cards | off 3954 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | バディの怒りを2 倍にする。すぐに かみつく。 消滅。
+44_cx_cards | off 1079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | 敵に弱体2ター ン。カード1枚を 引く。
+44_cx_cards | off 769 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | 配達：14ダメージ を与える。
+44_cx_cards | off 1381 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | 自分のブロック を2倍にする。
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | スキル
+44_cx_cards | off 173 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | ブロック6を得 る。手札のおじゃ まを消滅させる。
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | スキル
+44_cx_cards | off 3259 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | この戦闘で食べたジ ンジャーブレッド1枚 につき3ダメージを与 える。
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | アタック
+44_cx_cards | off 3795 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | 毎ターン終了時 にバディがもう 1回かみつく。
+44_cx_cards | off 775 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | 配達：エナジー +2。
+44_cx_cards | off 2736 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | まじない
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | おじゃま
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+59_hero_cards | off 14 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+59_hero_cards | off 9 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | ブロック5を得 る。
+59_hero_cards | off 3 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | 3ダメージを与え る。ともしび+1。

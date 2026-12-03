@@ -1,0 +1,379 @@
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+09_map_toast | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | Т
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | О
+11_fight | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Світлячок
+11_fight | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+11_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навичка
+11_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+20_boss_fight | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навичка
+20_boss_fight | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+20_boss_fight | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | О
+26_fight_toast | out 5 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Лампове скло
+26_fight_toast | out 5 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Отримати 3 захисту і ще 2 за кожен Вогни
+26_fight_toast | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+26_fight_toast | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навичка
+27_fight_select | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навичка
+27_fight_select | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+27_fight_select | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+28_fight_hit | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+37_quick_reward_gain | out 19 of herobar 400x92 | Safe area/Safe/run/herobar/float | +13 монет
+38_quick_combat_toast | out 7 of card strike 88x156 | Safe area/Safe/combat/hand/card strike/cost | 1
+38_quick_combat_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t450 | out 14 of card lampglass 82x159, off 5 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t600 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 17 of card guard 79x161 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 23 of card kindle 72x164 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t750 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t750 | out 3 of card guard 111x140 | Safe area/Safe/combat/hand/card guard/type | Навичка
+60_motion_start_t750 | out 6 of card kindle 119x133 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t750 | out 7 of card kindle 119x133 | Safe area/Safe/combat/hand/card kindle/type | Навичка
+60_motion_start_t950 | out 4 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар ліхтарем
+60_motion_start_t950 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t950 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навичка
+60_motion_start_t950 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+61_motion_hit_t1580 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+61_motion_hit_t1580 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/fx/card lampglass/cost | 1
+61_motion_hit_t1580 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навичка
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навичка
+61_motion_hit_t1580 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Розпалити ґніт
+61_motion_hit_t1680 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навичка
+61_motion_hit_t1680 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Віконниця
+61_motion_hit_t1680 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1680 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навичка
+61_motion_hit_t1950 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 3 of title 75x9 | Safe area/Safe/combat/hand/card guard/title/t | Віконниця
+61_motion_hit_t1950 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Навичка
+61_motion_hit_t1950 | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t2200 | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t2200 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 7 of card guard 71x64 | Safe area/Safe/combat/hand/card guard/type | Навичка
+62_motion_enemy_t1900 | out 5 of title 41x0 | Safe area/Safe/combat/hand/card guard/title/t | Віконниця
+62_motion_enemy_t1900 | out 3 of desc 45x10 | Safe area/Safe/combat/hand/card guard/desc/t | Отримати 5 захисту.
+62_motion_enemy_t1900 | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+62_motion_enemy_t1900 | out 9 of card guard 71x64 | Safe area/Safe/combat/hand/card guard/cost | 1
+32_summary_win | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | Т
+32_summary_win | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | О
+63_motion_low_t1500 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+63_motion_low_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+63_motion_low_t1500 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навичка
+63_motion_low_t1500 | out 4 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар ліхтарем
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навичка
+63_motion_low_t1950 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Віконниця
+63_motion_low_t1950 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навичка
+64_motion_chest_t300 | out 11 of herobar 400x92 | Safe area/Safe/run/herobar/float | +38 монет
+64_motion_chest_t800 | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +36 монет
+65_motion_fallen_t1200 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навичка
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 4 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар ліхтарем
+65_motion_fallen_t1200 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+75_statuses_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навичка
+75_statuses_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+75_statuses_t1500 | out 4 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар ліхтарем
+75_statuses_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+41_cx_hero | out 3 of txt 237x89 | Top area/Top/overlay/inner/sheet/scroll/content/cxhead/txt/sub | Ліхтарниця · Вогники й Спалахи
+44_cx_cards | off 4496 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | Нічого не робить.
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | Атака
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | Навичка
+44_cx_cards | off 26 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | Завдати 5 шкоди. У цьому бою шкода зрост
+44_cx_cards | off 3811 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | Отримати 4 захисту і ще стільки, скільки
+44_cx_cards | off 4514 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | Перешкода
+44_cx_cards | off 1682 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | Завдати по 2 шкоди за кожну карту в скид
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | Навичка
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | Навичка
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | Чари
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | Навичка
+44_cx_cards | off 2536 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | Серія: +1 енергія за кожні 2 карти перед
+44_cx_cards | off 182 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | Отримати 6 захисту. Спалити перешкоди в 
+44_cx_cards | off 1078 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | Підпал 8. +1 Вогник.
+44_cx_cards | off 1692 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | Повернути в руку 2 останні карти зі скид
+44_cx_cards | off 2152 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | Чари
+44_cx_cards | off 24 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | Серія: 3 шкоди, +3 за кожну карту перед 
+44_cx_cards | off 1250 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | Навичка
+44_cx_cards | off 4665 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | Перешкода
+44_cx_cards | off 4147 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | Ціна 2. Завдати 11 шкоди.
+44_cx_cards | off 3819 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | Чари
+44_cx_cards | off 4165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | Атака
+44_cx_cards | off 3962 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | Подвоїти Злість Дружка. Він одразу кусає
+44_cx_cards | off 1844 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | Ворог Вразливий на 2 ходи, Ослаблений на
+44_cx_cards | off 631 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | Рішучість +2 до кінця ходу.
+44_cx_cards | off 782 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | Доставка: взяти 2 карти.
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | Навичка
+44_cx_cards | off 775 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | Доставка: завдати 14 шкоди.
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | Чари
+44_cx_cards | off 3624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | Атака
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | Чари
+44_cx_cards | off 4157 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | Ціна 4. Ворог засинає й пропускає свій н
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | Атака
+44_cx_cards | off 1684 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | На початку кожного ходу +1 енергія.
+44_cx_cards | off 4514 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | Перешкода
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | Навичка
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | Навичка
+44_cx_cards | off 1088 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | Ворог Ослаблений на 2 ходи. Взяти 1 карт
+44_cx_cards | off 1548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | Чари
+44_cx_cards | off 777 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | Доставка: +2 енергії.
+44_cx_cards | off 929 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | Кожна ваша Навичка завдає ворогові 2 шко
+44_cx_cards | off 1834 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | Завдати 4 шкоди 3 рази. Після кожного уд
+44_cx_cards | off 1397 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | Чари
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | Навичка
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | Атака
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | Навичка
+44_cx_cards | off 2136 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | На початку кожного ходу +2 Вогники і Під
+44_cx_cards | off 3974 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | Навичка
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | Навичка
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | Навичка
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | Навичка
+44_cx_cards | off 1987 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | Завдати 30 шкоди й викликати Спалах ламп
+44_cx_cards | off 3264 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | Завдати по 3 шкоди за кожен Пряник, з’їд
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | Навичка
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | Навичка
+44_cx_cards | off 4652 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | Не можна розіграти. Якщо наприкінці ходу
+44_cx_cards | off 2920 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | Завдати 6 шкоди. Двічі, якщо ворог горит
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | Навичка
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | Навичка
+44_cx_cards | off 1548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | Чари
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | Атака
+44_cx_cards | off 2331 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | +1 Вогник. Згоряє.
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | Атака
+44_cx_cards | off 328 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | Завдати 6 шкоди. Двічі, якщо ворог Вразл
+44_cx_cards | off 2534 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | Отримати 4 захисту. Доставка: +1 енергія
+44_cx_cards | off 21 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | Завдати 6 шкоди. Ворог втрачає 1 Силу.
+44_cx_cards | off 182 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | Отримати 5 захисту. Рішучість +2 до кінц
+44_cx_cards | off 2921 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | Подвоїти Підпал ворога. Згоряє.
+44_cx_cards | off 2737 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | Чари
+44_cx_cards | off 1532 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | На початку кожного ходу Підпал 3.
+44_cx_cards | off 3466 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | Нагострити всі карти в руці. Згоряє.
+44_cx_cards | off 1990 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | Завдати 6 шкоди. Кожен хід у руці шкода 
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | Навичка
+44_cx_cards | off 3609 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | Завдати по 3 шкоди за кожну покращену ка
+44_cx_cards | off 1533 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | На початку кожного ходу Рішучість +1.
+44_cx_cards | off 1548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | Чари
+44_cx_cards | off 1231 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | 4 шкоди за кожну карту цього ходу, врахо
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | Атака
+44_cx_cards | off 1844 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | Отримати 10 захисту. Ворог втрачає 4 Сил
+44_cx_cards | off 1842 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | Доставка: безплатно розіграти 2 верхні к
+44_cx_cards | off 1691 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | Доставка: +1 енергія, 2 карти і 15 монет
+44_cx_cards | off 948 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | Навичка
+44_cx_cards | off 4514 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | Перешкода
+44_cx_cards | off 3465 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | Отримати 5 захисту. Нагострити 1 карту в
+44_cx_cards | off 172 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | Завдати 5 шкоди. Доставка: +1 енергія.
+44_cx_cards | off 4501 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | Не можна розіграти. Якщо наприкінці ходу
+44_cx_cards | off 2722 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | Захист більше не згоряє на початку ходу.
+44_cx_cards | off 631 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | Отримати 4 захисту. Шипи 2.
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | Навичка
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | Навичка
+44_cx_cards | off 1386 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | Шипи 5 до кінця бою. Згоряє.
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | Чари
+44_cx_cards | off 4647 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | Нічого не робить.
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | Навичка
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | Навичка
+44_cx_cards | off 1239 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | Спалах лампи без витрати Вогників. Згоря
+44_cx_cards | off 929 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | Витратити всі Вогники. 7 шкоди за кожен.
+44_cx_cards | off 21 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | Завдати 10 шкоди. Отримати 6 захисту.
+44_cx_cards | off 1231 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | Завдати 10 шкоди. Якщо ворога переможено
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | Навичка
+44_cx_cards | off 4502 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | Не можна розіграти. Запечатує місце в ру
+44_cx_cards | off 2730 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | Отримати 13 захисту. Ворог втрачає 1 Сил
+44_cx_cards | off 1232 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | Завдати 8 шкоди. Кожен хід у руці: +4 шк
+44_cx_cards | off 1390 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | Спалити решту карт у руці. +1 Вогник за 
+44_cx_cards | off 635 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | Ворог втрачає 2 Сили. Отримати 4 захисту
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | Атака
+44_cx_cards | off 333 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | Повторити попередню карту цього ходу.
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | Навичка
+44_cx_cards | off 4310 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | Відновити стільки HP, скільки ви заплати
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | Навичка
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | Атака
+44_cx_cards | off 3262 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | Кожен зіграний Пряник завдає ворогові ще
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | Навичка
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | Атака
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | Навичка
+44_cx_cards | off 3116 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | Покласти в руку 2 Пряники.
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | Атака
+44_cx_cards | off 1380 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | На початку кожного ходу +1 Вогник.
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | Чари
+44_cx_cards | off 4505 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | Не можна розіграти. Тане наприкінці ходу
+44_cx_cards | off 477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | Завдати 6 шкоди. Ворог Вразливий на 1 хі
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | Навичка
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | Навичка
+44_cx_cards | off 4149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | Ціна 3. +2 енергії.
+44_cx_cards | off 484 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | Ворог Вразливий на 2 ходи. Взяти 1 карту
+44_cx_cards | off 189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | Атака
+44_cx_cards | off 1993 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | До кінця ходу всі карти коштують 0. Взят
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | Навичка
+44_cx_cards | off 325 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | Завдати 2 шкоди 5 разів. Ворог Ослаблени
+44_cx_cards | off 2333 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | Завдати 10 шкоди. Спалах лампи без витра
+44_cx_cards | off 3120 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | Завдати 3 шкоди. Отримати 3 захисту. Зго
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | Навичка
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | Атака
+44_cx_cards | off 3812 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | Злість Дружка +1. Дружок одразу кусає.
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | Атака
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | Атака
+44_cx_cards | off 2542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | Атака
+44_cx_cards | off 1380 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | Подвоїти захист.
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | Навичка
+44_cx_cards | off 475 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | Наприкінці ходу 3 захисту за кожну невит
+44_cx_cards | off 2134 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | На початку кожного ходу ворог втрачає 2 
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | Навичка
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | Навичка
+44_cx_cards | off 3119 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | Отримати 6 захисту. До кінця бою всі Пря
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | Атака
+44_cx_cards | off 1989 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | Підпал 10. Відновити 4 HP.
+44_cx_cards | off 2338 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | Отримати 3 захисту і ще 2 за кожен Вогни
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | Навичка
+44_cx_cards | off 3808 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | Злість Дружка +3. Згоряє.
+44_cx_cards | off 631 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | Рішучість +1 до кінця бою. Згоряє.
+44_cx_cards | off 1528 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | Кожна третя карта за хід: +1 Вогник.
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | Навичка
+44_cx_cards | off 3804 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | Наприкінці кожного ходу Дружок кусає ще 
+44_cx_cards | off 2727 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | Шипи 2. Отримати стільки захисту, скільк
+44_cx_cards | off 330 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | Ворог Вразливий на 1 хід. Взяти 1 карту.
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | Навичка
+44_cx_cards | off 4665 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | Перешкода
+44_cx_cards | off 4156 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | Отримати 5 захисту. Відновити 3 HP.
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | Навичка
+44_cx_cards | off 1850 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | Атака
+44_cx_cards | off 1529 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | Щоходу брати на 1 карту більше.
+44_cx_cards | off 782 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | Отримати 7 захисту. Утримання.
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | Навичка
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | Навичка
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | Атака
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | Навичка
+44_cx_cards | off 3457 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | На початку кожного ходу нагострити ще 2 
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | Чари
+44_cx_cards | off 793 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | Атака
+44_cx_cards | off 4320 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | Навичка
+44_cx_cards | off 2525 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | Завдати 3 шкоди. Взяти 1 карту.
+44_cx_cards | off 3115 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | Завдати 6 шкоди. Покласти в руку Пряник.
+44_cx_cards | off 2152 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | Чари
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | Навичка
+44_cx_cards | off 1548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | Чари
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | Навичка
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | Атака
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | Навичка
+44_cx_cards | off 182 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | Відновити 3 HP. Взяти 1 карту. Згоряє.
+44_cx_cards | off 2932 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | Атака
+44_cx_cards | off 1079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | +2 енергії. Згоряє.
+44_cx_cards | off 4514 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | Перешкода
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | Атака
+44_cx_cards | off 929 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | На початку кожного ходу 3 захисту.
+44_cx_cards | off 1087 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | Ворог засинає й пропускає свій наступний
+44_cx_cards | off 2923 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | Підпал 3. Отримати стільки захисту, скіл
+44_cx_cards | off 480 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | Підпал 4. Взяти 1 карту.
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | Навичка
+44_cx_cards | off 939 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | Взяти 1 карту. Спалити перешкоди в руці 
+44_cx_cards | off 3459 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | Завдати 4 шкоди, +2 за кожну покращену к
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | Навичка
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | Атака
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | Навичка
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | Навичка
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | Т
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+59_hero_cards | off 164 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/type | Навичка
+59_hero_cards | off 144 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/desc/t | +1 Вогник. Згоряє.
+59_hero_cards | off 26 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/type | Навичка
+59_hero_cards | off 11 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | Отримати 5 захисту.
+59_hero_cards | off 152 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/desc/t | Отримати 3 захисту і ще 2 за кожен Вогни
+59_hero_cards | off 161 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/type | Атака
+59_hero_cards | off 141 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | Завдати 3 шкоди. +1 Вогник.
+59_hero_cards | off 26 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/type | Навичка
+59_hero_cards | off 11 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Вогник. Взяти 1 карту.
+59_hero_cards | off 3 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | Завдати 3 шкоди. +1 Вогник.
+59_hero_cards | off 23 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/type | Атака
+59_hero_cards | off 164 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/type | Навичка

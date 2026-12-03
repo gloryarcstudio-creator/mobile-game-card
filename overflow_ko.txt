@@ -1,0 +1,340 @@
+03_glossary | off 58 | Top area/Top/overlay/inner/panel/scroll/content/dt | 수면
+03_glossary | off 748 | Top area/Top/overlay/inner/panel/scroll/content/dd | 양치기 소녀의 개. 내 턴 종료 시 분노만큼 적을 뭅니다. 명령으로 더 
+03_glossary | off 915 | Top area/Top/overlay/inner/panel/scroll/content/dd | 적들은 덱에 잉크 얼룩, 얼음 조각, 봉랍, 배달 못 한 편지를 몰래 넣
+03_glossary | off 1320 | Top area/Top/overlay/inner/panel/scroll/content/dt | 적의 기술
+03_glossary | off 1694 | Top area/Top/overlay/inner/panel/scroll/content/dt | 영웅
+03_glossary | off 731 | Top area/Top/overlay/inner/panel/scroll/content/dd | 카드가 모닥불에서처럼 전투가 끝날 때까지 강화됩니다. 전투 후에는 원래대
+03_glossary | off 1096 | Top area/Top/overlay/inner/panel/scroll/content/dt | 보스 부적
+03_glossary | off 1458 | Top area/Top/overlay/inner/panel/scroll/content/dd | 카드와 부적에는 다섯 가지 희귀도가 있습니다: 일반(회색 보석), 고급(
+03_glossary | off 1189 | Top area/Top/overlay/inner/panel/scroll/content/dt | 희귀도
+03_glossary | off 1540 | Top area/Top/overlay/inner/panel/scroll/content/dd | 휴식, 가게, 상자, 이벤트, 만남 뒤의 길은 전투로만 이어집니다. 다음
+03_glossary | off 929 | Top area/Top/overlay/inner/panel/scroll/content/dt | 도둑질
+03_glossary | off 469 | Top area/Top/overlay/inner/panel/scroll/content/dd | 한 번 사용하면 전투가 끝날 때까지 효과가 지속됩니다. 발동 중인 주문은
+03_glossary | off 1525 | Top area/Top/overlay/inner/panel/scroll/content/dt | 대화
+03_glossary | out 213 of content 318x2481, off 1946 | Top area/Top/overlay/inner/panel/scroll/content/dd | 어떤 적은 전투 전에 영웅에게 말을 겁니다. 설득하거나 쫓아내거나 화나게
+03_glossary | off 371 | Top area/Top/overlay/inner/panel/scroll/content/dt | 주문
+03_glossary | off 73 | Top area/Top/overlay/inner/panel/scroll/content/dd | 보스의 HP가 절반이 되면 격노하여 힘과 방어를 얻습니다. 그때를 위해 
+03_glossary | off 464 | Top area/Top/overlay/inner/panel/scroll/content/dt | 진저브레드
+03_glossary | off 126 | Top area/Top/overlay/inner/panel/scroll/content/dd | 카드의 효과는 다음 내 턴이 시작될 때 발동합니다.
+03_glossary | off 187 | Top area/Top/overlay/inner/panel/scroll/content/dt | 콤보
+03_glossary | off 557 | Top area/Top/overlay/inner/panel/scroll/content/dt | 연마
+03_glossary | off 980 | Top area/Top/overlay/inner/panel/scroll/content/dd | 코인을 훔치는 적이 있습니다. 도둑을 쓰러뜨리면 코인이 돌아옵니다.
+03_glossary | off 113 | Top area/Top/overlay/inner/panel/scroll/content/dt | 배달
+03_glossary | off 1213 | Top area/Top/overlay/inner/panel/scroll/content/dd | 스테이지 보스를 쓰러뜨리면 강력한 부적 세 개 중 하나를 고를 수 있습니
+03_glossary | off 619 | Top area/Top/overlay/inner/panel/scroll/content/dd | 제빵사가 전투 중에 바로 구워 냅니다. 진저브레드는 비용 0에 공격하고 
+03_glossary | off 316 | Top area/Top/overlay/inner/panel/scroll/content/dt | 소멸
+03_glossary | off 23 | Top area/Top/overlay/inner/panel/scroll/content/dd | 적은 다음 턴을 건너뜁니다.
+03_glossary | out 116 of content 318x2481, off 1849 | Top area/Top/overlay/inner/panel/scroll/content/dd | 영웅마다 덱, 특성, 그 영웅에게만 나오는 카드와 부적이 있습니다. 빌드
+03_glossary | off 841 | Top area/Top/overlay/inner/panel/scroll/content/dd | 카드를 사용하려면 이만큼 HP를 내야 합니다. 방어로는 막을 수 없습니다
+03_glossary | off 1646 | Top area/Top/overlay/inner/panel/scroll/content/dd | 많은 적에게는 저마다의 수법이 있습니다: 마트료시카는 열리고, 사모바르는
+03_glossary | off 200 | Top area/Top/overlay/inner/panel/scroll/content/dd | 이번 턴에 먼저 사용한 카드 한 장마다 카드가 강해집니다.
+03_glossary | off 260 | Top area/Top/overlay/inner/panel/scroll/content/dt | 보존
+03_glossary | off 1120 | Top area/Top/overlay/inner/panel/scroll/content/dd | 모닥불, 대장장이, 가게에서 카드를 강화할 수 있습니다. 강화된 카드에는
+03_glossary | off 836 | Top area/Top/overlay/inner/panel/scroll/content/dt | 방해
+03_glossary | off 1003 | Top area/Top/overlay/inner/panel/scroll/content/dt | 강화
+03_glossary | off 1451 | Top area/Top/overlay/inner/panel/scroll/content/dt | 숨 돌리기
+03_glossary | off 743 | Top area/Top/overlay/inner/panel/scroll/content/dt | 대가
+03_glossary | off 650 | Top area/Top/overlay/inner/panel/scroll/content/dt | 단짝이
+03_glossary | off 319 | Top area/Top/overlay/inner/panel/scroll/content/dd | 사용한 뒤 전투가 끝날 때까지 사라집니다.
+03_glossary | off 264 | Top area/Top/overlay/inner/panel/scroll/content/dd | 턴 종료 시 버려지지 않고 손패에 남습니다.
+04_achievements | out 6 of text 142x44, off 75 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 편지 배달 완료
+04_achievements | off 268 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1574 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2146 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/06
+04_achievements | off 1273 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/14
+04_achievements | off 2121 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2555 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2666 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1576 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x44, off 2256 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 봉랍이 녹았다
+04_achievements | off 184 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/24
+04_achievements | off 1600 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/11
+04_achievements | off 2473 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/03
+04_achievements | off 2228 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2884 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2691 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/01
+04_achievements | off 2037 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/07
+04_achievements | off 266 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 화끈하게
+04_achievements | off 377 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x44 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 편지 배달 완료
+04_achievements | off 604 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 달콤한 길
+04_achievements | off 2448 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1029 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1465 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2909 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 10/30
+04_achievements | off 50 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x58, off 396 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 흔들리지 않는
+04_achievements | off 1382 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/13
+04_achievements | off 1710 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/10
+04_achievements | off 922 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1164 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/15
+04_achievements | off 1792 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2119 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 75 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/25
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1358 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x40, off 2581 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 늑대도 편지도 무사히
+04_achievements | off 293 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/23
+04_achievements | off 2021 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 자명종
+04_achievements | off 1903 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1928 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/08
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 728 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/19
+04_achievements | off 486 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 813 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2010 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 484 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 159 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x58, off 1050 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 꿀언덕 우체국 모두
+04_achievements | off 946 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/17
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 1491 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/12
+04_achievements | off 1819 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/09
+04_achievements | off 811 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2457 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 시간 종료
+04_achievements | off 1694 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 호기심쟁이
+04_achievements | out 6 of text 142x58, off 832 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 혼자가 아니야
+04_achievements | off 157 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2337 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2446 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 620 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/20
+04_achievements | off 375 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1794 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 837 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/18
+04_achievements | out 6 of text 142x44, off 2692 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 다리가 열렸다
+04_achievements | out 6 of text 142x58, off 1377 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 황혼과 달리기
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 702 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1249 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2775 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 510 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/21
+04_achievements | off 1467 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 3009 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 눈 속의 왕관
+04_achievements | off 1031 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2230 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 920 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 48 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 402 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/22
+04_achievements | off 1685 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 2993 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1803 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 자명종
+04_achievements | off 1683 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1140 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x44, off 2910 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 고래 없는 하늘
+04_achievements | off 1912 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 자명종
+04_achievements | out 6 of text 142x58, off 287 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 해넘이보다 빠르게
+04_achievements | out 6 of text 142x58, off 1159 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 가벼운 발걸음
+04_achievements | off 931 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 쓴 약
+04_achievements | off 2582 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/02
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | off 3018 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 10/29
+04_achievements | off 1258 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 시간 맞춰
+04_achievements | off 2800 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 10/31
+04_achievements | off 2557 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1247 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2784 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 근무 끝
+04_achievements | out 6 of text 142x58, off 178 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 문 앞까지 빛을
+04_achievements | off 704 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 713 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 날카로운 눈
+04_achievements | off 2255 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/05
+04_achievements | off 2339 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1585 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 극야의 빛
+04_achievements | out 6 of text 142x58, off 2358 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 바람 부는 대로
+04_achievements | off 595 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | off 1138 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2364 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/04
+04_achievements | off 593 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2664 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1055 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/date | 11/16
+04_achievements | off 2882 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1901 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2773 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 1356 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+04_achievements | off 2012 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 달
+04_achievements | out 6 of text 142x54, off 2138 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 가로채기를 가로채다
+04_achievements | out 6 of text 142x58, off 1486 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/name | 눈보라를 뚫고
+04_achievements | off 2991 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | 성
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+11_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | 스킬
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 스킬
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+20_boss_fight | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | 스킬
+20_boss_fight | out 3 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 공격
+20_boss_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_toast | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 4 of card firefly 113x139 | Safe area/Safe/combat/hand/card firefly/type | 스킬
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 스킬
+27_fight_select | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 스킬
+27_fight_select | out 3 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 공격
+27_fight_select | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+28_fight_hit | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | 스킬
+28_fight_hit | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+28_fight_hit | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+37_quick_reward_gain | out 23 of herobar 400x92 | Safe area/Safe/run/herobar/float | +15 코인
+38_quick_combat_toast | out 3 of card firefly 96x151 | Safe area/Safe/combat/hand/card firefly/cost | 0
+38_quick_combat_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+38_quick_combat_toast | out 9 of card guard 88x156 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t450 | out 16 of card firefly 82x159, off 7 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t600 | out 17 of card guard 79x160 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 22 of card guard 72x164 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 3 of card spark 119x133 | Safe area/Safe/combat/hand/card spark/type | 공격
+60_motion_start_t750 | out 7 of card spark 119x133 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t750 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | 스킬
+60_motion_start_t950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 스킬
+60_motion_start_t950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1580 | out 9 of card strike 85x157 | Safe area/Safe/combat/fx/card strike/cost | 1
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 스킬
+61_motion_hit_t1580 | out 3 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 공격
+61_motion_hit_t1580 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+61_motion_hit_t1680 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1680 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1680 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | 램프 유리
+61_motion_hit_t1680 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | 스킬
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t2200 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 5 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | 스킬
+61_motion_hit_t2200 | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+62_motion_enemy_t1900 | out 4 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+62_motion_enemy_t1900 | out 4 of title 39x0 | Safe area/Safe/combat/hand/card guard/title/t | 덧문
+62_motion_enemy_t1900 | out 7 of card guard 69x61 | Safe area/Safe/combat/hand/card guard/type | 스킬
+62_motion_enemy_t1900 | out 9 of card guard 69x61 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 6 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/type | 스킬
+63_motion_low_t1500 | out 3 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 공격
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1500 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+63_motion_low_t1950 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 스킬
+64_motion_chest_t300 | out 14 of herobar 400x92 | Safe area/Safe/run/herobar/float | +42 코인
+64_motion_chest_t800 | out 29 of herobar 400x92 | Safe area/Safe/run/herobar/float | +39 코인
+65_motion_fallen_t1200 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | 스킬
+65_motion_fallen_t1200 | out 3 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | 공격
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | 스킬
+75_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+41_cx_hero | off 424 | Top area/Top/overlay/inner/sheet/scroll/content/p | 무서워하는 적: 투덜이 고드름, 황혼 박쥐, 안개 아가씨
+41_cx_hero | off 101 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 사바
+41_cx_hero | off 489 | Top area/Top/overlay/inner/sheet/scroll/content/p | 싫어하는 적: 그림자 소매치기, 가로등 유령, 눈보라 아씨, 그림자 왕
+41_cx_hero | out 32 of text 253x66, off 359 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/p | 울리야나는 이바의 어머니와 친구였고, 이바 자신도 모르는 어머니의 이야기
+41_cx_hero | off 519 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 피날레에서 친구로서
+41_cx_hero | off 579 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 어둠의 모습
+41_cx_hero | out 17 of content 372x1359, off 615 | Top area/Top/overlay/inner/sheet/scroll/content/p | 불 꺼진 이바  «넌 내 램프를 가져갔어. 이제 난 빛이 필요 없어. 너
+41_cx_hero | off 4 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 그루냐
+41_cx_hero | out 84 of text 253x81, off 247 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/p | 사바는 어린 시절 이바 어머니의 램프를 빌려 놀다가 유리를 깨뜨렸습니다.
+41_cx_hero | out 62 of text 253x66, off 307 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/p | 이바는 루샤에게 작은 등불을 선물했습니다. 저녁이면 루샤는 목초지에서 등
+41_cx_hero | off 386 | Top area/Top/overlay/inner/sheet/scroll/content/p | 좋아하는 적: 밀랍 골렘, 푸른 도깨비불
+41_cx_hero | off 198 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 루샤
+41_cx_hero | off 280 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/name | 울리야나
+41_cx_hero | off 468 | Top area/Top/overlay/inner/sheet/scroll/content/p | 불씨 +2
+41_cx_hero | out 99 of text 253x81, off 165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/text/p | 이바가 제일 먼저 켜는 것은 빵집 옆 가로등입니다. 아이들이 불빛을 따라
+41_cx_hero | off 401 | Top area/Top/overlay/inner/sheet/scroll/content/h4 | 적들이 보는 시선
+50_ach_path | out 30 of ink 44x72, off 1613 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x58, off 973 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 약초꾼 울리야나로 편지를 배달하기.
+50_ach_path | out 7 of text 142x44, off 2710 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 다리 트롤을 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72, off 2594 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x40, off 2599 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 황혼 늑대를 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x58, off 1300 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 난이도 “평소 배달길”로 편지를 배달하기.
+50_ach_path | off 2492 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 황혼의 시계공을 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72, off 305 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 1620 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 난이도 “극야”로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 87 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x58, off 1736 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 길 위의 모든 이벤트 방문하기: 1/9.
+50_ach_path | out 7 of text 142x58, off 537 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 굴뚝 청소부 포마로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 523 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 741 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 1177 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 639 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 제빵사 그루냐로 편지를 배달하기.
+50_ach_path | off 2383 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 풍향계 수탉을 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72, off 2921 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x44, off 3037 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 그림자 왕을 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x58, off 1191 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 난이도 “산책”으로 편지를 배달하기.
+50_ach_path | off 857 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 양치기 루샤로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 2049 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 414 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 2158 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x44, off 2928 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 밤고래를 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72, off 1504 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 1831 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x44, off 2274 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 봉랍 거인을 쓰러뜨리기.
+50_ach_path | out 7 of text 142x58, off 1082 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 서로 다른 영웅으로 편지를 배달하기: 1/5.
+50_ach_path | out 30 of ink 44x72, off 1722 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 1838 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 잠꾸러기 상자 10/10개 깨우기.
+50_ach_path | out 30 of ink 44x72, off 196 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x44 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 편지 배달하기: 10/10.
+50_ach_path | off 2819 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 텅 빈 집배원을 쓰러뜨리기.
+50_ach_path | off 1947 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 잠꾸러기 상자 36/60개 깨우기.
+50_ach_path | out 30 of ink 44x72, off 2485 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 2703 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 1950 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★
+50_ach_path | out 30 of ink 44x72, off 2267 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 1395 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 97 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★★
+50_ach_path | off 2056 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 잠꾸러기 상자 36/250개 깨우기.
+50_ach_path | out 7 of text 142x58, off 428 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 다리지기 마르파로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 2376 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 3030 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 1286 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x58, off 1518 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 난이도 “눈보라”로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 1068 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of text 142x44, off 94 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 편지 배달하기: 12/40.
+50_ach_path | out 30 of ink 44x72, off 632 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 2812 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72, off 959 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 2163 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 가로채는 까치를 쓰러뜨리기.
+50_ach_path | out 30 of ink 44x72, off 1940 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 748 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 칼갈이 사바로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72, off 850 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | off 1841 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★
+50_ach_path | out 7 of text 142x58, off 1409 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 난이도 “이른 황혼”으로 편지를 배달하기.
+50_ach_path | off 2059 | Top area/Top/overlay/inner/sheet/scroll/content/arow/port/stars | ★★★
+50_ach_path | out 7 of text 142x58, off 210 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 가로등지기 이바로 편지를 배달하기.
+50_ach_path | off 312 | Top area/Top/overlay/inner/sheet/scroll/content/arow/text/desc | 전령 티샤로 편지를 배달하기.
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+59_hero_cards | off 161 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/type | 공격
+59_hero_cards | off 9 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | 불씨 +1. 카드 1장 뽑기.
+59_hero_cards | off 137 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | 피해 3. 불씨 +1.
+59_hero_cards | off 26 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/type | 스킬
+59_hero_cards | off 26 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/type | 스킬
+59_hero_cards | off 5 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | 방어 5 획득.
+59_hero_cards | off 164 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/type | 스킬
+59_hero_cards | off 23 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/type | 공격
+59_hero_cards | off 164 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/type | 스킬
+59_hero_cards | off 147 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/desc/t | 방어 3 획득, 불씨 하나당 2 추가.
+59_hero_cards | off 143 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/desc/t | 불씨 +1. 소멸.

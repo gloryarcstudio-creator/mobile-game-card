@@ -1,0 +1,358 @@
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | R
+09_map_toast | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | E
+11_fight | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+11_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attack
+18_chest | out 31 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+20_boss_fight | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+20_boss_fight | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Lamp Glass
+20_boss_fight | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Skill
+20_boss_fight | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | R
+26_fight_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Skill
+27_fight_select | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Skill
+27_fight_select | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Light the Wick
+27_fight_select | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Skill
+28_fight_hit | out 7 of card kindle 90x155 | Safe area/Safe/combat/hand/card kindle/cost | 1
+28_fight_hit | out 5 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Skill
+28_fight_hit | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+37_quick_reward_gain | out 19 of herobar 400x92 | Safe area/Safe/run/herobar/float | +16 coins
+38_quick_combat_toast | out 9 of card spark 88x156 | Safe area/Safe/combat/hand/card spark/cost | 0
+38_quick_combat_toast | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t450 | out 12 of card strike 82x159, off 3 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 25 of card firefly 72x164 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t600 | out 17 of card guard 78x161 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t750 | out 6 of card guard 119x133 | Safe area/Safe/combat/hand/card guard/type | Skill
+60_motion_start_t750 | out 6 of card guard 119x133 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Firefly
+60_motion_start_t950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t950 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Skill
+60_motion_start_t950 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t1580 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Skill
+61_motion_hit_t1580 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Firefly
+61_motion_hit_t1580 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1580 | out 9 of card strike 85x157 | Safe area/Safe/combat/fx/card strike/cost | 1
+61_motion_hit_t1680 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attack
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Skill
+61_motion_hit_t1680 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 9 of card firefly 90x155 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1950 | out 6 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/type | Skill
+61_motion_hit_t1950 | out 4 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t2200 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t2200 | out 9 of card firefly 90x155 | Safe area/Safe/combat/hand/card firefly/cost | 0
+62_motion_enemy_t1900 | out 10 of card guard 52x37 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 4 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/cost | 1
+62_motion_enemy_t1900 | out 5 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/type | Skill
+62_motion_enemy_t1900 | out 7 of card guard 52x37 | Safe area/Safe/combat/hand/card guard/type | Skill
+32_summary_win | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | R
+32_summary_win | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | E
+63_motion_low_t1500 | out 4 of card firefly 113x139 | Safe area/Safe/combat/hand/card firefly/type | Skill
+63_motion_low_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attack
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Skill
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Skill
+64_motion_chest_t800 | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +37 coins
+65_motion_fallen_t1200 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attack
+65_motion_fallen_t1200 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Skill
+65_motion_fallen_t1200 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Skill
+75_statuses_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+44_cx_cards | off 1085 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | The enemy falls asleep and skips its nex
+44_cx_cards | off 1250 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | Skill
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | Attack
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | Skill
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | Skill
+44_cx_cards | off 944 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | Attack
+44_cx_cards | off 490 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | Charm
+44_cx_cards | off 1527 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | At the start of each turn, Burn 3.
+44_cx_cards | off 330 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | Enemy is Vulnerable for 1 turn. Draw 1 c
+44_cx_cards | off 3477 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | Skill
+44_cx_cards | off 1079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | +2 energy. Exhaust.
+44_cx_cards | off 2535 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | Combo: +1 energy for every 2 cards playe
+44_cx_cards | off 3473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | Attack
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | Charm
+44_cx_cards | off 4495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | Does nothing.
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | Attack
+44_cx_cards | off 1843 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | Gain 10 Block. Enemy loses 4 Strength an
+44_cx_cards | off 1231 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | Deal 8 damage. Each turn in your hand: +
+44_cx_cards | off 3472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | Charm
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | Skill
+44_cx_cards | off 2919 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | Double the enemy’s Burn. Exhaust.
+44_cx_cards | off 4646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | Does nothing.
+44_cx_cards | off 4154 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | Price 4. The enemy falls asleep and skip
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | Skill
+44_cx_cards | off 19 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | Deal 10 damage. Gain 6 Block.
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | Skill
+44_cx_cards | off 2727 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | Thorns 2. Gain Block equal to double you
+44_cx_cards | off 1840 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | Delivery: play the top 2 cards of your d
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | Skill
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | Skill
+44_cx_cards | off 3459 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | Deal 4 damage, +2 for each upgraded card
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | Clutter
+44_cx_cards | off 2736 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | Charm
+44_cx_cards | off 331 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | Repeat the previous card played this tur
+44_cx_cards | off 1983 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | Deal 30 damage and set off a Lamp Flare.
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | Attack
+44_cx_cards | off 2533 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | Gain 4 Block. Delivery: +1 energy and 2 
+44_cx_cards | off 3960 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | Double Buddy’s Rage. He bites right away
+44_cx_cards | off 3278 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | Attack
+44_cx_cards | off 927 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | Spend all Flames. 7 damage for each.
+44_cx_cards | off 340 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | Attack
+44_cx_cards | off 780 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | Delivery: draw 2 cards.
+44_cx_cards | off 189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | Attack
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | Attack
+44_cx_cards | off 4653 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | Unplayable. If it’s in your hand at the 
+44_cx_cards | off 1387 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | Exhaust all other cards in your hand. +1
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | Skill
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | Skill
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | Charm
+44_cx_cards | off 4505 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | Unplayable. Melts at the end of your tur
+44_cx_cards | off 929 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | Each Skill you play deals 2 damage to th
+44_cx_cards | off 633 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | Enemy loses 2 Strength. Gain 4 Block.
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | Attack
+44_cx_cards | off 22 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | Combo: 3 damage, +3 for each card played
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | Clutter
+44_cx_cards | off 1388 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | Thorns 5 until the end of combat. Exhaus
+44_cx_cards | off 1983 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | Burn 10. Heal 4 HP.
+44_cx_cards | off 2523 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | Deal 3 damage. Draw 1 card.
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | Skill
+44_cx_cards | off 777 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | Delivery: +2 energy.
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | Clutter
+44_cx_cards | off 176 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | Gain 5 Block. +2 Resolve this turn.
+44_cx_cards | off 4306 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | Heal as much HP as you have paid as Pric
+44_cx_cards | off 3114 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | Deal 3 damage. Gain 3 Block. Exhaust.
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | Skill
+44_cx_cards | off 2726 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | Gain 13 Block. Enemy loses 1 Strength.
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | Skill
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | Charm
+44_cx_cards | off 4143 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | Price 2. Deal 11 damage.
+44_cx_cards | off 3116 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | Gain 6 Block. All Gingerbread is upgrade
+44_cx_cards | off 172 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | Deal 5 damage. Delivery: +1 energy.
+44_cx_cards | off 1691 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | Return the last 2 cards from your discar
+44_cx_cards | off 3262 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | Each Gingerbread you play deals 4 more d
+44_cx_cards | off 3466 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | Gain 5 Block. Sharpen 1 card in your han
+44_cx_cards | off 3609 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | Deal 3 damage for each upgraded card in 
+44_cx_cards | off 2932 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | Attack
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | Attack
+44_cx_cards | off 633 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | +1 Resolve until the end of combat. Exha
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | Skill
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | Skill
+44_cx_cards | off 2546 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | Skill
+44_cx_cards | off 1082 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | Enemy is Weak for 2 turns. Draw 1 card.
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | Skill
+44_cx_cards | off 793 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | Attack
+44_cx_cards | off 475 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | At the end of your turn, gain 3 Block fo
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | Skill
+44_cx_cards | off 1547 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | Charm
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | Skill
+44_cx_cards | off 1831 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | Deal 4 damage 3 times. +1 Flame after ea
+44_cx_cards | off 1703 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | Skill
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | Skill
+44_cx_cards | off 2334 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | Gain 3 Block plus 2 for each Flame.
+44_cx_cards | off 3131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | Skill
+44_cx_cards | off 4502 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | Unplayable. If it’s in your hand at the 
+44_cx_cards | off 1381 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | Double your Block.
+44_cx_cards | off 1527 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | Draw 1 extra card each turn.
+44_cx_cards | off 3116 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | Add 2 Gingerbread to your hand.
+44_cx_cards | off 4149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | Price 3. +2 energy.
+44_cx_cards | off 1844 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | Enemy is Vulnerable for 2 turns, Weak fo
+44_cx_cards | off 776 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | Delivery: deal 14 damage.
+44_cx_cards | off 1396 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | Charm
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | Skill
+44_cx_cards | off 1531 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | At the start of each turn, +1 Resolve.
+44_cx_cards | off 4169 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | Skill
+44_cx_cards | off 21 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | Deal 6 damage. Enemy loses 1 Strength.
+44_cx_cards | off 2135 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | At the start of each turn, +2 Flames and
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | Skill
+44_cx_cards | off 2542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | Attack
+44_cx_cards | off 1376 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | At the start of each turn, +1 Flame.
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | Skill
+44_cx_cards | off 4664 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | Clutter
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | Skill
+44_cx_cards | off 2923 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | Burn 3. Gain Block equal to the enemy’s 
+44_cx_cards | off 3457 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | At the start of each turn, Sharpen 2 mor
+44_cx_cards | off 1698 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | Charm
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | Attack
+44_cx_cards | off 624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | +2 Resolve this turn.
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | 4 damage for each card played this turn,
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | Skill
+44_cx_cards | off 3624 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | Attack
+44_cx_cards | off 3262 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | Deal 3 damage for each Gingerbread eaten
+44_cx_cards | off 4165 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | Attack
+44_cx_cards | off 3818 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | Charm
+44_cx_cards | off 775 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | Gain 7 Block. Retain.
+44_cx_cards | off 2136 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | At the start of each turn, the enemy los
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | Attack
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | Skill
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | Skill
+44_cx_cards | off 325 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | Deal 2 damage 5 times. Enemy is Weak for
+44_cx_cards | off 1246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | Attack
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | Skill
+44_cx_cards | off 193 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | Skill
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | Charm
+44_cx_cards | off 2331 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | Deal 10 damage. Lamp Flare without spend
+44_cx_cards | off 2741 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | Skill
+44_cx_cards | off 482 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | Enemy is Vulnerable for 2 turns. Draw 1 
+44_cx_cards | off 1990 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | Until the end of the turn, all cards cos
+44_cx_cards | off 1986 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | Deal 6 damage. Each turn in your hand, i
+44_cx_cards | off 2721 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | Your Block no longer expires at the star
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | Skill
+44_cx_cards | off 473 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | Burn 4. Draw 1 card.
+44_cx_cards | off 176 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | Heal 3 HP. Draw 1 card. Exhaust.
+44_cx_cards | off 1684 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | At the start of each turn, +1 energy.
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | Charm
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | Clutter
+44_cx_cards | off 1850 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | Attack
+44_cx_cards | off 1237 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | Lamp Flare without spending Flames. Exha
+44_cx_cards | off 943 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | Charm
+44_cx_cards | off 1077 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | Burn 8. +1 Flame.
+44_cx_cards | off 4152 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | Gain 5 Block. Heal 3 HP.
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | Skill
+44_cx_cards | off 629 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | Gain 4 Block. Thorns 2.
+44_cx_cards | off 20 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | Deal 5 damage. Its damage grows by 3 thi
+44_cx_cards | off 1230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | Deal 10 damage. If this defeats the enem
+44_cx_cards | off 1531 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | Every third card you play in a turn: +1 
+44_cx_cards | off 491 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | Attack
+44_cx_cards | off 1099 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | Skill
+44_cx_cards | off 1681 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | Deal 2 damage for each card in your disc
+44_cx_cards | off 1699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | Attack
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | Skill
+44_cx_cards | off 927 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | At the start of each turn, gain 3 Block.
+44_cx_cards | off 1689 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | Delivery: +1 energy, 2 cards and 15 coin
+44_cx_cards | off 3801 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | At the end of each turn, Buddy bites one
+44_cx_cards | off 1401 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | Skill
+44_cx_cards | off 2151 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | Charm
+44_cx_cards | off 495 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | Skill
+44_cx_cards | off 472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | Deal 6 damage. Enemy is Vulnerable for 1
+44_cx_cards | off 178 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | Gain 6 Block. Exhaust Clutter in your ha
+44_cx_cards | off 3112 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | Deal 6 damage. Add a Gingerbread to your
+44_cx_cards | off 4513 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | Clutter
+44_cx_cards | off 3812 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | Buddy’s Rage +1. Buddy bites right away.
+44_cx_cards | off 4320 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | Skill
+44_cx_cards | off 2915 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | Deal 6 damage. Twice if the enemy is bur
+44_cx_cards | off 3812 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | Gain 4 Block plus as much as Buddy’s Rag
+44_cx_cards | off 4502 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | Unplayable. Seals a spot in your hand.
+44_cx_cards | off 38 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | Attack
+44_cx_cards | off 2329 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | +1 Flame. Exhaust.
+44_cx_cards | off 2001 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | Attack
+44_cx_cards | off 3974 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | Skill
+44_cx_cards | off 646 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | Skill
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | Skill
+44_cx_cards | off 3277 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | Charm
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | Skill
+44_cx_cards | off 948 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | Skill
+44_cx_cards | off 3806 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | Buddy’s Rage +3. Exhaust.
+44_cx_cards | off 1854 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | Skill
+44_cx_cards | off 344 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | Skill
+44_cx_cards | off 323 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | Deal 6 damage. Twice if the enemy is Vul
+44_cx_cards | off 3462 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | Sharpen all cards in your hand. Exhaust.
+44_cx_cards | off 797 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | Skill
+44_cx_cards | off 937 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | Draw 1 card. Exhaust Clutter in your han
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | Attack
+44_cx_cards | off 2936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | Skill
+44_cx_cards | off 2005 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | Skill
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | R
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | E
+59_hero_cards | off 3 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/desc/t | Deal 3 damage. +1 Flame.
+59_hero_cards | off 4 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | Gain 5 Block.
+59_hero_cards | off 9 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Flame. Draw 1 card.
