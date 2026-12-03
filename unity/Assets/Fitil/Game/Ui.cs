@@ -584,6 +584,15 @@ namespace Fitil.Game
             return b;
         }
 
+        /// <summary>Кнопка шириной по подписи, как .btn в веб-версии: текст и по 25 с каждой стороны, но не шире max.</summary>
+        public static Button PushFit(Transform parent, string text, Action onClick, bool ghost = false, int size = 20, float h = 50, float max = 180)
+        {
+            var b = Push(parent, text, onClick, ghost, size, 120, h);
+            var label = b.GetComponentInChildren<Text>();
+            if (label) b.Pref(Mathf.Clamp(Mathf.Ceil(label.preferredWidth) + 50, 96, max), h);
+            return b;
+        }
+
         /// <summary>CanvasGroup объекта: уже стоящая или новая. Второй CanvasGroup на объект Unity не добавляет и возвращает
         /// null, а группу часто уже поставила анимация появления (RiseIn). Из-за этого на телефоне не выбирался путь на карте.</summary>
         public static CanvasGroup Cg(GameObject go)

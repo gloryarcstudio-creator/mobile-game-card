@@ -195,10 +195,10 @@ namespace Fitil.Game
             p.Bg.StandOn(chest.rectTransform);
             var snore = chest.gameObject.AddComponent<ChestSnore>();
             var msg = Plate(p.Root, Loc.Tr("Сундук-соня сладко храпит."), 612);
-            var row = Ui.Node("row", p.Root).Box(0, 650, 400, 56);
+            var row = Ui.Node("row", p.Root).Box(0, 649, 400, 56);
             row.Line(14, TextAnchor.MiddleCenter);
             FxPlayer.Warm("loot", "find");
-            Ui.Push(row, Loc.Tr("Открыть"), () =>
+            Ui.PushFit(row, Loc.Tr("Открыть"), () =>
             {
                 var gold0 = Run.Gold;
                 var found = G.OpenChest(out var text);
@@ -256,9 +256,9 @@ namespace Fitil.Game
                 slit.rectTransform.Frac(0.06f, 0.635f, 0.86f, 0.15f);
                 Flicker.On(lit, 3.4f, 0.5f);
                 After(p, Run.Hp, gold0);
-                Ui.Push(row, Loc.Tr("Дальше"), Next, false, 20, 160, 50);
-            }, false, 20, 150, 50);
-            Ui.Push(row, Loc.Tr("Не будить"), Next, true, 18, 150, 50);
+                Ui.PushFit(row, Loc.Tr("Дальше"), Next);
+            });
+            Ui.PushFit(row, Loc.Tr("Не будить"), Next, true);
         }
 
         // pop в style.css: на 40% размер 1,25 и наклон 6°, в конце размер 1,1 без наклона
