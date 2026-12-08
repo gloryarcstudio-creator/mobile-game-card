@@ -346,23 +346,31 @@ namespace Fitil.Game
             col.anchorMax = Vector2.one;
             col.offsetMin = new Vector2(0, 12);
             col.offsetMax = new Vector2(0, -16);
-            col.Column(8, TextAnchor.UpperCenter, 14, 14, 0, 0);
-            // заголовок жирный и стоит на той же высоте, что в веб-версии (#overlay h2)
-            Ui.Node("gap", col).Pref(1, 14);
+            col.Column(8, TextAnchor.UpperCenter, 0, 0, 0, 0);
+            // заголовок жирный и стоит на той же высоте, что в веб-версии (#overlay h2: 40..75)
+            Ui.Node("gap", col).Pref(1, 16);
             var h2 = Ui.Label("h2", col, h.Name + " · " + h.Role, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
             h2.fontStyle = FontStyle.Bold;
-            h2.Pref(372, 28);
-            var list = Menus.ScrollList(col, 372);
-            void Hint(string t) => Ui.Label("hint", list, t, 14, new Color(1, 1, 1, 0.75f)).Pref(372, 36);
+            h2.Pref(372, 35);
+            // список как .ov-inner: поля 10, подсказки и сетки шириной 380, строки талисманов 372 по центру.
+            // Отступы между блоками заданы явно (у .ovhint margin -8 сверху и 14 снизу, у .grid 24 снизу, у .rlist 20)
+            var list = Menus.ScrollList(col, 400);
+            var lv = list.GetComponent<VerticalLayoutGroup>();
+            lv.spacing = 0;
+            lv.childAlignment = TextAnchor.UpperCenter;
+            lv.padding = new RectOffset(10, 10, 0, 12);
+            void Gap(float g) => Ui.Node("gap", list).Pref(1, g);
+            void Hint(string t) { Ui.Label("hint", list, t, 14, new Color(1, 1, 1, 0.75f)).Pref(380, -1, 16); Gap(14); }
             void Cards(System.Collections.Generic.List<CardInst> cards)
             {
                 // .grid в окне: по три маленькие карты в ряд, ряд по центру
                 const float w = 90, gap = 8;   // .card.mini 90px, .grid gap 16px 8px
                 for (var i = 0; i < cards.Count; i += 3)
                 {
+                    if (i > 0) Gap(16);
                     var line = Ui.Node("line", list);
                     line.Line(gap, TextAnchor.MiddleCenter);
-                    line.Pref(372, w * CardView.Ratio + 8);   // вместе с шагом списка выходит 16 между рядами
+                    line.Pref(380, w * CardView.Ratio);
                     foreach (var c in cards.Skip(i).Take(3))
                     {
                         var slot = Ui.Node("slot", line);
@@ -376,10 +384,14 @@ namespace Fitil.Game
             }
             Hint(Loc.Tr("Свои карты: выпадают в наградах и лавке только этому герою"));
             Cards(defs.Cards.Values.Where(c => c.Cls == id).Select(c => new CardInst { Id = c.Id }).ToList());
+            Gap(16);
             Hint(Loc.Tr("Особенность и свой талисман: он выпадает только этому герою"));
             var relics = new[] { h.Relic }.Concat(defs.Relics.Values.Where(r => r.Cls == id).Select(r => r.Id)).Where(r => r != null && defs.Relics.ContainsKey(r));
+            var firstRow = true;
             foreach (var rid in relics)
             {
+                if (!firstRow) Gap(9);   // .rlist gap 9
+                firstRow = false;
                 var r = defs.Relics[rid];
                 // .rrow в оформлении skin: плитка с окошком для значка, за названием цветная метка редкости
                 var rt = Ui.Node("rrow", list);
@@ -392,15 +404,16 @@ namespace Fitil.Game
                 ic.Pref(50, 46);
                 var text = Ui.Node("text", rt);
                 text.Column(2, TextAnchor.MiddleLeft);
-                text.Pref(264);
+                text.Pref(272);   // .rrow span 271.6 от x 98.6
                 var nm = Ui.Label("name", text, r.Name, 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-                nm.Pref(264, 21);
-                Hud.TierTag(nm, 264, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
+                nm.Pref(272, 21);
+                Hud.TierTag(nm, 272, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
                 var d = Ui.Label("desc", text, r.Desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.88f), TextAnchor.MiddleLeft);
                 d.lineSpacing = 0.95f;
-                d.Pref(264);
+                d.Pref(272);
             }
+            Gap(12);
             Hint(Loc.Tr("Стартовая колода") + " · " + h.Deck.Count);
             Cards(h.Deck.Select(k => new CardInst { Id = k }).ToList());
             // красная «Закрыть» висит поверх списка у нижнего края, список прокручивается под ней (как в веб-версии)
