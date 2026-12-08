@@ -289,8 +289,8 @@ namespace Fitil.Game
                 var pip = Ui.Hit("pip", box.transform, () => SetDiff(k));
                 ((RectTransform)pip.transform).Box(x0 + i * (pipW + 8), 57, pipW, 16);
                 // .dpip 44×9 с тёмной каймой 1.5 (var(--ink)): без неё пустые деления сливались с плашкой
-                var fill = i <= diff ? (Color)PipTints[Mathf.Min(i, PipTints.Length - 1)] : new Color32(0x2A, 0x23, 0x33, 0xFF);
-                var rim = Progress.Has("winsDiff", (double)i) ? (Color)new Color32(0x9F, 0xE0, 0x8A, 0xFF) : new Color32(0x17, 0x12, 0x1F, 0xFF);
+                Color fill = i <= diff ? PipTints[Mathf.Min(i, PipTints.Length - 1)] : new Color32(0x2A, 0x23, 0x33, 0xFF);
+                Color rim = Progress.Has("winsDiff", (double)i) ? new Color32(0x9F, 0xE0, 0x8A, 0xFF) : new Color32(0x17, 0x12, 0x1F, 0xFF);
                 var bar = Ui.Bordered("bar", pip.transform, fill, rim, 4.5f, 1.5f);
                 bar.rectTransform.Box(0, 4, pipW, 9);
             }
