@@ -268,12 +268,25 @@ namespace Fitil.Game
                 if (!ad) return b;
                 var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.raycastTarget = false;
-                var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
+                // значок рекламы 18 (i/ad) и слово, как .adtag в веб-версии; без картинки — прежний «▶»
+                var adIco = Ui.Art("i/ad");
+                var pl = Ui.Label("t", pill.transform, (adIco ? "" : "▶ ") + Loc.Tr("Реклама"), 12, Ui.Ink, TextAnchor.MiddleLeft);
+                var left = adIco ? 24f : 6f;
                 pl.rectTransform.Fill();
+                pl.rectTransform.offsetMin = new Vector2(left, 0);
+                if (adIco)
+                {
+                    var ai = Ui.Img("ic", pill.transform, adIco, Color.white);
+                    ai.preserveAspect = true;
+                    ai.raycastTarget = false;
+                    ai.rectTransform.anchorMin = ai.rectTransform.anchorMax = ai.rectTransform.pivot = new Vector2(0, 0.5f);
+                    ai.rectTransform.sizeDelta = new Vector2(18, 18);
+                    ai.rectTransform.anchoredPosition = new Vector2(3, 0);
+                }
                 var prt = pill.rectTransform;
                 prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1);
                 prt.pivot = new Vector2(0.5f, 1);
-                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
+                prt.sizeDelta = new Vector2(Mathf.Ceil(pl.preferredWidth) + left + 6, 20);
                 prt.anchoredPosition = new Vector2(0, -3);
                 return b;
             }

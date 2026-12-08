@@ -124,12 +124,42 @@ namespace Fitil.Game
                 var free = tag == '\u0002';
                 var pill = Ui.Bordered("adtag", b.transform, free ? new Color32(0x4F, 0x9A, 0x54, 0xFF) : new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                var pl = Ui.Label("t", pill.transform, free ? Loc.Tr("Бонус") : "▶ " + Loc.Tr("Реклама"), 12, free ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : Ui.Ink);
+                // .adtag: значок рекламы 18 (i/ad) и слово 12px, поля 3 и 6; у «Бонус» значка нет
+                var adIco = free ? null : Ui.Art("i/ad");
+                var pl = Ui.Label("t", pill.transform, free ? Loc.Tr("Бонус") : (adIco ? "" : "▶ ") + Loc.Tr("Реклама"), 12, free ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : Ui.Ink, TextAnchor.MiddleLeft);
+                var left = adIco ? 24f : 6f;
                 pl.rectTransform.Fill();
+                pl.rectTransform.offsetMin = new Vector2(left, 0);
+                if (adIco)
+                {
+                    var ai = Ui.Img("ic", pill.transform, adIco, Color.white);
+                    ai.preserveAspect = true;
+                    ai.rectTransform.anchorMin = ai.rectTransform.anchorMax = ai.rectTransform.pivot = new Vector2(0, 0.5f);
+                    ai.rectTransform.sizeDelta = new Vector2(18, 18);
+                    ai.rectTransform.anchoredPosition = new Vector2(3, 0);
+                }
+                var pw = Mathf.Ceil(pl.preferredWidth) + left + 6;
                 var prt = pill.rectTransform;
                 prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0, 1);
-                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
-                prt.anchoredPosition = new Vector2(42, -9);
+                prt.sizeDelta = new Vector2(pw, 20);
+                // плашка стоит в строке названия перед ним, и вместе они по центру свитка (inline-flex, margin-right 6).
+                // Место под неё в названии — неразрывные пробелы; если название в две строки, плашка остаётся слева
+                var px = 42f;
+                var title = b.transform.Find("text") ? b.transform.Find("text").GetComponent<Text>() : null;
+                if (title && title.text.IndexOf('\n') < 0)
+                {
+                    var gs = title.GetGenerationSettings(Vector2.zero);
+                    float TW(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit;
+                    var rest = title.text.TrimStart('\u00A0');
+                    var sp = Mathf.Max(1f, TW("\u00A0\u00A0") - TW("\u00A0"));
+                    var line = new string('\u00A0', Mathf.CeilToInt((pw + 6) / sp)) + rest;
+                    if (TW(line) <= 240)
+                    {
+                        title.text = line;
+                        px = (320 - TW(line)) / 2;
+                    }
+                }
+                prt.anchoredPosition = new Vector2(px, -8);
             }
             Boot.Instance.StartCoroutine(FitScene(sc));
         }

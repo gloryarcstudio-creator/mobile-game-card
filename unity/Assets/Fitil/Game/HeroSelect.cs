@@ -415,14 +415,14 @@ namespace Fitil.Game
                 ic.Pref(50, 46);
                 var text = Ui.Node("text", rt);
                 text.Column(2, TextAnchor.MiddleLeft);
-                text.Pref(272);   // .rrow span 271.6 от x 98.6
+                text.Pref(274);   // .rrow span 271.6 от x 98.6 (+2: целые ширины букв переносили последнее слово раньше)
                 var nm = Ui.Label("name", text, r.Name, 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-                nm.Pref(272, 21);
-                Hud.TierTag(nm, 272, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
+                nm.Pref(274, 21);
+                Hud.TierTag(nm, 274, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
                 var d = Ui.Label("desc", text, r.Desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.88f), TextAnchor.MiddleLeft);
                 d.lineSpacing = 0.95f;
-                d.Pref(272);
+                d.Pref(274);
             }
             Gap(12);
             Hint(Loc.Tr("Стартовая колода") + " · " + h.Deck.Count);

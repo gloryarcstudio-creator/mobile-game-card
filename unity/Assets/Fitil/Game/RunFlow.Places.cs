@@ -86,9 +86,17 @@ namespace Fitil.Game
 
             var price = G.RerollPrice(shop).ToString();
             var reroll = Ui.Push(root, Loc.Tr("Обновить товар") + "       " + Coin(G.RerollPrice(shop)), () => ShopAct(shop, last, () => G.Reroll(shop)), true, 16, 190, 46);
-            ((RectTransform)reroll.transform).Box(20, 714, 196, 42);
-            // монета перед ценой, как в веб-версии: место под неё оставлено пробелами
+            // ширина по надписи, как .btn.reroll в веб-версии (поля 14, высота 38 от 718): во французском надпись
+            // ужималась в кнопке 196 и монета наезжала на цену, в английском кнопка была пустой наполовину
             var rl = reroll.GetComponentInChildren<Text>();
+            var rw = 196f;
+            if (rl)
+            {
+                var set0 = rl.GetGenerationSettings(Vector2.zero);
+                rw = Mathf.Clamp(Mathf.Ceil(rl.cachedTextGeneratorForLayout.GetPreferredWidth(rl.text, set0) / rl.pixelsPerUnit) + 30, 110, 236);
+            }
+            ((RectTransform)reroll.transform).Box(20, 718, rw, 38);
+            // монета перед ценой, как в веб-версии: место под неё оставлено пробелами
             if (rl)
             {
                 var set = rl.GetGenerationSettings(Vector2.zero);
@@ -100,7 +108,10 @@ namespace Fitil.Game
                 coinR.rectTransform.anchoredPosition = new Vector2(W(rl.text) / 2 - W(price) - 12, 0);
             }
             var leave = Ui.Push(root, Loc.Tr("Уйти"), Next, false, 17, 130, 46);
-            ((RectTransform)leave.transform).Box(262, 712, 104, 44);
+            // красная «Уйти» по надписи (поля 18) у правого края 366, высота 40 от 716, как в веб-версии
+            var ll = leave.GetComponentInChildren<Text>();
+            var lw = ll ? Mathf.Clamp(Mathf.Ceil(ll.preferredWidth) + 36, 74, 150) : 104;
+            ((RectTransform)leave.transform).Box(366 - lw, 716, lw, 40);
         }
 
         static readonly Color Poor = new Color32(0xFF, 0x7A, 0x6A, 0xFF);   // .poor в веб-версии
