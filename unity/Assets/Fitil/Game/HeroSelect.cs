@@ -196,27 +196,29 @@ namespace Fitil.Game
             var own = defs.Cards.Values.Where(c => c.Cls == id).ToList();
             // плитка «Карты героя»: кружки первых карт, название, список и стрелка (.clscards)
             var cardsRow = Ui.Round("cards", info, new Color32(0x14, 0x11, 0x1E, 0xEB));
-            cardsRow.rectTransform.Box(0, 283, 372, 60);
+            cardsRow.rectTransform.Box(0, 283, 372, 74);   // .clscards 372×74: список карт в две строки
             cardsRow.Dark();
             var shown = Math.Min(4, own.Count);
             for (var i = 0; i < shown; i++)
             {
                 var disc = Ui.Img("mini", cardsRow.transform, Ui.Circle, new Color32(0x4A, 0x58, 0x7A, 0xFF)).Outline(Ui.Gold, 1.2f);
-                disc.rectTransform.Box(13 + i * 26, 12, 36, 36);
+                disc.rectTransform.Box(13 + i * 26, 19, 36, 36);
                 var pic = Ui.CircleArt("pic", disc.transform, Ui.Art("c/" + own[i].Id));
                 pic.rectTransform.Fill();
                 pic.rectTransform.offsetMin = new Vector2(3, 3);
                 pic.rectTransform.offsetMax = new Vector2(-3, -3);
             }
-            var tx = shown > 0 ? 13 + (shown - 1) * 26 + 36 + 18 : 13;
+            // текст с x 109 (кружки с наложением -10, отступы 8 и 10), шириной 227; название 26 высотой, список две строки по 1.15
+            var tx = shown > 0 ? 13 + (shown - 1) * 26 + 36 + 8 : 13;
             var ct = Ui.Label("title", cardsRow.transform, Loc.Tr("Карты героя"), 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
-            ct.rectTransform.Box(tx, 7, 330 - tx, 20);
+            ct.rectTransform.Box(tx, 9, 336 - tx, 26);
             var cs = Ui.Label("list", cardsRow.transform, string.Join(", ", own.Select(c => c.Name)), 13, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.UpperLeft);
-            cs.rectTransform.Box(tx, 27, 336 - tx, 30);
-            cs.lineSpacing = 0.95f;
+            cs.rectTransform.Box(tx, 35, 336 - tx, 31);
+            cs.LineHeight(1.15f);
             cs.verticalOverflow = VerticalWrapMode.Truncate;
-            var go2 = Ui.Label("go", cardsRow.transform, "›", 28, Ui.GoldHi, TextAnchor.MiddleCenter, true);
-            go2.rectTransform.Box(336, 12, 26, 34);
+            // стрелка «›» обычным шрифтом 28 (.clscards i), как в веб-версии
+            var go2 = Ui.Label("go", cardsRow.transform, "›", 28, Ui.GoldHi, TextAnchor.MiddleCenter);
+            go2.rectTransform.Box(340, 21, 26, 31);
             var cardsHit = Ui.Hit("hit", cardsRow.transform, () => { Sound.Sfx("click"); ShowCards(id); });
             ((RectTransform)cardsHit.transform).Fill();
 
@@ -272,8 +274,11 @@ namespace Fitil.Game
             box.rectTransform.Box(14, 0, 372, 119);
             box.Dark();
             var won = Progress.Has("winsDiff", (double)diff);
-            var head = Ui.Label("head", box.transform, "<size=12><color=#FFE08A>" + Loc.Tr("Сложность {a} из {b}", ("a", diff + 1), ("b", n)).ToUpperInvariant() + "</color></size>\n" + d.Name + (won ? " <color=#9FE08A>✓</color>" : ""), 21, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f);
-            head.rectTransform.Box(56, 8, 260, 50);
+            // .diffhead: строка «Сложность» 12px с отступа 13, название 21px под ней (26..57), как в веб-версии
+            var cap = Ui.Label("cap", box.transform, Loc.Tr("Сложность {a} из {b}", ("a", diff + 1), ("b", n)).ToUpperInvariant(), 12, Ui.GoldHi, TextAnchor.MiddleCenter);
+            cap.rectTransform.Box(56, 12, 260, 15);
+            var head = Ui.Label("head", box.transform, d.Name + (won ? " <color=#9FE08A>✓</color>" : ""), 21, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f);
+            head.rectTransform.Box(56, 26, 260, 31);
             Arrow(box.rectTransform, "‹", 13, diff > 0, () => SetDiff(diff - 1));
             Arrow(box.rectTransform, "›", 319, diff < n - 1, () => SetDiff(diff + 1));
             var pipW = 44f;
@@ -283,12 +288,17 @@ namespace Fitil.Game
                 var k = i;
                 var pip = Ui.Hit("pip", box.transform, () => SetDiff(k));
                 ((RectTransform)pip.transform).Box(x0 + i * (pipW + 8), 57, pipW, 16);
-                var bar = Ui.Round("bar", pip.transform, i <= diff ? (Color)PipTints[Mathf.Min(i, PipTints.Length - 1)] : new Color32(0x2A, 0x23, 0x33, 0xFF));
-                bar.rectTransform.Box(0, 4, pipW, 8);
-                if (Progress.Has("winsDiff", (double)i)) bar.Outline(new Color32(0x9F, 0xE0, 0x8A, 0xFF), 1.2f);
+                // .dpip 44×9 с тёмной каймой 1.5 (var(--ink)): без неё пустые деления сливались с плашкой
+                var fill = i <= diff ? (Color)PipTints[Mathf.Min(i, PipTints.Length - 1)] : new Color32(0x2A, 0x23, 0x33, 0xFF);
+                var rim = Progress.Has("winsDiff", (double)i) ? (Color)new Color32(0x9F, 0xE0, 0x8A, 0xFF) : new Color32(0x17, 0x12, 0x1F, 0xFF);
+                var bar = Ui.Bordered("bar", pip.transform, fill, rim, 4.5f, 1.5f);
+                bar.rectTransform.Box(0, 4, pipW, 9);
             }
             var hint = Ui.Label("hint", box.transform, d.Hint, 14, new Color(1, 1, 1, 0.78f));
-            hint.rectTransform.Box(13, 74, 346, 40);
+            // .diffhint: с отступа 76, строки 1.2, сверху вниз
+            hint.alignment = TextAnchor.UpperCenter;
+            hint.rectTransform.Box(13, 76, 346, 36);
+            hint.LineHeight(1.2f);
             hint.Fit(9);
         }
 
@@ -296,15 +306,16 @@ namespace Fitil.Game
         {
             // .darrow 40×40: синеватая плашка с золотой каймой, выключенная — прозрачнее
             var plate = Ui.Round("arrow", box, new Color32(0x30, 0x39, 0x54, 0xFF)).Radius(8).Outline(Ui.Gold, 1.2f);
-            plate.rectTransform.Box(x, 13, 40, 40);
+            plate.rectTransform.Box(x, 15, 40, 40);
             plate.raycastTarget = true;
             var b = plate.gameObject.AddComponent<Button>();
             b.targetGraphic = plate;
             b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => { if (on) { Sound.Sfx("click"); act(); } });
-            var t = Ui.Label("t", plate.transform, text, 34, Ui.GoldHi, TextAnchor.MiddleCenter, true);
+            // «‹ ›» обычным шрифтом 28 (.darrow), заглавным шрифтом знак выходил мелкой галочкой
+            var t = Ui.Label("t", plate.transform, text, 28, Ui.GoldHi, TextAnchor.MiddleCenter);
             t.rectTransform.Fill();
-            t.rectTransform.offsetMin = new Vector2(0, 4);
+            t.rectTransform.offsetMin = new Vector2(0, 2);
             if (!on) Ui.Cg(plate.gameObject).alpha = 0.3f;
         }
 
