@@ -406,7 +406,7 @@ namespace Fitil.Game
                 var r = defs.Relics[rid];
                 // .rrow в оформлении skin: плитка с окошком для значка, за названием цветная метка редкости
                 var rt = Ui.Node("rrow", list);
-                rt.Line(13, TextAnchor.MiddleLeft, 20, 16, 8, 8);
+                rt.Line(13, TextAnchor.MiddleLeft, 20, 13, 8, 8);   // поля 20 и 13: 20+50+13+274+13 входит в 372, иначе раскладка ужимала текст
                 rt.Pref(372, -1, 68);
                 var frame = Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
                 if (!frame.sprite) frame.color = new Color32(0x26, 0x2D, 0x45, 0xEE);

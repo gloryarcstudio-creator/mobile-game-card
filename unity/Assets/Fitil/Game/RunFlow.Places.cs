@@ -93,7 +93,7 @@ namespace Fitil.Game
             if (rl)
             {
                 var set0 = rl.GetGenerationSettings(Vector2.zero);
-                rw = Mathf.Clamp(Mathf.Ceil(rl.cachedTextGeneratorForLayout.GetPreferredWidth(rl.text, set0) / rl.pixelsPerUnit) + 30, 110, 236);
+                rw = Mathf.Clamp(Mathf.Ceil(rl.cachedTextGeneratorForLayout.GetPreferredWidth(rl.text, set0) / rl.pixelsPerUnit) + 20, 100, 236);
             }
             ((RectTransform)reroll.transform).Box(20, 718, rw, 38);
             // монета перед ценой, как в веб-версии: место под неё оставлено пробелами
@@ -307,7 +307,17 @@ namespace Fitil.Game
             }
             var msg = Plate(p.Root, talk, final ? 150 : 218);
             msg.fontSize = final ? 17 : 19;
-            var col = Ui.Node("scrolls", p.Root).Box(0, final ? 470 : 280, 400, 470);
+            // свитки идут под текстом (.scrolls margin-top 16): в испанском и других языках текст в две строки,
+            // и в веб-версии свитки ниже на строку (21). Раньше они стояли на 280 и подпирали текст
+            var top = 280f;
+            if (!final)
+            {
+                var w = Mathf.Min(320, msg.preferredWidth + 2);
+                var gen = msg.cachedTextGeneratorForLayout;
+                gen.Populate(msg.text, msg.GetGenerationSettings(new Vector2(w, 1000)));
+                top += Mathf.Max(0, gen.lineCount - 1) * 21;
+            }
+            var col = Ui.Node("scrolls", p.Root).Box(0, final ? 470 : top, 400, 470);
             col.Column(13, TextAnchor.UpperCenter);
             var noHeal = !G.CanRestHeal;
             Ui.Scroll(col, Loc.Tr("Отдохнуть"), noHeal ? Loc.Tr("Бездонная сумка не даёт присесть") : G.RestText(), () =>
