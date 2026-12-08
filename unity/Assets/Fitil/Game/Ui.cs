@@ -140,6 +140,45 @@ namespace Fitil.Game
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), src.pixelsPerUnit);
         }
 
+        const string Vowels = "aeiouyäöüàáâãåæèéêëìíîïòóôõøùúûýœąęаеёиоуыэюяіїє";
+
+        static bool Vowel(char c) => Vowels.IndexOf(char.ToLowerInvariant(c)) >= 0;
+
+        /// <summary>Слово, которое не входит в строку шириной width, переносится с дефисом, как hyphens: auto в веб-версии
+        /// («Messingglöck-chen»), а не ужимает кегль всей надписи. Место переноса — перед последним согласным перед гласной
+        /// (ch, ck, sch, sh, th, ph не делятся), из подходящих берётся самое правое, чтобы первая строка была полной.</summary>
+        public static Text Hyphenate(this Text t, float width)
+        {
+            var lang = Fitil.Core.Loc.Lang;
+            if (lang == "ja" || lang == "zh" || string.IsNullOrEmpty(t.text) || t.supportRichText && t.text.IndexOf('<') >= 0) return t;
+            var gs = t.GetGenerationSettings(Vector2.zero);
+            float W(string x) => t.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / t.pixelsPerUnit;
+            var words = t.text.Split(' ');
+            var changed = false;
+            for (var i = 0; i < words.Length; i++)
+            {
+                var w = words[i];
+                if (w.Length < 7 || w.IndexOf('\n') >= 0 || W(w) <= width) continue;
+                var best = -1;
+                for (var k = 3; k <= w.Length - 3; k++)
+                {
+                    if (!char.IsLetter(w[k - 1]) || !char.IsLetter(w[k]) || Vowel(w[k]) || !Vowel(w[k + 1])) continue;
+                    var at = k;
+                    var pair = char.ToLowerInvariant(w[k - 1]).ToString() + char.ToLowerInvariant(w[k]);
+                    if (pair == "ch" || pair == "ck" || pair == "sh" || pair == "th" || pair == "ph") at = k - 1;
+                    if (at >= 3 && char.ToLowerInvariant(w[at - 1]) == 's' && char.ToLowerInvariant(w[at]) == 'c' && at + 1 < w.Length && char.ToLowerInvariant(w[at + 1]) == 'h') at--;
+                    if (at < 3 || at > w.Length - 3) continue;
+                    if (W(w.Substring(0, at) + "-") > width) break;
+                    best = at;
+                }
+                if (best < 0) continue;
+                words[i] = w.Substring(0, best) + "-\n" + w.Substring(best);
+                changed = true;
+            }
+            if (changed) t.text = string.Join(" ", words).Replace("\n ", "\n");
+            return t;
+        }
+
         /// <summary>Высота строки как line-height в CSS (в долях кегля): у шрифтов своя высота строки больше, строки расходились.</summary>
         public static Text LineHeight(this Text t, float css)
         {

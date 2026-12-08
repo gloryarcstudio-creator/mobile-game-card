@@ -332,20 +332,22 @@ namespace Fitil.Game
             Render();
         }
 
-        static void Group(RectTransform list, string title)
+        static void Group(RectTransform list, string title, bool cx = false)
         {
-            // название раздела с тонкой золотой чертой под ним (.cxgroup: отступ сверху 12, черта 1.5)
+            // название раздела с тонкой золотой чертой под ним (.cxgroup: отступ сверху 12, черта 1.5).
+            // В базе знаний список шире (380): раздел стоит с полями 4 (.cxgroup margin 0 4), черта на 2 выше, до плиток 8
             var g = Ui.Node("group", list);
-            g.Pref(364, 40);
+            g.Pref(cx ? 380 : 364, cx ? 42 : 40);
             var t = Ui.Label("t", g, title, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
             t.rectTransform.Fill();
-            t.rectTransform.offsetMin = new Vector2(0, 6);
+            t.rectTransform.offsetMin = new Vector2(cx ? 4 : 0, cx ? 8 : 6);
+            if (cx) t.rectTransform.offsetMax = new Vector2(-4, 0);
             var rule = Ui.Img("rule", g, (Sprite)null, new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.3f));
             rule.rectTransform.anchorMin = new Vector2(0, 0);
             rule.rectTransform.anchorMax = new Vector2(1, 0);
             rule.rectTransform.pivot = new Vector2(0.5f, 0);
-            rule.rectTransform.sizeDelta = new Vector2(0, 1.5f);
-            rule.rectTransform.anchoredPosition = new Vector2(0, 2);
+            rule.rectTransform.sizeDelta = new Vector2(cx ? -8 : 0, 1.5f);
+            rule.rectTransform.anchoredPosition = new Vector2(0, cx ? 4 : 2);
         }
 
         static void Dl(RectTransform list, IEnumerable<(string k, string v)> rows)
@@ -550,7 +552,10 @@ namespace Fitil.Game
             var defs = Boot.Instance.Defs;
             void Render()
             {
-                var s = MakeSheet(Loc.Tr("База знаний"), "bookmark", () => Close(back), CodexCount, CodexTotal);
+                // список во всю ширину окна (.achlist 400, поля 10): сетка 380 от края 10; страница записи с прежними полями 20
+                var s = MakeSheet(Loc.Tr("База знаний"), "bookmark", () => Close(back), CodexCount, CodexTotal, 400);
+                var pad = s.List.GetComponent<VerticalLayoutGroup>().padding;
+                pad.left = pad.right = open != null ? 20 : 10;
                 if (open != null) Detail(s.List, tab, open, defs, () => { open = null; Render(); });
                 else Grid(s.List, tab, defs, id => { open = id; Render(); });
                 foreach (var (k, name) in CxTabs)
@@ -578,18 +583,19 @@ namespace Fitil.Game
             void Tiles(string title, List<string> part)
             {
                 if (part.Count == 0) return;
-                if (title != null) Group(list, title);
+                if (title != null) Group(list, title, true);
                 const int per = 4;
                 for (var i = 0; i < part.Count; i += per)
                 {
                     var line = Ui.Node("cxrow", list);
-                    line.Line(kind == "c" ? 5 : 7, TextAnchor.UpperLeft, kind == "c" ? 4 : 0, 0, 0, 7);
-                    line.Pref(372);
+                    // .cxgrid: четыре колонки по 89.8 с зазором 7 на всю ширину списка 380
+                    line.Line(7, TextAnchor.UpperLeft, 0, 0, 0, 7);
+                    line.Pref(380);
                     foreach (var id in part.Skip(i).Take(per)) Tile(line, kind, id, defs, open);
                 }
             }
             // у героев нет названия раздела: сетка начинается с отступа списка (.achlist padding-top 14)
-            Ui.Node("gap", list).Pref(356, kind == "h" ? 12 : 18);
+            Ui.Node("gap", list).Pref(356, kind == "h" ? 12 : 14);
             if (kind == "h") { Tiles(null, ids); return; }
             if (kind == "e")
             {
@@ -671,7 +677,7 @@ namespace Fitil.Game
                 // карты стоят без плитки, четыре в ряд (.cxtile.t-c: карта 84, отступы 10 и 12)
                 box = Ui.Img("cxtile", line, (Sprite)null, new Color(0, 0, 0, 0));
                 var rt = box.rectTransform;
-                rt.Pref(88, 140);
+                rt.Pref(89.75f, 140);
                 if (on && defs.Cards.ContainsKey(id))
                 {
                     var v = CardView.Make(rt, new CardInst { Id = id }, defs, null, 84);
@@ -694,15 +700,17 @@ namespace Fitil.Game
                 // плитка .cxtile: окошко 68 (у талисмана круг 58), под ним название до двух строк
                 box = Ui.Round("cxtile", line, on ? RowBg : new Color32(0x16, 0x16, 0x22, 0xE6)).Dark();
                 var rt = box.rectTransform;
-                rt.Pref(87.75f, kind == "h" ? 104 : 118);
+                rt.Pref(89.75f, kind == "h" ? 104 : 118);
                 var slot = Ui.Node("slot", rt);
-                if (kind == "r") slot.Box(14.9f, 16, 58, 58); else slot.Box(9.9f, 11, 68, 68);
+                if (kind == "r") slot.Box(15.9f, 16, 58, 58); else slot.Box(10.9f, 11, 68, 68);
                 CxPic(slot, kind, id, defs, on, kind == "r" ? 8 : 3);
                 var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter);
                 n.lineSpacing = 0.9f;
-                n.rectTransform.Box(6, 82, 75.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px: длинные названия встают в две строки
+                n.rectTransform.Box(5, 82, 79.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px шириной 79.8: длинные названия встают в две строки
                 // длинное название через дефис переносится после него, как в веб-версии (overflow-wrap)
-                if (on && n.preferredWidth > 75 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
+                if (on && n.preferredWidth > 79 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
+                // слово длиннее строки («Glücksschneemann») делится с дефисом, как hyphens: auto, а не ужимает кегль
+                else if (on) n.Hyphenate(79);
                 n.Fit(11);
             }
             box.raycastTarget = true;
