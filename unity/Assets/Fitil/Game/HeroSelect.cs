@@ -20,6 +20,8 @@ namespace Fitil.Game
         string current;
         int diff;
         RectTransform grid;
+        float diffDown;   // рамка сложности ниже (или выше) места 646 на столько, как в раскладке веб-версии
+        bool tight;       // #screen[data-tight]: строки 1.06 и отступы 3, когда рамка сложности иначе наезжает на кнопки
 
         public static HeroSelect Show(GameData data, Defs defs, string cls, int diff, Action<string, int> go, Action cancel)
         {
@@ -185,7 +187,8 @@ namespace Fitil.Game
             about.Fit(10);
 
             // особенность героя: его талисман (.clsrelic 372×92)
-            RectTransform relicRow = null;
+            RectTransform relicRow = null, ringRt = null;
+            Text relicCap = null, relicName = null, relicText = null;
             if (h.Relic != null && defs.Relics.TryGetValue(h.Relic, out var r))
             {
                 var row = Ui.Round("relic", info, new Color32(0x14, 0x11, 0x1E, 0xEB));
@@ -195,6 +198,7 @@ namespace Fitil.Game
                 // значок в круге с золотой каймой (.clsrelic > svg)
                 var ring = Ui.Img("ring", row.transform, Ui.Circle, new Color32(0x44, 0x38, 0x54, 0xFF)).Outline(Ui.Gold, 1.2f);
                 ring.rectTransform.Box(13, 23, 46, 46);
+                ringRt = ring.rectTransform;
                 var ic = Ui.Img("ic", ring.transform, "r2/" + h.Relic);
                 ic.preserveAspect = true;
                 ic.rectTransform.Fill();
@@ -205,8 +209,8 @@ namespace Fitil.Game
                 var rn = Ui.Label("name", row.transform, r.Name, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleLeft, true).Shadow(1f);
                 rn.rectTransform.Box(69, 24, 292, 22);
                 var t = Ui.Label("t", row.transform, r.Desc, 15, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.UpperLeft);
-                t.rectTransform.Box(69, 46, 292, 40);
-                t.Fit(10);
+                t.rectTransform.Box(69, 46, 290, 40);
+                relicCap = cap; relicName = rn; relicText = t;
             }
             // карты героя
             var own = defs.Cards.Values.Where(c => c.Cls == id).ToList();
@@ -240,35 +244,65 @@ namespace Fitil.Game
             var cardsHit = Ui.Hit("hit", cardsRow.transform, () => { Sound.Sfx("click"); ShowCards(id); });
             ((RectTransform)cardsHit.transform).Fill();
 
-            // В веб-версии рамка героя растёт под рассказ (строки 18 с 127, поле 10, не меньше 180), а «Карты героя» —
-            // 59 при списке в одну строку и 74 в две; ниже всё сдвигается. Раньше всё стояло как для двух строк
-            // (pt: рассказ в три строки ужимался, особенность и карты были на 11 выше, плитка карт на 15 выше нужного).
-            // Сложность стоит у нижнего края (646): рамка растёт, только пока карты кончаются за 6 до неё.
+            // Раскладка как в веб-версии, сверху вниз: рамка героя растёт под рассказ (строки 18 с 127, поле 10, не меньше 180),
+            // особенность — под описание талисмана (21 + подпись 14.4, название 20.4 и строки 18; одна строка — 73.8),
+            // «Карты героя» — 59 при списке в одну строку и 74 в две, между ними по 6, рамка сложности сразу за картами.
+            // Если она так наезжает на кнопки (ближе 4), включается плотный вид (data-tight): строки 1.06 и отступы 3.
+            // Раньше особенность была всегда 92 с подбором кегля, а сложность стояла на 646: у описания в три строки шрифт
+            // мельчал, а при одной строке между картами и сложностью оставалась щель до 33.
             int LinesAt(Text t, float w) { var g = t.cachedTextGeneratorForLayout; g.Populate(t.text, t.GetGenerationSettings(new Vector2(w, 4000))); return Mathf.Max(1, g.lineCount); }
             var cjk = Loc.Lang == "ja" || Loc.Lang == "zh";   // строки там режет SolidFit: раскладка прежняя
             var listLines = Mathf.Min(2, LinesAt(cs, 336 - tx));
-            var cardsH = listLines > 1 ? 74f : 59f;
             var aboutLines = LinesAt(about, 208);
-            var infoH = Mathf.Max(180f, 127 + tagExtra + aboutLines * 18 + 10);
-            if (cjk) { infoH = 180; cardsH = 74; listLines = 2; }
-            else if (infoH <= (646 - 6) - 282 - 104 - cardsH)
+            var relicLines = relicText ? LinesAt(relicText, 290) : 0;
+            float InfoH(float lh) => Mathf.Max(180f, 127 + tagExtra + aboutLines * 15 * lh + 10);
+            float RelicH(float lh) => relicRow ? 21 + Mathf.Max(46, (12 + 17 + relicLines * 15) * lh) : 0;
+            float CardsH(float lh) => 44 + listLines * 13 * lh;   // список 13px строками 1.15: 73.9 и 58.9
+            float Bottom(bool t)
             {
-                about.resizeTextForBestFit = false;
-                about.Lines(1.2f, 208);   // .clsabout: 15px, строки 18
-                about.alignment = TextAnchor.MiddleLeft;
-                about.rectTransform.Box(152, 127 + tagExtra, 208, aboutLines * 18);
+                float lh = t ? 1.06f : 1.2f, gap = t ? 3 : 6;
+                return 282 + InfoH(lh) + gap + (relicRow ? RelicH(lh) + gap : 0) + CardsH(t ? 1.06f : 1.15f) + gap;
+            }
+            var btnTop = owned ? 788f : 790f;   // верх кнопок (.clsbtns): «Открыть» ниже на 2
+            tight = !cjk && btnTop - (Bottom(false) + 119) < 4;
+            var lhT = tight ? 1.06f : 1.2f;
+            var gapT = tight ? 3f : 6f;
+            float infoH, cardsH, relicH;
+            if (cjk)
+            {
+                infoH = 180; cardsH = 74; relicH = 92; listLines = 2;
+                diffDown = 0;
+                if (relicText) { relicText.rectTransform.Box(69, 46, 292, 40); relicText.Fit(10); }
             }
             else
             {
-                infoH = 180;
-                if (tagExtra > 0) about.rectTransform.Box(152, 124 + tagExtra, 208, 50 - tagExtra);   // не налезает на плашку
+                infoH = InfoH(lhT);
+                relicH = RelicH(lhT);
+                cardsH = CardsH(tight ? 1.06f : 1.15f);
+                diffDown = Bottom(tight) - 646;
+                about.resizeTextForBestFit = false;
+                about.Lines(lhT, 208);   // .clsabout: 15px, строки 18 (плотно 15.9)
+                about.alignment = TextAnchor.MiddleLeft;
+                about.rectTransform.Box(152, 127 + tagExtra, 208, aboutLines * 15 * lhT);
+                if (relicText)
+                {
+                    // плотно: подпись 12.72 и название 18.02 вместо 14.4 и 20.4 — всё выше на 0.8 и 2.9
+                    relicCap.rectTransform.Box(69, tight ? 8.2f : 9, 292, 15);
+                    relicName.rectTransform.Box(69, tight ? 21.1f : 24, 292, 22);
+                    var th = relicText.Lines(lhT, 290);
+                    relicText.alignment = TextAnchor.MiddleLeft;
+                    relicText.rectTransform.Box(69, tight ? 42.7f : 46.8f, 290, th);
+                    ringRt.Box(13, (relicH - 46) / 2 + 1.5f, 46, 46);   // по середине, поля 12 сверху и 9 снизу
+                }
             }
             card.rectTransform.Box(0, 0, 372, infoH);
-            if (relicRow) relicRow.Box(0, infoH + 6, 372, 92);
-            cardsRow.rectTransform.Box(0, infoH + 104, 372, cardsH);
+            if (relicRow) relicRow.Box(0, infoH + gapT, 372, relicH);
+            cardsRow.rectTransform.Box(0, infoH + gapT + (relicRow ? relicH + gapT : 0), 372, cardsH);
             foreach (var dr in discs) dr.anchoredPosition = new Vector2(dr.anchoredPosition.x, -(cardsH - 36) / 2);
             go2.rectTransform.Box(340, (cardsH - 31) / 2, 26, 31);
-            cs.rectTransform.Box(tx, 35, 336 - tx, listLines * 15 + 1);
+            var listLh = tight ? 1.06f : 1.15f;
+            cs.LineHeight(listLh);
+            cs.rectTransform.Box(tx, tight ? 34 : 35, 336 - tx, listLines * 13 * listLh + 1);
 
             Difficulty();
             Buttons(owned);
@@ -319,7 +353,7 @@ namespace Fitil.Game
             var n = data.Difficulties.Count;
             var d = data.Difficulties[diff];
             var box = Ui.Round("diffbox", bottom, new Color32(0x14, 0x14, 0x22, 0xDC));
-            box.rectTransform.Box(14, 0, 372, 119);
+            box.rectTransform.Box(14, diffDown, 372, 119);
             box.Dark();
             var won = Progress.Has("winsDiff", (double)diff);
             // .diffhead: строка «Сложность» 12px с отступа 13, название 21px под ней (26..57), как в веб-версии
@@ -353,7 +387,7 @@ namespace Fitil.Game
             // .diffhint: с отступа 76, строки 1.2, сверху вниз
             hint.alignment = TextAnchor.UpperCenter;
             hint.rectTransform.Box(13, 76, 346, 36);
-            hint.LineHeight(1.2f);
+            hint.LineHeight(tight ? 1.06f : 1.2f);
             hint.Fit(9);
         }
 
@@ -418,8 +452,10 @@ namespace Fitil.Game
             lockIc.preserveAspect = true;
             lockIc.raycastTarget = false;
             lockIc.rectTransform.At(new Vector2(0, 0.5f), new Vector2(17 + 14, 0), new Vector2(28, 28));
-            var open = Ui.Label("open", edge.transform, Loc.Tr("герой::Открыть"), 21, paper, TextAnchor.UpperLeft, true).OneLine().Shadow();
-            var cost = Ui.Label("price", edge.transform, price, 17, paper, TextAnchor.UpperLeft).OneLine();
+            // строки 21 и 17 (line-height 1): у шрифтов Unity строка выше, поэтому текст по середине своей строки, а не от верха
+            // (от верха «Открыть» опускался на цену)
+            var open = Ui.Label("open", edge.transform, Loc.Tr("герой::Открыть"), 21, paper, TextAnchor.MiddleLeft, true).OneLine().Shadow();
+            var cost = Ui.Label("price", edge.transform, price, 17, paper, TextAnchor.MiddleLeft).OneLine();
             var w = Mathf.Ceil(Mathf.Max(open.preferredWidth, cost.preferredWidth));
             open.rectTransform.Box(53, 10, w, 21);
             cost.rectTransform.Box(53, 33, w, 17);
