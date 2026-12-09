@@ -89,7 +89,9 @@ namespace Fitil.Game
             for (var i = 0; i < paid.Count && i < 3; i++)
                 Ui.Portrait("f", faces, paid[i], 30, 38).rectTransform.Box(i * 22 - (Math.Min(paid.Count, 3) * 22 + 8 - 64) / 2f, 0, 30, 38);
             packText.SetAsLastSibling();
-            Ui.Label("name", packText, Loc.Tr("Все три героя"), 19, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
+            var packName = Ui.Label("name", packText, Loc.Tr("Все три героя"), 19, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
+            // название в две строки (турецкий и др.) идёт тесно, как .stext b (line-height 1); шаг строк был 28 вместо 19
+            if (packName.preferredWidth > TextW) packName.LineHeight(1f);
             Desc(packText, Loc.Tr("Выгоднее, чем по одному"));
             PriceOrOwned(pack, "heroes", allHeroes, Again);
             var noads = Item(list, out var adText);
