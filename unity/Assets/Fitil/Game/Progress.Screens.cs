@@ -360,7 +360,7 @@ namespace Fitil.Game
         {
             // строки в общей тёмной рамке, между ними тонкие черты (.statlist: строка 36, название 16, число 17)
             var box = Ui.Node("statlist", list);
-            box.Column(0, TextAnchor.UpperCenter, 18, 18, 10, 10);
+            box.Column(0, TextAnchor.UpperCenter, 18, 18, 12, 13);   // #app.skin .statp .statlist: поля 12 18 13
             box.Pref(366);   // .statp .statlist: поля листа 3, внутри 18
             var bg = Ui.Round("bg", box, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             bg.rectTransform.Fill();
@@ -373,7 +373,15 @@ namespace Fitil.Game
                 var row = Ui.Node("dl", box);
                 row.Line(8, TextAnchor.MiddleLeft, 0, 0, 2, 2);
                 row.Pref(330, -1, 35);
-                Ui.Label("dt", row, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft).Pref(218);
+                // название стоит на одной опорной линии с числом (align-items: baseline): у крупного числа она ниже,
+                // по середине строки название выходило на 2 выше
+                var dtBox = Ui.Node("dtbox", row);
+                var dt = Ui.Label("dt", dtBox, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft);
+                var dtH = dt.cachedTextGeneratorForLayout.GetPreferredHeight(dt.text, dt.GetGenerationSettings(new Vector2(218, 0))) / dt.pixelsPerUnit;
+                dtBox.Pref(218, Mathf.Max(31, dtH));   // длинное название в две строки растит строку, как раньше
+                dt.rectTransform.Fill();
+                dt.rectTransform.offsetMin = new Vector2(0, -2);
+                dt.rectTransform.offsetMax = new Vector2(0, -2);
                 Ui.Label("dd", row, v, 17, Ui.GoldHi, TextAnchor.MiddleRight, true).Pref(104);
             }
         }
