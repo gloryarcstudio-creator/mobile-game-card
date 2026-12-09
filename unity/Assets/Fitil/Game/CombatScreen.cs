@@ -129,6 +129,9 @@ namespace Fitil.Game
             Anim.Run(this, 0.6f, p => set(Anim.Ease(p)), 0.35f);
         }
 
+        /// <summary>Бой закрыт и будет удалён в конце кадра (Destroy не мгновенный).</summary>
+        internal bool Gone;
+
         void OnDestroy()
         {
             if (root) Destroy(root.gameObject);

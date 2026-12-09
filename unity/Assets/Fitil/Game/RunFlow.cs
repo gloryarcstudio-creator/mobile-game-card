@@ -22,7 +22,9 @@ namespace Fitil.Game
         public void Close()
         {
             if (Back) Object.Destroy(Back.gameObject);
-            if (Root) Object.Destroy(Root.gameObject);
+            // Destroy срабатывает в конце кадра: до того старый экран ещё лежит под тем же именем «run», и поиск
+            // по имени в этом же кадре (место плашки достижения) находил его вместо нового
+            if (Root) { Root.name = "run closed"; Object.Destroy(Root.gameObject); }
         }
     }
 
@@ -180,7 +182,7 @@ namespace Fitil.Game
         {
             page?.Close();
             page = null;
-            if (combat) Object.Destroy(combat.gameObject);
+            if (combat) { combat.Gone = true; Object.Destroy(combat.gameObject); }   // до конца кадра бой ещё на месте: Gone, чтобы его не считали открытым
             combat = null;
         }
 

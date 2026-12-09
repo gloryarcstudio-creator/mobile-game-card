@@ -353,14 +353,15 @@ namespace Fitil.Game
         /// <summary>Где показывать плашку: 0 — вверху, 1 — вверху низкая (бой, награда, трофей), 2 — внизу (конец забега), 3 — внизу низкая (итоги).</summary>
         static int ToastPlace()
         {
-            var run = Boot.Instance.Safe.Find("run");
+            var run = Boot.Instance.Safe.Find("run");   // закрытый экран переименован в «run closed» (RunFlow.Page.Close)
             if (run)
             {
                 if (run.Find("summary")) return 3;
                 if (run.Find("end")) return 2;
                 if (run.Find("reward") || run.Find("trophy")) return 1;
             }
-            return UnityEngine.Object.FindFirstObjectByType<CombatScreen>() ? 1 : 0;
+            foreach (var cs in UnityEngine.Object.FindObjectsByType<CombatScreen>(FindObjectsSortMode.None)) if (!cs.Gone) return 1;
+            return 0;
         }
 
         /// <summary>Показать плашку первого достижения для снимка (обход экранов).</summary>
