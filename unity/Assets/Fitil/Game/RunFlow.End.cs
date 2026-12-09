@@ -111,7 +111,7 @@ namespace Fitil.Game
                 text.Pref(248);
                 Ui.Label("name", text, r.Name, 19, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).Pref(248);
                 var d = Ui.Label("desc", text, r.Desc, 15, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft).Shadow(1f);
-                d.lineSpacing = 0.95f;
+                d.LineHeight(1.15f);   // .brelic small: строки 17.25 (было 15.7)
                 d.Pref(248);
                 var b = rowBtn.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;

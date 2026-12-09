@@ -317,19 +317,20 @@ namespace Fitil.Game
                 // строка под «Продолжить» из двух половин: помещается целиком — одна строка, иначе половины одна под другой (menuAlign)
                 var half1 = hero + " · " + diff;
                 var half2 = Loc.Tr("ур. {n}", ("n", r.Step + 1)) + " · " + r.Hp + "/" + r.MaxHp + " HP";
-                var cont = Ui.Push(Safe, Loc.Tr("Продолжить"), () => { Clear(); RunFlow.Continue(Defs, save); }, false, 24, 260, 84);
-                var sm = Ui.Label("saveinfo", cont.transform, half1 + " · " + half2, 13, new Color(1f, 0.957f, 0.839f, 0.9f), TextAnchor.MiddleCenter).Shadow(1f);
+                // .menu .btn.big: подпись 28px (было 24), под ней .btn small 14px шириной 230 (было 13px и 226)
+                var cont = Ui.Push(Safe, Loc.Tr("Продолжить"), () => { Clear(); RunFlow.Continue(Defs, save); }, false, 28, 260, 84);
+                var sm = Ui.Label("saveinfo", cont.transform, half1 + " · " + half2, 14, new Color(1f, 0.957f, 0.839f, 0.9f), TextAnchor.MiddleCenter).Shadow(1f);
                 sm.raycastTarget = false;
-                var two = sm.preferredWidth > 226;
-                if (two) { sm.text = half1 + "\n" + half2; sm.lineSpacing = 0.9f; }
+                var two = sm.preferredWidth > 230;
+                if (two) { sm.text = half1 + "\n" + half2; sm.LineHeight(16f / 14); }   // .saveinfo.two: половины строками по 16
                 sm.rectTransform.anchorMin = Vector2.zero;
                 sm.rectTransform.anchorMax = new Vector2(1, 0);
                 sm.rectTransform.pivot = new Vector2(0.5f, 0);
                 sm.rectTransform.sizeDelta = new Vector2(-30, two ? 32 : 18);
                 sm.rectTransform.anchoredPosition = new Vector2(0, two ? 5 : 9);   // .saveinfo: низ строки в 10 от низа кнопки
                 var ct = cont.GetComponentInChildren<Text>().rectTransform;
-                ct.offsetMin = new Vector2(ct.offsetMin.x, two ? 40 : 30);
-                ct.offsetMax = new Vector2(ct.offsetMax.x, -8);
+                ct.offsetMin = new Vector2(ct.offsetMin.x, two ? 40 : 28.6f);   // строка подписи 41.4 с 10 от верха кнопки
+                ct.offsetMax = new Vector2(ct.offsetMax.x, two ? -8 : -10);
                 ((RectTransform)cont.transform).At(new Vector2(0.5f, 0f), new Vector2(0, 434.7f), new Vector2(270, 80));   // .btn.big 270×80 с 385
             }
             // без сохранения «Новая игра» — главная красная кнопка (.btn.big 270×62), с сохранением главная «Продолжить»

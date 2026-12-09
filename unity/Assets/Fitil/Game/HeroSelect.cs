@@ -468,7 +468,7 @@ namespace Fitil.Game
                 nm.Pref(274, 21);
                 Hud.TierTag(nm, 274, r.Tier, rid == h.Relic ? Loc.Tr("Особенность") : Hud.TierLabel(r.Tier));
                 var d = Ui.Label("desc", text, r.Desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.88f), TextAnchor.MiddleLeft);
-                d.lineSpacing = 0.95f;
+                d.LineHeight(1.15f);   // .rrow small: строки 14.95 (было 13.6)
                 d.Pref(274);
             }
             Gap(12);

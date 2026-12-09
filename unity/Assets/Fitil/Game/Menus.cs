@@ -287,11 +287,15 @@ namespace Fitil.Game
             var row = Ui.Node("trow", col);
             row.Line(6, TextAnchor.MiddleLeft);
             // длинная подпись («Розыгрыш карты») встаёт в две строки, как в веб-версии, а не мельчает
-            var l = Ui.Label("label", row, label, 15, Ui.Paper, TextAnchor.MiddleLeft, true);
+            // .tlabel: 16px, строка 24 (normal у Kurale), в две строки 48. Было 15px с шагом 20, а одно длинное слово
+            // (de «Animationen») ужималось подбором кегля; в веб-версии оно чуть выходит за свои 84 и не мельчает
+            var l = Ui.Label("label", row, label, 16, Ui.Paper, TextAnchor.MiddleLeft, true);
             // .trow: подпись 84, два переключателя по 104, зазоры 6 (было 96 и 100: переключатели стояли на 12 правее)
             var two = l.preferredWidth > 84 && label.Contains(" ");
-            l.lineSpacing = 0.9f;
-            l.Fit(11).Pref(84, two ? 44 : 24);
+            l.LineHeight(1.5f);
+            if (two) l.Fit(11);
+            else { l.horizontalOverflow = HorizontalWrapMode.Overflow; l.verticalOverflow = VerticalWrapMode.Overflow; }
+            l.Pref(84, two ? 48 : 24);
             row.Pref(304, two ? 48 : 24);   // .trow 24, в две строки 48
             return row;
         }

@@ -146,9 +146,11 @@ namespace Fitil.Game
             var cw = w - 2 * padS;
             // длинное имя через дефис переносится после дефиса, как в веб-версии (uGUI сам так не умеет)
             if (!boss && title.Length > 12 && !title.Contains(" ") && title.Contains("-")) title = title.Replace("-", "-\n");
-            var t = Ui.Label("title", rt, title, boss ? 18 : 15, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
+            // .enc-title: 14px (у босса 18), строки 1.05. Было 15px с lineSpacing 0.9 от строки шрифта 1.48: две строки
+            // имени шли с шагом 20 вместо 14.7 (de «Kochender / Samowar»)
+            var t = Ui.Label("title", rt, title, boss ? 18 : 14, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
             t.rectTransform.Box(padS, padT, cw, 36);
-            t.lineSpacing = 0.9f;
+            t.LineHeight(1.05f);
             t.Fit(10);
 
             var artH = boss ? 112f : 84f;
@@ -163,7 +165,7 @@ namespace Fitil.Game
             fl.Phase = i == 1 ? 1.6f : i == 2 ? 2.9f : 0f;
 
             var body = Ui.Label("text", rt, text, 13, Ui.Paper).Shadow(1f, 1f);
-            body.lineSpacing = 0.92f;
+            body.LineHeight(1.12f);   // .enc-text: 13px, строки 14.56 (было 13.2)
             body.rectTransform.Box(padS + 2, padT + 38 + artH, cw - 4, h0 - padB - padT - 40 - artH);
             body.Fit(9);
 
