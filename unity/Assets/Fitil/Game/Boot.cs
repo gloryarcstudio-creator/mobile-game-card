@@ -167,15 +167,31 @@ namespace Fitil.Game
         {
             var ring = Ui.Img(icon, corner, Ui.Circle, new Color(0.08f, 0.09f, 0.15f, 0.75f));
             ring.raycastTarget = true;   // Ui.Img по умолчанию не ловит нажатия: без этого кнопка молчит
-            ring.Outline(Ui.Gold, 2f);
             ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(1, 1);
             ring.rectTransform.pivot = new Vector2(1, 1);
             ring.rectTransform.sizeDelta = new Vector2(38, 38);
+            // #app.skin :is(#gear, #menu): без каймы, фон — резной шар ui2/round (ширина 112%, место 50% 60%), обрезанный кругом
+            // кнопки (border-radius 50%): тёмное поле с бирюзовым камнем сверху и печатью снизу. Было: серый круг с золотой
+            // каймой 2 снаружи (42 вместо 38)
+            var art = Ui.Art("ui2/round");
+            if (art)
+            {
+                ring.color = Color.white;
+                ring.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                var bg = Ui.Img("round", ring.transform, art, Color.white);
+                var w = 38 * 1.12f;
+                var h = w * art.rect.height / art.rect.width;
+                bg.rectTransform.anchorMin = bg.rectTransform.anchorMax = bg.rectTransform.pivot = new Vector2(0, 1);
+                bg.rectTransform.sizeDelta = new Vector2(w, h);
+                bg.rectTransform.anchoredPosition = new Vector2((38 - w) * 0.5f, -(38 - h) * 0.6f);
+            }
+            else ring.Outline(Ui.Gold, 2f);
             var pic = Ui.Img("icon", ring.transform, "i/" + icon);
             pic.preserveAspect = true;
             pic.rectTransform.Fill();
-            pic.rectTransform.offsetMin = new Vector2(3, 3);
-            pic.rectTransform.offsetMax = new Vector2(-3, -3);
+            var pad = icon == "menu" ? 2 : 3;   // #gear padding 3, #menu 2
+            pic.rectTransform.offsetMin = new Vector2(pad, pad);
+            pic.rectTransform.offsetMax = new Vector2(-pad, -pad);
             if (!pic.sprite) Ui.Label("t", pic.transform, icon == "gear" ? "⚙" : "≡", 22, Ui.Gold).rectTransform.Fill();
             var b = ring.gameObject.AddComponent<Button>();
             b.targetGraphic = ring;
