@@ -325,7 +325,7 @@ namespace Fitil.Game
             // .diffhead: строка «Сложность» 12px с отступа 13, название 21px под ней (26..57), как в веб-версии
             var cap = Ui.Label("cap", box.transform, Loc.Tr("Сложность {a} из {b}", ("a", diff + 1), ("b", n)).ToUpperInvariant(), 12, Ui.GoldHi, TextAnchor.MiddleCenter);
             cap.rectTransform.Box(56, 12, 260, 15);
-            var head = Ui.Label("head", box.transform, d.Name + (won ? " <color=#9FE08A>✓</color>" : ""), 21, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f);
+            var head = Ui.Label("head", box.transform, d.Name + (won ? " <color=#7AD07A><size=16>✓</size></color>" : ""), 21, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f);
             head.rectTransform.Box(56, 26, 260, 31);
             Arrow(box.rectTransform, "‹", 13, diff > 0, () => SetDiff(diff - 1));
             Arrow(box.rectTransform, "›", 319, diff < n - 1, () => SetDiff(diff + 1));
@@ -338,9 +338,16 @@ namespace Fitil.Game
                 ((RectTransform)pip.transform).Box(x0 + i * (pipW + 8), 57, pipW, 16);
                 // .dpip 44×9 с тёмной каймой 1.5 (var(--ink)): без неё пустые деления сливались с плашкой
                 Color fill = i <= diff ? PipTints[Mathf.Min(i, PipTints.Length - 1)] : new Color32(0x2A, 0x23, 0x33, 0xFF);
-                Color rim = Progress.Has("winsDiff", (double)i) ? new Color32(0x9F, 0xE0, 0x8A, 0xFF) : new Color32(0x17, 0x12, 0x1F, 0xFF);
-                var bar = Ui.Bordered("bar", pip.transform, fill, rim, 4.5f, 1.5f);
+                var bar = Ui.Bordered("bar", pip.transform, fill, new Color32(0x17, 0x12, 0x1F, 0xFF), 4.5f, 1.5f);
                 bar.rectTransform.Box(0, 4, pipW, 9);
+                // побеждённая сложность: маленькая зелёная галочка над делением (.dpip.won::after, 11px на 15 выше), кайма та же.
+                // Раньше вместо неё зеленела кайма, а у названия стояла галочка 21px другого цвета
+                if (Progress.Has("winsDiff", (double)i))
+                {
+                    var tick = Ui.Label("won", pip.transform, "✓", 11, new Color32(0x7A, 0xD0, 0x7A, 0xFF));
+                    tick.raycastTarget = false;
+                    tick.OneLine().rectTransform.Box(0, -11, pipW, 13);
+                }
             }
             var hint = Ui.Label("hint", box.transform, d.Hint, 14, new Color(1, 1, 1, 0.78f));
             // .diffhint: с отступа 76, строки 1.2, сверху вниз

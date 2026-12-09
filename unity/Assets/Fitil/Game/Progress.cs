@@ -227,6 +227,8 @@ namespace Fitil.Game
             var i = 0;
             foreach (var a in List) Got[Id(a)] = Now - day * (1 + i++ % 40);
             A["seenAt"] = (double)Now;
+            // победы на первых двух сложностях: галочки над делениями и у названия сложности на выборе героя (кадры 59)
+            foreach (var d in new[] { 0.0, 1.0 }) if (!Has("winsDiff", d)) Set("winsDiff").Add(d);
             Runs.Clear();
             Dictionary<string, object> Rec(bool win, string cls, int diff, int lvl, double ago, string by, string fin, params string[] relics) => new Dictionary<string, object>
             {
