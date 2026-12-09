@@ -468,9 +468,9 @@ namespace Fitil.Game
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
             // .page h1: 30px, длинное название (больше 14 знаков) 26px (h1.long); высота строки 1.05.
             // Своя высота строки у шрифта больше: заголовок занимал 44 вместо 31.5 и картинка стояла на 13 ниже
-            var story = Defs.StoryStr("title") ?? "";
-            var hs = story.Length > 14 ? 26 : 30;
-            var h1 = Ui.Label("title", page, story, hs, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
+            var storyTitle = Defs.StoryStr("title") ?? "";
+            var hs = storyTitle.Length > 14 ? 26 : 30;
+            var h1 = Ui.Label("title", page, storyTitle, hs, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
             h1.LineHeight(1.05f);
             var hg = h1.cachedTextGeneratorForLayout;
