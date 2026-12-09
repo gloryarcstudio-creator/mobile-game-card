@@ -119,7 +119,8 @@ namespace Fitil.Game
                 {
                     if (!rt) continue;
                     cg.alpha = dying ? 1 : k;
-                    rt.anchoredPosition = home + new Vector2(0, dying ? 0 : -24 * (1 - k));
+                    // ряд статусов врага в плотном виде стоит выше своего места (EHome): появление не должно его сбрасывать
+                    rt.anchoredPosition = (rt == eStatus ? EHome : home) + new Vector2(0, dying ? 0 : -24 * (1 - k));
                 }
                 if (!enemyBox || dying) return;
                 enemyBox.anchoredPosition = enemyHome + new Vector2(0, -24 * (1 - k));
@@ -155,6 +156,7 @@ namespace Fitil.Game
             // и стояли на 3 ниже
             hStatus = Ui.Node("hstatus", root).Box(8, 526, 384, 26, 0);
             CenterPivot(hStatus);
+            hPos = hStatus.anchoredPosition;
             Row(hStatus, TextAnchor.MiddleCenter, 4 + 3);   // .hstatus: justify-content center, gap 4 между рамками (кайма 1.5 снаружи плашек)
 
             hand = Ui.Node("hand", root).Box(0, 560, 400, 200, 0);
@@ -342,6 +344,7 @@ namespace Fitil.Game
 
             eStatus = Ui.Node("estatus", root).Box(4, 459, 392, 22);
             CenterPivot(eStatus);
+            ePos = eStatus.anchoredPosition;
             Row(eStatus, TextAnchor.MiddleCenter, 4 + 3);   // gap 4 между рамками, кайма снаружи плашек
         }
 
@@ -627,7 +630,7 @@ namespace Fitil.Game
             // зазор 4 между рамками (у героя в плотном виде 3), кайма 1.5 рисуется снаружи плашек
             hStatus.GetComponent<HorizontalLayoutGroup>().spacing = d ? 6 : 7;
             // .estatus margin-top 6 → 4, .hstatus bottom 308 → 302: середины рядов на 4,5 выше и на 10,5 ниже
-            eStatus.anchoredPosition = ePos + (d ? new Vector2(0, 4.5f) : Vector2.zero);
+            eStatus.anchoredPosition = EHome;
             hStatus.anchoredPosition = hPos - (d ? new Vector2(0, 10.5f) : Vector2.zero);
         }
 
@@ -827,9 +830,12 @@ namespace Fitil.Game
         // Значков статуса бывает больше, чем входит в строку: тогда они встают в несколько рядов, как в веб-версии
         // (flex-wrap): у врага ряды растут вниз, у героя вверх. Раскладка идёт кадром позже отрисовки,
         // когда старые значки уже убраны.
+        // ePos и hPos — места рядов, запомненные при постройке. Раньше они запоминались при первой раскладке, когда враг
+        // ещё только появлялся (ряд на 24 ниже): плотный вид включался зря, а сдвиг ряда врага вверх затирало появление
         int wrapAt = -1;
-        bool statusPos, dense;
+        bool dense;
         Vector2 ePos, hPos;
+        Vector2 EHome => ePos + (dense ? new Vector2(0, 4.5f) : Vector2.zero);
         float WrapChips(RectTransform row, float max, bool down)
         {
             if (!row) return 0;
@@ -899,7 +905,6 @@ namespace Fitil.Game
             if (wrapAt >= 0 && Time.frameCount >= wrapAt)
             {
                 wrapAt = -1;
-                if (!statusPos) { statusPos = true; ePos = eStatus.anchoredPosition; hPos = hStatus.anchoredPosition; }
                 // как в вебе: плотность решается по обычному виду. Новые значки уже нарисованы в прежнем виде, чтобы не мигали,
                 // и всё переключается в одном кадре
                 DenseLook(false);
