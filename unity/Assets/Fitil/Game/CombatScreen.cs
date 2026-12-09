@@ -1178,6 +1178,14 @@ namespace Fitil.Game
         /// <summary>Для снимка: темнота последнего удара без конца боя.</summary>
         public void TourFallen() => Fallen();
 
+        /// <summary>Для снимка: подсказка к намерению врага, как после нажатия на него (через секунду, когда намерение уже на месте).</summary>
+        public IEnumerator TourTip()
+        {
+            yield return new WaitForSecondsRealtime(1.2f);
+            var b = intentRow ? intentRow.GetComponentInChildren<Button>() : null;
+            if (b) b.onClick.Invoke();
+        }
+
         public IEnumerator TourMoves(bool select, bool endTurn)
         {
             yield return new WaitForSecondsRealtime(endTurn ? 0.5f : 1.5f);

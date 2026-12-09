@@ -45,6 +45,8 @@ namespace Fitil.Game
                 ("29_fight_enemy_turn", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, true)); }),
                 ("35_pick_upgrade", () => { Rest(false); Prompt(DeckPrompt.Upgrade, 0, _ => { }); }),
                 ("36_pick_remove", () => { Rest(false); Prompt(DeckPrompt.Remove, 0, _ => { }); }),
+                // подсказка к намерению врага (нажатие на значок)
+                ("26_fight_tip_t2000", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourTip()); }),
                 // пустой сброс в начале боя: «Пусто» и кнопка сразу под ним
                 ("36_pile_empty", () => { Fight(foe, "fight"); ShowPile(new List<CardInst>(), Loc.Tr("Сброс")); }),
                 // короткие сообщения и числа героя: снимок через полсекунды, пока они на экране
