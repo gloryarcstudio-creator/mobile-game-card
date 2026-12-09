@@ -480,6 +480,19 @@ namespace Fitil.Game
             run.St["last"] = now;
         }
 
+        /// <summary>Брошенный забег (новая игра поверх сохранения): в журнал он не попадает, но его урон, монеты и время
+        /// идут в общий счёт, ведь сыгранные карты и победы из него там уже есть (askNewGame в веб-версии).</summary>
+        public static void Abandon(RunState run)
+        {
+            if (run == null) return;
+            long S0(string k) => run.St.TryGetValue(k, out var v) ? v : 0;
+            St["dmg"] = Num(St, "dmg") + S0("dmg");
+            St["ms"] = Num(St, "ms") + S0("ms");
+            St["gold"] = Num(St, "gold") + S0("gold");
+            St["runDmg"] = Math.Max(Num(St, "runDmg"), S0("dmg"));
+            SaveStats();
+        }
+
         /// <summary>После второй попытки забег возвращается к снимку, но время, урон и сыгранные карты остаются (keepSt).</summary>
         public static void KeepSt(RunState run, Dictionary<string, long> prev)
         {

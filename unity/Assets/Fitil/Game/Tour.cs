@@ -208,6 +208,9 @@ namespace Fitil.Game
             yield return Shot("45_cx_card", () => Progress.ShowCodex(null, "c", "eveninglamp"));
             yield return Shot("46_cx_relics", () => Progress.ShowCodex(null, "r"));
             yield return Shot("47_cx_relic", () => Progress.ShowCodex(null, "r", "oilcan"));
+            // вопросы в рамке паузы: новая игра поверх сохранения и сброс прогресса (в веб-версии .askbox)
+            yield return Shot("48_ask_new", () => { Menus.Close(); boot.TourAskNew(); });
+            yield return Shot("49_ask_reset", () => Menus.TourAskReset());
 
             // достижения полученными, история забегов и карты героя
             Menus.Close();

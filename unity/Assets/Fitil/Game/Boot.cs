@@ -565,17 +565,27 @@ namespace Fitil.Game
             }
         }
 
-        /// <summary>Новая игра поверх сохранения: сначала спросить, ведь сохранённый забег пропадёт.</summary>
+        /// <summary>Новая игра поверх сохранения: сначала спросить, ведь сохранённый забег пропадёт. Окно то же, что «Сбросить
+        /// прогресс?» (.askbox). Как в веб-версии, «Начать заново» сразу стирает сохранение (раньше «Продолжить» оставалось,
+        /// если вернуться с выбора героя), а урон, монеты и время брошенного забега идут в общий счёт статистики.</summary>
         void AskNewGame(SaveFile save)
         {
-            var layer = Overlay.Open(out var root);
-            var col = Ui.Node("ask", root).Box(26, 250, 348, 320);
-            col.Column(14, TextAnchor.MiddleCenter, 24, 24, 50, 30);
-            Ui.Frame(col, "ui2/panel", 0.494f, 2, 49, 2, 10);
-            Ui.Label("title", col, Loc.Tr("Начать заново?"), 26, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f).Pref(290, 36);
-            Ui.Label("hint", col, Loc.Tr("Сохранённый забег на уровне {n} из {total} будет потерян.", ("n", save.Run.Step + 1), ("total", Defs.MaxSteps)), 17, Ui.Paper).Pref(290);
-            Ui.Push(col, Loc.Tr("Начать заново"), () => { Destroy(layer); ShowHeroes(); }, false, 20, 220, 52);
-            Ui.Push(col, Loc.Tr("Отмена"), () => Destroy(layer), true, 18, 160, 46);
+            Menus.Ask(Loc.Tr("Начать заново?"), Loc.Tr("Сохранённый забег на уровне {n} из {total} будет потерян.", ("n", save.Run.Step + 1), ("total", Defs.MaxSteps)),
+                Loc.Tr("Начать заново"), () =>
+                {
+                    Menus.Close();
+                    Progress.Abandon(save.Run);
+                    RunFlow.ClearSave(Defs);
+                    ShowHeroes();
+                }, Menus.Close);
+        }
+
+        /// <summary>Тур: титул и окно «Начать заново?» над сохранённым забегом (кадр 48_ask_new).</summary>
+        internal void TourAskNew()
+        {
+            ShowTitle();
+            var s = RunFlow.LoadSave(Defs);
+            if (s != null) AskNewGame(s);
         }
 
         public void ShowHeroes()

@@ -431,10 +431,8 @@ namespace Fitil.Game
         // ================= сброс =================
         static void AskReset(Action back)
         {
-            var col = Panel(Loc.Tr("Сбросить прогресс?"), 230, () => ShowSettings(back), out _, 44);
-            col.GetComponent<VerticalLayoutGroup>().spacing = 11;
-            Ui.Label("hint", col, Loc.Tr("Сохранённый забег, статистика и достижения будут удалены. Настройки и покупки останутся."), 14, new Color(1, 1, 1, 0.8f)).Pref(270);
-            Ui.Push(col, Loc.Tr("Сбросить"), () =>
+            Ask(Loc.Tr("Сбросить прогресс?"), Loc.Tr("Сохранённый забег, статистика и достижения будут удалены. Настройки и покупки останутся."),
+                Loc.Tr("Сбросить"), () =>
             {
                 var flow = RunFlow.Current;
                 if (flow != null && flow.FightBusy) { Hud.Toast(Loc.Tr("Дождись конца хода")); return; }
@@ -444,8 +442,31 @@ namespace Fitil.Game
                 Progress.Reset();
                 Boot.Instance.ShowTitle();
                 Hud.Toast(Loc.Tr("Прогресс сброшен"));
-            }, false, 20, 260, 52);
-            Ui.Push(col, Loc.Tr("Отмена"), () => ShowSettings(back), true, 18, 260, 48);
+            }, () => ShowSettings(back));
+        }
+
+        /// <summary>Тур: окно «Сбросить прогресс?» (кадр 49_ask_reset), «Отмена» возвращает в настройки.</summary>
+        internal static void TourAskReset() => AskReset(null);
+
+        /// <summary>Вопрос в рамке паузы (.askbox: «Начать заново?», «Сбросить прогресс?»). Как в веб-версии: рамка с 270,
+        /// заголовок 21 в одну строку (поле сверху 3, снизу 9 + 8), подсказка 14 с шагом 17.5 и полем 4, обе кнопки 260×50
+        /// через 11, снизу 44; крестик работает как «Отмена». Раньше окно стояло на 40 выше, заголовок был 26, кнопки разные.</summary>
+        internal static void Ask(string title, string hint, string yes, Action onYes, Action onNo)
+        {
+            var col = Panel(title, 270, onNo, out _, 44);
+            var v = col.GetComponent<VerticalLayoutGroup>();
+            v.spacing = 11;
+            v.padding.top = 19;
+            var t = col.Find("title").GetComponent<Text>();
+            t.fontSize = 21;
+            t.alignment = TextAnchor.UpperCenter;
+            t.OneLine().Pref(212, 37);
+            var h = Ui.Label("hint", col, hint, 14, new Color(1, 1, 1, 0.8f));
+            h.Lines(1.25f, 270);
+            h.alignment = TextAnchor.UpperCenter;
+            h.GetComponent<LayoutElement>().preferredHeight += 4;
+            Ui.Push(col, yes, onYes, false, 20, 260, 50);
+            Ui.Push(col, Loc.Tr("Отмена"), onNo, true, 20, 260, 50);
         }
     }
 
