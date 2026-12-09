@@ -530,6 +530,9 @@ namespace Fitil.Game
             lay.childForceExpandWidth = false;
             var le = plate.gameObject.AddComponent<LayoutElement>();
             le.preferredHeight = h;
+            // у HorizontalLayoutGroup плашки childForceExpandHeight по умолчанию true: она объявляла себя растяжимой, и ряд
+            // намерений (42) растягивал её до 42 + кайма = 46 вместо 40
+            if (it) le.flexibleHeight = 0;
             if (icon != null)
             {
                 var sp = Ui.Art(icon);
