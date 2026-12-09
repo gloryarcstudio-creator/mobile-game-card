@@ -232,6 +232,14 @@ namespace Fitil.Game
                 var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
                 if (hs) hs.TourCards("lamp");
             });
+            // платный герой: серая плитка, зелёная кнопка «Открыть» с замком, «Магазин»
+            yield return Shot("59_hero_locked", () =>
+            {
+                Menus.Close();
+                boot.ShowHeroes();
+                var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
+                if (hs) hs.TourPick("grinder");
+            });
 
             // все карты игры страницами (обычные и улучшенные): проверка надписей на каждой
             var all = new List<CardInst>();

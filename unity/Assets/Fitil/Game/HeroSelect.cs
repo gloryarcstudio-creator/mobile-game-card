@@ -106,7 +106,8 @@ namespace Fitil.Game
                 var face = Ui.Portrait("face", rt, h.Id, 78, 58);
                 face.rectTransform.Box(6, 5, 78, 58);
                 // невыбранный герой приглушён, закрытый почти серый; цветной фон остаётся (.clscard .cp svg: grayscale и brightness)
-                if (!on && face.transform.Find("face") is Transform ft && ft.GetComponent<Image>() is Image fi)
+                // закрытый герой серый и выбранным: правило .clscard.locked стоит в css после .clscard.on (имя тоже #a89cbc)
+                if ((!on || !owned) && face.transform.Find("face") is Transform ft && ft.GetComponent<Image>() is Image fi)
                 {
                     fi.sprite = Ui.Gray(fi.sprite, owned ? 0.55f : 0.9f);
                     var br = owned ? 0.8f : 0.55f;
@@ -118,7 +119,7 @@ namespace Fitil.Game
                     lockIc.preserveAspect = true;
                     lockIc.rectTransform.Box(58, 36, 26, 26);
                 }
-                var name = Ui.Label("name", rt, h.Name, 16, on ? Ui.GoldHi : owned ? (Color)new Color32(0xD8, 0xD0, 0xE4, 0xFF) : new Color(0.75f, 0.75f, 0.8f), TextAnchor.MiddleCenter, true).Shadow().Fit(9);
+                var name = Ui.Label("name", rt, h.Name, 16, !owned ? (Color)new Color32(0xA8, 0x9C, 0xBC, 0xFF) : on ? Ui.GoldHi : (Color)new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleCenter, true).Shadow().Fit(9);
                 name.rectTransform.Box(2, 68, 86, 24);
                 i++;
             }
@@ -375,25 +376,57 @@ namespace Fitil.Game
         void Buttons(bool owned)
         {
             var row = Ui.Node("btns", bottom).Box(0, 142, 400, 62);
-            row.Line(10, TextAnchor.MiddleCenter);
-            Ui.Push(row, Loc.Tr("Назад"), () => { Sound.Sfx("click"); cancel?.Invoke(); }, true, 18, 110, 50);
+            // .clsbtns: кнопки шириной по подписи через 26 (#app.skin .clsbtns). «Назад» 18 с полями 18 (высота 45), «В путь» 28
+            // с полями 40; у закрытого героя «Назад» и «Магазин» 16 с полями 12 (высота 42). Раньше ширины были постоянные:
+            // «Назад» 110 налезал на конверт кнопки «В путь», а de «Aufbrechen» ужимался в 164
+            row.Line(26, TextAnchor.MiddleCenter);
+            Ui.Push(row, Loc.Tr("Назад"), () => { Sound.Sfx("click"); cancel?.Invoke(); }, true, owned ? 18 : 16, 110, owned ? 45 : 42).FitWidth(owned ? 36 : 24, 0, 200);
             if (owned)
             {
-                Ui.Push(row, Loc.Tr("В путь"), () => { Sound.Sfx("click"); go?.Invoke(current, diff); }, false, 28, 164, 62);
+                Ui.Push(row, Loc.Tr("В путь"), () => { Sound.Sfx("click"); go?.Invoke(current, diff); }, false, 28, 164, 62).FitWidth(80, 0, 360);
                 return;
             }
-            var price = Store.PriceOf("hero_" + current);
             var cls = current;
-            Ui.Push(row, Loc.Tr("герой::Открыть") + "\n<size=13>" + price + "</size>", () => StoreScreen.Buy("hero_" + cls, () => { if (this) Pick(cls); }), false, 19, 140, 58);
+            BuyHero(row, Store.PriceOf("hero_" + cls), () => StoreScreen.Buy("hero_" + cls, () => { if (this) Pick(cls); }));
             Ui.Push(row, Loc.Tr("Магазин"), () =>
             {
                 Sound.Sfx("click");
                 StoreScreen.Show(() => { Menus.Close(); if (this) Pick(cls); });
-            }, true, 17, 110, 50);
+            }, true, 16, 110, 42).FitWidth(24, 0, 200);
+        }
+
+        /// <summary>.btn.buyhero: зелёная кнопка (рамка 3 цвета чернил, радиус 10, тень 4 вниз), замок 28, «Открыть» 21 и цена 17
+        /// строкой ниже, по левому краю; поля 7 и 14, между замком и подписью 8. Раньше была красная кнопка 140×58 без замка.</summary>
+        static void BuyHero(RectTransform row, string price, Action onClick)
+        {
+            var paper = new Color32(0xFF, 0xF4, 0xD6, 0xFF);
+            var edge = Ui.Bordered("buy", row, new Color32(0x3F, 0x82, 0x45, 0xFF), Ui.Ink, 10, 3).Shadow(4, 1);
+            edge.raycastTarget = true;
+            var shine = Ui.Round("shine", edge.transform, new Color(1, 1, 1, 0.12f)).Radius(7);
+            shine.raycastTarget = false;
+            shine.rectTransform.Fill();
+            shine.rectTransform.offsetMin = new Vector2(3, 30);
+            shine.rectTransform.offsetMax = new Vector2(-3, -3);
+            var lockIc = Ui.Img("lock", edge.transform, "i/lock");
+            lockIc.preserveAspect = true;
+            lockIc.raycastTarget = false;
+            lockIc.rectTransform.At(new Vector2(0, 0.5f), new Vector2(17 + 14, 0), new Vector2(28, 28));
+            var open = Ui.Label("open", edge.transform, Loc.Tr("герой::Открыть"), 21, paper, TextAnchor.UpperLeft, true).OneLine().Shadow();
+            var cost = Ui.Label("price", edge.transform, price, 17, paper, TextAnchor.UpperLeft).OneLine();
+            var w = Mathf.Ceil(Mathf.Max(open.preferredWidth, cost.preferredWidth));
+            open.rectTransform.Box(53, 10, w, 21);
+            cost.rectTransform.Box(53, 33, w, 17);
+            edge.Pref(w + 70, 60);
+            var b = edge.gameObject.AddComponent<Button>();
+            b.targetGraphic = edge;
+            b.onClick.AddListener(() => onClick());
         }
 
         /// <summary>Свои карты героя, его талисманы и стартовая колода (showClassCards).</summary>
         internal void TourCards(string id) => ShowCards(id);
+
+        /// <summary>Тур: выбрать героя (кадр 59_hero_locked с платным героем).</summary>
+        internal void TourPick(string id) { if (data.Classes.ContainsKey(id)) Pick(id); }
 
         void ShowCards(string id)
         {
