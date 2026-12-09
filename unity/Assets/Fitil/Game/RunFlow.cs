@@ -308,9 +308,12 @@ namespace Fitil.Game
             var top = 91f;
             if (!string.IsNullOrEmpty(hint))
             {
-                var h = Ui.Label("hint", root, hint, 15, new Color(0.9f, 0.88f, 0.8f, 0.85f)).Shadow();
-                h.rectTransform.Box(20, 76, 360, 22);
-                top = 104;
+                // .ovhint: 14px строками 16 с 83 (поле -8 сверху, 14 снизу), сетка с 113 и ниже на каждую лишнюю строку.
+                // Было 15px в рамке 76..98 и сетка со 104: карты стояли на 9 выше веб-версии
+                var h = Ui.Label("hint", root, hint, 14, new Color(0.9f, 0.88f, 0.8f, 0.85f)).Shadow();
+                var hh = h.Lines(16f / 14, 380);
+                h.rectTransform.Box(10, 83, 380, hh);
+                top = 83 + hh + 14;
             }
             // прокручиваемая сетка: по три карты в ряд шириной 90, как .grid в веб-версии (между рядами 16, между картами 8).
             // Кнопка закрытия стоит сразу под сеткой, а у длинной колоды держится у нижнего края (position: sticky).
