@@ -484,6 +484,7 @@ namespace Fitil.Game
             var h1 = Ui.Label("title", page, storyTitle, hs, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
             h1.LineHeight(1.05f);
+            h1.Balance(250);   // text-wrap: balance
             var hg = h1.cachedTextGeneratorForLayout;
             hg.Populate(h1.text, h1.GetGenerationSettings(new Vector2(250, 1000)));
             h1.verticalOverflow = VerticalWrapMode.Overflow;

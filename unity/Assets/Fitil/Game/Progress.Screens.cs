@@ -255,7 +255,7 @@ namespace Fitil.Game
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
             // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
             if (nameT.preferredWidth > TextW) nameT.fontSize = 15;
-            nameT.Pref(TextW);
+            nameT.Balance(TextW).Pref(TextW);   // .atext h3: text-wrap balance
             var desc = (Json.Str(Json.Get(a, "desc")) ?? "").Replace("{p}", "<color=#F3D27C>" + Fmt(p) + "/" + Fmt(goal) + "</color>");
             var d = Ui.Label("desc", text, desc, 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft);
             d.lineSpacing = 0.95f;

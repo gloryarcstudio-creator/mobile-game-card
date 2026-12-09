@@ -67,8 +67,9 @@ namespace Fitil.Game
                 b.transition = Selectable.Transition.None;
                 b.onClick.AddListener(() => { Sound.Sfx("card"); G.TakeCard(id); Hud.Flush(G); Next(); });
             }
-            Spacer(col, 14);
-            Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50);
+            // .reward-cards: поле 40 под картами; «Пропустить» — .btn.ghost по ширине подписи (поля 22), а не 151 на всех языках
+            Spacer(col, 4.5f);
+            Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50).FitWidth(44, 80, 260);
             return p;
         }
 
@@ -144,7 +145,7 @@ namespace Fitil.Game
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
-            Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f).Pref(250);
+            Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f).Balance(250).Pref(250);   // .page h1: text-wrap balance
             BookPic(page, pic, 220, dim);
             Ui.Label("story", page, story, 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
             var st = Ui.Label("stats", page, stats, 15, new Color32(0x5A, 0x2A, 0x26, 0xFF));
@@ -164,8 +165,10 @@ namespace Fitil.Game
                 st.text = best;
             }
             Spacer(col, 14);
-            if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68);
-            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);
+            // большая кнопка и маленькая «Главное меню» шириной по подписи (.btn: поля 44, у .ghost 20), а не одной ширины на всех языках
+            if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68).FitWidth(88, 200, 360);
+            var home = Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);
+            if (rec != null) home.FitWidth(40, 110, 300);
             return p;
         }
 
@@ -292,7 +295,7 @@ namespace Fitil.Game
             }
             Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24, 82);
             if (stepSnap != null) Rv("Вернуться до боя", "снова на развилке перед этим боем", false, stepSnap, 20, 81);
-            Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40);
+            Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40).FitWidth(40, 120, 300);
         }
 
         /// <summary>Конец забега без второй попытки: книга поражения.</summary>
@@ -320,8 +323,8 @@ namespace Fitil.Game
             Ui.Ribbon(col, Loc.Tr("Итоги забега"));
             Progress.SummaryCard(col, rec, defs);
             // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns)
-            Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68);
-            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40);
+            Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68).FitWidth(88, 200, 360);
+            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40).FitWidth(40, 110, 300);
         }
 
         static void BookPic(RectTransform page, string pic, float h, bool dim)

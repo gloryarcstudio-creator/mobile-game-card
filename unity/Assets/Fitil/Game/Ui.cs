@@ -203,6 +203,35 @@ namespace Fitil.Game
             return h;
         }
 
+        /// <summary>text-wrap: balance из веб-версии: если текст в ширину width ложится в несколько строк, строки делаются
+        /// примерно равными (самая узкая ширина, при которой строк столько же), переносы ставятся явно. Только для
+        /// простого текста с пробелами: без тегов, без своих переносов (японский и китайский переносит SolidFit).</summary>
+        public static Text Balance(this Text t, float width)
+        {
+            var s = t.text;
+            if (string.IsNullOrEmpty(s) || s.IndexOf(' ') < 0 || s.IndexOf('<') >= 0 || s.IndexOf('\n') >= 0 || s.IndexOf('\u00AD') >= 0) return t;
+            var g = new TextGenerator();
+            int Count(float w) { g.Populate(s, t.GetGenerationSettings(new Vector2(w, 4000))); return g.lineCount; }
+            var n = Count(width);
+            if (n < 2) return t;
+            float lo = 1, hi = width;
+            for (var i = 0; i < 14; i++) { var mid = (lo + hi) / 2; if (Count(mid) > n) lo = mid; else hi = mid; }
+            if (Count(hi + 0.5f) != n) return t;
+            var starts = new List<int>();
+            foreach (var l in g.lines) starts.Add(l.startCharIdx);
+            var parts = new List<string>();
+            for (var i = 0; i < starts.Count; i++)
+            {
+                var a = starts[i]; var b = i + 1 < starts.Count ? starts[i + 1] : s.Length;
+                if (a < 0 || b > s.Length || b <= a) return t;
+                // перенос должен прийтись на пробел или дефис, иначе номера знаков не совпали с текстом: оставить как есть
+                if (b < s.Length && s[b - 1] != ' ' && s[b - 1] != '-' && s[b] != ' ') return t;
+                parts.Add(s.Substring(a, b - a).Trim());
+            }
+            t.text = string.Join("\n", parts);
+            return t;
+        }
+
         /// <summary>Тень под ногами (#app.painted-bg :is(.enemy, .talk-art, .shopkeeper, .chest)::before): овал по низу рамки фигуры,
         /// по середине, шириной wFrac её ширины, высотой h, нижний край на bottom от низа рамки; радиальный переход
         /// closest-side rgba(8, 10, 22): .8 в середине, .45 на половине, к краю ноль. Встаёт первым ребёнком, под картинкой.</summary>
@@ -713,6 +742,20 @@ namespace Fitil.Game
             var b = Push(parent, text, onClick, ghost, size, 120, h);
             var label = b.GetComponentInChildren<Text>();
             if (label) b.Pref(Mathf.Clamp(Mathf.Ceil(label.preferredWidth) + 50, 96, max), h);
+            return b;
+        }
+
+        /// <summary>Ширина кнопки по подписи, как у .btn в веб-версии (width: auto): подпись и поля pad на обе стороны вместе.</summary>
+        public static Button FitWidth(this Button b, float pad, float min, float max)
+        {
+            var label = b.GetComponentInChildren<Text>();
+            var le = b.GetComponent<LayoutElement>();
+            if (label && le)
+            {
+                le.preferredWidth = Mathf.Clamp(Mathf.Ceil(label.preferredWidth) + pad, min, max);
+                var rt = (RectTransform)b.transform;
+                rt.sizeDelta = new Vector2(le.preferredWidth, rt.sizeDelta.y);
+            }
             return b;
         }
 

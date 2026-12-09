@@ -238,6 +238,7 @@ namespace Fitil.Game
             var w = Mathf.Min(312, t.preferredWidth + 2);
             rt.Column(0, TextAnchor.MiddleCenter, 14, 14, 7, 8);
             t.Pref(w);
+            t.Balance(w);   // .toast: text-wrap balance, плашка остаётся прежней ширины
             var fit = plate.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
