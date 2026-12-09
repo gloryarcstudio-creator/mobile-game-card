@@ -379,8 +379,8 @@ namespace Fitil.Game
             ((RectTransform)endBtn.transform).Box(297, 40, 76, 40);
             var endText = endBtn.GetComponentInChildren<Text>();
             endText.color = new Color32(0xA8, 0xF5, 0xE6, 0xFF);
-            // .btn.end: жирная подпись в две тесные строки (line-height 1.05)
-            endText.fontStyle = FontStyle.Bold;
+            // .btn.end: обычная (не жирная, font-weight 400) подпись заглавным шрифтом в две тесные строки (line-height 1.05).
+            // Жирная выходила на треть шире и ярче, чем в веб-версии
             endText.lineSpacing = 0.85f;
             // в руке есть карты, но ни одну нельзя сыграть: кнопка мягко дышит светом (endglow)
             var eg = Ui.Img("endglow", endBtn.transform, Glow.EndGlow, new Color32(120, 255, 225, 255));
