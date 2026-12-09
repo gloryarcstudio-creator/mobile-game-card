@@ -151,9 +151,11 @@ namespace Fitil.Game
             BuildEnemy(enemyId);
             BuildHeroBar();
 
-            hStatus = Ui.Node("hstatus", root).Box(8, 530, 384, 24, 0);
+            // .hstatus: 26 высотой с 526 (низ в 308 от края), значки через 4. Ряд был 24 с 530: значки растягивались до него
+            // и стояли на 3 ниже
+            hStatus = Ui.Node("hstatus", root).Box(8, 526, 384, 26, 0);
             CenterPivot(hStatus);
-            Row(hStatus, TextAnchor.MiddleCenter);   // .hstatus: justify-content center
+            Row(hStatus, TextAnchor.MiddleCenter, 4 + 3);   // .hstatus: justify-content center, gap 4 между рамками (кайма 1.5 снаружи плашек)
 
             hand = Ui.Node("hand", root).Box(0, 560, 400, 200, 0);
 
@@ -308,7 +310,7 @@ namespace Fitil.Game
 
             eStatus = Ui.Node("estatus", root).Box(4, 459, 392, 22);
             CenterPivot(eStatus);
-            Row(eStatus, TextAnchor.MiddleCenter);
+            Row(eStatus, TextAnchor.MiddleCenter, 4 + 3);   // gap 4 между рамками, кайма снаружи плашек
         }
 
         void BuildHeroBar()
@@ -506,7 +508,8 @@ namespace Fitil.Game
             // статусы (.estatus i, .hstatus i): цветная плашка по смыслу с тёмной каймой, подпись обычным шрифтом
             var status = bg != null;
             var hero = status && row == hStatus;
-            if (status) { size = hero ? 13 : 12; h = hero ? 27 : 23; }
+            // размеры статусов задаёт StatusLook (обычный и плотный вид)
+            if (status) { size = dense ? 11 : hero ? 13 : 12; h = StatusH(hero, dense); }
             var plate = Ui.Round("chip", row, status ? (Color)bg.Value : new Color32(20, 24, 38, 215)).Radius(status ? 8 : Mathf.Min(14, h * 0.4f));
             // намерение (.it): тёмная кайма 2, значок 26, поля 6 и 10. Было без каймы и со значком 36 (на 40% крупнее)
             var it = row == intentRow;
@@ -522,7 +525,7 @@ namespace Fitil.Game
                 b.onClick.AddListener(() => { Sound.Sfx("click"); Tip.Show(plate.rectTransform, tip, title); });
             }
             var lay = plate.gameObject.AddComponent<HorizontalLayoutGroup>();
-            lay.padding = status ? new RectOffset(hero ? 8 : 7, hero ? 8 : 7, 1, 1) : it ? new RectOffset(6, 10, 1, 1) : new RectOffset(4, 8, 1, 1);
+            lay.padding = it ? new RectOffset(6, 10, 1, 1) : new RectOffset(4, 8, 1, 1);
             lay.spacing = 3;
             lay.childAlignment = TextAnchor.MiddleCenter;
             lay.childControlWidth = true;
@@ -532,20 +535,22 @@ namespace Fitil.Game
             le.preferredHeight = h;
             // у HorizontalLayoutGroup плашки childForceExpandHeight по умолчанию true: она объявляла себя растяжимой, и ряд
             // намерений (42) растягивал её до 42 + кайма = 46 вместо 40
-            if (it) le.flexibleHeight = 0;
+            if (it || status) le.flexibleHeight = 0;
             if (icon != null)
             {
                 var sp = Ui.Art(icon);
                 if (sp)
                 {
                     // значок статуса обрезан кругом и увеличен, чтобы тёмная рамка картинки не съедала рисунок (.st-ico: clip-path, scale 1.34)
-                    var hole = status && icon.StartsWith("st/") ? Ui.Img("m", plate.transform, Ui.Circle, Color.white) : null;
-                    if (hole) hole.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                    // круг 90% (clip-path: circle(45%)) внутри места полного размера: значок занимает в строке 18 (20, 15), как в вебе
+                    var cell = status && icon.StartsWith("st/") ? Ui.Node("m", plate.transform) : null;
+                    var hole = cell ? Ui.Img("c", cell, Ui.Circle, Color.white) : null;
+                    if (hole) { hole.rectTransform.anchorMin = new Vector2(0.05f, 0.05f); hole.rectTransform.anchorMax = new Vector2(0.95f, 0.95f); hole.rectTransform.offsetMin = hole.rectTransform.offsetMax = Vector2.zero; hole.gameObject.AddComponent<Mask>().showMaskGraphic = false; }
                     var im = Ui.Img("i", hole ? hole.transform : plate.transform, sp, Color.white);
                     im.preserveAspect = true;
                     if (hole) { im.rectTransform.Fill(); im.rectTransform.localScale = new Vector3(1.48f, 1.48f, 1); }
-                    var ie = (hole ? hole.gameObject : im.gameObject).AddComponent<LayoutElement>();
-                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) * (hole ? 0.9f : 1f) : it ? 26 : h - 2;
+                    var ie = (cell ? cell.gameObject : im.gameObject).AddComponent<LayoutElement>();
+                    ie.preferredWidth = ie.preferredHeight = it ? 26 : h - 2;
                 }
             }
             if (!string.IsNullOrEmpty(text))
@@ -553,10 +558,45 @@ namespace Fitil.Game
                 var t = status ? Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft) : Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true).Shadow(1f);
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
             }
+            if (status) StatusLook(plate.transform, hero, dense);
             ChipChanged(row, icon, text, plate.rectTransform);
             // намерения врага покачиваются (.it: bob 1,4 с; шутиха перед взрывом чаще)
             if (row == intentRow) plate.gameObject.AddComponent<Bob>().Period = icon == "it/boom" ? 0.5f : 1.4f;
             return plate.rectTransform;
+        }
+
+        // Плашки статусов (.estatus i, .hstatus i): поле 20 и 24 (значок 18 и 20 и поля 1 и 2), кайма 1.5 снаружи, шрифт 12 и 13,
+        // поля 7 и 8, зазор 3. Плотный вид (#screen[data-dense]): поле 15, шрифт 11, поля 5, значок 15, зазор 2.
+        // Раньше ряд растягивал плашки до своей высоты (22 и 24 + кайма), а плотный вид просто уменьшал оба ряда до 0,85:
+        // у героя значки не помещались в строку и вставали в два ряда
+        static float StatusH(bool hero, bool d) => d ? 15 : hero ? 24 : 20;
+
+        static void StatusLook(Transform plate, bool hero, bool d)
+        {
+            plate.GetComponent<LayoutElement>().preferredHeight = StatusH(hero, d);
+            var lay = plate.GetComponent<HorizontalLayoutGroup>();
+            lay.padding = d ? new RectOffset(5, 5, 0, 0) : hero ? new RectOffset(8, 8, 2, 2) : new RectOffset(7, 7, 1, 1);
+            lay.spacing = d ? 2 : 3;
+            foreach (Transform c in plate)
+            {
+                var t = c.GetComponent<Text>();
+                if (t) { t.fontSize = d ? 11 : hero ? 13 : 12; continue; }
+                var ie = c.GetComponent<LayoutElement>();
+                if (ie) ie.preferredWidth = ie.preferredHeight = d ? 15 : hero ? 20 : 18;
+            }
+        }
+
+        /// <summary>Плотный вид обоих рядов статусов: плашки, зазоры между ними и место рядов.</summary>
+        void DenseLook(bool d)
+        {
+            dense = d;
+            foreach (Transform c in eStatus) StatusLook(c, false, d);
+            foreach (Transform c in hStatus) StatusLook(c, true, d);
+            // зазор 4 между рамками (у героя в плотном виде 3), кайма 1.5 рисуется снаружи плашек
+            hStatus.GetComponent<HorizontalLayoutGroup>().spacing = d ? 6 : 7;
+            // .estatus margin-top 6 → 4, .hstatus bottom 308 → 302: середины рядов на 4,5 выше и на 10,5 ниже
+            eStatus.anchoredPosition = ePos + (d ? new Vector2(0, 4.5f) : Vector2.zero);
+            hStatus.anchoredPosition = hPos - (d ? new Vector2(0, 10.5f) : Vector2.zero);
         }
 
         /// <summary>Ярость босса (.enemy.rage::after): красное зарево за спиной, дышит прозрачностью и размером.</summary>
@@ -756,7 +796,7 @@ namespace Fitil.Game
         // (flex-wrap): у врага ряды растут вниз, у героя вверх. Раскладка идёт кадром позже отрисовки,
         // когда старые значки уже убраны.
         int wrapAt = -1;
-        bool statusPos;
+        bool statusPos, dense;
         Vector2 ePos, hPos;
         float WrapChips(RectTransform row, float max, bool down)
         {
@@ -775,41 +815,51 @@ namespace Fitil.Game
         }
 
         /// <summary>Раскладывает значки по рядам и возвращает, насколько они вышли за середину первого ряда.</summary>
+        // Ряд героя растёт вверх, но первые значки стоят в верхней строке (flex-wrap в ряду, прижатом низом), а последняя строка
+        // остаётся на месте ряда. Было наоборот: первые значки внизу
         float WrapLines(RectTransform row, float max, bool down)
         {
             var lay = row.GetComponent<HorizontalLayoutGroup>();
             lay.enabled = true;
             var n = row.childCount;
             if (n < 1) return 0;
-            var h0 = ((RectTransform)row.GetChild(0)).rect.height;
-            if (n < 2) return h0 / 2;
             LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            var h = ((RectTransform)row.GetChild(0)).rect.height;
+            var half = h / 2 + 1.5f;   // с каймой
+            if (n < 2) return half;
             var w = new float[n];
             var sum = lay.spacing * (n - 1);
             // ширина по содержимому: строка, которой тесно, сжимает значки и обрезает подписи
             for (var i = 0; i < n; i++) { w[i] = Mathf.Ceil(LayoutUtility.GetPreferredWidth((RectTransform)row.GetChild(i))); sum += w[i]; }
-            // в плотном виде ряд шире своей рамки: тогда значки ставятся вручную и в одну строку, иначе строка их сожмёт
-            if (sum <= max && sum <= row.rect.width) return h0 / 2;
+            if (sum <= max && sum <= row.rect.width) return half;
             lay.enabled = false;
-            var h = ((RectTransform)row.GetChild(0)).rect.height;
-            var line = 0;
-            for (var from = 0; from < n; line++)
+            // строки: row-gap 3 у врага и 4 у героя, в плотном виде 2 и 3; кайма 1.5 снаружи плашек
+            var pitch = h + 3 + (down ? (dense ? 2 : 3) : (dense ? 3 : 4));
+            var breaks = new List<(int from, int to, float width)>();
+            for (var from = 0; from < n;)
             {
                 var to = from;
                 var width = 0f;
                 while (to < n && (to == from || width + lay.spacing + w[to] <= max)) { width += (to == from ? 0 : lay.spacing) + w[to]; to++; }
+                breaks.Add((from, to, width));
+                from = to;
+            }
+            var lines = breaks.Count;
+            for (var line = 0; line < lines; line++)
+            {
+                var (from, to, width) = breaks[line];
                 var x = -width / 2;
+                var y = down ? -line * pitch : (lines - 1 - line) * pitch;
                 for (var i = from; i < to; i++)
                 {
                     var c = (RectTransform)row.GetChild(i);
                     c.anchorMin = c.anchorMax = c.pivot = new Vector2(0.5f, 0.5f);
                     c.sizeDelta = new Vector2(w[i], h);
-                    c.anchoredPosition = new Vector2(x + w[i] / 2, (down ? -1 : 1) * line * (h + 3));   // row-gap 3
+                    c.anchoredPosition = new Vector2(x + w[i] / 2, y);
                     x += w[i] + lay.spacing;
                 }
-                from = to;
             }
-            return (line - 1) * (h + 3) + h / 2;
+            return (lines - 1) * pitch + half;
         }
 
         void Update()
@@ -818,21 +868,17 @@ namespace Fitil.Game
             {
                 wrapAt = -1;
                 if (!statusPos) { statusPos = true; ePos = eStatus.anchoredPosition; hPos = hStatus.anchoredPosition; }
-                eStatus.localScale = hStatus.localScale = Vector3.one;
-                eStatus.anchoredPosition = ePos;
-                hStatus.anchoredPosition = hPos;
+                // как в вебе: плотность решается по обычному виду. Новые значки уже нарисованы в прежнем виде, чтобы не мигали,
+                // и всё переключается в одном кадре
+                DenseLook(false);
                 var eb = eStatus.position.y - WrapChips(eStatus, 392, true) * eStatus.lossyScale.y;
                 var ht = hStatus.position.y + WrapChips(hStatus, 384, false) * hStatus.lossyScale.y;
                 // ряды врага и героя встретились: значки становятся плотнее (#screen[data-dense])
-                if (eStatus.childCount > 0 && hStatus.childCount > 0 && eb < ht + 3 * eStatus.lossyScale.y)
+                if (eStatus.childCount > 0 && hStatus.childCount > 0 && eStatus.childCount + hStatus.childCount > 5 && eb < ht + 3 * eStatus.lossyScale.y)
                 {
-                    const float k = 0.85f;
-                    eStatus.localScale = hStatus.localScale = new Vector3(k, k, 1);
-                    // ряд сжимается к своей середине, где бы ни стояла его опорная точка
-                    eStatus.anchoredPosition = ePos + Vector2.Scale(eStatus.rect.size, new Vector2(0.5f, 0.5f) - eStatus.pivot) * (1 - k);
-                    hStatus.anchoredPosition = hPos + Vector2.Scale(hStatus.rect.size, new Vector2(0.5f, 0.5f) - hStatus.pivot) * (1 - k);
-                    WrapChips(eStatus, 392 / k, true);
-                    WrapChips(hStatus, 384 / k, false);
+                    DenseLook(true);
+                    WrapChips(eStatus, 392, true);
+                    WrapChips(hStatus, 384, false);
                 }
             }
             eBar.Step();
