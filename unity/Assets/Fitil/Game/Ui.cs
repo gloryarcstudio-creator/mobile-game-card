@@ -614,7 +614,19 @@ namespace Fitil.Game
             rt.Pref(width, -1, hasHint ? (compact ? 55 : 57) : 43);   // в разговоре и встрече свитки ниже (.scr-talk .scroll: 18px, высота 55)   // свиток с пояснением в веб-версии занимает 57 по высоте (шаг 70 при зазоре 13)
             var frame = Frame(rt, "ui2/scroll", 0.5f, 20, 7.5f, 20, 6);
             frame.raycastTarget = true;
-            if (glow) frame.Outline(new Color(1f, 0.82f, 0.43f, 0.75f), 2.5f);
+            if (glow)
+            {
+                // тайный ответ светится мягким золотым ореолом вокруг свитка (.scroll.secret: drop-shadow 0 0 7px rgba(255, 210, 110, .85)),
+                // а не тонкой каймой по краю картинки
+                var halo = Img("halo", rt, Soft, new Color(1f, 0.82f, 0.43f, 0.85f));
+                halo.type = Image.Type.Sliced;
+                halo.raycastTarget = false;
+                halo.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                halo.rectTransform.Fill();
+                halo.rectTransform.offsetMin = new Vector2(-29, -15);
+                halo.rectTransform.offsetMax = new Vector2(29, 16.5f);
+                halo.rectTransform.SetAsFirstSibling();
+            }
             var t = Label("text", rt, text, compact ? 18 : 19, Ui.Ink, TextAnchor.MiddleCenter, true);   // .scroll 19px, в разговоре 18px
             t.lineSpacing = 0.9f;
             t.LineHeight(1.08f);   // .scroll: line-height 1.05
@@ -642,7 +654,7 @@ namespace Fitil.Game
             if (hasHint)
             {
                 var h = Label("hint", rt, hint, 13, new Color32(0x4A, 0x38, 0x2A, 0xFF));
-                h.lineSpacing = 0.95f;
+                h.LineHeight(14.85f / 13);   // .scroll small: 13.5px, строки 14.85 (было теснее, свиток с двумя строками выходил на 3 ниже)
             }
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = frame;
