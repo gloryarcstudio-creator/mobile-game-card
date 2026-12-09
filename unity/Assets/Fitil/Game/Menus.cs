@@ -344,19 +344,36 @@ namespace Fitil.Game
         /// <summary>Справочник: ключевые слова игры и их пояснения.</summary>
         public static void ShowGlossary(Action back = null)
         {
-            // то же окно в рамке, что и настройки, во всю высоту экрана; закрывается крестиком
-            var col = Panel(Loc.Tr("Справочник"), 62, () => { if (back != null) back(); else Close(); }, out _, 58, 792, 9, 382, 0.53f);
+            // то же окно в рамке, что и настройки, во всю высоту экрана (.ov-inner: inset 58 9 10); закрывается крестиком
+            var col = Panel(Loc.Tr("Справочник"), 58, () => { if (back != null) back(); else Close(); }, out _, 90, 792, 9, 382, 0.53f);
+            // заголовок — h2 24px жирный золотой в строке 30 с поля 23 (не лента 26px, как у настроек)
+            col.GetComponent<VerticalLayoutGroup>().padding.top = 23;
+            var title = col.Find("title").GetComponent<Text>();
+            title.fontSize = 24;
+            title.fontStyle = FontStyle.Bold;
+            title.color = Ui.GoldHi;
+            title.Pref(216, 30);
+            // .gloss: поле 8 под заголовком, ширина 306 от x 47, низ на 90 выше края окна; края списка мягко гаснут
+            Ui.Node("gap", col).Pref(318, 8);
             var list = ScrollList(col, 318);
+            list.parent.GetComponent<RectMask2D>().softness = new Vector2Int(0, 8);
+            var lay = list.GetComponent<VerticalLayoutGroup>();
+            lay.spacing = 0;
+            lay.padding = new RectOffset(6, 6, 4, 16);
+            var paper = new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.92f);
             var gl = Json.Arr(Json.Get(Boot.Instance.Data.Raw, "gloss"));
+            var first = true;
             if (gl != null)
                 foreach (var item in gl)
                 {
                     var pair = Json.Arr(item);
                     if (pair == null || pair.Count < 2) continue;
-                    Ui.Label("dt", list, Json.Str(pair[0]), 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Pref(306, 31);
-                    var dd = Ui.Label("dd", list, Json.Str(pair[1]), 15, Ui.Paper, TextAnchor.UpperLeft);
-                    dd.LineHeight(1.2f);
-                    dd.Pref(306);
+                    // dt 17px (строка 26) с полем 10, у первого 4; dd 15px, строки 18, поле 2
+                    Ui.Node("gap", list).Pref(306, first ? 4 : 10);
+                    first = false;
+                    Ui.Label("dt", list, Json.Str(pair[0]), 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Pref(306, 26);
+                    Ui.Node("gap", list).Pref(306, 2);
+                    Ui.Label("dd", list, Json.Str(pair[1]), 15, paper, TextAnchor.UpperLeft).Lines(1.2f, 306);
                 }
         }
 
