@@ -232,7 +232,7 @@ namespace Fitil.Game
         void BuildEnemy(string enemyId)
         {
             intentRow = Ui.Node("intent", root).Box(0, 66, 400, 42);
-            Row(intentRow, TextAnchor.MiddleCenter, 10);
+            Row(intentRow, TextAnchor.MiddleCenter, 14);   // .intent gap 10 между рамками; кайма 2 рисуется снаружи плашек
 
             // рамка врага (.enemy): у босса шире и выше
             var boss = tier == "boss";
@@ -508,7 +508,10 @@ namespace Fitil.Game
             var hero = status && row == hStatus;
             if (status) { size = hero ? 13 : 12; h = hero ? 27 : 23; }
             var plate = Ui.Round("chip", row, status ? (Color)bg.Value : new Color32(20, 24, 38, 215)).Radius(status ? 8 : Mathf.Min(14, h * 0.4f));
+            // намерение (.it): тёмная кайма 2, значок 26, поля 6 и 10. Было без каймы и со значком 36 (на 40% крупнее)
+            var it = row == intentRow;
             if (status) plate.Outline(Ui.Ink, 1.5f);
+            else if (it) plate.Outline(Ui.Ink, 2f);
             if (!string.IsNullOrEmpty(tip))
             {
                 plate.raycastTarget = true;
@@ -519,7 +522,7 @@ namespace Fitil.Game
                 b.onClick.AddListener(() => { Sound.Sfx("click"); Tip.Show(plate.rectTransform, tip, title); });
             }
             var lay = plate.gameObject.AddComponent<HorizontalLayoutGroup>();
-            lay.padding = status ? new RectOffset(hero ? 8 : 7, hero ? 8 : 7, 1, 1) : new RectOffset(4, 8, 1, 1);
+            lay.padding = status ? new RectOffset(hero ? 8 : 7, hero ? 8 : 7, 1, 1) : it ? new RectOffset(6, 10, 1, 1) : new RectOffset(4, 8, 1, 1);
             lay.spacing = 3;
             lay.childAlignment = TextAnchor.MiddleCenter;
             lay.childControlWidth = true;
@@ -539,7 +542,7 @@ namespace Fitil.Game
                     im.preserveAspect = true;
                     if (hole) { im.rectTransform.Fill(); im.rectTransform.localScale = new Vector3(1.48f, 1.48f, 1); }
                     var ie = (hole ? hole.gameObject : im.gameObject).AddComponent<LayoutElement>();
-                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) * (hole ? 0.9f : 1f) : h - 2;
+                    ie.preferredWidth = ie.preferredHeight = status ? (hero ? 20 : 18) * (hole ? 0.9f : 1f) : it ? 26 : h - 2;
                 }
             }
             if (!string.IsNullOrEmpty(text))
@@ -902,10 +905,12 @@ namespace Fitil.Game
             switch (it.K)
             {
                 case "attack": icon = it.Leech ? "it/leech" : "it/attack"; text = C.EnemyDmg(it.V) + (it.Hits > 0 ? "×" + it.Hits : ""); col = new Color32(0xFF, 0x9A, 0x8A, 0xFF); break;
-                case "boom": case "snuff": case "steal": text = C.EnemyDmg(it.V).ToString(); col = new Color32(0xFF, 0x9A, 0x8A, 0xFF); break;
-                case "sap": case "bury": text = "−" + it.V; col = Ui.Violet; break;
+                // цвета числа по классу .it: atk коралловый, deb и snf обычные (#f1ead8), blk голубой, buf оранжевый, cur лиловый
+                case "boom": case "steal": text = C.EnemyDmg(it.V).ToString(); col = new Color32(0xFF, 0x9A, 0x8A, 0xFF); break;
+                case "snuff": text = C.EnemyDmg(it.V).ToString(); break;
+                case "sap": case "bury": text = "−" + it.V; break;
                 case "mist": text = "≤" + it.V; col = Ui.Blue; break;
-                case "frail": case "debuff": text = it.V.ToString(); col = Ui.Violet; break;
+                case "frail": case "debuff": text = it.V.ToString(); break;
                 case "block": text = it.V.ToString(); col = Ui.Blue; break;
                 case "buff": text = "+" + it.V; col = Ui.Orange; break;
                 case "curse": text = "×" + it.N; col = Ui.Violet; break;
@@ -914,7 +919,7 @@ namespace Fitil.Game
                 case "sleep": text = Loc.Tr("Спит"); col = new Color32(0xF4, 0xE6, 0xA8, 0xFF); break;
                 default: text = it.V.ToString(); break;
             }
-            Chip(intentRow, icon, text, col, 20, 38, IntentTip(it));
+            Chip(intentRow, icon, text, col, 20, 36, IntentTip(it));   // 36 и кайма 2 = 40, как .it
         }
 
         void RenderEnemyStatus()
