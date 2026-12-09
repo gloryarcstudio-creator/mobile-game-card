@@ -187,6 +187,52 @@ namespace Fitil.Game
             return t;
         }
 
+        /// <summary>Строки как в веб-версии: шаг line-height (lh × кегль), рамка ровно на эти строки шириной width,
+        /// текст по её середине (у шрифта Unity свой межстрочный зазор, и без этого абзацы шли то теснее, то шире).
+        /// Возвращает высоту рамки.</summary>
+        public static float Lines(this Text t, float lh, float width)
+        {
+            t.LineHeight(lh);
+            var g = t.cachedTextGeneratorForLayout;
+            g.Populate(t.text, t.GetGenerationSettings(new Vector2(width, 4000)));
+            var h = Mathf.Max(1, g.lineCount) * t.fontSize * lh;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            var a = (int)t.alignment % 3;   // 0 слева, 1 по центру, 2 справа
+            t.alignment = a == 0 ? TextAnchor.MiddleLeft : a == 1 ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
+            t.Pref(width, h);
+            return h;
+        }
+
+        static readonly Dictionary<int, Sprite> rims = new Dictionary<int, Sprite>();
+
+        /// <summary>Скруглённая рамка без заливки (border у метки): линия width точек при скруглении radius.</summary>
+        public static Image Rim(string name, Transform parent, Color color, float radius, float width = 1f)
+        {
+            const int size = 32, r = 10;
+            var thick = width * r / Mathf.Max(1f, radius);   // толщина в пикселях картинки (скругление картинки 10)
+            var key = Mathf.RoundToInt(thick * 100);
+            if (!rims.TryGetValue(key, out var sp) || !sp)
+            {
+                var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[size * size];
+                for (var y = 0; y < size; y++)
+                for (var x = 0; x < size; x++)
+                {
+                    float cx = Mathf.Clamp(x + 0.5f, r, size - r), cy = Mathf.Clamp(y + 0.5f, r, size - r);
+                    var d = Mathf.Sqrt((x + 0.5f - cx) * (x + 0.5f - cx) + (y + 0.5f - cy) * (y + 0.5f - cy));
+                    var a = Mathf.Clamp01(r - d + 0.5f) * Mathf.Clamp01(thick - (r - d) + 0.5f);
+                    px[y * size + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                }
+                tex.SetPixels32(px);
+                tex.Apply();
+                sp = rims[key] = Sprite.Create(tex, new UnityEngine.Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(r, r, r, r));
+            }
+            var img = Img(name, parent, sp, color);
+            img.type = Image.Type.Sliced;
+            img.raycastTarget = false;
+            return img.Radius(radius);
+        }
+
         public static Text Fit(this Text t, int min)
         {
             t.resizeTextForBestFit = true;
