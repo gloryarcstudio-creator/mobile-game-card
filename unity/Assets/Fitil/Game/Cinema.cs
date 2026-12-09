@@ -87,8 +87,10 @@ namespace Fitil.Game
             bottom.raycastTarget = false;
             bottom.rectTransform.Box(0, BandTop + BH - edge, BW, edge);
             cap = Ui.Node("cap", frame).Box(26, 470, 348, 240);
-            var skip = Ui.Push(inner, Loc.Tr("Пропустить"), Finish, true, 16, 160, 40);
-            ((RectTransform)skip.transform).At(new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(160, 40));
+            // .cine-skip: шириной по подписи (поля 22), высота 37.7 (строка 16 и поля 7), низ в 44 от края экрана
+            var skip = Ui.Push(inner, Loc.Tr("Пропустить"), Finish, true, 16, 160, 38);
+            ((RectTransform)skip.transform).At(new Vector2(0.5f, 0), new Vector2(0, 63), new Vector2(160, 38));
+            skip.FitWidth(44, 0, 360);
             StartCoroutine(FadeIn());
             Show();
         }

@@ -544,7 +544,8 @@ namespace Fitil.Game
                 rl.LineHeight(1.25f);   // li: 15px, строки 18.75
                 rl.Pref(310);
             }
-            Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68);
+            // .btn.big шириной по подписи (поля 44): de «Aufbrechen» 238.6, в постоянные 178 подпись ужималась
+            Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68).FitWidth(88, 0, 360);
         }
 
         /// <summary>Строка меню на титуле: значок, название и мелкая строка под ним; точка — есть новое.</summary>
