@@ -62,8 +62,10 @@ namespace Fitil.Game
             Ui.Label("h2", col, Loc.Tr("Магазин"), 28, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f).Pref(372, 30);
             Ui.Label("sub", col, Loc.Tr("Поддержите почту Медовой Горки"), 15, Soft).Pref(372, 22);
             var list = Menus.ScrollList(col, 378);
-            var lpad = list.GetComponent<VerticalLayoutGroup>().padding;
+            var lv = list.GetComponent<VerticalLayoutGroup>();
+            var lpad = lv.padding;
             lpad.left = lpad.right = 3;
+            lv.spacing = 8;   // .storelist gap 8 (было 4)
             var data = Boot.Instance.Data;
             void Again() => Show(back);
             var paid = Store.PaidHeroes;
@@ -75,13 +77,18 @@ namespace Fitil.Game
                 // портрет на цветном фоне героя (.sitem .cp 64×76)
                 Ui.Portrait("face", row, id, 64, 76).Pref(64, 76);
                 text.SetAsLastSibling();
+                // .stext b: строка 21 (кегль 20, line-height 1, с мелкой подписью в строке). Своя высота строки шрифта 29.6
+                // делала плитку на 8.6 выше; имя по середине строки, подпись на той же опорной линии внизу
                 var head = Ui.Node("head", text);
                 head.Line(6, TextAnchor.LowerLeft);
-                Ui.Label("name", head, h.Name, 20, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
-                Ui.Label("role", head, h.Role, 14, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.LowerLeft);
-                // чем силён герой: красная плашка (.stext em)
+                head.Pref(-1, 21);
+                var nm = Ui.Label("name", head, h.Name, 20, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
+                nm.verticalOverflow = VerticalWrapMode.Overflow;
+                Ui.Label("role", head, h.Role, 14, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.LowerLeft).verticalOverflow = VerticalWrapMode.Overflow;
+                // чем силён герой: красная плашка (.stext em, высота 19)
                 var tag = Ui.Round("build", text, new Color32(0x8A, 0x2A, 0x24, 0xFF)).Outline(Ui.Ink, 1f);
                 tag.rectTransform.Line(0, TextAnchor.MiddleCenter, 7, 7, 1, 2);
+                tag.Pref(-1, 19);
                 Ui.Label("t", tag.transform, h.Build, 13, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
                 Desc(text, relic);
                 PriceOrOwned(row, "hero_" + id, Store.HeroOwned(data, id), Again);
@@ -96,6 +103,7 @@ namespace Fitil.Game
             var packName = Ui.Label("name", packText, Loc.Tr("Все три героя"), 19, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
             // название в две строки (турецкий и др.) идёт тесно, как .stext b (line-height 1): шаг строк был 28 вместо 19
             if (packName.preferredWidth > TextW) packName.lineSpacing = 0.68f;
+            else { packName.alignment = TextAnchor.MiddleLeft; packName.verticalOverflow = VerticalWrapMode.Overflow; packName.Pref(-1, 19); }   // строка 19, как .sitem.pack b
             Desc(packText, Loc.Tr("Выгоднее, чем по одному"));
             PriceOrOwned(pack, "heroes", allHeroes, Again);
             var noads = Item(list, out var adText);
@@ -103,7 +111,9 @@ namespace Fitil.Game
             ad.preserveAspect = true;
             ad.Pref(64, 54);
             adText.SetAsLastSibling();
-            Ui.Label("name", adText, Loc.Tr("Без рекламы"), 20, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
+            var adName = Ui.Label("name", adText, Loc.Tr("Без рекламы"), 20, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
+            adName.verticalOverflow = VerticalWrapMode.Overflow;
+            adName.Pref(-1, 20);   // .stext b: строка 20, плитка была на 9.6 выше
             Desc(adText, Loc.Tr("Бонусы событий и возрождение после поражения сразу, без роликов"));
             PriceOrOwned(noads, "noads", Store.NoAds, Again);
             if (Store.Test) Ui.Label("note", list, Loc.Tr("Тестовая версия: покупки не настоящие, деньги не списываются."), 13, Soft).Pref(366, 40);
@@ -159,8 +169,7 @@ namespace Fitil.Game
         static void Desc(RectTransform text, string words)
         {
             var t = Ui.Label("desc", text, words, 13, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.UpperLeft);
-            t.lineSpacing = 1.05f;
-            t.Pref(TextW);
+            t.Lines(1.15f, TextW);   // .stext > small: 13px, строки 14.95
         }
 
         static void PriceOrOwned(RectTransform row, string id, bool owned, Action after)
