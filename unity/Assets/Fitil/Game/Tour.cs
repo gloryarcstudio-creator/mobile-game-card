@@ -167,7 +167,9 @@ namespace Fitil.Game
                 }
             }
 
-            yield return Shot("00_title", boot.ShowTitle);
+            // заставка первого запуска: вторая подпись сцены уже видна
+            yield return Shot("00_cinema", () => Cinema.Play(boot.Defs, () => { }), 5f);
+            yield return Shot("00_title", () => { Cinema.TourStop(); boot.ShowTitle(); });
             yield return Shot("01_heroes", boot.ShowHeroes);
             yield return Shot("02_settings", () => { boot.ShowTitle(); Menus.ShowSettings(); });
             yield return Shot("03_glossary", () => Menus.ShowGlossary());
