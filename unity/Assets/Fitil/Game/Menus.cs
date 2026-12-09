@@ -73,10 +73,14 @@ namespace Fitil.Game
             // языков тринадцать (пять рядов): окно стоит выше, чем раньше, чтобы низ рамки остался на экране
             var col = Panel(Loc.Tr("Настройки"), 114, () => { if (back != null) back(); else Close(); }, out _);
 
+            // Высоты и зазоры как в веб-версии (.sicons 84 с кнопками на 4 ниже, .sline 2 с полями 12, .srow 32 через 10,
+            // язык: подпись 24 и ряды 20 через 4, строки .trow 24 через 9). Раньше круглые кнопки стояли на 12 выше,
+            // а строки громкости и языков были выше по 44 и 24 и ползунок шире (150 вместо 116)
+            Ui.Node("gap", col).Pref(304, 8);
             // четыре круглых кнопки: достижения, справочник, статистика, сброс
             var icons = Ui.Node("sicons", col);
-            icons.Line(0, TextAnchor.MiddleCenter);
-            icons.Pref(304, 86);
+            icons.Line(0, TextAnchor.UpperCenter);
+            icons.Pref(304, 84);
             Icon(icons, "medal", Loc.Tr("Достижения"), () => Progress.ShowAchievements(() => ShowSettings(back)));
             Icon(icons, "magnifier", Loc.Tr("Справочник"), () => ShowGlossary(() => ShowSettings(back)));
             Icon(icons, "hourglass", Loc.Tr("Статистика"), () => Progress.ShowStats(() => ShowSettings(back)));
@@ -84,20 +88,24 @@ namespace Fitil.Game
             Sep(col);
 
             Volume(col, "sfx", Loc.Tr("Звуки"), "horn", Sound.SfxVolume);
+            Ui.Node("gap", col).Pref(304, 10);
             Volume(col, "music", Loc.Tr("Музыка"), "musicbox", Sound.MusicVolume);
             Sep(col);
 
             // язык: названия языков на них самих; смена языка перезапускает экран
             // название строки сверху, языки под ним по три в ряд во всю ширину
-            Ui.Label("label", col, Loc.Tr("Язык"), 15, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(304, 22);
+            var langs = Ui.Node("langrow", col);
+            langs.Column(4, TextAnchor.UpperLeft);
+            langs.Pref(304);
+            Ui.Label("label", langs, Loc.Tr("Язык"), 15, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(304, 24);
             RectTransform row = null;
             for (var li = 0; li < Loc.Langs.Length; li++)
             {
                 if (li % 3 == 0)
                 {
-                    row = Ui.Node("trow", col);
+                    row = Ui.Node("trow", langs);
                     row.Line(4, TextAnchor.MiddleLeft);
-                    row.Pref(304, 24);   // .langrow: кружок 20 и шаг рядов 4
+                    row.Pref(304, 20);   // .langrow: кружок 20 и шаг рядов 4
                 }
                 var key = Loc.Langs[li];
                 var name = Loc.LangNames[key];
@@ -109,11 +117,15 @@ namespace Fitil.Game
                 });
             }
 
-            Toggle(col, Loc.Tr("Вступление"), Loc.Tr("Показывать"), Loc.Tr("Пропускать"), !Settings.SkipIntro, v => Settings.SkipIntro = !v, back);
-            Toggle(col, Loc.Tr("Анимации"), Loc.Tr("Обычные"), Loc.Tr("Быстрые"), !Settings.Fast, v => Settings.Fast = !v, back);
-            Toggle(col, Loc.Tr("Снегопад"), Loc.Tr("Идёт"), Loc.Tr("Нет"), Settings.Snow, v => Settings.Snow = v, back);
-            Toggle(col, Loc.Tr("Розыгрыш карты"), Loc.Tr("В 2 касания"), Loc.Tr("В 1 касание"), !Settings.OneTap, v => Settings.OneTap = !v, back);
-            Toggle(col, Loc.Tr("Реплики врагов"), Loc.Tr("Показывать"), Loc.Tr("Скрывать"), Settings.Lines, v => Settings.Lines = v, back);
+            Ui.Node("gap", col).Pref(304, 9);
+            var toggles = Ui.Node("toggles", col);
+            toggles.Column(9, TextAnchor.UpperLeft);
+            toggles.Pref(304);
+            Toggle(toggles, Loc.Tr("Вступление"), Loc.Tr("Показывать"), Loc.Tr("Пропускать"), !Settings.SkipIntro, v => Settings.SkipIntro = !v, back);
+            Toggle(toggles, Loc.Tr("Анимации"), Loc.Tr("Обычные"), Loc.Tr("Быстрые"), !Settings.Fast, v => Settings.Fast = !v, back);
+            Toggle(toggles, Loc.Tr("Снегопад"), Loc.Tr("Идёт"), Loc.Tr("Нет"), Settings.Snow, v => Settings.Snow = v, back);
+            Toggle(toggles, Loc.Tr("Розыгрыш карты"), Loc.Tr("В 2 касания"), Loc.Tr("В 1 касание"), !Settings.OneTap, v => Settings.OneTap = !v, back);
+            Toggle(toggles, Loc.Tr("Реплики врагов"), Loc.Tr("Показывать"), Loc.Tr("Скрывать"), Settings.Lines, v => Settings.Lines = v, back);
             Sep(col);
             // заставку можно пересмотреть, пока не идёт забег
             if (RunFlow.Current == null && Cinema.Has(Boot.Instance.Defs))
@@ -183,8 +195,8 @@ namespace Fitil.Game
         static void Icon(RectTransform parent, string art, string label, Action onClick)
         {
             var box = Ui.Node("icon", parent);
-            box.Pref(76, 86);
-            box.Column(1, TextAnchor.UpperCenter);
+            box.Pref(76, 84);
+            box.Column(1, TextAnchor.UpperCenter, 0, 0, 4, 0);   // кнопка на 4 ниже верха .sicons
             var ring = Ui.Img("round", box, "ui2/round");
             if (!ring.sprite) { ring.sprite = Ui.Circle; ring.color = new Color32(0x3A, 0x2E, 0x48, 0xFF); }
             ring.raycastTarget = true;
@@ -194,7 +206,7 @@ namespace Fitil.Game
             pic.rectTransform.Fill();
             pic.rectTransform.offsetMin = new Vector2(9, 8);
             pic.rectTransform.offsetMax = new Vector2(-9, -14);
-            Ui.Label("label", box, label, 13, Ui.GoldHi).Fit(9).Pref(76, 20);
+            Ui.Label("label", box, label, 13, Ui.GoldHi).Fit(9).Pref(76, 17);
             var b = box.gameObject.AddComponent<Button>();
             b.targetGraphic = ring;
             b.onClick.AddListener(() => { Sound.Sfx("click"); onClick(); });
@@ -202,17 +214,21 @@ namespace Fitil.Game
 
         static void Volume(RectTransform col, string kind, string label, string art, float v)
         {
+            // .srow 32: значок 36 посреди места 64 (#app.skin .srow .sico), подпись 70, ползунок 116, число 30, зазоры 8
             var row = Ui.Node("srow", col);
             row.Line(8, TextAnchor.MiddleLeft);
-            row.Pref(304, 44);
-            var ico = Ui.Img("ico", row, "r2/" + art);
+            row.Pref(304, 32);
+            var sico = Ui.Node("sico", row);
+            sico.Pref(64, 32);
+            var ico = Ui.Img("ico", sico, "r2/" + art);
             ico.preserveAspect = true;
-            ico.Pref(36, 36);
+            ico.rectTransform.anchorMin = ico.rectTransform.anchorMax = ico.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            ico.rectTransform.sizeDelta = new Vector2(36, 36);
             Ui.Label("label", row, label, 17, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(70, 30);
             var val = Ui.Label("val", row, "", 14, Ui.GoldHi, TextAnchor.MiddleRight);   // .sval
-            var s = Slider(row, 150);
+            var s = Slider(row, 116);
             val.transform.SetAsLastSibling();
-            val.Pref(32, 30);
+            val.Pref(30, 30);
             s.value = Mathf.Round(v * 20);
             val.text = Mathf.RoundToInt(s.value * 5).ToString();
             s.onValueChanged.AddListener(x =>
@@ -272,18 +288,19 @@ namespace Fitil.Game
             row.Line(6, TextAnchor.MiddleLeft);
             // длинная подпись («Розыгрыш карты») встаёт в две строки, как в веб-версии, а не мельчает
             var l = Ui.Label("label", row, label, 15, Ui.Paper, TextAnchor.MiddleLeft, true);
-            var two = l.preferredWidth > 96 && label.Contains(" ");
+            // .trow: подпись 84, два переключателя по 104, зазоры 6 (было 96 и 100: переключатели стояли на 12 правее)
+            var two = l.preferredWidth > 84 && label.Contains(" ");
             l.lineSpacing = 0.9f;
-            l.Fit(11).Pref(96, two ? 44 : 30);
-            row.Pref(304, two ? 46 : 34);
+            l.Fit(11).Pref(84, two ? 44 : 24);
+            row.Pref(304, two ? 48 : 24);   // .trow 24, в две строки 48
             return row;
         }
 
         static void Toggle(RectTransform col, string label, string a, string b, bool first, Action<bool> set, Action back)
         {
             var row = Row(col, label);
-            Radio(row, a, first, 100, () => { set(true); ShowSettings(back); });
-            Radio(row, b, !first, 100, () => { set(false); ShowSettings(back); });
+            Radio(row, a, first, 104, () => { set(true); ShowSettings(back); });
+            Radio(row, b, !first, 104, () => { set(false); ShowSettings(back); });
         }
 
         static void Radio(RectTransform row, string text, bool on, float w, Action pick)
