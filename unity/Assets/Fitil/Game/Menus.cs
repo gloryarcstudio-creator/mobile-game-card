@@ -340,12 +340,15 @@ namespace Fitil.Game
             var col = Panel(Loc.Tr("Пауза"), 230, Close, out _, 44);
             // отступы как у окна паузы в веб-версии: между подписями шире, чем между кнопками
             col.GetComponent<VerticalLayoutGroup>().spacing = 11;
-            col.GetComponent<VerticalLayoutGroup>().padding.bottom = 47;
+            col.GetComponent<VerticalLayoutGroup>().padding.bottom = 44;   // .pausebox: поле снизу 44
             Ui.Label("who", col, flow.Hero.Name + " · " + flow.DiffName, 14, new Color(1, 1, 1, 0.8f)).Pref(270, 30);
-            Ui.Label("hint", col, Loc.Tr(flow.InFight
+            // .ovhint: строки 17.5, поле снизу 4, до первой кнопки 11. Пустой узел-зазор давал ещё 11: кнопки стояли на 6 ниже
+            var hint = Ui.Label("hint", col, Loc.Tr(flow.InFight
                 ? "Прогресс сохранён до начала этого боя. Если выйти, бой начнётся заново."
-                : "Прогресс сохранён. Можно выйти и вернуться позже."), 14, new Color(1, 1, 1, 0.8f)).Pref(270);
-            Ui.Node("gap", col).Pref(1, 0);
+                : "Прогресс сохранён. Можно выйти и вернуться позже."), 14, new Color(1, 1, 1, 0.8f));
+            hint.Lines(1.25f, 270);
+            hint.alignment = TextAnchor.UpperCenter;
+            hint.GetComponent<LayoutElement>().preferredHeight += 4;
             Ui.Push(col, Loc.Tr("Вернуться в игру"), Close, false, 20, 260, 50);
             Ui.Push(col, Loc.Tr("Справочник"), () => ShowGlossary(ShowPause), true, 20, 260, 50);
             Ui.Push(col, Loc.Tr("Настройки"), () => ShowSettings(ShowPause), true, 20, 260, 50);
