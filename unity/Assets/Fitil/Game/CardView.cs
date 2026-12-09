@@ -99,10 +99,16 @@ namespace Fitil.Game
                 glow = Ui.Img("glow", transform, Ui.Soft, gc);
                 if (cd.Rarity == "legendary") Breath.On(glow, 0.35f, 1, 1.6f);   // .card.r-legendary::after: legend 1.6s
                 glow.type = Image.Type.Sliced;
-                glow.pixelsPerUnitMultiplier = 16f / em;
+                // #app.skin .card.r-*: размытие .8em (необычная), 1em, 1.1em, 1.3em. У края карты тень box-shadow вполовину силы
+                // и сходит на нет за размытие. Полоса спада Ui.Soft (16 точек) = 1,25 размытия, край её формы на 0,29 полосы внутри
+                // карты: там сила (1 − 0,29)² = 0,5. Было: полоса 1em у всех и край формы у самого края карты, свечение у края
+                // вдвое ярче веба
+                var blur = cd.Rarity == "uncommon" ? 0.8f : cd.Rarity == "rare" ? 1f : cd.Rarity == "epic" ? 1.1f : 1.3f;
+                var band = em * blur * 1.25f;
+                glow.pixelsPerUnitMultiplier = 16f / band;
                 glow.rectTransform.Fill();
-                glow.rectTransform.offsetMin = new Vector2(-em * 0.9f, -em * 0.9f);
-                glow.rectTransform.offsetMax = new Vector2(em * 0.9f, em * 0.9f);
+                glow.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                glow.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
             }
 
             var art = Ui.CircleArt("art", transform, Ui.Art("c/" + card.Id));
