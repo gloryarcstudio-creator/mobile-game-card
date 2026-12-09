@@ -292,7 +292,7 @@ namespace Fitil.Game
         public void ShowPile(List<CardInst> list, string title)
         {
             Sound.Sfx("click");
-            ShowDeck(list, title + " · " + list.Count, null);
+            ShowDeck(list, title, null);   // в веб-версии без числа: оно уже написано на самой стопке
         }
 
         /// <summary>Колода или выбор карты из неё (showDeck): карты по названию, улучшенные после обычных.
@@ -321,7 +321,8 @@ namespace Fitil.Game
             const float w = 90, gap = 8, rowGap = 16;
             var hgt = w * CardView.Ratio;
             var rows = Mathf.Max(1, (sorted.Count + cols - 1) / cols);
-            var gridH = rows * (hgt + rowGap) - rowGap;
+            // пустая стопка: в .grid только «Пусто» (p.muted 16px, поля 16), сетка 50 и кнопка с 179, как в веб-версии
+            var gridH = sorted.Count == 0 ? 50 : rows * (hgt + rowGap) - rowGap;
             // у длинной колоды кнопка висит поверх сетки, а карты прокручиваются под ней до самого низа экрана (как в веб-версии)
             var longList = top + gridH + 38 > 767;
             var closeY = longList ? 767 : top + gridH + 38;
@@ -361,8 +362,8 @@ namespace Fitil.Game
             }
             if (sorted.Count == 0)
             {
-                var empty = Ui.Label("empty", content, Loc.Tr("Пусто"), 18, Ui.Paper);
-                empty.rectTransform.Box(0, 20, 384, 30);
+                var empty = Ui.Label("empty", content, Loc.Tr("Пусто"), 16, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.6f));
+                empty.rectTransform.Box(0, 24, 384, 18);
             }
             // .btn по ширине подписи (поля 22) посередине, а не 130 на всех языках (pt «Fechar» в веб-версии 103)
             var close = Ui.Push(root, onPick != null ? Loc.Tr("Отмена") : Loc.Tr("Закрыть"), () => { Object.Destroy(layer); onPick?.Invoke(null); }, false, 20, 130, 50).FitWidth(44, 80, 260);
