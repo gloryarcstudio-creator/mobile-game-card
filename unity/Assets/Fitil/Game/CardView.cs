@@ -210,17 +210,38 @@ namespace Fitil.Game
             if (Texts != null && Texts.TryGetValue(card.Id, out var e))
             {
                 var tpl = card.Up && e.Up != null ? e.Up : e.Base;
+                tpl = Live(card, e, combat) ?? tpl;
                 var atk = cd.Type == "atk";
                 text = CardText.Render(tpl,
                     combat != null ? (k, n, spent) => combat.Num(k, n, spent, atk) : CardText.Static,
                     v => v.Up ? Ui.Paint(v.Value.ToString(), Ui.Green) : v.Down ? Ui.Paint(v.Value.ToString(), new Color32(0xFF, 0x8A, 0x7A, 0xFF)) : v.Value.ToString());
-                // Секрет и Снежный ком растут в бою: прибавка видна прямо на карте
-                if (card.Grow > 0) text += " " + Ui.Paint("+" + card.Grow, Ui.Green);
             }
             text ??= "";
             if (cd.Retain) text += " " + Loc.Tr("Удержание.");
             if (cd.Exhaust && cd.Type != "status") text += " " + Loc.Tr("Сгорает.");
             return text.Trim();
+        }
+
+        /// <summary>Боевой текст карты, зависящей от хода боя (desc с g.state в game.js): «Удвоить защиту (6 → 12)», «Нанести урон,
+        /// равный вашей защите (9)». Снежный ком, Секрет и Заказное письмо и вне боя показывают выросший урон (c.grow, c.mult).
+        /// Раньше эти 24 карты в бою показывали текст как вне боя, а прибавка Снежного кома шла отдельным «+N» в конце.</summary>
+        static string Live(CardInst card, CardTextEntry e, Combat combat)
+        {
+            if (e.Combat == null) return null;
+            var u = card.Up ? 1 : 0;
+            if (combat == null)
+            {
+                if (e.Dynamic == null || !e.Dynamic.Exists(d => d.StartsWith("c."))) return null;
+                return CardText.Fill(e.Combat[u], CardText.Slots(card.Id, card.Up, card, null));
+            }
+            if (e.Pad != null && combat.VulnPad) return e.Pad[u];
+            var last = combat.LastCard;
+            if (e.None != null && last == null) return e.None[u];
+            var tpl = e.Combat[u];
+            // Огненная ладонь без Огоньков: «(0)», без поправок урона (g.state.flame ? dmgText(…) : 0)
+            if (card.Id == "palm" && combat.FlameNow == 0) tpl = System.Text.RegularExpressions.Regex.Replace(tpl, "⟦dmg:@0[^⟧]*⟧", "0");
+            tpl = CardText.Fill(tpl, CardText.Slots(card.Id, card.Up, card, combat));
+            return last != null ? tpl.Replace("⟦last⟧", last) : tpl;
         }
 
         /// <summary>Карту нельзя разыграть: темнее и серее (класс nope).</summary>

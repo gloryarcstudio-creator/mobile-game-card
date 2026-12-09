@@ -50,6 +50,37 @@ function instProxy(id, up, touched) {
   return new Proxy({ id, up }, { get(t, k) { if (k !== 'id' && k !== 'up' && typeof k === 'string') touched.add(`c.${k}`); return t[k]; } });
 }
 
+// Боевой текст карт, зависящих от хода боя. Каждая величина боя (g.blockNow, g.played, g.state.enemy.burn, c.grow, …)
+// получает метку-число S = 1 000 000; всё, что из неё посчитано (удвоение, сумма, произведение), остаётся числом не
+// меньше 100 000. Такие числа в тексте становятся гнёздами ⟦@0⟧, ⟦dmg:@1⟧, …: C# (CardText.Slots) считает их
+// значения теми же формулами, что и desc в data.js, а метки dmg/blk/thorns/burn дальше оформляются как обычно.
+// В slots — сами числа-метки: по ним тест сверяет формулы C#.
+const S = 1000000;
+function combatMarked(opts) {
+  const mark = (kind) => (n, spent) => `⟦${kind}:${n}${spent ? ':spent' : ''}⟧`;
+  const big = { length: S };
+  const state = {
+    enemy: { burn: S }, flame: S, thorns: S, ginger: S, dog: S, paid: S, disc: big,
+    hand: { filter: () => big },
+  };
+  return {
+    state, played: S, blockNow: S, enemyDead: false, lastCard: opts.last ? '⟦last⟧' : null,
+    dmgText: mark('dmg'), blkText: mark('blk'), thornsText: mark('thorns'), burnText: mark('burn'),
+    blkNum: (n) => n, thornsGain: (n) => n, burnNum: (n) => n,
+    vulnNum: (n) => n + (opts.pad ? 1 : 0),
+    upCount: () => S,
+  };
+}
+function combatInst(id, up) { return { id, up, grow: S, mult: S }; }
+function slotted(text, slots) {
+  return text.replace(/(⟦(?:[a-z]+:)?)(\d+)/g, (m, pre, num) => {
+    const v = +num;
+    if (v < S / 10) return m;
+    slots.push(v);
+    return `${pre === '⟦' ? '⟦' : pre}@${slots.length - 1}`;
+  }).replace(/(^|[^\d⟦:@])(\d{6,})/g, (m, pre, num) => { slots.push(+num); return `${pre}⟦@${slots.length - 1}⟧`; });
+}
+
 const DYNAMIC = new Set(['state', 'played', 'blockNow', 'lastCard', 'enemyDead', 'blkNum', 'thornsGain', 'burnNum', 'vulnNum']);
 const summary = {};
 for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr', 'ja', 'ko', 'zh']) {
@@ -65,7 +96,15 @@ for (const lang of ['ru', 'en', 'uk', 'es', 'pt', 'de', 'fr', 'it', 'pl', 'tr', 
     };
     if (typeof c.price === 'function') e.price = [c.price(false), c.price(true)];
     const why = [...touched].filter((k) => DYNAMIC.has(k) || k.startsWith('c.'));
-    if (why.length) { e.dynamic = why.sort(); dyn.push(id); }
+    if (why.length) {
+      e.dynamic = why.sort(); dyn.push(id);
+      const cs = [[], []];
+      e.combat = [false, true].map((u, i) => slotted(c.desc(combatMarked({ last: true }), u, combatInst(id, u)), cs[i]));
+      e.slots = cs;
+      // Копирка без предыдущей карты хода, Штемпельная подушка (+1 Уязвимость): свои варианты текста
+      if (e.combat[0].includes('⟦last⟧')) e.none = [false, true].map((u) => slotted(c.desc(combatMarked({}), u, combatInst(id, u)), []));
+      if (why.includes('vulnNum')) e.pad = [false, true].map((u) => slotted(c.desc(combatMarked({ pad: true }), u, combatInst(id, u)), []));
+    }
     out[id] = e;
   }
   fs.writeFileSync(path.join(OUT, `cardtext.${lang}.json`), JSON.stringify(out, null, 1));
