@@ -698,13 +698,15 @@ namespace Fitil.Game
         public static RectTransform Ribbon(Transform parent, string text)
         {
             var rt = Node("ribbon", parent);
-            rt.Column(0, TextAnchor.MiddleCenter, 46, 46, 15, 13);
-            rt.Pref(-1, -1, 60);
+            // .ribbon.long (надпись длиннее 13 знаков, de «Zusammenfassung des Laufs»): 22px, поля 17/16; лента не уже 210
+            var longT = text.Length > 13;
+            rt.Column(0, TextAnchor.MiddleCenter, 46, 46, longT ? 17 : 15, longT ? 16 : 13);
+            rt.Pref(-1, -1, 60).minWidth = 210;
             Frame(rt, "ui2/scroll", 0.5f, 20, 7.5f, 20, 6);
-            var t = Label("text", rt, text, 27, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
+            var t = Label("text", rt, text, longT ? 22 : 27, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            t.Pref(-1, 30);   // строка 27 × 1.1, как в веб-версии: своя высота строки у шрифта больше и лента выходила выше
+            t.Pref(-1, longT ? 24.2f : 30);   // строка кегль × 1.1, как в веб-версии: своя высота строки у шрифта больше и лента выходила выше
             return rt;
         }
 

@@ -92,43 +92,48 @@ namespace Fitil.Game
 
         public static void ShowRelics(Defs defs, RunState run)
         {
-            // длинный список прокручивается, а красная «Закрыть» висит поверх него у нижнего края (как в веб-версии)
+            // окно как .ov-inner: жирный заголовок 24 на 40..75, список шириной 400 с полями 10, строки .rrow 372 с 91, шаг 9.
+            // «Закрыть» (.btn, position: sticky; bottom 14): под коротким списком на 14 ниже его поля 20, под длинным — у нижнего
+            // края, список прокручивается под ней. Раньше строки были 356 (текст 248, переносился раньше), заголовок не жирный,
+            // а кнопка всегда висела внизу, даже под одним талисманом
             Menus.Window(out var layer);
             var outer = Ui.Node("list", layer);
             outer.anchorMin = Vector2.zero;
             outer.anchorMax = Vector2.one;
             outer.offsetMin = new Vector2(0, 12);
             outer.offsetMax = new Vector2(0, -16);
-            outer.Column(5, TextAnchor.UpperCenter, 16, 16, 0, 0);
-            Ui.Node("gap", outer).Pref(1, 15);
+            outer.Column(8, TextAnchor.UpperCenter);
+            Ui.Node("gap", outer).Pref(1, 16);
             var head = Ui.Label("title", outer, Loc.Tr("Талисманы") + " · " + run.Relics.Count, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
-            head.Pref(368, 44);
-            var col = Menus.ScrollList(outer, 368);
-            col.GetComponent<VerticalLayoutGroup>().spacing = 9;
+            head.fontStyle = FontStyle.Bold;
+            head.Pref(372, 35);
+            var col = Menus.ScrollList(outer, 400);
+            var lv = col.GetComponent<VerticalLayoutGroup>();
+            lv.spacing = 9;
+            lv.childAlignment = TextAnchor.UpperCenter;
+            lv.padding = new RectOffset(10, 10, 8, 12);
+            RectTransform last = null;
             foreach (var id in run.Relics)
             {
                 var r = defs.Relics[id];
                 // плитка с окошком для значка (.rrow): та же картинка и масштаб, что у услуг лавки, строка не ниже 68
                 var rt = Ui.Node("row", col);
-                rt.Line(10, TextAnchor.MiddleLeft, 20, 14, 5, 5);
-                rt.Pref(356, -1, 68);
+                rt.Line(13, TextAnchor.MiddleLeft, 20, 13, 8, 8);   // как в окне карт героя: 20+50+13+274+13 входит в 372
+                rt.Pref(372, -1, 68);
                 Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
-                var slot = Ui.Node("slot", rt);
-                slot.Pref(54, 42);
-                var ic = Ui.Img("icon", slot, "r2/" + id);
+                var ic = Ui.Img("icon", rt, "r2/" + id);
                 ic.preserveAspect = true;
-                ic.rectTransform.Fill();
-                ic.rectTransform.offsetMin = new Vector2(5, 0);
-                ic.rectTransform.offsetMax = new Vector2(-5, 0);
+                ic.Pref(50, 42);
                 var text = Ui.Node("text", rt);
-                text.Column(1, TextAnchor.MiddleLeft);
-                text.Pref(248);
+                text.Column(0, TextAnchor.MiddleLeft);
+                text.Pref(274);   // .rrow span 271.6 от x 98.6 (+2: целые ширины букв переносили последнее слово раньше)
                 var nm = Ui.Label("name", text, r.Name, 16, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
-                nm.Pref(248);
-                TierTag(nm, 248, r.Tier, TierLabel(r.Tier) + (r.Cls != null && Boot.Instance.Defs.Data.Classes.TryGetValue(r.Cls, out var oc) ? " · " + oc.Name : ""));
+                nm.horizontalOverflow = HorizontalWrapMode.Overflow;
+                nm.Pref(274, 24);   // .rrow b: строка 24, под ней описание
+                TierTag(nm, 274, r.Tier, TierLabel(r.Tier) + (r.Cls != null && Boot.Instance.Defs.Data.Classes.TryGetValue(r.Cls, out var oc) ? " · " + oc.Name : ""));
                 var d = Ui.Label("desc", text, r.Desc, 13, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft);
-                d.lineSpacing = 0.95f;
-                d.Pref(248);
+                d.Lines(1.15f, 274);   // .rrow small: 13px, строки 14.95
+                last = rt;
             }
             Ui.Node("gap", col).Pref(1, 76);
             // .btn 20px по ширине подписи (поля 22), как в веб-версии: была 22px шириной 124 на всех языках
@@ -138,6 +143,7 @@ namespace Fitil.Game
             crt.pivot = new Vector2(0.5f, 0.5f);
             crt.sizeDelta = new Vector2(crt.sizeDelta.x, 50);
             crt.anchoredPosition = new Vector2(0, 70);
+            if (last) close.gameObject.AddComponent<StickyClose>().Last = last;
         }
 
         /// <summary>Цвет каймы талисмана по редкости (.relic.rt-*).</summary>
@@ -583,6 +589,27 @@ namespace Fitil.Game
             root.offsetMin = new Vector2(400, 400);
             root.offsetMax = new Vector2(-400, -400);
             return shade.gameObject;
+        }
+    }
+
+    /// <summary>«Закрыть» окна-списка (position: sticky; bottom 14 в веб-версии): на 34 ниже последней строки (поле списка 20
+    /// и отступ кнопки 14), но не ниже своего места у нижнего края, куда её поставили при создании.</summary>
+    public sealed class StickyClose : MonoBehaviour
+    {
+        public RectTransform Last;
+        float floor = float.NaN;
+        readonly Vector3[] c = new Vector3[4];
+
+        void LateUpdate()
+        {
+            var rt = (RectTransform)transform;
+            var parent = rt.parent as RectTransform;
+            if (!Last || !parent) return;
+            if (float.IsNaN(floor)) floor = rt.anchoredPosition.y;   // центр кнопки над нижним краем слоя
+            Last.GetWorldCorners(c);
+            var bottom = parent.InverseTransformPoint(c[0]).y - parent.rect.yMin;   // низ последней строки над нижним краем
+            var y = Mathf.Max(floor, bottom - 34 - rt.sizeDelta.y / 2);
+            if (Mathf.Abs(rt.anchoredPosition.y - y) > 0.01f) rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
         }
     }
 }
