@@ -719,6 +719,16 @@ namespace Fitil.Game
                 if (on && n.preferredWidth > 79 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
                 // слово длиннее строки («Glücksschneemann») делится с дефисом, как hyphens: auto, а не ужимает кегль
                 else if (on) n.Hyphenate(79);
+                // название в три строки (fr «Bonhomme de neige porte-bonheur») в веб-версии растит плитку, а с ней весь ряд
+                // сетки; раньше третья строка обрезалась. Плитки ряда тянутся до самой высокой (flexibleHeight)
+                var le = rt.GetComponent<LayoutElement>();
+                le.flexibleHeight = 1;
+                if (kind != "h")
+                {
+                    var g = n.cachedTextGeneratorForLayout;
+                    g.Populate(n.text, n.GetGenerationSettings(new Vector2(79.75f, 400)));
+                    if (g.lineCount > 2) { n.rectTransform.Box(5, 82, 79.75f, 44); le.preferredHeight = 132; }
+                }
                 n.Fit(11);
             }
             box.raycastTarget = true;

@@ -218,7 +218,9 @@ namespace Fitil.Game
         }
 
         // ================= сообщения =================
-        static int stack;
+        // сообщения на экране и их места в столбике: место считается по живым, как в веб-версии (app.querySelectorAll('.toast')),
+        // а не счётчиком: убранное без затухания сообщение (смена экрана) больше не сдвигает следующие на строку вниз
+        static readonly System.Collections.Generic.List<(GameObject go, int slot)> shown = new System.Collections.Generic.List<(GameObject, int)>();
         /// <summary>Где на экране встаёт сообщение (.toast top в style.css): 470, у событий и бесед 100, у награды 512, на титуле 430.</summary>
         public static float ToastTop = 470;
         // та же подсказка повторно (второе нажатие на недоступную карту) встаёт на своё место, а не второй строкой
@@ -243,17 +245,26 @@ namespace Fitil.Game
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             const float h = 40;
-            var slot = stack;
+            shown.RemoveAll(x => !x.go);
+            int slot = 0, others;
             if (liveToasts.TryGetValue(text, out var old) && old.go)
             {
                 slot = old.slot;
                 replaced.Add(old.go.GetInstanceID());
+                shown.RemoveAll(x => x.go == old.go);
                 UnityEngine.Object.Destroy(old.go);
+                others = 0;   // повтор той же подсказки висит обычное время
             }
-            else stack++;
+            else
+            {
+                foreach (var x in shown) slot = Math.Max(slot, x.slot + 1);
+                if (slot > 5) slot = 0;   // веб: столбик ниже 230 точек начинается сверху
+                others = shown.Count;
+            }
+            shown.Add((plate.gameObject, slot));
             liveToasts[text] = (plate.gameObject, slot);
             rt.anchoredPosition = new Vector2(0, -(ToastTop + slot * 6) - Math.Min(slot, 4) * (h - 6));
-            var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, stack - 1) * 0.5f;
+            var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, others) * 0.5f;
             Boot.Instance.StartCoroutine(Fade(plate.gameObject, life));
         }
 
@@ -473,8 +484,7 @@ namespace Fitil.Game
             yield return new WaitForSeconds(Mathf.Max(0.3f, life - 0.48f));
             for (float t = 0; t < 0.3f && go; t += Time.deltaTime) { cg.alpha = 1 - t / 0.3f; yield return null; }
             if (go) UnityEngine.Object.Destroy(go);
-            if (replaced.Remove(key)) yield break;   // место занял новый показ той же подсказки
-            stack = Math.Max(0, stack - 1);
+            replaced.Remove(key);
         }
 
         /// <summary>Сообщения, которые накопила логика забега (талисманы, покупки, новые друзья).</summary>

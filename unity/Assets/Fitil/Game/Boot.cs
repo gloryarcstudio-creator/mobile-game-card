@@ -284,6 +284,7 @@ namespace Fitil.Game
             Sound.Music("title");
 
             var save = RunFlow.LoadSave(Defs);
+            if (save != null) Hud.ToastTop = 338;   // с сохранением герой меньше и выше, сообщение тоже выше (.title-hero.small)
             var logo = Ui.Art("ui2/logo_" + Loc.Lang) ?? Ui.Art(Loc.Lang == "ru" ? "ui2/logo_ru" : "ui2/logo_en");
             if (logo)
             {
