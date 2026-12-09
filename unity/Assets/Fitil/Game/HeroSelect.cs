@@ -162,10 +162,23 @@ namespace Fitil.Game
             var tag = Ui.Round("build", info, new Color32(0x8A, 0x2A, 0x24, 0xFF));
             tag.Outline(Ui.Ink, 1f);
             var build = Ui.Label("t", tag.transform, h.Build, 15, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true);
-            var tw = Mathf.Min(208, build.preferredWidth + 20);
-            tag.rectTransform.Box(152, 92, tw, 26);
+            // .clsbuild inline-block: поля 9 и рамка 1.5 с боков, строка 21.5, высота 28. Длинная подпись (de «Flämmchen und
+            // Lampenblitze») в веб-версии переносится: плашка во всю ширину 208, высота 50, строки слева. Раньше её ужимал
+            // подбор кегля в одну строку, и рассказ, особенность и карты стояли на 22 выше
+            var tagTwo = Loc.Lang != "ja" && Loc.Lang != "zh" && h.Build.IndexOf(' ') > 0 && build.preferredWidth > 208 - 21;
+            var tw = tagTwo ? 208 : Mathf.Min(208, build.preferredWidth + 21);
+            tag.rectTransform.Box(152, 92, tw, tagTwo ? 50 : 28);
             build.rectTransform.Fill();
-            build.Fit(10);
+            if (tagTwo)
+            {
+                build.alignment = TextAnchor.MiddleLeft;
+                build.rectTransform.offsetMin = new Vector2(10.5f, 0);
+                build.rectTransform.offsetMax = new Vector2(-10.5f, 0);
+                build.LineHeight(1.433f);
+                build.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+            else build.Fit(10);
+            var tagExtra = tagTwo ? 22f : 0f;
             var about = Ui.Label("about", info, h.About ?? h.Who ?? "", 15, Ui.Paper, TextAnchor.UpperLeft).Shadow(1f);
             about.rectTransform.Box(152, 124, 208, 50);
             about.Fit(10);
@@ -235,16 +248,20 @@ namespace Fitil.Game
             var listLines = Mathf.Min(2, LinesAt(cs, 336 - tx));
             var cardsH = listLines > 1 ? 74f : 59f;
             var aboutLines = LinesAt(about, 208);
-            var infoH = Mathf.Max(180f, 127 + aboutLines * 18 + 10);
+            var infoH = Mathf.Max(180f, 127 + tagExtra + aboutLines * 18 + 10);
             if (cjk) { infoH = 180; cardsH = 74; listLines = 2; }
             else if (infoH <= (646 - 6) - 282 - 104 - cardsH)
             {
                 about.resizeTextForBestFit = false;
                 about.Lines(1.2f, 208);   // .clsabout: 15px, строки 18
                 about.alignment = TextAnchor.MiddleLeft;
-                about.rectTransform.Box(152, 127, 208, aboutLines * 18);
+                about.rectTransform.Box(152, 127 + tagExtra, 208, aboutLines * 18);
             }
-            else infoH = 180;
+            else
+            {
+                infoH = 180;
+                if (tagExtra > 0) about.rectTransform.Box(152, 124 + tagExtra, 208, 50 - tagExtra);   // не налезает на плашку
+            }
             card.rectTransform.Box(0, 0, 372, infoH);
             if (relicRow) relicRow.Box(0, infoH + 6, 372, 92);
             cardsRow.rectTransform.Box(0, infoH + 104, 372, cardsH);

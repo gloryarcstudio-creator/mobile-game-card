@@ -265,6 +265,8 @@ namespace Fitil.Game
             Ui.Clear(Back);
             Ui.Clear(Safe);
             Ui.Clear(Top);
+            Hud.ForgetToasts();
+            Hud.ToastTop = 470;   // .toast по умолчанию; титул, беседы и награда ставят своё место после Clear
             for (var i = transform.childCount - 1; i >= 0; i--)
             {
                 var c = transform.GetChild(i);

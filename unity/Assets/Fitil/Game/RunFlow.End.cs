@@ -140,7 +140,9 @@ namespace Fitil.Game
             var col = Ui.Node("end", p.Root).Box(0, ribbon != null ? 40 : 81, 400, 800);   // книга на 144 с лентой и на 128 без неё, как в веб-версии
             col.Column(10, TextAnchor.UpperCenter);
             if (ribbon != null) Ui.Ribbon(col, ribbon);
-            Spacer(col, ribbon != null ? 17 : 30);   // под лентой книга ближе: в веб-версии от ленты до книги 46
+            // под лентой книга ближе: в веб-версии от ленты до книги 46, без ленты книга на 128. После того как заголовок
+            // и рассказ получили веб-строки (c71), рамка, картинка и итоги стояли на 6–8 выше веб-версии, а кнопки на месте
+            Spacer(col, ribbon != null ? 24 : 37);
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
@@ -166,7 +168,7 @@ namespace Fitil.Game
                 }
                 st.text = best;
             }
-            Spacer(col, 14);
+            Spacer(col, 7);
             // большая кнопка и маленькая «Главное меню» шириной по подписи (.btn: поля 44, у .ghost 20), а не одной ширины на всех языках
             if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68).FitWidth(88, 200, 360);
             var home = Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);

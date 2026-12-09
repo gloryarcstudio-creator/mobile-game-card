@@ -259,6 +259,8 @@ namespace Fitil.Game
             var setup = G.SetupFor(id, tier);
             combat = CombatScreen.Show(defs, Run, id, tier, setup, end => AfterFight(end));
             Boot.Instance.Corner("combat");
+            // бой открывается и прямо из беседы (там сообщения стоят на 100) и из награды после возврата: .toast в бою на 470
+            Hud.ToastTop = 470;
         }
 
         void AfterFight(CombatEnd end)

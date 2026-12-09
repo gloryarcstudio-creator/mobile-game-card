@@ -228,6 +228,10 @@ namespace Fitil.Game
         static readonly System.Collections.Generic.Dictionary<string, (GameObject go, int slot)> liveToasts = new System.Collections.Generic.Dictionary<string, (GameObject, int)>();
         static readonly System.Collections.Generic.HashSet<int> replaced = new System.Collections.Generic.HashSet<int>();
 
+        /// <summary>Сообщения убраны вместе с экраном (Boot.Clear): Destroy срабатывает в конце кадра, а новое сообщение
+        /// в том же кадре иначе встало бы строкой ниже уходящих.</summary>
+        internal static void ForgetToasts() { shown.Clear(); liveToasts.Clear(); }
+
         /// <summary>Сообщение посреди экрана: висит дольше, если длинное; несколько встают столбиком.</summary>
         public static void Toast(string text)
         {
