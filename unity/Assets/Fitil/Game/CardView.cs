@@ -200,6 +200,7 @@ namespace Fitil.Game
             // длинное описание сразу мельче (.cdesc.long и .xlong), дальше текст сам ужимается до рамки
             var plain = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "").Length;
             desc.resizeTextMaxSize = desc.fontSize = Mathf.RoundToInt(descEm * Super * (plain > 64 ? 0.84f : plain > 48 ? 0.92f : 1f));
+            desc.LineHeight(plain > 64 ? 1.02f : plain > 48 ? 1.06f : 1.1f);   // .cdesc 1.1, .long 1.06, .xlong 1.02 (было 0.95 от строки шрифта = 1.045 у всех)
         }
 
         public static string Describe(CardInst card, Defs defs, Combat combat)
