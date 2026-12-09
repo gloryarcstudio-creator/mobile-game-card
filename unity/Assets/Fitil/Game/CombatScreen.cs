@@ -201,13 +201,12 @@ namespace Fitil.Game
             {
                 var id = all[i];
                 var def = defs.Relics.TryGetValue(id, out var rd) ? rd : null;
-                var chip = Ui.Img("r " + id, relics, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF)).Outline(def != null ? Hud.TierRim(def.Tier) : (Color32)Ui.Gold, 1.2f);
-                chip.rectTransform.Box(x, 0, 29, 29);
+                var chip = RelicRing(relics, x, def != null ? Hud.TierRim(def.Tier) : RelicGold, def?.Tier);
                 var r = Ui.Img("ic", chip.transform, "r2/" + id);
                 r.preserveAspect = true;
                 r.rectTransform.Fill();
-                r.rectTransform.offsetMin = new Vector2(3, 3);
-                r.rectTransform.offsetMax = new Vector2(-3, -3);
+                r.rectTransform.offsetMin = new Vector2(4.5f, 4.5f);
+                r.rectTransform.offsetMax = new Vector2(-4.5f, -4.5f);
                 if (def != null)
                 {
                     var hit = Ui.Hit("tip", chip.transform, () => { Sound.Sfx("click"); Tip.Show(chip.rectTransform, def.Desc, def.Name); });
@@ -217,8 +216,7 @@ namespace Fitil.Game
             }
             if (skip > 0)
             {
-                var m = Ui.Img("more", relics, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF)).Outline(Ui.Gold, 1.2f);
-                m.rectTransform.Box(x, 0, 29, 29);
+                var m = RelicRing(relics, x, RelicGold, null);
                 Ui.Label("n", m.transform, "+" + skip, 13, Ui.GoldHi, TextAnchor.MiddleCenter, true).rectTransform.Fill();
                 var hit = Ui.Hit("relics", m.transform, () => { Sound.Sfx("click"); Hud.ShowRelics(defs, C.Run); });
                 ((RectTransform)hit.transform).Fill();
@@ -226,6 +224,40 @@ namespace Fitil.Game
             var max = defs.MaxSteps;
             stepText = Ui.Label("step", bar.transform, StepLabel(max), 15, Ui.GoldHi, TextAnchor.MiddleRight, true).Shadow();
             stepText.rectTransform.Box(198, 8, 180, 30);
+        }
+
+        static readonly Color32 RelicGold = new Color32(0xD8, 0xA9, 0x4A, 0xFF);   // var(--gold)
+
+        // .topbar.slim .relic: круг 29 вместе с каймой 2 цвета редкости, поле #262d45, значок 20 (поля 2,5), у редкости от
+        // необычной мягкое свечение (box-shadow 0 0 6..9px). Было: кайма 1,2 снаружи круга 29 и значок 23, всё на 15% крупнее
+        static Image RelicRing(Transform parent, float x, Color32 rim, string tier)
+        {
+            var (glow, blur) = tier switch
+            {
+                "uncommon" => (new Color32(110, 220, 140, 115), 6f),
+                "rare" => (new Color32(110, 180, 255, 128), 6f),
+                "epic" => (new Color32(190, 130, 255, 153), 7f),
+                "legendary" => (new Color32(255, 170, 60, 204), 9f),
+                "boss" => (new Color32(255, 210, 120, 153), 7f),
+                _ => (default(Color32), 0f),
+            };
+            if (blur > 0)
+            {
+                // тень круга с размытием blur: на краю половина силы, через blur/2 около 0,16, через blur почти ничего
+                var R = 14.5f + blur;
+                var sp = Glow.Radial("relicglow" + blur, new[] { 0f, 14.5f / R, (14.5f + blur / 2) / R, 1f }, new[] { 1f, 0.5f, 0.16f, 0f });
+                var g = Ui.Img("glow", parent, sp, glow);
+                g.raycastTarget = false;
+                g.rectTransform.Box(x - blur, -blur, 29 + 2 * blur, 29 + 2 * blur);
+            }
+            var ring = Ui.Img("r", parent, Ui.Circle, rim);
+            ring.rectTransform.Box(x, 0, 29, 29);
+            var fill = Ui.Img("f", ring.transform, Ui.Circle, new Color32(0x26, 0x2D, 0x45, 0xFF));
+            fill.raycastTarget = false;
+            fill.rectTransform.Fill();
+            fill.rectTransform.offsetMin = new Vector2(2, 2);
+            fill.rectTransform.offsetMax = new Vector2(-2, -2);
+            return ring;
         }
 
         string tier;
