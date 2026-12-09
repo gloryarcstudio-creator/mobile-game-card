@@ -131,11 +131,12 @@ namespace Fitil.Game
                 d.Pref(248);
             }
             Ui.Node("gap", col).Pref(1, 76);
-            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 22, 124, 50);
+            // .btn 20px по ширине подписи (поля 22), как в веб-версии: была 22px шириной 124 на всех языках
+            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 20, 124, 50).FitWidth(44, 80, 260);
             var crt = (RectTransform)close.transform;
             crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0);
             crt.pivot = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(124, 50);
+            crt.sizeDelta = new Vector2(crt.sizeDelta.x, 50);
             crt.anchoredPosition = new Vector2(0, 70);
         }
 

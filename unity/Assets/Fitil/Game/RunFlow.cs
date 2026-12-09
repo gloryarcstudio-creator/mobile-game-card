@@ -359,8 +359,10 @@ namespace Fitil.Game
                 var empty = Ui.Label("empty", content, Loc.Tr("Пусто"), 18, Ui.Paper);
                 empty.rectTransform.Box(0, 20, 384, 30);
             }
-            var close = Ui.Push(root, onPick != null ? Loc.Tr("Отмена") : Loc.Tr("Закрыть"), () => { Object.Destroy(layer); onPick?.Invoke(null); }, false, 20, 130, 50);
-            ((RectTransform)close.transform).Box(135, closeY, 130, 50);
+            // .btn по ширине подписи (поля 22) посередине, а не 130 на всех языках (pt «Fechar» в веб-версии 103)
+            var close = Ui.Push(root, onPick != null ? Loc.Tr("Отмена") : Loc.Tr("Закрыть"), () => { Object.Destroy(layer); onPick?.Invoke(null); }, false, 20, 130, 50).FitWidth(44, 80, 260);
+            var cw = ((RectTransform)close.transform).sizeDelta.x;
+            ((RectTransform)close.transform).Box(200 - cw / 2, closeY, cw, 50);
         }
 
         /// <summary>Выбор карты для улучшения, удаления, копии или обмена (подсказки Prompt у событий и встреч).</summary>
