@@ -171,9 +171,11 @@ namespace Fitil.Game
             about.Fit(10);
 
             // особенность героя: его талисман (.clsrelic 372×92)
+            RectTransform relicRow = null;
             if (h.Relic != null && defs.Relics.TryGetValue(h.Relic, out var r))
             {
                 var row = Ui.Round("relic", info, new Color32(0x14, 0x11, 0x1E, 0xEB));
+                relicRow = row.rectTransform;
                 row.rectTransform.Box(0, 186, 372, 92);
                 row.Dark();
                 // значок в круге с золотой каймой (.clsrelic > svg)
@@ -199,10 +201,12 @@ namespace Fitil.Game
             cardsRow.rectTransform.Box(0, 283, 372, 74);   // .clscards 372×74: список карт в две строки
             cardsRow.Dark();
             var shown = Math.Min(4, own.Count);
+            var discs = new System.Collections.Generic.List<RectTransform>();
             for (var i = 0; i < shown; i++)
             {
                 var disc = Ui.Img("mini", cardsRow.transform, Ui.Circle, new Color32(0x4A, 0x58, 0x7A, 0xFF)).Outline(Ui.Gold, 1.2f);
                 disc.rectTransform.Box(13 + i * 26, 19, 36, 36);
+                discs.Add(disc.rectTransform);
                 var pic = Ui.CircleArt("pic", disc.transform, Ui.Art("c/" + own[i].Id));
                 pic.rectTransform.Fill();
                 pic.rectTransform.offsetMin = new Vector2(3, 3);
@@ -221,6 +225,32 @@ namespace Fitil.Game
             go2.rectTransform.Box(340, 21, 26, 31);
             var cardsHit = Ui.Hit("hit", cardsRow.transform, () => { Sound.Sfx("click"); ShowCards(id); });
             ((RectTransform)cardsHit.transform).Fill();
+
+            // В веб-версии рамка героя растёт под рассказ (строки 18 с 127, поле 10, не меньше 180), а «Карты героя» —
+            // 59 при списке в одну строку и 74 в две; ниже всё сдвигается. Раньше всё стояло как для двух строк
+            // (pt: рассказ в три строки ужимался, особенность и карты были на 11 выше, плитка карт на 15 выше нужного).
+            // Сложность стоит у нижнего края (646): рамка растёт, только пока карты кончаются за 6 до неё.
+            int LinesAt(Text t, float w) { var g = t.cachedTextGeneratorForLayout; g.Populate(t.text, t.GetGenerationSettings(new Vector2(w, 4000))); return Mathf.Max(1, g.lineCount); }
+            var cjk = Loc.Lang == "ja" || Loc.Lang == "zh";   // строки там режет SolidFit: раскладка прежняя
+            var listLines = Mathf.Min(2, LinesAt(cs, 336 - tx));
+            var cardsH = listLines > 1 ? 74f : 59f;
+            var aboutLines = LinesAt(about, 208);
+            var infoH = Mathf.Max(180f, 127 + aboutLines * 18 + 10);
+            if (cjk) { infoH = 180; cardsH = 74; listLines = 2; }
+            else if (infoH <= (646 - 6) - 282 - 104 - cardsH)
+            {
+                about.resizeTextForBestFit = false;
+                about.Lines(1.2f, 208);   // .clsabout: 15px, строки 18
+                about.alignment = TextAnchor.MiddleLeft;
+                about.rectTransform.Box(152, 127, 208, aboutLines * 18);
+            }
+            else infoH = 180;
+            card.rectTransform.Box(0, 0, 372, infoH);
+            if (relicRow) relicRow.Box(0, infoH + 6, 372, 92);
+            cardsRow.rectTransform.Box(0, infoH + 104, 372, cardsH);
+            foreach (var dr in discs) dr.anchoredPosition = new Vector2(dr.anchoredPosition.x, -(cardsH - 36) / 2);
+            go2.rectTransform.Box(340, (cardsH - 31) / 2, 26, 31);
+            cs.rectTransform.Box(tx, 35, 336 - tx, listLines * 15 + 1);
 
             Difficulty();
             Buttons(owned);
