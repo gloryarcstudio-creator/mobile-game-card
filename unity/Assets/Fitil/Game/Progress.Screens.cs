@@ -250,7 +250,7 @@ namespace Fitil.Game
 
             var text = Ui.Node("text", rt);
             text.Column(3, TextAnchor.MiddleLeft);
-            var TextW = done ? 152f : 183f;   // .atext 182.9 (поле 70 под круг); печать шире пустого круга
+            const float TextW = 183f;   // .atext 182.9: справа поле 70 под круг или печать
             text.Pref(TextW);
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
             // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
@@ -265,9 +265,14 @@ namespace Fitil.Game
             if (done)
             {
                 // штемпель «Получено» с датой, как в списке веб-версии
+                // штемпель стоит не в строке, а у правого края плитки, как .astamp (right 22.4, ширина 70.4,
+                // кольцо на 58.7% ширины): центр кольца в 51.5 от правого края. В строке он съезжал вслед за текстом
                 var stamp = Ui.Node("stamp", rt);
-                stamp.Pref(42, 50);
-                Stamp(stamp, Num(Got, Id(a)), new Vector2(-12, 0));
+                stamp.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                stamp.anchorMin = stamp.anchorMax = stamp.pivot = new Vector2(1, 0.5f);
+                stamp.sizeDelta = new Vector2(60, 60);
+                stamp.anchoredPosition = new Vector2(-51.5f + 30, 0);
+                Stamp(stamp, Num(Got, Id(a)), Vector2.zero);
             }
         }
 
