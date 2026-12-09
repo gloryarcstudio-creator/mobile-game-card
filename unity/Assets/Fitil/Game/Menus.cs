@@ -291,10 +291,11 @@ namespace Fitil.Game
             // (de «Animationen») ужималось подбором кегля; в веб-версии оно чуть выходит за свои 84 и не мельчает
             var l = Ui.Label("label", row, label, 16, Ui.Paper, TextAnchor.MiddleLeft, true);
             // .trow: подпись 84, два переключателя по 104, зазоры 6 (было 96 и 100: переключатели стояли на 12 правее)
-            var two = l.preferredWidth > 84 && label.Contains(" ");
+            var cjk = Loc.Lang == "ja" || Loc.Lang == "zh";   // там слова без пробелов: кегль подбирает SolidFit, как раньше
+            var two = !cjk && l.preferredWidth > 84 && label.Contains(" ");
             l.LineHeight(1.5f);
-            if (two) l.Fit(11);
-            else { l.horizontalOverflow = HorizontalWrapMode.Overflow; l.verticalOverflow = VerticalWrapMode.Overflow; }
+            if (two || cjk) l.Fit(11);
+            else l.OneLine();
             l.Pref(84, two ? 48 : 24);
             row.Pref(304, two ? 48 : 24);   // .trow 24, в две строки 48
             return row;

@@ -179,6 +179,14 @@ namespace Fitil.Game
             return t;
         }
 
+        /// <summary>Надпись в одну строку: не переносится и не обрезается по рамке (SolidFit японского и китайского её не трогает).</summary>
+        public static Text OneLine(this Text t)
+        {
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            return t;
+        }
+
         /// <summary>Высота строки как line-height в CSS (в долях кегля): у шрифтов своя высота строки больше, строки расходились.</summary>
         public static Text LineHeight(this Text t, float css)
         {

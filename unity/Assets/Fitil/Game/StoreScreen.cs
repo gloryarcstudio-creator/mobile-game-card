@@ -82,14 +82,15 @@ namespace Fitil.Game
                 var head = Ui.Node("head", text);
                 head.Line(6, TextAnchor.LowerLeft);
                 head.Pref(-1, 21);
-                var nm = Ui.Label("name", head, h.Name, 20, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
-                nm.verticalOverflow = VerticalWrapMode.Overflow;
-                Ui.Label("role", head, h.Role, 14, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.LowerLeft).verticalOverflow = VerticalWrapMode.Overflow;
+                // имя, подпись и плашка всегда в одну строку (горизонтальный выход за рамку): в японском и китайском перенос
+                // по ширине вёрстки (SolidFit) рвал их по букве («サッヴ / ァ»), и вторая строка вставала над плиткой
+                Ui.Label("name", head, h.Name, 20, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).OneLine();
+                Ui.Label("role", head, h.Role, 14, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.LowerLeft).OneLine();
                 // чем силён герой: красная плашка (.stext em, высота 19)
                 var tag = Ui.Round("build", text, new Color32(0x8A, 0x2A, 0x24, 0xFF)).Outline(Ui.Ink, 1f);
                 tag.rectTransform.Line(0, TextAnchor.MiddleCenter, 7, 7, 1, 2);
                 tag.Pref(-1, 19);
-                Ui.Label("t", tag.transform, h.Build, 13, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
+                Ui.Label("t", tag.transform, h.Build, 13, new Color32(0xFF, 0xF4, 0xD6, 0xFF)).OneLine();
                 Desc(text, relic);
                 PriceOrOwned(row, "hero_" + id, Store.HeroOwned(data, id), Again);
             }
@@ -103,7 +104,7 @@ namespace Fitil.Game
             var packName = Ui.Label("name", packText, Loc.Tr("Все три героя"), 19, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
             // название в две строки (турецкий и др.) идёт тесно, как .stext b (line-height 1): шаг строк был 28 вместо 19
             if (packName.preferredWidth > TextW) packName.lineSpacing = 0.68f;
-            else { packName.alignment = TextAnchor.MiddleLeft; packName.verticalOverflow = VerticalWrapMode.Overflow; packName.Pref(-1, 19); }   // строка 19, как .sitem.pack b
+            else { packName.alignment = TextAnchor.MiddleLeft; packName.OneLine(); packName.Pref(-1, 19); }   // строка 19, как .sitem.pack b
             Desc(packText, Loc.Tr("Выгоднее, чем по одному"));
             PriceOrOwned(pack, "heroes", allHeroes, Again);
             var noads = Item(list, out var adText);
@@ -112,7 +113,7 @@ namespace Fitil.Game
             ad.Pref(64, 54);
             adText.SetAsLastSibling();
             var adName = Ui.Label("name", adText, Loc.Tr("Без рекламы"), 20, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
-            adName.verticalOverflow = VerticalWrapMode.Overflow;
+            adName.OneLine();
             adName.Pref(-1, 20);   // .stext b: строка 20, плитка была на 9.6 выше
             Desc(adText, Loc.Tr("Бонусы событий и возрождение после поражения сразу, без роликов"));
             PriceOrOwned(noads, "noads", Store.NoAds, Again);
