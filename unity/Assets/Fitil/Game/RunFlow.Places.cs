@@ -194,13 +194,16 @@ namespace Fitil.Game
         {
             var p = Open();
             Bars(p);
-            // тень под сундуком (.chest::before) лежит на снегу отдельно: сам сундук сопит и подпрыгивает
-            Ui.GroundShade(Ui.Node("chest shade", p.Root).Box(115, 428, 170, 170));
+            // место сундука (.chest-wrap { padding-top: 428px }): по нему камера фона и тень под ним (.chest::before),
+            // тень лежит на снегу отдельно, сам сундук сопит и подпрыгивает
+            var place = Ui.Node("chest place", p.Root).Box(115, 428, 170, 170);
+            Ui.GroundShade(place);
+            p.Bg.StandOn(place);
+            // сама картинка в веб-версии опущена на 9% (.chest > svg.painted: translateY(9%)), иначе сундук висел над тенью
             var chest = Ui.Img("chest", p.Root, "i/chest2");
             chest.preserveAspect = true;
-            chest.rectTransform.Box(115, 428, 170, 170);   // .chest-wrap { padding-top: 428px }: сундук стоит на снегу перед домами
+            chest.rectTransform.Box(115, 428 + ChestDrop, 170, 170);
             Anim.Center(chest.rectTransform);   // сопение и прыжок идут от середины, как в веб-версии
-            p.Bg.StandOn(chest.rectTransform);
             var snore = chest.gameObject.AddComponent<ChestSnore>();
             var msg = Plate(p.Root, Loc.Tr("Сундук-соня сладко храпит."), 612);
             var row = Ui.Node("row", p.Root).Box(0, 649, 400, 56);
@@ -255,7 +258,7 @@ namespace Fitil.Game
                 });
                 // из щели под крышкой льётся тёплый свет и поднимается мягким столбом (.chest.open::after)
                 var lit = Ui.Node("lit", chest.transform);
-                lit.Frac(-0.1f, -0.34f, 1.2f, 1.2f);
+                lit.Frac(-0.1f, -0.34f - ChestDrop / 170f, 1.2f, 1.2f);   // свет считается от места сундука, а не от опущенной картинки
                 var col = Ui.Img("column", lit, Glow.Column, new Color32(255, 226, 150, 255));
                 col.raycastTarget = false;
                 col.rectTransform.Frac(0.18f, 0.12f, 0.64f, 0.84f);
@@ -268,6 +271,8 @@ namespace Fitil.Game
             });
             Ui.PushFit(row, Loc.Tr("Не будить"), Next, true);
         }
+
+        internal const float ChestDrop = 170 * 0.09f;
 
         // pop в style.css: на 40% размер 1,25 и наклон 6°, в конце размер 1,1 без наклона
         static readonly float[] PopAt = { 0f, 0.4f, 1f }, PopScale = { 1f, 1.25f, 1.1f }, PopTurn = { 0f, 6f, 0f };
@@ -376,7 +381,7 @@ namespace Fitil.Game
             var e = 1 - (1 - k) * (1 - k);
             var a = t < 0.28f ? 0 : t < 0.42f ? (t - 0.28f) / 0.14f : t < 0.8f ? 1 - 0.15f * (t - 0.42f) / 0.38f : 0.85f * (1 - (t - 0.8f) / 0.2f);
             // left: 70%, top: 6% рамки 170×170; буква 32 px
-            z.anchoredPosition = new Vector2(119 + 9 + 24 * e, -(10 + 16) - 10 + 60 * e);
+            z.anchoredPosition = new Vector2(119 + 9 + 24 * e, -(10 + 16) - 10 + 60 * e + RunFlow.ChestDrop);   // от места сундука, картинка опущена
             z.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.15f, e);
             z.localRotation = Quaternion.Euler(0, 0, -Mathf.Lerp(-8, 10, e));
             var c = label.color; c.a = a; label.color = c;
