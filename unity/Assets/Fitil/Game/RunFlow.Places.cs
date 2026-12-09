@@ -23,6 +23,7 @@ namespace Fitil.Game
 
             // ёж за прилавком и его слова
             var keeperBox = Ui.Node("keeper", root).Box(20, 60, 140, 130);
+            Ui.GroundShade(keeperBox, 0.48f, 17, -4);   // .shopkeeper::before: тень поуже и потоньше
             var keeper = Ui.Img("hedgehog", keeperBox, "e/hedgehog");
             EnemyAnim.Stand(keeper, "hedgehog", 130);
             p.Bg.StandOn(keeperBox);
@@ -193,6 +194,8 @@ namespace Fitil.Game
         {
             var p = Open();
             Bars(p);
+            // тень под сундуком (.chest::before) лежит на снегу отдельно: сам сундук сопит и подпрыгивает
+            Ui.GroundShade(Ui.Node("chest shade", p.Root).Box(115, 428, 170, 170));
             var chest = Ui.Img("chest", p.Root, "i/chest2");
             chest.preserveAspect = true;
             chest.rectTransform.Box(115, 428, 170, 170);   // .chest-wrap { padding-top: 428px }: сундук стоит на снегу перед домами

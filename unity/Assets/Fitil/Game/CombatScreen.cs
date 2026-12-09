@@ -26,6 +26,7 @@ namespace Fitil.Game
 
         RectTransform root, back, hand, fxLayer, intentRow, eStatus, hStatus;
         RectTransform enemyBox, heroBar;
+        Image enemyShade;
         Image enemyImg, eFill, eTrail, hFill, hTrail, flash, vignette;
         GameObject lowEdges, lowRing, rageGlow, endGlow, orbGlow;
         Squash squash;
@@ -234,6 +235,8 @@ namespace Fitil.Game
             var boss = tier == "boss";
             enemyBox = boss ? Ui.Node("enemy", root).Box(40, 106, 320, 300) : Ui.Node("enemy", root).Box(75, 120, 250, 260);
             enemyHome = enemyBox.anchoredPosition;
+            // тень под ногами (.enemy::before): дышит, трясётся и тает вместе с врагом
+            enemyShade = Ui.EnemyShade(enemyBox, enemyId);
             // фон опускается врагу под ноги: снег с картинки встаёт под ним (groundCam в веб-версии).
             // Метка неподвижная: сам враг трясётся и делает выпады, фон за ним ходить не должен
             var feet = boss ? Ui.Node("feet", root).Box(40, 405, 320, 1) : Ui.Node("feet", root).Box(75, 379, 250, 1);
@@ -1497,6 +1500,7 @@ namespace Fitil.Game
                 enemyBox.localScale = Vector3.one * sc;
                 if (live) live.Alpha = 1 - k;
                 else enemyImg.color = new Color(c.r, c.g, c.b, c.a * (1 - k));
+                if (enemyShade) enemyShade.canvasRenderer.SetAlpha(1 - k);
                 yield return null;
             }
             if (live) live.Alpha = 0;

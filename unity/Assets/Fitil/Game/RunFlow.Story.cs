@@ -66,7 +66,12 @@ namespace Fitil.Game
                 img.preserveAspect = true;
                 img.rectTransform.Fill();
                 if (!img.sprite) img.color = new Color(0, 0, 0, 0);
-                else p.Bg.StandOn(sc.Art);   // собеседник стоит на снегу, а не на фоне неба
+                else
+                {
+                    p.Bg.StandOn(sc.Art);   // собеседник стоит на снегу, а не на фоне неба
+                    // тень под ногами (.talk-art::before, .ev-art::before)
+                    if (art.StartsWith("e/")) Ui.EnemyShade(sc.Art, art.Substring(2)); else Ui.GroundShade(sc.Art);
+                }
                 // собеседник-враг оживает (Art.enemyLive)
                 if (art != null && art.StartsWith("e/")) LiveIn(sc, art.Substring(2));
             }
@@ -104,7 +109,7 @@ namespace Fitil.Game
         {
             if (sc.Live) UnityEngine.Object.Destroy(sc.Live.gameObject);
             sc.Live = EnemyAnim.Make(sc.Art, id);
-            var img = sc.Art.GetComponentInChildren<Image>();
+            var img = sc.Art.Find("img")?.GetComponent<Image>();
             if (img) img.enabled = !sc.Live;
         }
 
@@ -276,7 +281,7 @@ namespace Fitil.Game
             if (res.Fight != null && res.Fight != id)
             {
                 sc.Title.text = defs.Enemies[res.Fight].Name;
-                var img = sc.Art.GetComponentInChildren<Image>(true);
+                var img = sc.Art.Find("img")?.GetComponent<Image>();
                 if (img) img.sprite = Ui.Art("e/" + res.Fight);
                 LiveIn(sc, res.Fight);
             }
@@ -296,7 +301,8 @@ namespace Fitil.Game
             var boss = e.Tier == "boss";
             var sc = StoryScene(p, "e/" + id, false, 66, boss ? 320 : 260, boss ? 310 : 290, e.Name, Quote(G.PleaLine(id)), null, 14, true);
             // побеждённый враг стоит чуть накренившись (.talk-art.beaten)
-            sc.Art.GetChild(0).localRotation = Quaternion.Euler(0, 0, 7);
+            var still = sc.Art.Find("img");
+            if (still) still.localRotation = Quaternion.Euler(0, 0, 7);
             if (sc.Live)
             {
                 sc.Live.transform.localRotation = Quaternion.Euler(0, 0, 5);

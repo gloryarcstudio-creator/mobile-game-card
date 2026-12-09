@@ -203,6 +203,32 @@ namespace Fitil.Game
             return h;
         }
 
+        /// <summary>Тень под ногами (#app.painted-bg :is(.enemy, .talk-art, .shopkeeper, .chest)::before): овал по низу рамки фигуры,
+        /// по середине, шириной wFrac её ширины, высотой h, нижний край на bottom от низа рамки; радиальный переход
+        /// closest-side rgba(8, 10, 22): .8 в середине, .45 на половине, к краю ноль. Встаёт первым ребёнком, под картинкой.</summary>
+        public static Image GroundShade(RectTransform box, float wFrac = 0.56f, float h = 28, float bottom = -13, float alpha = 1)
+        {
+            var sp = Glow.Radial("groundshade", new[] { 0f, 0.5f, 1f }, new[] { 0.8f, 0.45f, 0f });
+            var img = Img("shade", box, sp, new Color(8 / 255f, 10 / 255f, 22 / 255f, alpha));
+            img.raycastTarget = false;
+            img.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var rt = img.rectTransform;
+            rt.anchorMin = new Vector2(0.5f - wFrac / 2, 0);
+            rt.anchorMax = new Vector2(0.5f + wFrac / 2, 0);
+            rt.pivot = new Vector2(0.5f, 0);
+            rt.sizeDelta = new Vector2(0, h);
+            rt.anchoredPosition = new Vector2(0, bottom);
+            rt.SetAsFirstSibling();
+            return img;
+        }
+
+        /// <summary>Тень под врагом: у летающих и парящих (EnemyAnim.Aloft) уже, ниже и бледнее (:has(> .aloft)::before).</summary>
+        public static Image EnemyShade(RectTransform box, string id) =>
+            EnemyAnim.Aloft(id) || AloftIds.Contains(id) ? GroundShade(box, 0.4f, 24, -30, 0.55f) : GroundShade(box);
+
+        // ALOFT в paint.js: у них нет пустой полоски под ногами, они висят в воздухе
+        static readonly HashSet<string> AloftIds = new HashSet<string> { "bat", "lampghost", "mist", "skywhale", "wisp", "icicle", "laundress" };
+
         static readonly Dictionary<int, Sprite> rims = new Dictionary<int, Sprite>();
 
         /// <summary>Скруглённая рамка без заливки (border у метки): линия width точек при скруглении radius.</summary>
