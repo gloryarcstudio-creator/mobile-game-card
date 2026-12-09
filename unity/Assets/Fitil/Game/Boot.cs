@@ -466,17 +466,24 @@ namespace Fitil.Game
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 22, 22, 14, 20);
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
-            var h1 = Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
+            // .page h1: 30px, длинное название (больше 14 знаков) 26px (h1.long); высота строки 1.05.
+            // Своя высота строки у шрифта больше: заголовок занимал 44 вместо 31.5 и картинка стояла на 13 ниже
+            var story = Defs.StoryStr("title") ?? "";
+            var hs = story.Length > 14 ? 26 : 30;
+            var h1 = Ui.Label("title", page, story, hs, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
             h1.LineHeight(1.05f);
-            h1.Pref(250);
+            var hg = h1.cachedTextGeneratorForLayout;
+            hg.Populate(h1.text, h1.GetGenerationSettings(new Vector2(250, 1000)));
+            h1.verticalOverflow = VerticalWrapMode.Overflow;
+            h1.Pref(250, hs * 1.05f * Mathf.Max(1, hg.lineCount));
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
             var brown = new Color32(0x5A, 0x2A, 0x26, 0xFF);
             // на картинке вступления нарисована Ива: другим героям вместо неё — сам герой
             var pic = cls == "lamp" ? Ui.Art("pic/story_intro") : null;
             var art = Ui.Node("art", page);
-            art.Pref(328, 220);
+            art.Pref(318, 220);   // .book-art 318×220 (поля страницы 27)
             art.gameObject.AddComponent<RectMask2D>();
             var img = Ui.Img("pic", art, pic ? pic : Ui.Art("h/" + cls), Color.white);
             img.rectTransform.Fill();
@@ -498,7 +505,7 @@ namespace Fitil.Game
                 edge.anchoredPosition = Vector2.zero;
             }
             var story = Ui.Label("story", page, Defs.StoryHero("intro", cls) ?? "", 17, Ui.Ink, TextAnchor.UpperLeft);
-            story.lineSpacing = 1.05f;
+            story.LineHeight(1.25f);   // .page p: 17px, строки 21.25 (было 19.4)
             story.Pref(328);
             var rules = new List<string>
             {
@@ -509,7 +516,7 @@ namespace Fitil.Game
             if (path != null) rules.Add(path.Replace("{total}", Defs.MaxSteps.ToString()));
             // список правил: точка слева, строки продолжения стоят под текстом, а не под точкой (ul с отступом)
             var list = Ui.Node("rules", page);
-            list.Column(4, TextAnchor.UpperLeft, 0, 0, 3, 0);
+            list.Column(0, TextAnchor.UpperLeft, 0, 0, 1, 0);   // ul: 10 под текстом, пункты вплотную (li без отступов)
             list.Pref(328);
             foreach (var r in rules)
             {
@@ -518,7 +525,7 @@ namespace Fitil.Game
                 row.Pref(328);
                 Ui.Label("dot", row, "  •", 15, Ui.Ink, TextAnchor.UpperLeft).Pref(18);
                 var rl = Ui.Label("text", row, r, 15, Ui.Ink, TextAnchor.UpperLeft);
-                rl.lineSpacing = 1.05f;
+                rl.LineHeight(1.25f);   // li: 15px, строки 18.75
                 rl.Pref(310);
             }
             Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68);
