@@ -56,10 +56,14 @@ namespace Fitil.Game
             col.anchorMax = Vector2.one;
             col.offsetMin = new Vector2(0, 12);
             col.offsetMax = new Vector2(0, -9);   // заголовок на той же высоте, что в веб-версии
-            col.Column(8, TextAnchor.UpperCenter, 14, 14, 0, 0);
+            // поля 11: список 378 от края 11, в нём поля 3 — плитки 372 от 14, как .sitem в веб-версии.
+            // При полях 14 список ужимался до 372, плитки до 360, и столбик текста переносил слова раньше
+            col.Column(8, TextAnchor.UpperCenter, 11, 11, 0, 0);
             Ui.Label("h2", col, Loc.Tr("Магазин"), 28, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f).Pref(372, 30);
             Ui.Label("sub", col, Loc.Tr("Поддержите почту Медовой Горки"), 15, Soft).Pref(372, 22);
             var list = Menus.ScrollList(col, 378);
+            var lpad = list.GetComponent<VerticalLayoutGroup>().padding;
+            lpad.left = lpad.right = 3;
             var data = Boot.Instance.Data;
             void Again() => Show(back);
             var paid = Store.PaidHeroes;
@@ -90,8 +94,8 @@ namespace Fitil.Game
                 Ui.Portrait("f", faces, paid[i], 30, 38).rectTransform.Box(i * 22 - (Math.Min(paid.Count, 3) * 22 + 8 - 64) / 2f, 0, 30, 38);
             packText.SetAsLastSibling();
             var packName = Ui.Label("name", packText, Loc.Tr("Все три героя"), 19, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
-            // название в две строки (турецкий и др.) идёт тесно, как .stext b (line-height 1); шаг строк был 28 вместо 19
-            if (packName.preferredWidth > TextW) packName.LineHeight(1f);
+            // название в две строки (турецкий и др.) идёт тесно, как .stext b (line-height 1): шаг строк был 28 вместо 19
+            if (packName.preferredWidth > TextW) packName.lineSpacing = 0.68f;
             Desc(packText, Loc.Tr("Выгоднее, чем по одному"));
             PriceOrOwned(pack, "heroes", allHeroes, Again);
             var noads = Item(list, out var adText);

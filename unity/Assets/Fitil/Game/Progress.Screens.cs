@@ -146,10 +146,11 @@ namespace Fitil.Game
             Sheet s = null;
             void Render()
             {
-                s = MakeSheet(Loc.Tr("Достижения"), "medal", () => Close(back), all.Count(Done), all.Count);
+                // список во всю ширину окна (.achlist 400, поля 10): строки 380 от края 10, как в веб-версии (были 360 от 20)
+                s = MakeSheet(Loc.Tr("Достижения"), "medal", () => Close(back), all.Count(Done), all.Count, 400);
                 var lg = s.List.GetComponent<VerticalLayoutGroup>();
                 lg.spacing = 16;                       // рамки плиток выступают за строку: без зазора они ложились бы друг на друга
-                lg.padding = new RectOffset(6, 6, 16, 16);
+                lg.padding = new RectOffset(10, 10, 16, 16);
                 foreach (var a in all.Where(a => Json.Str(Json.Get(a, "cat")) == tab)) AchRow(s.List, a, since);
                 var w = 354f / Math.Max(1, cats.Count);
                 foreach (var (id, name) in cats)
@@ -218,7 +219,7 @@ namespace Fitil.Game
             // плитка с окошком для значка (.arow в веб-версии: рамка ui2/tile, окошко 71×71 слева, строка 93)
             var rt = Ui.Node("arow", list);
             rt.Line(12, TextAnchor.MiddleLeft, 34, 10, 12, 10);
-            rt.Pref(360, -1, 93);
+            rt.Pref(380, -1, 93);
             var frame = Ui.Frame(rt, "ui2/tile", 0.5205f, 9.4f, 15.6f, 6.2f, 8.8f);
             if (!frame.sprite) frame.color = done ? RowDone : RowBg;
 
@@ -249,7 +250,7 @@ namespace Fitil.Game
 
             var text = Ui.Node("text", rt);
             text.Column(3, TextAnchor.MiddleLeft);
-            var TextW = done ? 142f : 170f;   // печать шире пустого круга
+            var TextW = done ? 152f : 183f;   // .atext 182.9 (поле 70 под круг); печать шире пустого круга
             text.Pref(TextW);
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
             // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
