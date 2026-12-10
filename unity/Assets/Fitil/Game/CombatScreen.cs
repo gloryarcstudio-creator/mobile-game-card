@@ -553,7 +553,8 @@ namespace Fitil.Game
             {
                 // .it border 2px var(--ink) вокруг поля rgba(20,24,38,.85). Эффект Outline рисовал четыре тёмные копии плашки
                 // под полупрозрачным полем, и на дневном небе плашка выходила заметно темнее веба. Теперь кайма — отдельное кольцо
-                var rim = Ui.Rim("rim", plate.transform, Ui.Ink, Mathf.Min(14, h * 0.4f) + 2, 2);
+                // кольцо заходит на 1 под край поля: иначе между сглаженными краями просвечивало небо светлой полоской
+                var rim = Ui.Rim("rim", plate.transform, Ui.Ink, Mathf.Min(14, h * 0.4f) + 2, 3);
                 rim.rectTransform.Fill();
                 rim.rectTransform.offsetMin = new Vector2(-2, -2);
                 rim.rectTransform.offsetMax = new Vector2(2, 2);
