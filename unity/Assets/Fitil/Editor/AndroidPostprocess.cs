@@ -94,6 +94,7 @@ namespace Fitil.EditorTools
                 if (!File.Exists(file) || File.ReadAllText(file).Contains(KeepMarker)) return;
                 File.AppendAllText(file, "\n" + KeepMarker + "\n"
                     + "-keep class com.tenjin.** { *; }\n"
+                    + "-keep class com.unity3d.ads.** { *; }\n"   // Unity Ads напрямую: SDK вызывается по именам через JNI
                     + "-keep public class com.google.android.gms.ads.identifier.** { *; }\n"
                     + "-keep public class com.google.android.gms.common.** { *; }\n"
                     + "-keep public class com.android.installreferrer.** { *; }\n"

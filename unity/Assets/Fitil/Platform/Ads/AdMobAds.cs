@@ -7,6 +7,9 @@
 // пробные ролики и денег не приносит. Id приложения (с «~») ставит Fitil.EditorTools.SdkSetup перед сборкой.
 // Unity Ads подключён как сеть медиации AdMob (пакет com.google.ads.mobile.mediation.unity): кода для него нет,
 // согласие он берёт из того же окна Google.
+// Пока SdkIds.AdsProvider = "unity" (Android), ролики идут напрямую через Unity Ads (UnityAdsDirect.cs), а SDK AdMob
+// не запускается: аккаунт AdMob студии заблокирован до начала января 2027. Окно согласия и кнопка в настройках
+// остаются от Google, ответ игрока передаётся в Unity Ads.
 //
 // В Европе перед рекламой игрока спрашивают о согласии (окно Google, настраивается в AdMob →
 // Конфиденциальность и сообщения). Изменить ответ можно в настройках игры: «Согласие на рекламу».
@@ -17,6 +20,7 @@ using System.Threading.Tasks;
 using Fitil.Core;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Ump.Api;
+using Protek.Ads;
 using UnityEngine;
 
 namespace Fitil.Platform.Ads
@@ -35,6 +39,8 @@ namespace Fitil.Platform.Ads
         }
 
         RewardedAd ad;
+        // не null — ролики идут напрямую через Unity Ads, SDK AdMob не запускается
+        UnityAdsDirect unity;
         bool started, ready, loading, busy;
         int fails;
 
@@ -42,6 +48,8 @@ namespace Fitil.Platform.Ads
         {
             if (started) return;
             started = true;
+            if (SdkIds.UnityDirect && UnityAdsDirect.Available())
+                unity = new UnityAdsDirect(SdkIds.UnityGameId, SdkIds.UnityRewarded, "", !SdkIds.OwnAds);
             // Ответы плагина приходят не в главном потоке и ждут в очереди его объекта-исполнителя. Сам он создаётся только
             // при MobileAds.Initialize, а она вызывается после согласия: без этой строки ответ о согласии при первом
             // запуске оставался в очереди, и окно согласия не открывалось.
@@ -72,6 +80,7 @@ namespace Fitil.Platform.Ads
                     formErr = formError != null ? formError.Message : null;
                     if (formError != null) Debug.LogWarning("Окно согласия не показалось: " + formError.Message);
                     Init();
+                    unity?.SetGdprConsent(UnityAdsDirect.ConsentFromCmp());   // окно могло открыться и после запуска рекламы
                     Analytics.ApplyConsent();   // аналитика и Tenjin узнают ответ игрока
                     // запрос не прошёл (нет сети на старте): спросить ещё раз позже, иначе реклама не включится до перезапуска
                     if (error != null && !ConsentInformation.CanRequestAds()) AskAgain();
@@ -81,7 +90,13 @@ namespace Fitil.Platform.Ads
 
         async void AskAgain()
         {
-            if (consentTries >= 6) return;
+            if (consentTries >= 6)
+            {
+                // Окно согласия Google так и не ответило. У Unity Ads на этот случай есть своё окно согласия:
+                // запускаем её, не передавая согласие, и она спросит игрока из Европы сама.
+                if (unity != null) Init(true);
+                return;
+            }
             await Task.Delay(Math.Min(120, 15 << Math.Min(consentTries - 1, 3)) * 1000);
             if (!ConsentInformation.CanRequestAds()) AskConsent();
         }
@@ -97,16 +112,28 @@ namespace Fitil.Platform.Ads
             Analytics.ApplyConsent();
         }
 
-        void Init()
+        void Init(bool consentUnknown = false)
         {
-            if (ready || !ConsentInformation.CanRequestAds()) return;
+            if (ready || (!consentUnknown && !ConsentInformation.CanRequestAds())) return;
             ready = true;
+            if (unity != null)
+            {
+                try { unity.Start(consentUnknown ? (bool?)null : UnityAdsDirect.ConsentFromCmp(), null); return; }
+                catch (Exception e)
+                {
+                    // SDK Unity Ads не запустился: возвращаемся на AdMob (если согласие известно)
+                    loadError = "Unity Ads: " + e.Message;
+                    Debug.LogWarning("Unity Ads не запустилась: " + e.Message);
+                    unity = null;
+                    if (consentUnknown) { ready = false; return; }
+                }
+            }
             MobileAds.Initialize(status => Load());
         }
 
         void Load()
         {
-            if (!ready || loading || (ad != null && ad.CanShowAd())) return;
+            if (unity != null || !ready || loading || (ad != null && ad.CanShowAd())) return;
             loading = true;
             if (ad != null) { ad.Destroy(); ad = null; }
             RewardedAd.Load(Unit, new AdRequest(), (loaded, error) =>
@@ -138,6 +165,7 @@ namespace Fitil.Platform.Ads
         {
             if (busy) { done?.Invoke(false, null); return; }
             busy = true;
+            if (unity != null) { ShowUnity(done); return; }
             try
             {
                 if (ad == null || !ad.CanShowAd())
@@ -185,6 +213,36 @@ namespace Fitil.Platform.Ads
             }
         }
 
+        // Ролик напрямую через Unity Ads. Дохода с показа здесь нет: он виден только в кабинете Unity.
+        async void ShowUnity(Action<bool, string> done)
+        {
+            try
+            {
+                Init();
+                // ролик ещё не готов: подождать его немного, а не отказывать сразу
+                for (var i = 0; i < 32 && !unity.RewardedReady && unity.RewardedLoading; i++) await Task.Delay(250);
+                if (!unity.RewardedReady)
+                {
+                    unity.ShowRewarded(_ => { });   // показать нечего: этот вызов только запускает новую загрузку
+                    busy = false;
+                    done?.Invoke(false, Loc.Tr("Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже."));
+                    return;
+                }
+                unity.ShowRewarded(completed =>
+                {
+                    busy = false;
+                    var failed = !completed && unity.LastError.StartsWith("rewarded show", StringComparison.Ordinal);
+                    done?.Invoke(completed, failed ? Loc.Tr("Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже.") : null);
+                });
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Реклама не показалась: " + e.Message);
+                busy = false;
+                done?.Invoke(false, Loc.Tr("Реклама сейчас недоступна. Проверьте интернет и попробуйте чуть позже."));
+            }
+        }
+
         // доход с показа: сумма в микроединицах валюты аккаунта AdMob, уходит в аналитику и Tenjin
         static void Paid(RewardedAd shown, AdValue value)
         {
@@ -215,7 +273,9 @@ namespace Fitil.Platform.Ads
                     + "\nМожно запрашивать рекламу: " + B(ConsentInformation.CanRequestAds())
                     + "\nКнопка согласия: " + ConsentInformation.PrivacyOptionsRequirementStatus
                     + "\nGDPR действует: " + B(c.GdprApplies) + ", аналитика " + B(c.Analytics) + ", реклама " + B(c.Ads)
-                    + "\nРеклама: запущена " + B(ready) + ", ролик готов " + B(ad != null && ad.CanShowAd()) + ", грузится " + B(loading) + ", неудач " + fails + (loadError != null ? ", последняя: " + loadError : "")
+                    + (unity != null
+                        ? "\nРеклама: Unity Ads напрямую, " + unity.Status + (unity.LastError.Length > 0 ? " | " + unity.LastError : "")
+                        : "\nРеклама: AdMob, запущена " + B(ready) + ", ролик готов " + B(ad != null && ad.CanShowAd()) + ", грузится " + B(loading) + ", неудач " + fails + (loadError != null ? ", последняя: " + loadError : ""))
                     + "\nБлок: " + (SdkIds.OwnAds ? "свой" : "пробный");
             }
         }
@@ -226,6 +286,7 @@ namespace Fitil.Platform.Ads
             {
                 if (error != null) Debug.LogWarning("Окно согласия не показалось: " + error.Message);
                 Init();
+                unity?.SetGdprConsent(UnityAdsDirect.ConsentFromCmp());
                 Analytics.ApplyConsent();
                 done?.Invoke();
             });

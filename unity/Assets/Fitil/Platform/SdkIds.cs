@@ -46,6 +46,15 @@ namespace Fitil.Platform
 
         public static string AdMobRewarded => OwnAds ? (Ios ? Data.admobRewardedIos : Data.admobRewardedAndroid).Trim() : Ios ? TestRewardedIos : TestRewardedAndroid;
 
+        // ---- Unity Ads напрямую, без AdMob (только Android). Это не секреты: Game ID и плейсменты из кабинета Unity →
+        // Monetization → Placements. Аккаунт AdMob студии заблокирован до начала января 2027: пока AdsProvider = "unity",
+        // ролики идут через Unity Ads. Когда AdMob вернётся, поставить "admob" и выпустить обновление.
+        public const string AdsProvider = "unity";
+        public const string UnityGameId = "800460557";
+        public const string UnityRewarded = "BP_Rewarded_Android";
+
+        public static bool UnityDirect => AdsProvider == "unity" && Application.platform == RuntimePlatform.Android && Set(UnityGameId);
+
         public static string TenjinKey => Set(Data.tenjinKey) ? Data.tenjinKey.Trim() : null;
     }
 }
