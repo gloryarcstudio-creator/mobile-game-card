@@ -311,8 +311,8 @@ namespace Protek.Ads
             [Preserve] public void onUnityAdsShowComplete(string placementId, AndroidJavaObject state) { bool completed = Code(state) == "COMPLETED"; Post(() => done(completed)); }
         }
     }
-#else
-    /// <summary>Вне Android прямого пути Unity Ads нет: реклама идёт через AdMob.</summary>
+#elif !UNITY_IOS
+    /// <summary>Вне Android и iOS прямого пути Unity Ads нет: реклама идёт через AdMob. iOS: UnityAdsDirect.Ios.cs.</summary>
     public sealed class UnityAdsDirect
     {
         public const int GoogleProviderId = 3234;

@@ -7,7 +7,7 @@
 // пробные ролики и денег не приносит. Id приложения (с «~») ставит Fitil.EditorTools.SdkSetup перед сборкой.
 // Unity Ads подключён как сеть медиации AdMob (пакет com.google.ads.mobile.mediation.unity): кода для него нет,
 // согласие он берёт из того же окна Google.
-// Пока SdkIds.AdsProvider = "unity" (Android), ролики идут напрямую через Unity Ads (UnityAdsDirect.cs), а SDK AdMob
+// Пока SdkIds.AdsProvider = "unity" (Android, а на iOS — когда вписан Game ID iOS), ролики идут напрямую через Unity Ads (UnityAdsDirect.cs, UnityAdsDirect.Ios.cs), а SDK AdMob
 // не запускается: аккаунт AdMob студии заблокирован до начала января 2027. Окно согласия и кнопка в настройках
 // остаются от Google, ответ игрока передаётся в Unity Ads.
 //
