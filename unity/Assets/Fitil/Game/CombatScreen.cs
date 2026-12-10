@@ -549,7 +549,16 @@ namespace Fitil.Game
             // намерение (.it): тёмная кайма 2, значок 26, поля 6 и 10. Было без каймы и со значком 36 (на 40% крупнее)
             var it = row == intentRow;
             if (status) plate.Outline(Ui.Ink, 1.5f);
-            else if (it) plate.Outline(Ui.Ink, 2f);
+            else if (it)
+            {
+                // .it border 2px var(--ink) вокруг поля rgba(20,24,38,.85). Эффект Outline рисовал четыре тёмные копии плашки
+                // под полупрозрачным полем, и на дневном небе плашка выходила заметно темнее веба. Теперь кайма — отдельное кольцо
+                var rim = Ui.Rim("rim", plate.transform, Ui.Ink, Mathf.Min(14, h * 0.4f) + 2, 2);
+                rim.rectTransform.Fill();
+                rim.rectTransform.offsetMin = new Vector2(-2, -2);
+                rim.rectTransform.offsetMax = new Vector2(2, 2);
+                rim.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
             if (!string.IsNullOrEmpty(tip))
             {
                 plate.raycastTarget = true;
@@ -574,6 +583,8 @@ namespace Fitil.Game
             if (icon != null)
             {
                 var sp = Ui.Art(icon);
+                // .it.atk .intent-ico: filter brightness(1.55) saturate(1.1) — меч, пиявка и шутиха светлее остальных значков
+                if (sp && it && (icon == "it/attack" || icon == "it/leech" || icon == "it/boom")) sp = Ui.Bright(sp, 1.55f, 1.1f);
                 if (sp)
                 {
                     // значок статуса обрезан кругом и увеличен, чтобы тёмная рамка картинки не съедала рисунок (.st-ico: clip-path, scale 1.34)

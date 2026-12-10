@@ -117,7 +117,38 @@ namespace Fitil.Game
             return g;
         }
 
-        static Sprite MakeGray(Sprite src, float amount)
+        static readonly Dictionary<(Sprite, int, int), Sprite> brights = new Dictionary<(Sprite, int, int), Sprite>();
+
+        /// <summary>Светлая копия картинки (CSS filter: brightness(k) saturate(sat)); считается один раз и хранится.
+        /// Цвет Image умеет только темнить, поэтому яркость больше 1 — отдельной картинкой.</summary>
+        public static Sprite Bright(Sprite src, float k, float sat = 1)
+        {
+            if (!src) return src;
+            var key = (src, Mathf.RoundToInt(k * 100), Mathf.RoundToInt(sat * 100));
+            if (brights.TryGetValue(key, out var g) && g) return g;
+            try
+            {
+                g = Recolor(src, c =>
+                {
+                    float r = c.r * k, gg = c.g * k, b = c.b * k;
+                    // saturate(s): матрица CSS Filter Effects (0.2126, 0.7152, 0.0722), после яркости, как в цепочке filter
+                    var y = 0.2126f * r + 0.7152f * gg + 0.0722f * b;
+                    r = y + (r - y) * sat; gg = y + (gg - y) * sat; b = y + (b - y) * sat;
+                    return new Color32((byte)Mathf.Clamp(r, 0, 255), (byte)Mathf.Clamp(gg, 0, 255), (byte)Mathf.Clamp(b, 0, 255), c.a);
+                });
+            }
+            catch (System.Exception) { g = src; }
+            brights[key] = g;
+            return g;
+        }
+
+        static Sprite MakeGray(Sprite src, float amount) => Recolor(src, c =>
+        {
+            var y = (byte)((c.r * 54 + c.g * 183 + c.b * 19) >> 8);
+            return new Color32((byte)(c.r + (y - c.r) * amount), (byte)(c.g + (y - c.g) * amount), (byte)(c.b + (y - c.b) * amount), c.a);
+        });
+
+        static Sprite Recolor(Sprite src, System.Func<Color32, Color32> f)
         {
             var r = src.textureRect;
             int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
@@ -130,11 +161,7 @@ namespace Fitil.Game
             RenderTexture.active = prev;
             RenderTexture.ReleaseTemporary(rtex);
             var px = tex.GetPixels32();
-            for (var i = 0; i < px.Length; i++)
-            {
-                var y = (byte)((px[i].r * 54 + px[i].g * 183 + px[i].b * 19) >> 8);
-                px[i] = new Color32((byte)(px[i].r + (y - px[i].r) * amount), (byte)(px[i].g + (y - px[i].g) * amount), (byte)(px[i].b + (y - px[i].b) * amount), px[i].a);
-            }
+            for (var i = 0; i < px.Length; i++) px[i] = f(px[i]);
             tex.SetPixels32(px);
             tex.Apply();
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), src.pixelsPerUnit);

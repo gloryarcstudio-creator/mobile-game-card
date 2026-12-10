@@ -54,7 +54,7 @@ namespace Fitil.Game
         public CardInst Card { get; private set; }
         public RectTransform Rect => (RectTransform)transform;
         Text cost, desc;
-        Image glow;
+        Image glow, shade;
 
         /// <summary>Описания карт текущего языка (cardtext.&lt;lang&gt;.json).</summary>
         public static Dictionary<string, CardTextEntry> Texts;
@@ -91,6 +91,19 @@ namespace Fitil.Game
             var type = Layouts.ContainsKey(cd.Type) ? cd.Type : "skill";
             var L = Layouts[type];
             var em = width / 10f;
+
+            // #app.skin .card: тень под каждой картой (box-shadow 0 .45em .8em rgba(0,0,0,.45)). Её не было: карты лежали на фоне
+            // плоско, без тёмного края снизу и по бокам. Спад как у свечения ниже: полоса Ui.Soft = 1,25 размытия
+            {
+                shade = Ui.Img("shade", transform, Ui.Soft, new Color(0, 0, 0, 0.45f));
+                shade.raycastTarget = false;
+                shade.type = Image.Type.Sliced;
+                var band = em * 0.8f * 1.25f;
+                shade.pixelsPerUnitMultiplier = 16f / band;
+                shade.rectTransform.Fill();
+                shade.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f - em * 0.45f);
+                shade.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f - em * 0.45f);
+            }
 
             // свечение редкости под картой
             if (Glow.TryGetValue(cd.Rarity ?? "", out var gc))
@@ -253,31 +266,44 @@ namespace Fitil.Game
         /// <summary>Карту нельзя разыграть: темнее и серее (класс nope).</summary>
         Image lit;
 
-        /// <summary>Золотое свечение вокруг карты: она выбрана или поднята над рукой и сыграет, если отпустить
-        /// (.card.inhand.sel, .card.inhand.drag.ready: box-shadow 0 0 1.6em).</summary>
+        /// <summary>Золотое свечение вокруг карты: она выбрана или поднята над рукой и сыграет, если отпустить.</summary>
+        // #app.skin .card.inhand.sel, .drag.ready: box-shadow 0 0 0 .14em rgba(255,226,150,.95), 0 0 1.6em rgba(255,210,120,.9) —
+        // светлое кольцо .14em вокруг карты и мягкое свечение; тень под картой и свечение редкости этим правилом сняты.
+        // Было: только свечение, у края в полную силу и на 1,4em вокруг, без кольца
+        Image litRing;
+
         public void SetLit(bool on)
         {
             if (on && !lit)
             {
                 var em = Rect.rect.width / 10f;
                 if (em <= 0) em = W / 10f;
-                lit = Ui.Img("lit", transform, Ui.Soft, new Color32(255, 210, 120, 230));
+                lit = Ui.Img("lit", transform, Ui.Soft, new Color(1f, 0.82f, 0.47f, 0.9f));
                 lit.raycastTarget = false;
                 lit.type = Image.Type.Sliced;
-                lit.pixelsPerUnitMultiplier = 16f / (em * 1.6f);
+                var band = em * 1.6f * 1.25f;
+                lit.pixelsPerUnitMultiplier = 16f / band;
                 lit.rectTransform.Fill();
-                lit.rectTransform.offsetMin = new Vector2(-em * 1.4f, -em * 1.4f);
-                lit.rectTransform.offsetMax = new Vector2(em * 1.4f, em * 1.4f);
+                lit.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                lit.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
                 lit.transform.SetAsFirstSibling();
+                litRing = Ui.Rim("litring", transform, new Color(1f, 0.886f, 0.588f, 0.95f), em * 0.84f, em * 0.14f);
+                litRing.rectTransform.Fill();
+                litRing.rectTransform.offsetMin = new Vector2(-em * 0.14f, -em * 0.14f);
+                litRing.rectTransform.offsetMax = new Vector2(em * 0.14f, em * 0.14f);
+                litRing.transform.SetSiblingIndex(1);   // под рамкой карты, как box-shadow под ::before
             }
             if (lit) lit.gameObject.SetActive(on);
+            if (litRing) litRing.gameObject.SetActive(on);
+            if (shade) shade.gameObject.SetActive(!on);
+            if (glow) glow.gameObject.SetActive(!on);
         }
 
         public void SetPlayable(bool can)
         {
             foreach (var g in GetComponentsInChildren<Graphic>(true))
             {
-                if (g == glow || g == lit || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                if (g == glow || g == lit || g == litRing || g == shade || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
                 var keep = g.color.a;
                 if (g is Text) continue;
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);
