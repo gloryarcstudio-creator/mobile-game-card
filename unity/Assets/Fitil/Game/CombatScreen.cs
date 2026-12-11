@@ -410,19 +410,12 @@ namespace Fitil.Game
             orbGlow = og.gameObject;
             energyText = EnergyLabel(orb.transform, 23, Color.white);
 
-            var drawB = Ui.Bordered("draw", heroBar, new Color32(20, 16, 28, 255), new Color32(0xB8, 0x89, 0x3A, 0xFF), 9);
-            drawB.rectTransform.Box(279, 4, 56, 18);
-            drawText = Ui.Label("t", drawB.transform, "", 11, Ui.Paper).Shadow(1f);
-            drawText.rectTransform.Fill();
-            var discB = Ui.Bordered("disc", heroBar, new Color32(20, 16, 28, 255), new Color32(0xB8, 0x89, 0x3A, 0xFF), 9);
-            discB.rectTransform.Box(339, 4, 54, 18);
-            discText = Ui.Label("t", discB.transform, "", 11, Ui.Paper).Shadow(1f);
-            discText.rectTransform.Fill();
+            drawRt = Pile("draw", out drawText);
+            discRt = Pile("disc", out discText);
             // нажатие на стопку показывает её карты (pile-draw, pile-disc); зона нажатия выше самой плашки
-            var drawHit = Ui.Hit("draw hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Draw, Loc.Tr("Осталось в колоде")); });
-            ((RectTransform)drawHit.transform).Box(277, 0, 59, 30);
-            var discHit = Ui.Hit("disc hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Disc, Loc.Tr("Сброс")); });
-            ((RectTransform)discHit.transform).Box(337, 0, 58, 30);
+            drawHitRt = (RectTransform)Ui.Hit("draw hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Draw, Loc.Tr("Осталось в колоде")); }).transform;
+            discHitRt = (RectTransform)Ui.Hit("disc hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Disc, Loc.Tr("Сброс")); }).transform;
+            SetPiles(C.Draw.Count, C.Disc.Count);
 
             endBtn = Ui.Btn("end", heroBar, Loc.Tr("Конец<br>хода").Replace("<br>", "\n"), EndTurn, 14, barArt);
             ((RectTransform)endBtn.transform).Box(297, 40, 76, 40);
@@ -441,6 +434,32 @@ namespace Fitil.Game
             Breath.On(eg, 0.25f, 1, 1.5f);
             endGlow = eg.gameObject;
             endGlow.SetActive(false);
+        }
+
+        RectTransform drawRt, discRt, drawHitRt, discHitRt;
+
+        // стопка (#app.skin .herobar .pile): rgba(20, 16, 28, .88), кайма 1.5 #b8893a, скругление 9; ширина по надписи.
+        // Были плашки постоянной ширины 56 и 54: «Odrzucone 0», «버린 카드 0» вылезали за край
+        RectTransform Pile(string name, out Text text)
+        {
+            var plate = Ui.Round(name, heroBar, new Color32(20, 16, 28, 224)).Radius(9);
+            Ui.Rim("rim", plate.transform, new Color32(0xB8, 0x89, 0x3A, 0xFF), 9, 1.5f).rectTransform.Fill();
+            text = Ui.Label("t", plate.transform, "", 11, Ui.Paper).Shadow(1f).OneLine();
+            text.rectTransform.Fill();
+            return plate.rectTransform;
+        }
+
+        // .piles: прижаты вправо (right 10), между ними 4; поля 7 и кайма 1.5 по бокам
+        void SetPiles(int draw, int disc)
+        {
+            drawText.text = Loc.Tr("Колода") + " <b>" + Ui.Paint(draw.ToString(), Ui.GoldHi) + "</b>";
+            discText.text = Loc.Tr("Сброс") + " <b>" + Ui.Paint(disc.ToString(), Ui.GoldHi) + "</b>";
+            if (!drawRt || !discRt) return;
+            float wDisc = Mathf.Ceil(discText.preferredWidth) + 17, wDraw = Mathf.Ceil(drawText.preferredWidth) + 17;
+            discRt.Box(390 - wDisc, 4, wDisc, 18);
+            drawRt.Box(390 - wDisc - 4 - wDraw, 4, wDraw, 18);
+            discHitRt.Box(390 - wDisc - 2, 0, wDisc + 5, 30);
+            drawHitRt.Box(390 - wDisc - 4 - wDraw - 2, 0, wDraw + 4, 30);
         }
 
         /// <summary>Полоска здоровья: тёмное ложе, светлый «след» убывающего здоровья, красная заливка и число.</summary>
@@ -982,8 +1001,7 @@ namespace Fitil.Game
             RenderEnemyStatus();
             RenderHeroStatus();
             RenderHand();
-            drawText.text = Loc.Tr("Колода") + " <b>" + Ui.Paint(C.Draw.Count.ToString(), Ui.GoldHi) + "</b>";
-            discText.text = Loc.Tr("Сброс") + " <b>" + Ui.Paint(C.Disc.Count.ToString(), Ui.GoldHi) + "</b>";
+            SetPiles(C.Draw.Count, C.Disc.Count);
             if (!C.SaidHurt && C.Enemy.Hp > 0 && C.Enemy.Hp <= C.Enemy.Max / 2.0) { C.SaidHurt = true; Say("hurt"); }
         }
 
@@ -1347,8 +1365,9 @@ namespace Fitil.Game
                 if (c) StartCoroutine(Toss(c, n++));
             // счётчик сброса растёт сразу, пока враг ходит; точные числа встанут после хода (RenderAll)
             var gone = C.Disc.Count + C.Hand.Count;
+            var left = C.Draw.Count;
             C.EndTurn();
-            discText.text = Loc.Tr("Сброс") + " <b>" + Ui.Paint(gone.ToString(), Ui.GoldHi) + "</b>";
+            SetPiles(left, gone);
             StartCoroutine(Replay(true));
         }
 
