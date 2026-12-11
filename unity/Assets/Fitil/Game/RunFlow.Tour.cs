@@ -84,6 +84,9 @@ namespace Fitil.Game
             // сыгранная карта летит к врагу (карта играется через 1.5 с после начала боя)
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var ms in new[] { 1560, 1640, 1720 }) steps.Add(("70_card_fly_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
+            // лицо героя в пике выпада, раны и защиты (.portrait.lunge / .hurt / .guard на паузе): вспышка и сдвиг внутри круга
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var k in new[] { "lunge", "hurt", "guard" }) steps.Add(("78_face_" + k, () => { Fight(foe, "fight"); combat.TourFace(k); }));
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
             {

@@ -1571,20 +1571,33 @@ namespace Fitil.Game
         void HeroMove(string kind)
         {
             var art = faceRt ? faceRt.Find("art") as RectTransform : null;
-            if (!art) return;
+            var step = FacePose(art, kind, out var dur);
+            if (step == null) return;
             var id = ++faceMove;
-            float dur;
-            Action<float> step;
-            switch (kind)
-            {
-                case "lunge": dur = 0.3f; step = p => Face(art, new Vector2(0, Anim.Key(p, LungeAt, LungeY)), Anim.Key(p, LungeAt, LungeS), 0, LungeFilter, Anim.Key(p, LungeAt, LungeFx)); break;
-                case "bite": dur = 0.35f; step = p => Face(art, new Vector2(Anim.Key(p, BiteAt, BiteX), 0), Anim.Key(p, BiteAt, BiteS), Anim.Key(p, BiteAt, BiteR), null, 0); break;
-                case "hurt": dur = 0.38f; step = p => Face(art, new Vector2(Anim.Key(p, HurtAt, HurtX), 0), Anim.Key(p, HurtAt, HurtS), 0, HurtFilter, Anim.Key(p, HurtAt, HurtTint)); break;
-                case "guard": dur = 0.32f; step = p => Face(art, new Vector2(Anim.Key(p, GuardAt, GuardX), 0), Anim.Key(p, GuardAt, GuardS), 0, GuardFilter, Anim.Key(p, GuardAt, GuardFx)); break;
-                default: return;
-            }
             // новое движение перебивает прежнее, как смена класса у .portrait
             Anim.Run(this, dur / animSpeed, p => { if (id == faceMove) step(p); });
+        }
+
+        static Action<float> FacePose(RectTransform art, string kind, out float dur)
+        {
+            dur = 0;
+            if (!art) return null;
+            switch (kind)
+            {
+                case "lunge": dur = 0.3f; return p => Face(art, new Vector2(0, Anim.Key(p, LungeAt, LungeY)), Anim.Key(p, LungeAt, LungeS), 0, LungeFilter, Anim.Key(p, LungeAt, LungeFx));
+                case "bite": dur = 0.35f; return p => Face(art, new Vector2(Anim.Key(p, BiteAt, BiteX), 0), Anim.Key(p, BiteAt, BiteS), Anim.Key(p, BiteAt, BiteR), null, 0);
+                case "hurt": dur = 0.38f; return p => Face(art, new Vector2(Anim.Key(p, HurtAt, HurtX), 0), Anim.Key(p, HurtAt, HurtS), 0, HurtFilter, Anim.Key(p, HurtAt, HurtTint));
+                case "guard": dur = 0.32f; return p => Face(art, new Vector2(Anim.Key(p, GuardAt, GuardX), 0), Anim.Key(p, GuardAt, GuardS), 0, GuardFilter, Anim.Key(p, GuardAt, GuardFx));
+                default: return null;
+            }
+        }
+
+        /// <summary>Для снимков: лицо героя замирает в пике движения (выпад 45 %, рана 15 %, защита 20 %),
+        /// как .portrait.lunge / .hurt / .guard на паузе в тот же миг. Кадры движения в обходе ловят его не всегда.</summary>
+        public void TourFace(string kind)
+        {
+            var art = faceRt ? faceRt.Find("art") as RectTransform : null;
+            FacePose(art, kind, out _)?.Invoke(kind == "lunge" ? LungeAt[1] : kind == "hurt" ? HurtAt[1] : GuardAt[1]);
         }
 
         // двигается само лицо внутри круга (#app.skin .herobar .portrait.hurt > *), круг с фоном стоит на месте

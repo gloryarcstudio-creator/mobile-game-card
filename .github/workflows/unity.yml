@@ -291,6 +291,7 @@ jobs:
           cp screens/log.txt pub/
           cp screens/overflow*.txt pub/ 2>/dev/null || true
           cp screens/taps.txt pub/ 2>/dev/null || true
+          cp screens/frames.txt pub/ 2>/dev/null || true
           cp screens/errors.txt pub/ 2>/dev/null || true
           for l in en uk es pt de fr it pl tr ja ko zh; do cp "screens_$l/errors.txt" "pub/errors_$l.txt" 2>/dev/null || true; done
           echo "$GITHUB_SHA" > pub/commit.txt

@@ -123,6 +123,7 @@ namespace Fitil.Game
             var boot = Boot.Instance;
             var log = new List<string>();
             var audit = new List<string>();
+            var frames = new List<string>();
             // все ошибки и исключения игры за время обхода, с именем шага: в errors.txt. Обход открывает экраны напрямую,
             // и сбой внутри обработчика нажатия или сопрограммы иначе остался бы только в журнале игры.
             var errors = new List<string>();
@@ -155,7 +156,12 @@ namespace Fitil.Game
                 Mark(name);
                 try { show(); }
                 catch (Exception e) { log.Add(name + ": " + e); Debug.LogError("Tour " + name + ": " + e); }
+                int f0 = Time.frameCount; float g0 = Time.time, r0 = Time.realtimeSinceStartup;
                 yield return new WaitForSecondsRealtime(wait);
+                // сколько кадров и игрового времени прошло до снимка: на медленной машине CI игровое время отстаёт,
+                // и кадр «через N мс» показывает более ранний миг анимации
+                if (name.Contains("_t"))
+                    frames.Add($"{name}: {Time.frameCount - f0} frames, game {(Time.time - g0) * 1000:0} ms, real {(Time.realtimeSinceStartup - r0) * 1000:0} ms");
                 try { Audit(name, audit); } catch (Exception e) { log.Add("audit " + name + ": " + e.Message); }
                 ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png"));
                 yield return new WaitForSecondsRealtime(0.35f);
@@ -359,6 +365,7 @@ namespace Fitil.Game
             Application.logMessageReceived -= onLog;
             File.WriteAllLines(Path.Combine(dir, "errors.txt"), errors.Count > 0 ? errors.ToArray() : new[] { "ok" });
             File.WriteAllLines(Path.Combine(dir, "log.txt"), log.Count > 0 ? log.ToArray() : new[] { "ok" });
+            File.WriteAllLines(Path.Combine(dir, "frames.txt"), frames.ToArray());
             Hud.Toast("Снимки готовы: папка Screens");
             running = false;
             if (Wanted) { Application.Quit(); yield break; }
