@@ -365,12 +365,30 @@ namespace Fitil.Game
             if (!defs.Relics.TryGetValue(id, out var r)) return;
             Moment("talis", new Vector2(124, 124), body =>
             {
+                // .moment .mrelic: box-shadow 0 0 0 3px var(--ink), 0 0 34px rgba(255, 214, 130, .8) — тёмное кольцо 3 вокруг
+                // золотой каймы и золотое свечение (σ 17, как у box-shadow 34). Их не было: круг стоял без ореола
+                var glow = Ui.DropGlow(Ui.Circle, 17f / 124, out var pad);
+                if (glow)
+                {
+                    var g = Ui.Img("glow", body, glow, new Color32(255, 214, 130, 204));
+                    g.raycastTarget = false;
+                    g.rectTransform.At(new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * 124 * (1 + 2 * pad));
+                }
+                var ink = Ui.Img("ink", body, Ui.Circle, new Color32(0x17, 0x12, 0x1F, 0xFF));
+                ink.rectTransform.Fill();
+                ink.rectTransform.offsetMin = new Vector2(-3, -3);
+                ink.rectTransform.offsetMax = new Vector2(3, 3);
                 var ring = Ui.Img("ring", body, Ui.Circle, new Color32(0xE6, 0xC4, 0x5A, 0xFF));
                 ring.rectTransform.Fill();
-                var disc = Ui.Img("disc", body, Ui.Circle, new Color32(0x2B, 0x25, 0x3D, 0xFF));
+                // фон круга radial-gradient(#3a3150, #1e1a2c): до угла квадрата 116, у края круга — 0,707 пути. Был ровный #2b253d
+                var disc = Ui.Img("disc", body, Ui.Circle, new Color32(0x1E, 0x1A, 0x2C, 0xFF));
                 disc.rectTransform.Fill();
                 disc.rectTransform.offsetMin = new Vector2(4, 4);
                 disc.rectTransform.offsetMax = new Vector2(-4, -4);
+                disc.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                var mid = Ui.Img("mid", disc.transform, Glow.Radial("mrelicdisc", new[] { 0f, 1f }, new[] { 1f, 0.293f }), new Color32(0x3A, 0x31, 0x50, 0xFF));
+                mid.raycastTarget = false;
+                mid.rectTransform.Fill();
                 var ic = Ui.Img("i", body, "r2/" + id);
                 ic.preserveAspect = true;
                 ic.rectTransform.At(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(92, 92));
@@ -411,6 +429,20 @@ namespace Fitil.Game
             var body = Ui.Node("body", box);
             body.At(new Vector2(0.5f, 0.5f), new Vector2(0, 26), size);
             build(body);
+            if (kind == "up")
+            {
+                // .moment.up .mbody: drop-shadow(0 0 16px rgba(255, 220, 130, .95)) — золотой ореол вокруг улучшенной карты
+                // (у drop-shadow σ = 16). Полоса спада Ui.Soft = 2,5 σ, край формы на 0,29 полосы внутри карты
+                const float band = 16 * 2.5f;
+                var halo = Ui.Img("halo", body, Ui.Soft, new Color32(255, 220, 130, 242));
+                halo.type = Image.Type.Sliced;
+                halo.raycastTarget = false;
+                halo.pixelsPerUnitMultiplier = 16f / band;
+                halo.rectTransform.Fill();
+                halo.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                halo.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
+                halo.rectTransform.SetAsFirstSibling();
+            }
             RectTransform sheen = null;
             if (kind == "up")
             {
