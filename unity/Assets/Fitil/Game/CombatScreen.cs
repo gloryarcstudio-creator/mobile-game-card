@@ -637,17 +637,30 @@ namespace Fitil.Game
             if (icon != null)
             {
                 var sp = Ui.Art(icon);
-                // .it.atk .intent-ico: filter brightness(1.55) saturate(1.1) — меч, пиявка и шутиха светлее остальных значков
-                if (sp && it && (icon == "it/attack" || icon == "it/leech" || icon == "it/boom")) sp = Ui.Bright(sp, 1.55f, 1.1f);
+                // .it.atk .intent-ico: filter brightness(1.55) saturate(1.1) drop-shadow(0 0 2px rgba(255, 190, 170, .55)) —
+                // меч, пиявка и шутиха светлее остальных значков и с розовым свечением по контуру
+                var atk = sp && it && (icon == "it/attack" || icon == "it/leech" || icon == "it/boom");
+                var pad = 0f;
+                var glow = atk ? Ui.DropGlow(sp, 2f / 26, out pad) : null;
+                if (atk) sp = Ui.Bright(sp, 1.55f, 1.1f);
                 if (sp)
                 {
                     // значок статуса обрезан кругом и увеличен, чтобы тёмная рамка картинки не съедала рисунок (.st-ico: clip-path, scale 1.34)
                     // круг 90% (clip-path: circle(45%)) внутри места полного размера: значок занимает в строке 18 (20, 15), как в вебе
-                    var cell = status && icon.StartsWith("st/") ? Ui.Node("m", plate.transform) : null;
-                    var hole = cell ? Ui.Img("c", cell, Ui.Circle, Color.white) : null;
+                    var cell = status && icon.StartsWith("st/") || glow ? Ui.Node("m", plate.transform) : null;
+                    var hole = cell && !glow ? Ui.Img("c", cell, Ui.Circle, Color.white) : null;
                     if (hole) { hole.rectTransform.anchorMin = new Vector2(0.05f, 0.05f); hole.rectTransform.anchorMax = new Vector2(0.95f, 0.95f); hole.rectTransform.offsetMin = hole.rectTransform.offsetMax = Vector2.zero; hole.gameObject.AddComponent<Mask>().showMaskGraphic = false; }
-                    var im = Ui.Img("i", hole ? hole.transform : plate.transform, sp, Color.white);
+                    if (glow)
+                    {
+                        var gl = Ui.Img("glow", cell, glow, new Color32(255, 190, 170, 140));
+                        gl.raycastTarget = false;
+                        gl.rectTransform.Fill();
+                        gl.rectTransform.offsetMin = new Vector2(-pad * 26, -pad * 26);
+                        gl.rectTransform.offsetMax = new Vector2(pad * 26, pad * 26);
+                    }
+                    var im = Ui.Img("i", hole ? hole.transform : glow ? cell : plate.transform, sp, Color.white);
                     im.preserveAspect = true;
+                    if (glow) im.rectTransform.Fill();
                     if (hole) { im.rectTransform.Fill(); im.rectTransform.localScale = new Vector3(1.48f, 1.48f, 1); }
                     var ie = (cell ? cell.gameObject : im.gameObject).AddComponent<LayoutElement>();
                     ie.preferredWidth = ie.preferredHeight = it ? 26 : h - 2;

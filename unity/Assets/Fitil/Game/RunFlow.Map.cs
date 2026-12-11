@@ -137,8 +137,22 @@ namespace Fitil.Game
             if (frame.sprite) { frame.type = Image.Type.Sliced; frame.fillCenter = false; frame.pixelsPerUnitMultiplier = 1f / s; }
             else frame.color = new Color32(0x26, 0x20, 0x36, 0xFF);
             frame.raycastTarget = true;
-            if (o.T == "elite") frame.Outline(new Color(0.94f, 0.75f, 0.35f, 0.7f), 2f);
-            if (boss) frame.Outline(new Color(0.7f, 0.47f, 0.94f, 0.75f), 3f);
+            // #app.skin .enc.t-elite: drop-shadow(0 0 6px rgba(240, 190, 90, .75)), .t-boss: drop-shadow(0 0 10px rgba(180, 120, 240, .8)) —
+            // мягкий ореол вокруг всей карточки (у drop-shadow σ равна длине: 6 и 10). Была жёсткая кайма 2–3 по краю рамки.
+            // Полоса спада Ui.Soft = 2,5 σ (как 1,25 размытия box-shadow с размытием 2σ), край формы на 0,29 полосы внутри
+            if (o.T == "elite" || boss)
+            {
+                var sigma = boss ? 10f : 6f;
+                var band = sigma * 2.5f;
+                var halo = Ui.Img("halo", rt, Ui.Soft, boss ? new Color32(180, 120, 240, 204) : new Color32(240, 190, 90, 191));
+                halo.type = Image.Type.Sliced;
+                halo.raycastTarget = false;
+                halo.pixelsPerUnitMultiplier = 16f / band;
+                halo.rectTransform.Fill();
+                halo.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                halo.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
+                halo.rectTransform.SetAsFirstSibling();
+            }
 
             var tagT = Ui.Label("tag", rt, tag, boss ? 16 : 13, new Color32(0xFF, 0xF1, 0xCC, 0xFF), TextAnchor.MiddleCenter).Shadow(1.5f, 1f);
             tagT.rectTransform.Box(0, 91 * s - 11, w, 22);

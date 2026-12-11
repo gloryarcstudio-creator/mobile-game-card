@@ -142,6 +142,70 @@ namespace Fitil.Game
             return g;
         }
 
+        static readonly Dictionary<(Sprite, int), Sprite> glows = new Dictionary<(Sprite, int), Sprite>();
+
+        /// <summary>Свечение по контуру картинки, как CSS filter: drop-shadow(0 0 blur color): альфа картинки, размытая
+        /// по Гауссу с σ = blur (у drop-shadow, в отличие от box-shadow, длина — само σ: замерено в Chrome), белым цветом; цвет и силу даёт Image.color. blur — в долях ширины
+        /// места картинки (2 px у значка 26 → 2 / 26). Картинка шире исходной на pad с каждой стороны (в долях ширины):
+        /// её ставят под исходную с такими же полями. Считается один раз в 64 точки по ширине и хранится.</summary>
+        public static Sprite DropGlow(Sprite src, float blur, out float pad)
+        {
+            const int n = 64;
+            var sigma = blur * n;
+            var p = Mathf.CeilToInt(sigma * 3);
+            pad = (float)p / n;
+            if (!src) return null;
+            var key = (src, Mathf.RoundToInt(blur * 1000));
+            if (glows.TryGetValue(key, out var g) && g) return g;
+            try
+            {
+                var r = src.textureRect;
+                float tw = src.texture.width, th = src.texture.height;
+                int w = n, h = Mathf.Max(1, Mathf.RoundToInt(n * r.height / r.width));
+                var rtex = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32);
+                Graphics.Blit(src.texture, rtex, new Vector2(r.width / tw, r.height / th), new Vector2(r.x / tw, r.y / th));
+                var prev = RenderTexture.active;
+                RenderTexture.active = rtex;
+                var read = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                read.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rtex);
+                var a0 = read.GetPixels32();
+                UnityEngine.Object.Destroy(read);
+                int W = w + 2 * p, H = h + 2 * p;
+                var a = new float[W * H];
+                for (var y = 0; y < h; y++)
+                    for (var x = 0; x < w; x++) a[(y + p) * W + x + p] = a0[y * w + x].a / 255f;
+                var k = new float[2 * p + 1];
+                var sum = 0f;
+                for (var i = -p; i <= p; i++) sum += k[i + p] = Mathf.Exp(-i * i / (2 * sigma * sigma));
+                for (var i = 0; i < k.Length; i++) k[i] /= sum;
+                var row = new float[W * H];
+                for (var y = 0; y < H; y++)
+                    for (var x = 0; x < W; x++)
+                    {
+                        var v = 0f;
+                        for (var i = Mathf.Max(-p, -x); i <= p && x + i < W; i++) v += a[y * W + x + i] * k[i + p];
+                        row[y * W + x] = v;
+                    }
+                var px = new Color32[W * H];
+                for (var y = 0; y < H; y++)
+                    for (var x = 0; x < W; x++)
+                    {
+                        var v = 0f;
+                        for (var i = Mathf.Max(-p, -y); i <= p && y + i < H; i++) v += row[(y + i) * W + x] * k[i + p];
+                        px[y * W + x] = new Color32(255, 255, 255, (byte)Mathf.Clamp(Mathf.RoundToInt(v * 255), 0, 255));
+                    }
+                var tex = new Texture2D(W, H, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+                tex.SetPixels32(px);
+                tex.Apply(true);
+                g = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100f);
+            }
+            catch (Exception) { g = null; }
+            glows[key] = g;
+            return g;
+        }
+
         static readonly Dictionary<(Sprite, string), Sprite> filtered = new Dictionary<(Sprite, string), Sprite>();
 
         /// <summary>Копия картинки с цепочкой CSS filter: «brightness 1.5 sepia .6 saturate 2.4 hue -35» (hue — hue-rotate в градусах).

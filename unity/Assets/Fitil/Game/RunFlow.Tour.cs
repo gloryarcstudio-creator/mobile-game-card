@@ -87,6 +87,21 @@ namespace Fitil.Game
             // лицо героя в пике выпада, раны и защиты (.portrait.lunge / .hurt / .guard на паузе): вспышка и сдвиг внутри круга
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var k in new[] { "lunge", "hurt", "guard" }) steps.Add(("78_face_" + k, () => { Fight(foe, "fight"); combat.TourFace(k); }));
+            // элита и босс на карте: мягкий золотой и лиловый ореол вокруг карточки (#app.skin .enc.t-elite / .t-boss)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+            {
+                steps.Add(("79_map_elite", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "elite", Enemy = "owl" }, new Encounter { T = "fight", Enemy = "scarfsnake" }, new Encounter { T = "shop" } };
+                    Map();
+                }));
+                steps.Add(("79_map_boss", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "boss", Enemy = Run.Bosses.Count > 0 ? Run.Bosses[0] : boss } };
+                    Map();
+                    Run.Choices = null;
+                }));
+            }
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
             {
