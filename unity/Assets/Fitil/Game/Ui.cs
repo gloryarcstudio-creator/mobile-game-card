@@ -142,7 +142,7 @@ namespace Fitil.Game
             return g;
         }
 
-        static readonly Dictionary<(Sprite, int), Sprite> glows = new Dictionary<(Sprite, int), Sprite>();
+        static readonly Dictionary<(Sprite, int, int), Sprite> glows = new Dictionary<(Sprite, int, int), Sprite>();
 
         /// <summary>Свечение по контуру картинки, как CSS filter: drop-shadow(0 0 blur color): альфа картинки, размытая
         /// по Гауссу с σ = blur (у drop-shadow, в отличие от box-shadow, длина — само σ: замерено в Chrome), белым цветом; цвет и силу даёт Image.color. blur — в долях ширины
@@ -151,11 +151,29 @@ namespace Fitil.Game
         public static Sprite DropGlow(Sprite src, float blur, out float pad)
         {
             const int n = 64;
-            var sigma = blur * n;
-            var p = Mathf.CeilToInt(sigma * 3);
+            var g = AlphaGlow(src, n, blur * n, false, out var p);
             pad = (float)p / n;
+            return g;
+        }
+
+        /// <summary>То же свечение для картинки, которую рисуют срезами (Image.Type.Sliced, рамка-border-image): sigma — в точках
+        /// исходной картинки, считается в down раз мельче. Срезы свечения = срезы исходной / down + поля, поэтому оно повторяет
+        /// контур растянутой рамки (арку сверху у таблички карты), а не прямоугольник. pad — поля в точках исходной картинки:
+        /// свечение ставят под рамку с pixelsPerUnitMultiplier рамки / down и полями pad.</summary>
+        public static Sprite DropGlowSliced(Sprite src, float sigma, int down, out float pad)
+        {
+            pad = 0;
             if (!src) return null;
-            var key = (src, Mathf.RoundToInt(blur * 1000));
+            var g = AlphaGlow(src, Mathf.Max(1, Mathf.RoundToInt(src.textureRect.width / down)), sigma / down, true, out var p);
+            pad = p * down;
+            return g;
+        }
+
+        static Sprite AlphaGlow(Sprite src, int n, float sigma, bool sliced, out int p)
+        {
+            p = Mathf.CeilToInt(sigma * 3);
+            if (!src) return null;
+            var key = (src, n, Mathf.RoundToInt(sigma * 100));
             if (glows.TryGetValue(key, out var g) && g) return g;
             try
             {
@@ -199,7 +217,8 @@ namespace Fitil.Game
                 var tex = new Texture2D(W, H, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
                 tex.SetPixels32(px);
                 tex.Apply(true);
-                g = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100f);
+                var border = sliced ? src.border * ((float)w / r.width) + new Vector4(p, p, p, p) : Vector4.zero;
+                g = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, border);
             }
             catch (Exception) { g = null; }
             glows[key] = g;

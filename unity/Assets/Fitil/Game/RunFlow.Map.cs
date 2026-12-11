@@ -139,18 +139,19 @@ namespace Fitil.Game
             frame.raycastTarget = true;
             // #app.skin .enc.t-elite: drop-shadow(0 0 6px rgba(240, 190, 90, .75)), .t-boss: drop-shadow(0 0 10px rgba(180, 120, 240, .8)) —
             // мягкий ореол вокруг всей карточки (у drop-shadow σ равна длине: 6 и 10). Была жёсткая кайма 2–3 по краю рамки.
-            // Полоса спада Ui.Soft = 2,5 σ (как 1,25 размытия box-shadow с размытием 2σ), край формы на 0,29 полосы внутри
-            if (o.T == "elite" || boss)
+            // Ореол повторяет контур рамки (арку с фонарём сверху): размытая копия рамки срезами (Ui.DropGlowSliced), в 4 раза мельче.
+            // Прямоугольный ореол горел золотыми углами над аркой, где у веба небо
+            var pad = 0f;
+            var glow = (o.T == "elite" || boss) && frame.sprite ? Ui.DropGlowSliced(frame.sprite, (boss ? 10f : 6f) / s, 4, out pad) : null;
+            if (glow)
             {
-                var sigma = boss ? 10f : 6f;
-                var band = sigma * 2.5f;
-                var halo = Ui.Img("halo", rt, Ui.Soft, boss ? new Color32(180, 120, 240, 204) : new Color32(240, 190, 90, 191));
+                var halo = Ui.Img("halo", rt, glow, boss ? new Color32(180, 120, 240, 204) : new Color32(240, 190, 90, 191));
                 halo.type = Image.Type.Sliced;
                 halo.raycastTarget = false;
-                halo.pixelsPerUnitMultiplier = 16f / band;
+                halo.pixelsPerUnitMultiplier = 1f / (4 * s);
                 halo.rectTransform.Fill();
-                halo.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
-                halo.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
+                halo.rectTransform.offsetMin = new Vector2(-pad * s, -pad * s);
+                halo.rectTransform.offsetMax = new Vector2(pad * s, pad * s);
                 halo.rectTransform.SetAsFirstSibling();
             }
 
