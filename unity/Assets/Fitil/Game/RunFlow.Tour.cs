@@ -107,6 +107,14 @@ namespace Fitil.Game
                     Map();
                     Run.Choices = null;
                 }));
+                // выбор на карте: лавка посередине подалась вперёд, светлее и в золотом ореоле, соседи погасли (.enc.picked / .passed)
+                steps.Add(("79_map_pick", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "fight", Enemy = "scarfsnake" }, new Encounter { T = "shop" }, new Encounter { T = "rest" } };
+                    Map();
+                    Run.Choices = null;
+                    TourPick(1);
+                }));
             }
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")

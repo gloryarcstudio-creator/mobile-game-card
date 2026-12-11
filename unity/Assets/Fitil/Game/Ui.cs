@@ -170,6 +170,55 @@ namespace Fitil.Game
             return g;
         }
 
+        static Material addMat;
+        static bool addTried;
+
+        /// <summary>Материал сложения (шейдер Fitil/UIAdd): картинка прибавляется к тому, что под ней. Копия с прозрачностью k
+        /// поверх самой себя даёт CSS brightness(1 + k). null, если шейдер не загрузился.</summary>
+        public static Material AddMat
+        {
+            get
+            {
+                if (addTried) return addMat;
+                addTried = true;
+                var sh = Resources.Load<Shader>("Shaders/UIAdd");
+                if (sh && sh.isSupported) addMat = new Material(sh);
+                return addMat;
+            }
+        }
+
+        /// <summary>CSS filter: brightness(1 + k) на целой ветке: у каждой картинки копия сложением поверх (прозрачность — её
+        /// доля k), цвет надписей умножается. Возвращает, как выставить силу от 0 до 1 (0 — как было).</summary>
+        public static System.Action<float> Brighten(RectTransform root, float k)
+        {
+            var adds = new List<(Image img, float a)>();
+            var texts = new List<(Text t, Color c)>();
+            var mat = AddMat;
+            if (mat)
+                foreach (var src in root.GetComponentsInChildren<Image>(true))
+                {
+                    if (!src.enabled || src.material == mat) continue;
+                    var add = Img(src.name + " +", src.transform, src.sprite, src.color);
+                    add.material = mat;
+                    add.raycastTarget = false;
+                    add.type = src.type;
+                    add.fillCenter = src.fillCenter;
+                    add.preserveAspect = src.preserveAspect;
+                    add.pixelsPerUnitMultiplier = src.pixelsPerUnitMultiplier;
+                    add.rectTransform.Fill();
+                    add.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    adds.Add((add, src.color.a * k));
+                }
+            foreach (var t in root.GetComponentsInChildren<Text>(true)) texts.Add((t, t.color));
+            return w =>
+            {
+                foreach (var (img, a) in adds)
+                    if (img) { var c = img.color; c.a = a * w; img.color = c; img.enabled = w > 0.004f; }
+                foreach (var (t, c) in texts)
+                    if (t) t.color = new Color(Mathf.Min(1, c.r * (1 + k * w)), Mathf.Min(1, c.g * (1 + k * w)), Mathf.Min(1, c.b * (1 + k * w)), c.a);
+            };
+        }
+
         static Sprite AlphaGlow(Sprite src, int n, float sigma, bool sliced, out int p)
         {
             p = Mathf.CeilToInt(sigma * 3);

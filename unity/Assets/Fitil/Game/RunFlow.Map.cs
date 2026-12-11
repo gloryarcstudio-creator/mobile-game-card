@@ -10,6 +10,7 @@ namespace Fitil.Game
     public sealed partial class RunFlow
     {
         bool picking;
+        readonly System.Collections.Generic.List<RectTransform> encCards = new System.Collections.Generic.List<RectTransform>();
 
         void Map()
         {
@@ -37,9 +38,11 @@ namespace Fitil.Game
             for (var i = 0; i < choices.Count; i++) { widths[i] = choices[i].T == "boss" ? 200 : 124; total += widths[i]; }
             total += 8 * (choices.Count - 1);
             var x = (400 - total) / 2;
+            encCards.Clear();
             for (var i = 0; i < choices.Count; i++)
             {
                 var card = EncCard(p.Root, choices[i], i);
+                encCards.Add(card);
                 var h = choices[i].T == "boss" ? 360 : 300;
                 card.Box(x, 158, widths[i], h);
                 // опора в середине: выбранная табличка растёт от центра
@@ -129,8 +132,8 @@ namespace Fitil.Game
             rt.sizeDelta = new Vector2(w, h0);
             float padT = 128 * s, padS = 32 * s, padB = 126 * s;
 
-            // окошко: тёмное ночное небо под рамкой
-            var win = Ui.Img("window", rt, null, new Color32(0x26, 0x2C, 0x46, 0xFF));
+            // окошко: ночное небо под рамкой, светлее в середине чуть выше центра (было ровное #262c46)
+            var win = Ui.Img("window", rt, Glow.EncWindow, Color.white);
             win.rectTransform.Box(padS, padT, w - 2 * padS, h0 - padT - padB);
             var frame = Ui.Img("frame", rt, "ui2/mapcard");
             frame.rectTransform.Fill();
@@ -184,6 +187,15 @@ namespace Fitil.Game
             body.rectTransform.Box(padS + 2, padT + 38 + artH, cw - 4, h0 - padB - padT - 40 - artH);
             body.Fit(9);
 
+            // бирюзовый огонёк на фонаре рамки дышит (#app.skin .enc::after: круг 88 точек рамки с серединой на 44 от верха,
+            // lampglow 4,4 / 5,2 / 3,9 с со сдвигом 0 / 1,9 / 3,1 с). Его не было: фонари на табличках стояли тусклыми
+            if (frame.sprite)
+            {
+                var lamp = Glow.Lamp(rt, w / 2, 44 * s, 88 * s, i == 1 ? 5.2f : i == 2 ? 3.9f : 4.4f, i == 1 ? 1.9f : i == 2 ? 3.1f : 0f, true);
+                lamp.sprite = Glow.EncLamp;
+                lamp.color = Color.white;
+            }
+
             var btn = rt.gameObject.AddComponent<Button>();
             btn.transition = Selectable.Transition.None;
             btn.targetGraphic = frame;
@@ -196,18 +208,78 @@ namespace Fitil.Game
             return rt;
         }
 
-        // выбранная табличка вспыхивает и чуть растёт, остальные гаснут, и только потом путь продолжается
+        // выбранная табличка подаётся вперёд и светится, остальные гаснут (.enc.picked и .enc.passed), и через 230 мс путь продолжается.
+        // Было: соседи гасли сразу, выбранная росла без отскока, не светлела и без золотого ореола
         IEnumerator Pick(RectTransform card, int i)
         {
-            foreach (Transform sib in card.parent)
-                if (sib != card && sib.name.StartsWith("enc ")) Ui.Cg(sib.gameObject).alpha = 0.35f;
+            var look = PickLook(card);
             for (float t = 0; t < 0.2f && card; t += Time.deltaTime)
             {
-                card.localScale = Vector3.one * (1 + 0.07f * Mathf.Sin(Mathf.Min(1, t / 0.12f) * Mathf.PI / 2));
+                look(t);
                 yield return null;
             }
-            yield return new WaitForSeconds(0.05f);
+            if (card) look(1);
+            yield return new WaitForSeconds(0.03f);
             Choose(i);
+        }
+
+        /// <summary>Вид выбора по времени t (с): выбранная растёт до 1,07 с отскоком (cubic-bezier(.3, 1.6, .6, 1), .2 с), светлеет
+        /// (brightness 1.25) и окружается золотым ореолом drop-shadow(0 0 14px rgba(255, 214, 130, .85)) за .15 с; остальные за .2 с
+        /// гаснут до .35 и сжимаются до .96. У элиты и босса своё свечение в веб-версии сильнее правила выбора (#app.skin .enc.t-elite):
+        /// они только растут.</summary>
+        System.Action<float> PickLook(RectTransform card)
+        {
+            var passed = new System.Collections.Generic.List<(RectTransform rt, CanvasGroup cg)>();
+            foreach (Transform sib in card.parent)
+                if (sib != card && sib.name.StartsWith("enc ")) passed.Add(((RectTransform)sib, Ui.Cg(sib.gameObject)));
+            card.SetAsLastSibling();   // z-index 2: ореол ложится поверх соседей (таблички стоят без раскладки, место не меняется)
+            System.Action<float> bright = null;
+            Image halo = null;
+            var plain = card.name != "enc elite" && card.name != "enc boss";
+            var frame = card.Find("frame")?.GetComponent<Image>();
+            if (plain && frame && frame.sprite)
+            {
+                bright = Ui.Brighten(card, 0.25f);
+                var s = frame.pixelsPerUnitMultiplier > 0 ? 1f / frame.pixelsPerUnitMultiplier : 0.4133f;
+                var glow = Ui.DropGlowSliced(frame.sprite, 14f / s, 4, out var pad);
+                if (glow)
+                {
+                    halo = Ui.Img("pickglow", card, glow, new Color32(255, 214, 130, 0));
+                    halo.type = Image.Type.Sliced;
+                    halo.pixelsPerUnitMultiplier = 1f / (4 * s);
+                    halo.rectTransform.Fill();
+                    halo.rectTransform.offsetMin = new Vector2(-pad * s, -pad * s);
+                    halo.rectTransform.offsetMax = new Vector2(pad * s, pad * s);
+                    halo.rectTransform.SetAsFirstSibling();
+                }
+            }
+            return t =>
+            {
+                if (!card) return;
+                card.localScale = Vector3.one * (1 + 0.07f * Anim.Bezier(0.3f, 1.6f, 0.6f, 1f, t / 0.2f));
+                var f = Anim.Ease(Mathf.Clamp01(t / 0.15f));
+                bright?.Invoke(f);
+                if (halo) halo.color = new Color32(255, 214, 130, (byte)Mathf.RoundToInt(217 * f));
+                var q = Anim.Ease(Mathf.Clamp01(t / 0.2f));
+                foreach (var (rt, cg) in passed)
+                {
+                    if (!rt) continue;
+                    cg.alpha = 1 - 0.65f * q;
+                    rt.localScale = Vector3.one * (1 - 0.04f * q);
+                }
+            };
+        }
+
+        /// <summary>Для снимка: средняя табличка выбрана (вид через .2 с), путь дальше не идёт.</summary>
+        public void TourPick(int i) => Boot.Instance.StartCoroutine(HoldPick(i));
+
+        IEnumerator HoldPick(int i)
+        {
+            yield return new WaitForSecondsRealtime(0.9f);   // таблички уже поднялись (rise .45 с и задержки по 90 мс)
+            var card = i < encCards.Count ? encCards[i] : null;
+            if (!card) yield break;
+            picking = true;
+            PickLook(card)(1);
         }
     }
 }

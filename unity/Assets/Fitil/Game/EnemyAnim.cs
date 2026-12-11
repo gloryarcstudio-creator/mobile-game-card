@@ -61,8 +61,6 @@ namespace Fitil.Game
         /// <summary>Вспышка: на сколько ярче кадр (CSS brightness(1 + Flash)). Копия кадра прибавляется сверху (шейдер Fitil/UIAdd).</summary>
         public float Flash;
         RawImage fl;
-        static Material addMat;
-        static bool addTried;
         public bool Dead => dead;
         public string Id => id;
 
@@ -344,15 +342,9 @@ namespace Fitil.Game
             }
             if (!fl)
             {
-                if (!addTried)
-                {
-                    addTried = true;
-                    var sh = Resources.Load<Shader>("Shaders/UIAdd");
-                    if (sh && sh.isSupported) addMat = new Material(sh);
-                }
-                if (!addMat) return;
+                if (!Ui.AddMat) return;
                 fl = Layer("flash");
-                fl.material = addMat;
+                fl.material = Ui.AddMat;
             }
             fl.enabled = true;
             if (fl.texture != a.texture) fl.texture = a.texture;
