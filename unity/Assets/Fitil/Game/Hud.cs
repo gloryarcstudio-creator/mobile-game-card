@@ -164,28 +164,32 @@ namespace Fitil.Game
             if (!bg.sprite) bg.color = new Color32(20, 24, 38, 235);
             else HeroLamps(bar);
 
-            var face = Ui.CircleArt("face", bar, Ui.Art("h/" + run.Cls + "_face"));
+            var face = Ui.HeroFace("face", bar, run.Cls);
             face.rectTransform.Box(9, 20, 65, 65);
 
             var name = Ui.Label("name", bar, g.Hero.Name, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(2f, 1f);
             name.rectTransform.Box(86, 8, 200, 24);
 
-            var bed = Ui.Round("hp", bar, new Color32(0x2A, 0x1A, 0x20, 0xFF)).Radius(9);
+            // #app.skin .herobar .hpbar: без ложа и каймы (пустую часть рисует панель), заливка с переходом цвета
+            var bed = Ui.Round("hp", bar, new Color(0, 0, 0, 0)).Radius(9);
             bed.rectTransform.Box(108, 50, 110, 19);
             var pct = run.MaxHp > 0 ? Mathf.Clamp01((float)run.Hp / run.MaxHp) : 0;
-            var fill = Ui.Round("fill", bed.transform, new Color32(0xD8, 0x3C, 0x34, 0xFF)).Radius(9);
+            var fill = Ui.Round("fill", bed.transform, Color.white).Radius(9);
+            VGrad.HeroHp(fill, 19);
             fill.rectTransform.anchorMin = Vector2.zero;
             fill.rectTransform.anchorMax = new Vector2(pct, 1);
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
-            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, Color.white).Shadow(1f, 1f);
+            fill.enabled = pct > 0.001f;
+            var low = run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f;
+            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white).Shadow(1f, 1f);
             hp.rectTransform.Fill();
-            if (run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f) LowHp(bed.rectTransform);
+            if (low) LowHp(bed.rectTransform);
 
             // шар энергии нарисован на самой панели: поверх только число
             var orb = Ui.Img("energy", bar, bg.sprite ? null : Ui.Circle, bg.sprite ? new Color(0, 0, 0, 0) : (Color)new Color32(0x1F, 0x8D, 0x88, 0xFF));
             orb.rectTransform.Box(238, 38, 44, 44);
-            var en = Ui.Label("n", orb.transform, MaxEnergy(run).ToString(), 23, new Color(1, 1, 1, 0.9f), TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
-            en.rectTransform.Fill();
+            // .energy.idle b: та же жирная цифра, что в бою, чуть прозрачнее
+            CombatScreen.EnergyLabel(orb.transform, 23, new Color(1, 1, 1, 0.9f)).text = "<b>" + MaxEnergy(run) + "</b>";
 
             var deck = Ui.Btn("deck", bar, Loc.Tr("Колода") + "\n<size=16><b><color=#FFE08A>" + run.Deck.Count + "</color></b></size>", () => onDeck?.Invoke(), 13, bg.sprite);
             ((RectTransform)deck.transform).Box(297, 40, 76, 40);
@@ -286,7 +290,10 @@ namespace Fitil.Game
             Glow.Lamp(bar, 381, 72, 44, 4.3f, 0);
         }
 
-        /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.</summary>
+        /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.
+        /// Слой ::after шире полоски на 3 точки (скругление 12); кайма — тень 0 0 0 2px снаружи него (3–5 точек от полоски),
+        /// свечение — тень 0 0 12px 3px. Тени снаружи рисуются только за краем слоя, поэтому внутри видна панель героя
+        /// (раньше там были сплошные плашки, их закрывало тёмное ложе полоски, которого в веб-версии нет).</summary>
         public static GameObject LowHp(RectTransform bed)
         {
             var box = Ui.Node("lowhp", bed.parent);
@@ -294,19 +301,58 @@ namespace Fitil.Game
             box.anchoredPosition = bed.anchoredPosition;
             box.sizeDelta = bed.sizeDelta;
             box.SetSiblingIndex(bed.GetSiblingIndex());
-            var glow = Ui.Img("glow", box, Ui.Soft, new Color32(255, 50, 30, 204));
-            glow.type = Image.Type.Sliced;
-            glow.raycastTarget = false;
-            glow.rectTransform.Fill();
-            glow.rectTransform.offsetMin = new Vector2(-17, -17);
-            glow.rectTransform.offsetMax = new Vector2(17, 17);
-            var ring = Ui.Round("ring", box, new Color32(255, 96, 70, 242)).Radius(bed.sizeDelta.y / 2 + 3);
-            ring.raycastTarget = false;
-            ring.rectTransform.Fill();
-            ring.rectTransform.offsetMin = new Vector2(-3, -3);
-            ring.rectTransform.offsetMax = new Vector2(3, 3);
+            var halo = Ui.Img("halo", box, LowHalo, Color.white);
+            halo.type = Image.Type.Sliced;
+            halo.pixelsPerUnitMultiplier = 1;
+            halo.raycastTarget = false;
+            halo.rectTransform.Fill();
+            halo.rectTransform.offsetMin = new Vector2(-3 - HaloPad, -3 - HaloPad);
+            halo.rectTransform.offsetMax = new Vector2(3 + HaloPad, 3 + HaloPad);
             Breath.On(box, 0.15f, 1, 0.9f);
             return box.gameObject;
+        }
+
+        const int HaloPad = 20, HaloR = 12;
+        static Sprite lowHalo;
+
+        // кайма и свечение вокруг скруглённого слоя ::after, точка картинки = точка экрана; середина тянется
+        static Sprite LowHalo
+        {
+            get
+            {
+                if (lowHalo) return lowHalo;
+                const int b = HaloPad + HaloR, n = 2 * b + 2;
+                const float half = n / 2f - HaloPad;   // полуширина слоя ::after в картинке
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n * n];
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        var qx = Mathf.Abs(x + 0.5f - n / 2f) - (half - HaloR);
+                        var qy = Mathf.Abs(y + 0.5f - n / 2f) - (half - HaloR);
+                        var d = new Vector2(Mathf.Max(qx, 0), Mathf.Max(qy, 0)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0) - HaloR;
+                        var outside = Mathf.Clamp01(d + 0.5f);
+                        var ring = 0.95f * Mathf.Clamp01(d + 0.5f) * Mathf.Clamp01(2.5f - d);
+                        var glow = 0.8f * Phi((3 - d) / 6f);   // размытие 12px = 2σ, разлёт 3
+                        var a = ring + glow * (1 - ring);
+                        if (a <= 0.0001f) { px[y * n + x] = new Color32(255, 50, 30, 0); continue; }
+                        var g = (96 * ring + 50 * glow * (1 - ring)) / a;
+                        var bl = (70 * ring + 30 * glow * (1 - ring)) / a;
+                        px[y * n + x] = new Color32(255, (byte)Mathf.RoundToInt(g), (byte)Mathf.RoundToInt(bl), (byte)Mathf.RoundToInt(255 * a * outside));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return lowHalo = Sprite.Create(tex, new UnityEngine.Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+            }
+        }
+
+        // доля нормального распределения левее x (край размытой тени)
+        static float Phi(float x)
+        {
+            var t = 1 / (1 + 0.2316419f * Mathf.Abs(x));
+            var poly = t * (0.31938153f + t * (-0.356563782f + t * (1.781477937f + t * (-1.821255978f + t * 1.330274429f))));
+            var tail = 0.39894228f * Mathf.Exp(-x * x / 2) * poly;
+            return x >= 0 ? 1 - tail : tail;
         }
 
         // ================= крупный миг =================

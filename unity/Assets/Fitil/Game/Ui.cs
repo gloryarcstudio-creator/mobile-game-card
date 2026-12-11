@@ -142,6 +142,76 @@ namespace Fitil.Game
             return g;
         }
 
+        static readonly Dictionary<(Sprite, string), Sprite> filtered = new Dictionary<(Sprite, string), Sprite>();
+
+        /// <summary>Копия картинки с цепочкой CSS filter: «brightness 1.5 sepia .6 saturate 2.4 hue -35» (hue — hue-rotate в градусах).
+        /// Матрицы из Filter Effects, каждый шаг обрезается в 0..1, как у фильтров в браузере; считается один раз и хранится.</summary>
+        public static Sprite Filter(Sprite src, string chain)
+        {
+            if (!src || string.IsNullOrEmpty(chain)) return src;
+            var key = (src, chain);
+            if (filtered.TryGetValue(key, out var g) && g) return g;
+            var parts = chain.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            var steps = new List<float[]>();
+            for (var i = 0; i + 1 < parts.Length; i += 2)
+            {
+                var v = float.Parse(parts[i + 1], System.Globalization.CultureInfo.InvariantCulture);
+                steps.Add(FilterMatrix(parts[i], v));
+            }
+            try
+            {
+                g = Recolor(src, c =>
+                {
+                    float r = c.r / 255f, gg = c.g / 255f, b = c.b / 255f;
+                    foreach (var m in steps)
+                    {
+                        float nr = m[0] * r + m[1] * gg + m[2] * b, ng = m[3] * r + m[4] * gg + m[5] * b, nb = m[6] * r + m[7] * gg + m[8] * b;
+                        r = Mathf.Clamp01(nr); gg = Mathf.Clamp01(ng); b = Mathf.Clamp01(nb);
+                    }
+                    return new Color32((byte)Mathf.RoundToInt(r * 255), (byte)Mathf.RoundToInt(gg * 255), (byte)Mathf.RoundToInt(b * 255), c.a);
+                });
+            }
+            catch (Exception) { g = src; }
+            filtered[key] = g;
+            return g;
+        }
+
+        static float[] FilterMatrix(string fn, float v)
+        {
+            switch (fn)
+            {
+                case "brightness": return new[] { v, 0, 0, 0, v, 0, 0, 0, v };
+                case "sepia":
+                {
+                    var k = 1 - Mathf.Clamp01(v);
+                    return new[]
+                    {
+                        0.393f + 0.607f * k, 0.769f - 0.769f * k, 0.189f - 0.189f * k,
+                        0.349f - 0.349f * k, 0.686f + 0.314f * k, 0.168f - 0.168f * k,
+                        0.272f - 0.272f * k, 0.534f - 0.534f * k, 0.131f + 0.869f * k,
+                    };
+                }
+                case "saturate":
+                    return new[]
+                    {
+                        0.213f + 0.787f * v, 0.715f - 0.715f * v, 0.072f - 0.072f * v,
+                        0.213f - 0.213f * v, 0.715f + 0.285f * v, 0.072f - 0.072f * v,
+                        0.213f - 0.213f * v, 0.715f - 0.715f * v, 0.072f + 0.928f * v,
+                    };
+                case "hue":
+                {
+                    float cs = Mathf.Cos(v * Mathf.Deg2Rad), sn = Mathf.Sin(v * Mathf.Deg2Rad);
+                    return new[]
+                    {
+                        0.213f + cs * 0.787f - sn * 0.213f, 0.715f - cs * 0.715f - sn * 0.715f, 0.072f - cs * 0.072f + sn * 0.928f,
+                        0.213f - cs * 0.213f + sn * 0.143f, 0.715f + cs * 0.285f + sn * 0.140f, 0.072f - cs * 0.072f - sn * 0.283f,
+                        0.213f - cs * 0.213f - sn * 0.787f, 0.715f - cs * 0.715f + sn * 0.715f, 0.072f + cs * 0.928f + sn * 0.072f,
+                    };
+                }
+                default: return new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 };
+            }
+        }
+
         static Sprite MakeGray(Sprite src, float amount) => Recolor(src, c =>
         {
             var y = (byte)((c.r * 54 + c.g * 183 + c.b * 19) >> 8);
@@ -902,6 +972,128 @@ namespace Fitil.Game
             art.rectTransform.Fill();
             art.preserveAspect = true;
             return maskImg;
+        }
+
+        /// <summary>Портрет героя на панели (#app.skin .herobar .portrait): круг 65 с фоном radial-gradient(circle at 50% 35%,
+        /// #3f5578, #18283a 75%) и лицом (child «art»). Раньше фона не было, сквозь круг была видна тёмная панель.</summary>
+        public static Image HeroFace(string name, Transform parent, string cls)
+        {
+            var mask = Img(name, parent, Circle, Color.white);
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            Img("bg", mask.transform, FaceBg, Color.white).rectTransform.Fill();
+            var sp = Art("h/" + cls + "_face");
+            var art = Img("art", mask.transform, sp, sp ? Color.white : new Color(0.3f, 0.25f, 0.3f));
+            art.rectTransform.Fill();
+            art.preserveAspect = true;
+            return mask;
+        }
+
+        static Sprite vecFlame;
+
+        /// <summary>Огонёк лампы, как Art.flame() в веб-версии (flameShape в js/art.js): оранжевый язык #ffb23e с контуром
+        /// цвета чернил (3 из 100) и жёлтая серединка #ffe38a. Рисованная картинка i/flame_pip в веб-версии нигде не стоит.</summary>
+        public static Sprite VecFlame
+        {
+            get
+            {
+                if (vecFlame) return vecFlame;
+                const float s = 1.2f, x0 = 50, y0 = 44;
+                var outer = QPath(x0, y0 + 26 * s, s, new float[] { -20, -8, -14, -28, 4, -12, 10, -22, 2, 12, 8, 14, 2, -12, 10, -18, 14, 22, 6, 38, -6, 12, -20, 16 });
+                var inner = QPath(x0, y0 + 22 * s, s, new float[] { -8, -6, -4, -16, 4, 4, 6, 6, 2, -6, 4, -10, 8, 12, -6, 20 });
+                const int n = 64, ss = 3;
+                float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+                foreach (var v in outer) { minX = Mathf.Min(minX, v.x); minY = Mathf.Min(minY, v.y); maxX = Mathf.Max(maxX, v.x); maxY = Mathf.Max(maxY, v.y); }
+                Color c1 = new Color32(0xFF, 0xB2, 0x3E, 255), c2 = new Color32(0xFF, 0xE3, 0x8A, 255), ink = new Color32(0x17, 0x12, 0x1F, 255);
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n * n];
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        float r = 0, g = 0, b = 0, a = 0;
+                        for (var sy = 0; sy < ss; sy++)
+                            for (var sx = 0; sx < ss; sx++)
+                            {
+                                var p = new Vector2((x + (sx + 0.5f) / ss) * 100f / n, 100f - (y + (sy + 0.5f) / ss) * 100f / n);
+                                if (p.x < minX - 2 || p.x > maxX + 2 || p.y < minY - 2 || p.y > maxY + 2) continue;
+                                Color c;
+                                if (Inside(inner, p)) c = c2;   // серединка лежит поверх контура
+                                else if (Dist(outer, p) <= 1.5f) c = ink;
+                                else if (Inside(outer, p)) c = c1;
+                                else continue;
+                                r += c.r; g += c.g; b += c.b; a += 1;
+                            }
+                        px[y * n + x] = a > 0 ? (Color32)new Color(r / a, g / a, b / a, a / (ss * ss)) : new Color32(0, 0, 0, 0);
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return vecFlame = Sprite.Create(tex, new UnityEngine.Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
+        // путь из квадратичных кривых q (dx1 dy1 dx dy) от точки (x, y), каждая кривая — 12 отрезков; масштаб s
+        static List<Vector2> QPath(float x, float y, float s, float[] q)
+        {
+            var pts = new List<Vector2> { new Vector2(x, y) };
+            var cur = new Vector2(x, y);
+            for (var i = 0; i + 3 < q.Length; i += 4)
+            {
+                var c = cur + new Vector2(q[i], q[i + 1]) * s;
+                var e = cur + new Vector2(q[i + 2], q[i + 3]) * s;
+                for (var k = 1; k <= 12; k++)
+                {
+                    var t = k / 12f;
+                    pts.Add((1 - t) * (1 - t) * cur + 2 * (1 - t) * t * c + t * t * e);
+                }
+                cur = e;
+            }
+            return pts;
+        }
+
+        static bool Inside(List<Vector2> poly, Vector2 p)
+        {
+            var inside = false;
+            for (int i = 0, j = poly.Count - 1; i < poly.Count; j = i++)
+            {
+                Vector2 a = poly[i], b = poly[j];
+                if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+            }
+            return inside;
+        }
+
+        static float Dist(List<Vector2> poly, Vector2 p)
+        {
+            var best = float.MaxValue;
+            for (int i = 0, j = poly.Count - 1; i < poly.Count; j = i++)
+            {
+                Vector2 a = poly[j], ab = poly[i] - a;
+                var t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-6f, ab.sqrMagnitude));
+                best = Mathf.Min(best, (a + ab * t - p).magnitude);
+            }
+            return best;
+        }
+
+        static Sprite faceBg;
+        static Sprite FaceBg
+        {
+            get
+            {
+                if (faceBg) return faceBg;
+                const int n = 64;
+                Color32 c0 = new Color32(0x3F, 0x55, 0x78, 255), c1 = new Color32(0x18, 0x28, 0x3A, 255);
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+                var px = new Color32[n * n];
+                var far = Mathf.Sqrt(0.5f * 0.5f + 0.65f * 0.65f);   // circle: до дальнего угла
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        var dx = (x + 0.5f) / n - 0.5f;
+                        var dy = (1 - (y + 0.5f) / n) - 0.35f;
+                        px[y * n + x] = Color32.Lerp(c0, c1, Mathf.Sqrt(dx * dx + dy * dy) / far / 0.75f);
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return faceBg = Sprite.Create(tex, new UnityEngine.Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            }
         }
 
         // Фон портрета героя: круговой переход, как .cp.<герой> в веб-версии (центр на 35% высоты)
