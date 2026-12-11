@@ -415,7 +415,8 @@ namespace Fitil.Game
             // нажатие на стопку показывает её карты (pile-draw, pile-disc); зона нажатия выше самой плашки
             drawHitRt = (RectTransform)Ui.Hit("draw hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Draw, Loc.Tr("Осталось в колоде")); }).transform;
             discHitRt = (RectTransform)Ui.Hit("disc hit", heroBar, () => { if (!busy) RunFlow.Current?.ShowPile(C.Disc, Loc.Tr("Сброс")); }).transform;
-            SetPiles(C.Draw.Count, C.Disc.Count);
+            // колода появляется только при начале боя (Draw пока null), точные числа ставит RenderAll
+            SetPiles(C.Draw?.Count ?? 0, C.Disc.Count);
 
             endBtn = Ui.Btn("end", heroBar, Loc.Tr("Конец<br>хода").Replace("<br>", "\n"), EndTurn, 14, barArt);
             ((RectTransform)endBtn.transform).Box(297, 40, 76, 40);
