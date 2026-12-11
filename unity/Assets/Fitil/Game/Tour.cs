@@ -374,7 +374,7 @@ namespace Fitil.Game
             static RectTransform FindLabel(string text)
         {
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
-                if (t.isActiveAndEnabled && t.text == text) return t.rectTransform;
+                if (t.isActiveAndEnabled && Typo.Plain(t.text) == text) return t.rectTransform;
             return null;
         }
 

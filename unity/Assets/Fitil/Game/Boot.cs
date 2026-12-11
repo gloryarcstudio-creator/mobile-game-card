@@ -439,7 +439,7 @@ namespace Fitil.Game
                 {
                     if (!b.interactable) continue;
                     foreach (var t in b.GetComponentsInChildren<Text>(false))
-                        if (t.text == w) { b.onClick.Invoke(); return true; }
+                        if (Typo.Plain(t.text) == w) { b.onClick.Invoke(); return true; }
                 }
             return false;
         }

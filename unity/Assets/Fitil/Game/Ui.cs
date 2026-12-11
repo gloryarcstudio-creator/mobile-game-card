@@ -88,7 +88,8 @@ namespace Fitil.Game
 
         public static Text Label(string name, Transform parent, string text, int size, Color color, TextAnchor align = TextAnchor.MiddleCenter, bool titleFont = false)
         {
-            var t = Node(name, parent).gameObject.AddComponent<Text>();
+            // GText склеивает пробелы, как веб-версия: короткий предлог не висит в конце строки, число не отрывается от слова
+            var t = Node(name, parent).gameObject.AddComponent<GText>();
             t.font = titleFont ? TitleFont : Font;
             t.text = text;
             t.fontSize = size;

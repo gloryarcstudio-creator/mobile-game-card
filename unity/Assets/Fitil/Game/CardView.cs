@@ -77,6 +77,8 @@ namespace Fitil.Game
             var holder = Ui.Node(name, transform);
             holder.Frac(box[0], box[1], box[2], box[3]);
             var t = Ui.Label("t", holder, text, Mathf.RoundToInt(size * Super), color, TextAnchor.MiddleCenter, titleFont).Shadow(Super).Fit(5 * Super);
+            // текст карты не склеивается (в вебе на карте клеится только число, и то снимается, если текст не встаёт в рамку)
+            if (t is GText g) g.NoGlue();
             var rt = t.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2((box[2] * width - padX * 2) * Super, box[3] * height * Super);

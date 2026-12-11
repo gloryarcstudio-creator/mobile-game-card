@@ -69,7 +69,7 @@ namespace Fitil.Game
             {
                 Chest();
                 var open = Boot.Instance.Safe.GetComponentsInChildren<UnityEngine.UI.Button>()
-                    .FirstOrDefault(b => b.GetComponentInChildren<UnityEngine.UI.Text>() is UnityEngine.UI.Text t && t.text == Loc.Tr("Открыть"));
+                    .FirstOrDefault(b => b.GetComponentInChildren<UnityEngine.UI.Text>() is UnityEngine.UI.Text t && Typo.Plain(t.text) == Loc.Tr("Открыть"));
                 if (open) open.onClick.Invoke();
             }));
             steps.Add(("65_motion_fallen_t1200", () => { Fight(foe, "fight"); combat.TourFallen(); }));
