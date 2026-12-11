@@ -226,14 +226,16 @@ namespace Fitil.Game
             Graphics.Blit(src.texture, rtex);
             var prev = RenderTexture.active;
             RenderTexture.active = rtex;
-            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            // копия с мип-уровнями, если они есть у исходника (TextureImport): иначе серый или яркий значок рябил бы мельче исходного
+            var mips = src.texture.mipmapCount > 1;
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, mips) { wrapMode = TextureWrapMode.Clamp, filterMode = src.texture.filterMode };
             tex.ReadPixels(new Rect(r.x, r.y, w, h), 0, 0);
             RenderTexture.active = prev;
             RenderTexture.ReleaseTemporary(rtex);
             var px = tex.GetPixels32();
             for (var i = 0; i < px.Length; i++) px[i] = f(px[i]);
             tex.SetPixels32(px);
-            tex.Apply();
+            tex.Apply(mips);
             return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), src.pixelsPerUnit);
         }
 
