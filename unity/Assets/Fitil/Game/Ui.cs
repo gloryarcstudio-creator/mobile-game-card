@@ -696,6 +696,28 @@ namespace Fitil.Game
             return g;
         }
 
+        /// <summary>Слой мягкой тени text-shadow: x y blur цвет, как в CSS (SoftShadow). Слои идут в порядке CSS, первый сверху.</summary>
+        public static T Halo<T>(this T t, float x, float y, float blur, Color c) where T : Text
+        {
+            var s = t.GetComponent<SoftShadow>();
+            if (!s) s = t.gameObject.AddComponent<SoftShadow>();
+            s.Add(x, y, blur, c);
+            return t;
+        }
+
+        static readonly Color Night = new Color32(0x0B, 0x10, 0x24, 0xFF);
+
+        /// <summary>Тень крупной подсказки на тёмном небе (.map-hint и .pickhint в style.css): 0 0 2px #0b1024, 0 0 5px #0b1024,
+        /// 0 2px 3px #0b1024, 0 0 12px rgba(8, 12, 30, .9), 0 0 22px rgba(8, 12, 30, .6).</summary>
+        public static T HintHalo<T>(this T t) where T : Text =>
+            t.Halo(0, 0, 2, Night).Halo(0, 0, 5, Night).Halo(0, 2, 3, Night)
+             .Halo(0, 0, 12, new Color(8 / 255f, 12 / 255f, 30 / 255f, 0.9f)).Halo(0, 0, 22, new Color(8 / 255f, 12 / 255f, 30 / 255f, 0.6f));
+
+        /// <summary>Тень мелкой строки подсказки (.map-hint small): 0 0 2px, 0 0 4px, 0 1px 2px #0b1024, 0 0 10px rgba(8, 12, 30, .95), 0 0 18px .7.</summary>
+        public static T SmallHintHalo<T>(this T t) where T : Text =>
+            t.Halo(0, 0, 2, Night).Halo(0, 0, 4, Night).Halo(0, 1, 2, Night)
+             .Halo(0, 0, 10, new Color(8 / 255f, 12 / 255f, 30 / 255f, 0.95f)).Halo(0, 0, 18, new Color(8 / 255f, 12 / 255f, 30 / 255f, 0.7f));
+
         public static T Outline<T>(this T g, Color c, float d = 1.2f) where T : Graphic
         {
             var s = g.gameObject.AddComponent<Outline>();

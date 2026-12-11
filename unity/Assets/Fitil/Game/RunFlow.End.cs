@@ -43,7 +43,7 @@ namespace Fitil.Game
             coin.Pref(30, 30);
             Ui.Label("n", loot, RunGame.Coins(rw.Gold) + (rw.Healed > 0 ? " · +" + rw.Healed + " HP" : ""), 22, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1.5f).Pref(-1, 32);
 
-            var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Outline(new Color(0.04f, 0.06f, 0.14f, 0.75f), 1.5f);
+            var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).HintHalo();   // .pickhint: та же мягкая тень, что у подсказки карты
             hint.Pref(380, 30);
 
             var n = rw.Ids.Count;
