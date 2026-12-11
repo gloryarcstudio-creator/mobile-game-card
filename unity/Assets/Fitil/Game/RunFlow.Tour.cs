@@ -87,6 +87,9 @@ namespace Fitil.Game
             // лицо героя в пике выпада, раны и защиты (.portrait.lunge / .hurt / .guard на паузе): вспышка и сдвиг внутри круга
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var k in new[] { "lunge", "hurt", "guard" }) steps.Add(("78_face_" + k, () => { Fight(foe, "fight"); combat.TourFace(k); }));
+            // удар по живому врагу в пике: сдвиг и вспышка (.enemy.hit > canvas.live, phit на 35 %)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                steps.Add(("79_enemy_hit", () => { Fight(foe, "fight"); combat.TourHit(); }));
             // новый талисман крупно: золотая кайма, тёмное кольцо и золотое свечение вокруг круга (.moment .mrelic)
             if (Tour.Lang == null || Tour.Lang == "ru")
                 steps.Add(("79_moment_relic_t700", () => { Chest(); Hud.MomentRelic(defs, "oilcan"); }));

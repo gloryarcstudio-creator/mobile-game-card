@@ -1524,7 +1524,7 @@ namespace Fitil.Game
                         }
                         else if (e.A == "hurt")
                         {
-                            if (live && live.Play("hurt", animSpeed) > 0) StartCoroutine(Shake(enemyBox, enemyHome, 5, 0.25f, null));
+                            if (live && live.Play("hurt", animSpeed) > 0) StartCoroutine(PHit());
                             else StartCoroutine(Shake(enemyBox, enemyHome, 7, 0.22f, enemyImg));
                         }
                         break;
@@ -1634,6 +1634,39 @@ namespace Fitil.Game
             if (fi.sprite != want) fi.sprite = want;
             fi.enabled = true;
             fi.color = new Color(1, 1, 1, k);
+        }
+
+        // удар по живому врагу (.enemy.hit > canvas.live: phit .25s): один толчок вправо на 5 и вспышка brightness(1.35)
+        // на 35 %, обратно к 100 %. Было: дрожь туда-сюда почти три раза и без вспышки
+        static readonly float[] PHitAt = { 0f, 0.35f, 1f }, PHitX = { 0f, 5f, 0f }, PHitB = { 0f, 0.35f, 0f };
+        int hitSeq;
+
+        IEnumerator PHit()
+        {
+            var my = ++hitSeq;
+            for (var t = 0f; t < 0.25f; t += Time.deltaTime)
+            {
+                if (!enemyBox || dying || my != hitSeq) yield break;
+                var p = t / 0.25f;
+                enemyBox.anchoredPosition = enemyHome + new Vector2(Anim.Key(p, PHitAt, PHitX), 0);
+                if (live) live.Flash = Anim.Key(p, PHitAt, PHitB);
+                yield return null;
+            }
+            if (my != hitSeq) yield break;
+            if (live) live.Flash = 0;
+            if (enemyBox && !dying) enemyBox.anchoredPosition = enemyHome;
+        }
+
+        /// <summary>Для снимка: живой враг в пике удара (phit на 35 %): сдвиг на 5 вправо и вспышка 1,35.
+        /// Ставится через секунду, когда зона врага уже проявилась (ZoneIn двигает её сама).</summary>
+        public void TourHit() => StartCoroutine(HoldHit());
+
+        IEnumerator HoldHit()
+        {
+            yield return new WaitForSecondsRealtime(1.2f);
+            if (!live || !enemyBox) yield break;
+            live.Flash = PHitB[1];
+            enemyBox.anchoredPosition = enemyHome + new Vector2(PHitX[1], 0);
         }
 
         // встряска зоны врага (shake в fx.js): 6 точек на единицу силы, 0,34 с
