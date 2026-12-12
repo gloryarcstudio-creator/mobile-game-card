@@ -79,6 +79,7 @@ namespace Fitil.Game
                 {
                     Chest();
                     var c = Run.Deck[0];
+                    c.Up = true;   // карта уже улучшена, как в игре (ApplyPrompt до показа): «+» в названии
                     Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
                 }));
             // сыгранная карта летит к врагу (карта играется через 1.5 с после начала боя)

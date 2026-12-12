@@ -907,18 +907,26 @@ namespace Fitil.Game
             rt.Pref(width, -1, hasHint ? (compact ? 55 : 57) : 43);   // в разговоре и встрече свитки ниже (.scr-talk .scroll: 18px, высота 55)   // свиток с пояснением в веб-версии занимает 57 по высоте (шаг 70 при зазоре 13)
             var frame = Frame(rt, "ui2/scroll", 0.5f, 20, 7.5f, 20, 6);
             frame.raycastTarget = true;
-            if (glow)
+            if (glow && frame.sprite)
             {
-                // тайный ответ светится мягким золотым ореолом вокруг свитка (.scroll.secret: drop-shadow 0 0 7px rgba(255, 210, 110, .85)),
-                // а не тонкой каймой по краю картинки
-                var halo = Img("halo", rt, Soft, new Color(1f, 0.82f, 0.43f, 0.85f));
-                halo.type = Image.Type.Sliced;
-                halo.raycastTarget = false;
-                halo.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                halo.rectTransform.Fill();
-                halo.rectTransform.offsetMin = new Vector2(-29, -15);
-                halo.rectTransform.offsetMax = new Vector2(29, 16.5f);
-                halo.rectTransform.SetAsFirstSibling();
+                // тайный и рекламный ответ светятся мягким золотым ореолом по контуру свитка
+                // (#app.skin .scroll.secret, .scroll.adopt: filter drop-shadow(0 0 7px rgba(255, 210, 110, .85)), у drop-shadow σ = 7).
+                // Ореол — размытая копия картинки свитка срезами (Ui.DropGlowSliced, в 4 раза мельче), как у карточек карты.
+                // Прямоугольный ореол был ярче веба над свитком и в углах, где у свитка завитки, а не край
+                const float s = 0.5f;   // картинка свитка в половину своего размера (border-image 35 125 30 125 / 17.5 62.5 15 62.5)
+                var g = DropGlowSliced(frame.sprite, 7f / s, 4, out var pad);
+                if (g)
+                {
+                    var halo = Img("halo", rt, g, new Color32(255, 210, 110, 217));
+                    halo.type = Image.Type.Sliced;
+                    halo.raycastTarget = false;
+                    halo.pixelsPerUnitMultiplier = 1f / (4 * s);
+                    halo.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    halo.rectTransform.Fill();
+                    halo.rectTransform.offsetMin = frame.rectTransform.offsetMin - new Vector2(pad * s, pad * s);
+                    halo.rectTransform.offsetMax = frame.rectTransform.offsetMax + new Vector2(pad * s, pad * s);
+                    halo.rectTransform.SetAsFirstSibling();
+                }
             }
             var t = Label("text", rt, text, compact ? 18 : 19, Ui.Ink, TextAnchor.MiddleCenter, true);   // .scroll 19px, в разговоре 18px
             t.lineSpacing = 0.9f;

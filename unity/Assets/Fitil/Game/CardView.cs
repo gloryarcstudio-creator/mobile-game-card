@@ -134,11 +134,14 @@ namespace Fitil.Game
             frame.rectTransform.Frac(L.F[0], L.F[1], L.F[2], L.F[3]);
             art.transform.SetAsLastSibling();   // окошко рамки закрашено: картинка карты лежит поверх рамки, как в веб-версии
 
-            var name = cd.Name + (card.Up ? "+" : "");
+            // знак «+» у улучшенной карты ярко-зелёный (.ctitle i: #8dff9a), у заточенной в бою голубой (.card.sharp .ctitle i: #9ad4ff);
+            // само название бледно-зелёное. Раньше «+» был цвета названия и почти не отличался
+            var name = cd.Name + (card.Up ? (card.Sharp ? "<color=#9AD4FF>+</color>" : "<color=#8DFF9A>+</color>") : "");
+            var longName = cd.Name.Length > 12;   // .ctitle.long по длине названия без «+», как c.name.length > 12 в веб-версии
             // Надписи карты набраны втрое крупнее и уменьшены: кегль получается дробным, как в веб-версии (8.6 точки
             // на маленькой карте), а не округлённым до целого. Иначе на картах в окне колоды строки переносились раньше.
             var hgt = width * Ratio;
-            var title = SuperLabel("title", L.T, width, hgt, em * 0.25f, name, em * (name.Length > 12 ? 0.84f : 0.98f), card.Up ? new Color32(0xE4, 0xFF, 0xD8, 0xFF) : new Color32(0xFB, 0xEF, 0xD2, 0xFF), true);
+            var title = SuperLabel("title", L.T, width, hgt, em * 0.25f, name, em * (longName ? 0.84f : 0.98f), card.Up ? new Color32(0xE4, 0xFF, 0xD8, 0xFF) : new Color32(0xFB, 0xEF, 0xD2, 0xFF), true);
 
             // Название как .ctitle в веб-версии: кегль .98em (длинное .84em), строки вплотную (line-height 1). На вторую строку
             // оно уходит, только когда две строки помещаются в плашку названия (атаки и помехи); на низкой плашке навыков
@@ -148,7 +151,7 @@ namespace Fitil.Game
             title.LineHeight(1.04f);
             var titleW = title.rectTransform.sizeDelta.x;
             var titleH = title.rectTransform.sizeDelta.y;
-            var steps = name.Length > 12 ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
+            var steps = longName ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
             var words = name.Split(' ');
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             foreach (var st in steps)
