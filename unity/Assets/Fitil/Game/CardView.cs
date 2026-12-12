@@ -328,10 +328,10 @@ namespace Fitil.Game
 
         public void SetPlayable(bool can)
         {
+            var mat = Ui.DimMat;
             foreach (var g in GetComponentsInChildren<Graphic>(true))
             {
-                if (g == glow || g == lit || g == litRing || g == shade || g == costGlow || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
-                var keep = g.color.a;
+                if (g == costGlow) continue;
                 // текст тускнеет вместе с картой (filter: grayscale(.6) brightness(.75) на всей карте). Было: текст не менялся,
                 // а цена краснела — в веб-версии цена белая и тускнеет, как всё остальное
                 if (g is Text)
@@ -341,6 +341,11 @@ namespace Fitil.Game
                     else if (dim) dim.enabled = !can;
                     continue;
                 }
+                // картинки — тем же фильтром по точкам (шейдер Fitil/UIDim), вместе со свечением редкости, плашкой типа и камешком,
+                // как filter на всей карте в веб-версии. Было: цвет × (.62, .6, .64) — тёплая картинка оставалась тёплой
+                if (mat) { g.material = can ? null : mat; continue; }
+                if (g == glow || g == lit || g == litRing || g == shade || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                var keep = g.color.a;
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);
             }
             costGlow.gameObject.SetActive(can && cost.text != "✕");

@@ -204,6 +204,22 @@ namespace Fitil.Game
             return g;
         }
 
+        static Material dimMat;
+        static bool dimTried;
+
+        /// <summary>Материал серости (шейдер Fitil/UIDim: grayscale(.6) brightness(.75) по точкам). null, если шейдер не загрузился.</summary>
+        public static Material DimMat
+        {
+            get
+            {
+                if (dimTried) return dimMat;
+                dimTried = true;
+                var sh = Resources.Load<Shader>("Shaders/UIDim");
+                if (sh && sh.isSupported) dimMat = new Material(sh);
+                return dimMat;
+            }
+        }
+
         static Material addMat;
         static bool addTried;
 
