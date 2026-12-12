@@ -62,9 +62,9 @@ namespace Fitil.Game
             root = Ui.Node("heroes", Boot.Instance.Safe).Fill();
             var title = Ui.Label("title", root, Loc.Tr("Кто понесёт письмо?"), 28, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true)
                 .Halo(0, 3, 0, Ui.WebInk).Halo(0, 0, 18, new Color(1f, 170 / 255f, 90 / 255f, 0.7f));   // .clshead h2: тень чернилами вниз на 3 и тёплое свечение 18px
-            title.rectTransform.Box(0, 10, 400, 36);
+            title.rectTransform.Box(0, 8, 400, 36);   // буквы на 17..35, как у веба (h2 5..47); было на 2 ниже
             var sub = Ui.Label("sub", root, Loc.Tr("У каждого героя свой путь к победе"), 15, new Color(1f, 0.957f, 0.839f, 0.9f)).Halo(0, 2, 3, Color.black);   // .clshead p: 0 2px 3px #000
-            sub.rectTransform.Box(0, 44, 400, 20);
+            sub.rectTransform.Box(0, 48.5f, 400, 20);   // .clshead p 51..68: буквы на 54..63; было на 4,5 выше
 
             // размеры и места — как у .clsrow, .clsinfo, .clsrelic, .clscards, .diffbox и .clsbtns в веб-версии
             grid = Ui.Node("grid", root).Box(11, 75, 378, 205);

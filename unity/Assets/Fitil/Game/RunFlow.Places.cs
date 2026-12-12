@@ -355,7 +355,10 @@ namespace Fitil.Game
         void Start()
         {
             rt = (RectTransform)transform;
-            label = Ui.Label("z", rt, "z", 32, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f);
+            // text-shadow: 0 2px 3px rgba(8, 10, 22, .85), 0 0 8px rgba(8, 10, 22, .5) — мягкая тень и тёмный ореол (была жёсткая тень)
+            var night = new Color(8 / 255f, 10 / 255f, 22 / 255f, 1);
+            label = Ui.Label("z", rt, "z", 32, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true)
+                .Halo(0, 2, 3, new Color(night.r, night.g, night.b, 0.85f)).Halo(0, 0, 8, new Color(night.r, night.g, night.b, 0.5f));
             label.raycastTarget = false;
             z = label.rectTransform;
             z.anchorMin = z.anchorMax = new Vector2(0, 1);

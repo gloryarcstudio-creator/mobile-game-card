@@ -1160,7 +1160,12 @@ namespace Fitil.Game
             if (endGlow)
             {
                 endGlow.SetActive(stuck);
-                endBtn.GetComponentInChildren<Text>().color = stuck ? new Color32(0xF2, 0xFF, 0xFC, 0xFF) : new Color32(0xA8, 0xF5, 0xE6, 0xFF);
+                var et = endBtn.GetComponentInChildren<Text>();
+                et.color = stuck ? new Color32(0xF2, 0xFF, 0xFC, 0xFF) : new Color32(0xA8, 0xF5, 0xE6, 0xFF);
+                // и сама подпись светится бирюзой: text-shadow 0 0 8px rgba(120, 255, 225, .9)
+                var halo = et.GetComponent<SoftShadow>();
+                if (stuck && !halo) et.Halo(0, 0, 8, new Color(120 / 255f, 1f, 225 / 255f, 0.9f));
+                else if (!stuck && halo) Destroy(halo);
             }
             const float W = CardView.W, avail = 384;
             var step = n > 1 ? Mathf.Min(W + 4, (avail - W) / (n - 1)) : 0;
