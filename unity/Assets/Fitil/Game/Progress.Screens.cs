@@ -54,7 +54,17 @@ namespace Fitil.Game
             ((RectTransform)x.transform).Box(328, -1, 44, 44);
             // .achbar: margin-top 14 (между блоками колонки уже 8); у статистики полосы нет, место под шапкой то же
             Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 9);
-            if (got >= 0) Bar(col, got, total, 368, 21, true);
+            if (got >= 0)
+            {
+                // .achbar 372×24 вместе с каймой стоит в 69..93; список под ней начинается там же, где раньше (место в столбике 21)
+                var hb = Ui.Node("achbar", col);
+                hb.Pref(372, 21);
+                var br = Bar(hb, got, total, 372, 24, true).rectTransform;
+                br.anchorMin = Vector2.zero;
+                br.anchorMax = Vector2.one;
+                br.offsetMin = new Vector2(0, -2);
+                br.offsetMax = new Vector2(0, 1);
+            }
             var list = Menus.ScrollList(col, listW);
             var tabs = Ui.Node("tabs", col);
             tabs.Line(0, TextAnchor.MiddleCenter, 14, 14, 0, 0);
@@ -102,30 +112,54 @@ namespace Fitil.Game
                 }
                 return box;
             }
-            var bar = Ui.Round("bar", parent, number ? (Color)new Color32(0x24, 0x1D, 0x2E, 0xFF) : new Color32(0x12, 0x0F, 0x19, 0xFF));
+            // .achbar: 372×24 вместе с каймой 2 var(--ink) (radius 4), внутри #241d2e и тень inset 0 2px 0 rgba(0, 0, 0, .4);
+            // заполнение linear-gradient(#e0574a, #8a2a24) со светлой кромкой inset 0 2px 0 rgba(255, 210, 180, .35);
+            // на конце светлая черта 4 (#fff4d6) с ореолом 0 0 8px #ffd6a0, всё обрезано по каёмке (overflow hidden);
+            // число 17px #fff4d6 с тенью 0 2px 0 var(--ink). Было: ровная красная полоса, кайма снаружи, черта 2,5 без ореола
+            var bar = Ui.Round("bar", parent, Ui.WebInk).Radius(4);
             bar.Pref(w, h);
-            if (number) bar.Radius(4).Outline(Ui.Ink, 2f);   // .achbar: border 2px solid var(--ink)
+            var inner = Ui.Round("bed", bar.transform, new Color32(0x24, 0x1D, 0x2E, 0xFF)).Radius(2);
+            inner.rectTransform.Fill();
+            inner.rectTransform.offsetMin = new Vector2(2, 2);
+            inner.rectTransform.offsetMax = new Vector2(-2, -2);
+            inner.gameObject.AddComponent<RectMask2D>();
+            var ih = h - 4;
+            var shadeTop = Ui.Img("inset", inner.transform, (Sprite)null, new Color(0, 0, 0, 0.4f));
+            shadeTop.raycastTarget = false;
+            shadeTop.rectTransform.anchorMin = new Vector2(0, 1);
+            shadeTop.rectTransform.anchorMax = Vector2.one;
+            shadeTop.rectTransform.pivot = new Vector2(0.5f, 1);
+            shadeTop.rectTransform.sizeDelta = new Vector2(0, 2);
+            shadeTop.rectTransform.anchoredPosition = Vector2.zero;
             var k = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
-            // светлая кромка большой полосы видна и на нуле (.achbar i::after выступает на 2px)
-            if (k > 0 || number)
+            var fill = Ui.Img("fill", inner.transform, (Sprite)null, Color.white);
+            fill.raycastTarget = false;
+            var r = fill.rectTransform;
+            r.anchorMin = Vector2.zero;
+            r.anchorMax = new Vector2(k, 1);
+            r.offsetMin = r.offsetMax = Vector2.zero;
             {
-                // большая полоса с числом — красная со светлой кромкой (.achbar i), малая под достижением — золотая (.abar i)
-                var fill = Ui.Round("fill", bar.transform, number ? (Color)new Color32(0xBC, 0x44, 0x3A, 0xFF) : new Color32(0xD9, 0xA8, 0x4A, 0xFF));
-                if (number)
-                {
-                    var cap = Ui.Img("cap", fill.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
-                    cap.rectTransform.anchorMin = new Vector2(1, 0);
-                    cap.rectTransform.anchorMax = new Vector2(1, 1);
-                    cap.rectTransform.pivot = new Vector2(k > 0 ? 1 : 0, 0.5f);
-                    cap.rectTransform.sizeDelta = new Vector2(2.5f, 0);
-                    cap.rectTransform.anchoredPosition = Vector2.zero;
-                }
-                var r = fill.rectTransform;
-                r.anchorMin = Vector2.zero;
-                r.anchorMax = new Vector2(k, 1);
-                r.offsetMin = r.offsetMax = Vector2.zero;
+                Color c0 = new Color32(0xE0, 0x57, 0x4A, 0xFF), c1 = new Color32(0x8A, 0x2A, 0x24, 0xFF), hl = new Color32(255, 210, 180, 255);
+                var e = 2f / Mathf.Max(1f, ih);
+                var under = Color.Lerp(c0, c1, e);
+                VGrad.On(fill, new[] { 0f, e, e, 1f }, Color.Lerp(c0, hl, 0.35f), Color.Lerp(under, hl, 0.35f), under, c1);
             }
-            if (number) Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f).rectTransform.Fill();
+            var glow = Ui.Img("capglow", inner.transform, Ui.Soft, new Color32(0xFF, 0xD6, 0xA0, 0xFF));
+            glow.raycastTarget = false;
+            glow.type = Image.Type.Sliced;
+            const float band = 8 * 1.25f;   // box-shadow 8px: полоса Ui.Soft 1,25 размытия, край формы на 0,707 полосы снаружи
+            glow.pixelsPerUnitMultiplier = 16f / band;
+            var cap = Ui.Img("cap", inner.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
+            cap.raycastTarget = false;
+            foreach (var (g, pad) in new[] { (glow.rectTransform, band * 0.707f), (cap.rectTransform, 0f) })
+            {
+                g.anchorMin = new Vector2(k, 0);
+                g.anchorMax = new Vector2(k, 1);
+                g.pivot = new Vector2(0.5f, 0.5f);
+                g.sizeDelta = new Vector2(4 + 2 * pad, 4 + 2 * pad);   // черта на 2 выше и ниже заполнения: её обрезает кайма
+                g.anchoredPosition = Vector2.zero;
+            }
+            Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 0, Ui.WebInk).rectTransform.Fill();
             return bar;
         }
 

@@ -575,6 +575,17 @@ namespace Fitil.Game
             var ic = Ui.Img("icon", rt, "r2/" + icon);
             ic.preserveAspect = true;
             ic.rectTransform.At(new Vector2(0, 0.5f), new Vector2(56, 0), new Vector2(38, 38));
+            // .achbtn > .mico: filter drop-shadow(0 2px 2px rgba(0, 0, 0, .6)) — мягкая тень на 2 ниже значка
+            var pad = 0f;
+            var shade = ic.sprite ? Ui.DropGlow(ic.sprite, 2f / 38, out pad) : null;
+            if (shade)
+            {
+                var sh = Ui.Img("icon shadow", rt, shade, new Color(0, 0, 0, 0.6f));
+                sh.raycastTarget = false;
+                sh.preserveAspect = true;
+                sh.rectTransform.At(new Vector2(0, 0.5f), new Vector2(56, -2), Vector2.one * 38 * (1 + 2 * pad));
+                sh.transform.SetSiblingIndex(ic.transform.GetSiblingIndex());
+            }
             if (dot)
             {
                 var d = Ui.Img("newdot", rt, Ui.Circle, Ui.Red);

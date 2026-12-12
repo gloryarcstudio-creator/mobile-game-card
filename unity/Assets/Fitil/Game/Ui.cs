@@ -1098,8 +1098,10 @@ namespace Fitil.Game
             var rt = label.rectTransform;
             rt.anchorMin = new Vector2(0, 0.5f);
             rt.anchorMax = new Vector2(1, 1);
-            rt.offsetMin = new Vector2(left, -3);
-            rt.offsetMax = new Vector2(-10, -3);
+            // строка названия в веб-версии 21 (20px × 1.05) и кончается на 2 ниже середины кнопки; своя высота строки
+            // шрифта больше, и по нижнему краю название вставало на 3 выше веба
+            rt.offsetMin = new Vector2(left, -6);
+            rt.offsetMax = new Vector2(-10, -6);
             var s = Label("sub", box, sub, subSize, new Color32(0xE8, 0xDC, 0xC0, 0xFF), TextAnchor.UpperLeft);
             s.horizontalOverflow = HorizontalWrapMode.Wrap;
             s.verticalOverflow = VerticalWrapMode.Truncate;
