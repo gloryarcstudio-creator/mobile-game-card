@@ -1976,52 +1976,197 @@ namespace Fitil.Game
         }
 
         // Талисман сработал (FX.relic): значок с названием всплывает у героя или у врага и тает, звучит «proc».
-        // Несколько подряд (начало боя) идут по очереди, чтобы названия не легли одно на другое.
-        readonly float[] relicFree = new float[2];
+        // Несколько подряд (начало боя) идут одной очередью на обе стороны (relicQ в fx.js), через 0,4 с (быстрые анимации — 0,22),
+        // чтобы названия не легли одно на другое.
+        float relicNext;
+        float relicHold = -1;   // обход: доля жизни, на которой значки замирают (−1 — живут как обычно)
+        readonly List<RelicLive> relicLive = new List<RelicLive>();
+
+        sealed class RelicLive
+        {
+            public RectTransform Outer;
+            public Vector2 Home;
+            public Image Rays;
+            public CanvasGroup Name;
+            public int Side, Slot;
+        }
 
         void RelicPop(string id, bool onEnemy)
         {
-            var side = onEnemy ? 1 : 0;
             var now = Time.time;
-            var at = Mathf.Max(now, relicFree[side]);
-            relicFree[side] = at + (Settings.Fast ? 0.22f : 0.4f);
+            var at = Mathf.Max(now, relicNext);
+            relicNext = at + (Settings.Fast ? 0.22f : 0.4f);
             StartCoroutine(RelicRise(id, onEnemy, at - now));
+        }
+
+        static Sprite relicRays;
+
+        /// <summary>.relicpop .rays: repeating-conic-gradient(rgba(255, 220, 140, .55) 0 10deg, transparent 10deg 30deg) — 12 лучей
+        /// по 10°, под маской radial-gradient(closest-side, #000 35%, transparent): до 0,35 радиуса полностью, к краю на нет.</summary>
+        static Sprite RelicRays
+        {
+            get
+            {
+                if (relicRays) return relicRays;
+                const int n = 128;
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n * n];
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        float dx = x + 0.5f - n / 2f, dy = y + 0.5f - n / 2f;
+                        var rr = Mathf.Sqrt(dx * dx + dy * dy);
+                        var r = rr / (n / 2f);
+                        // угол от верха по часовой стрелке, как у conic-gradient; край луча сглажен на одну точку текстуры
+                        var deg = Mathf.Repeat(Mathf.Atan2(dx, dy) * Mathf.Rad2Deg, 30f);
+                        var edge = (deg <= 10f ? Mathf.Min(deg, 10f - deg) : -Mathf.Min(deg - 10f, 30f - deg)) * Mathf.Deg2Rad * rr;
+                        var band = Mathf.Clamp01(edge + 0.5f);
+                        var mask = Mathf.Clamp01((1f - r) / 0.65f);
+                        px[y * n + x] = new Color32(255, 220, 140, (byte)Mathf.RoundToInt(255 * 0.55f * band * mask));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                relicRays = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100);
+                return relicRays;
+            }
+        }
+
+        // keyframes fxrelic (1,1 с, ease-out на каждом отрезке): 0 % translateY(16) scale(.4) прозрачен, 18 % scale(1.08) виден,
+        // 28 % scale(1), 80 % ещё виден, 100 % translateY(−24) прозрачен. Масштаб — от середины столбика (значок и название)
+        static void RelicKeys(float p, out float y, out float s, out float o)
+        {
+            if (p < 0.18f) { var k = Anim.EaseOut(p / 0.18f); y = 16 * (1 - k); s = 0.4f + 0.68f * k; }
+            else if (p < 0.28f) { var k = Anim.EaseOut((p - 0.18f) / 0.1f); y = 0; s = 1.08f - 0.08f * k; }
+            else { var k = Anim.EaseOut((p - 0.28f) / 0.72f); y = -24 * k; s = 1; }
+            o = p < 0.18f ? Anim.EaseOut(p / 0.18f) : p < 0.8f ? 1 : 1 - Anim.EaseOut((p - 0.8f) / 0.2f);
         }
 
         IEnumerator RelicRise(string id, bool onEnemy, float delay)
         {
             if (delay > 0) yield return new WaitForSeconds(delay);
             var sprite = Ui.Art("r2/" + id);
-            if (!sprite || !fxLayer) yield break;
-            var box = Ui.Node("relic " + id, fxLayer);
-            box.anchorMin = box.anchorMax = new Vector2(0, 1);
-            box.pivot = new Vector2(0.5f, 0.5f);
-            box.sizeDelta = new Vector2(46, 46);
-            var from = onEnemy ? new Vector2(300, -170) : new Vector2(42, -(Boot.Instance.Safe.rect.height - 120));
-            box.anchoredPosition = from;
+            if (!sprite || !fxLayer || fx == null) yield break;
+            var side = onEnemy ? 1 : 0;
+            // прежние значки той же стороны отъезжают в ряд, мельчают до .7 и теряют подпись и лучи (.fx.relicup.old)
+            relicLive.RemoveAll(l => !l.Outer);
+            foreach (var l in relicLive)
+                if (l.Side == side) { l.Slot++; StartCoroutine(RelicAside(l, onEnemy ? -1 : 1)); }
+            // место как в fx.js: у врага на 90 правее и 80 выше середины его рамки, у героя на 60 правее и 120 выше портрета
+            var a = fx.Anchor(onEnemy ? "enemy" : "hero");
+            var at = onEnemy ? new Vector2(a.X + 90, a.Y - 80) : new Vector2(a.X + 60, a.Y - 120);
+            var outer = Ui.Node("relic " + id, fxLayer);
+            outer.anchorMin = outer.anchorMax = new Vector2(0, 1);
+            outer.pivot = new Vector2(0.5f, 0.5f);
+            outer.sizeDelta = Vector2.zero;
+            outer.anchoredPosition = new Vector2(at.x, -at.y);
+            var box = Ui.Node("pop", outer);
+            box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 0.5f);
+            box.sizeDelta = new Vector2(100, 84);
             var cg = Ui.Cg(box.gameObject);
             cg.blocksRaycasts = false;
+            cg.interactable = false;
+            // столбик .relicpop: круг 58 (кайма 3), на 3 ниже название в строку 22; середина столбика — в точке at,
+            // поэтому середина круга на 12,6 выше неё, название на 30,6 ниже
+            var c = new Vector2(0, 12.6f);
+            var rays = Ui.Img("rays", box, RelicRays, Color.white);
+            rays.raycastTarget = false;
+            rays.rectTransform.At(new Vector2(0.5f, 0.5f), c, new Vector2(100, 100));
+            // box-shadow 0 0 0 2px var(--ink), 0 0 14px rgba(255, 210, 120, .8): тёмное кольцо 2 вокруг каймы и золотое свечение (σ 7)
+            var glowSprite = Ui.DropGlow(Ui.Circle, 7f / 58.4f, out var pad);
+            if (glowSprite)
+            {
+                var g = Ui.Img("glow", box, glowSprite, new Color32(255, 210, 120, 204));
+                g.raycastTarget = false;
+                g.rectTransform.At(new Vector2(0.5f, 0.5f), c, Vector2.one * 58.4f * (1 + 2 * pad));
+            }
+            var ink = Ui.Img("ink", box, Ui.Circle, Ui.WebInk);
+            ink.raycastTarget = false;
+            ink.rectTransform.At(new Vector2(0.5f, 0.5f), c, new Vector2(62.4f, 62.4f));
+            var ring = Ui.Img("ring", box, Ui.Circle, new Color32(0xE6, 0xC4, 0x5A, 0xFF));
+            ring.raycastTarget = false;
+            ring.rectTransform.At(new Vector2(0.5f, 0.5f), c, new Vector2(58.4f, 58.4f));
+            // фон круга radial-gradient(#3a3150, #1e1a2c), у края круга 0,707 пути (как у крупного мига талисмана)
+            var disc = Ui.Img("disc", box, Ui.Circle, new Color32(0x1E, 0x1A, 0x2C, 0xFF));
+            disc.raycastTarget = false;
+            disc.rectTransform.At(new Vector2(0.5f, 0.5f), c, new Vector2(52.4f, 52.4f));
+            disc.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            var mid = Ui.Img("mid", disc.transform, Glow.Radial("mrelicdisc", new[] { 0f, 1f }, new[] { 1f, 0.293f }), new Color32(0x3A, 0x31, 0x50, 0xFF));
+            mid.raycastTarget = false;
+            mid.rectTransform.Fill();
             var img = Ui.Img("i", box, sprite, Color.white);
             img.preserveAspect = true;
-            img.rectTransform.Fill();
+            img.raycastTarget = false;
+            img.rectTransform.At(new Vector2(0.5f, 0.5f), c, new Vector2(44, 44));
+            CanvasGroup nameCg = null;
             if (defs.Relics.TryGetValue(id, out var def) && !string.IsNullOrEmpty(def.Name))
             {
-                var name = Ui.Label("b", box, def.Name, 13, Ui.GoldHi, TextAnchor.UpperCenter, true).Shadow(1.5f, 1f);
+                // .relicpop b: 15px заголовочным шрифтом, #ffe9b0, тень 0 2px 0 var(--ink) и ореол 0 0 4px #000
+                var name = Ui.Label("b", box, def.Name, 15, new Color32(0xFF, 0xE9, 0xB0, 0xFF), TextAnchor.MiddleCenter, true)
+                    .Halo(0, 2, 0, Ui.WebInk).Halo(0, 0, 4, Color.black);
+                name.raycastTarget = false;
                 name.horizontalOverflow = HorizontalWrapMode.Overflow;
-                name.rectTransform.At(new Vector2(0.5f, 0), new Vector2(0, -9), new Vector2(150, 18));
+                name.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0, -30.6f), new Vector2(200, 22));
+                nameCg = Ui.Cg(name.gameObject);
             }
+            var me = new RelicLive { Outer = outer, Home = outer.anchoredPosition, Rays = rays, Name = nameCg, Side = side };
+            relicLive.Add(me);
             Sound.Sfx("proc");
-            var dur = Settings.Fast ? 0.7f : 1.1f;
-            for (var t = 0f; t < dur; t += Time.deltaTime)
+            // столбик живёт 1,1 с и при быстрых анимациях (в fx.js его время не сокращается); лучи вертятся раз в 3 с
+            const float dur = 1.1f;
+            for (var t = 0f; ; t += Time.deltaTime)
             {
                 if (!box) yield break;
                 var p = t / dur;
-                box.anchoredPosition = from + new Vector2(0, 30 * p);
-                box.localScale = Vector3.one * (p < 0.15f ? p / 0.15f * 1.2f : 1.2f - 0.2f * p);
-                cg.alpha = p < 0.6f ? 1 : 1 - (p - 0.6f) / 0.4f;
+                if (relicHold >= 0) p = Mathf.Min(p, relicHold);
+                else if (p >= 1) break;
+                RelicKeys(p, out var y, out var s, out var o);
+                box.anchoredPosition = new Vector2(0, -y);
+                box.localScale = Vector3.one * s;
+                cg.alpha = o;
+                rays.rectTransform.localEulerAngles = new Vector3(0, 0, relicHold >= 0 ? 0 : -360f * Mathf.Repeat(t / 3f, 1f));
                 yield return null;
             }
-            if (box) Destroy(box.gameObject);
+            relicLive.Remove(me);
+            if (outer) Destroy(outer.gameObject);
+        }
+
+        // .fx.relicup.old: translate(slot × dir × 46, −8), scale .7 за .22 с ease-out; подпись и лучи гаснут за .14 с
+        IEnumerator RelicAside(RelicLive l, int dir)
+        {
+            var from = l.Outer.anchoredPosition;
+            var s0 = l.Outer.localScale.x;
+            var to = l.Home + new Vector2(l.Slot * dir * 46f, 8f);
+            var a0 = l.Name ? l.Name.alpha : 0;
+            var r0 = l.Rays ? l.Rays.color.a : 0;
+            for (var t = 0f; t < 0.22f; t += Time.deltaTime)
+            {
+                if (!l.Outer) yield break;
+                var k = Anim.EaseOut(t / 0.22f);
+                l.Outer.anchoredPosition = Vector2.Lerp(from, to, k);
+                l.Outer.localScale = Vector3.one * Mathf.Lerp(s0, 0.7f, k);
+                var f = Mathf.Clamp01(t / 0.14f);
+                if (l.Name) l.Name.alpha = Mathf.Lerp(a0, 0, f);
+                if (l.Rays) l.Rays.color = new Color(1, 1, 1, Mathf.Lerp(r0, 0, f));
+                yield return null;
+            }
+            if (!l.Outer) yield break;
+            l.Outer.anchoredPosition = to;
+            l.Outer.localScale = Vector3.one * 0.7f;
+            if (l.Name) l.Name.alpha = 0;
+            if (l.Rays) l.Rays.color = new Color(1, 1, 1, 0);
+        }
+
+        /// <summary>Обход: два талисмана героя подряд (первый отъехал в ряд) и один у врага, замершие на 30 % жизни (330 мс):
+        /// круг с каймой, лучи и подпись видны целиком.</summary>
+        public void TourRelics(string hero1, string hero2, string enemy) => StartCoroutine(HoldRelics(hero1, hero2, enemy));
+
+        IEnumerator HoldRelics(string hero1, string hero2, string enemy)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            relicHold = 0.3f;
+            StartCoroutine(RelicRise(hero1, false, 0));
+            StartCoroutine(RelicRise(enemy, true, 0));
+            StartCoroutine(RelicRise(hero2, false, 0));
         }
 
         void ShowToast(string text)

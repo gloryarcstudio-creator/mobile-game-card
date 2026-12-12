@@ -111,7 +111,7 @@ namespace Fitil.Game
         WaitForSeconds Wait(float ms) => new WaitForSeconds(ms / 1000f * K);
 
         // ================= точки =================
-        Spot Anchor(string t)
+        public Spot Anchor(string t)
         {
             if (t != null && Targets.TryGetValue(t, out var rt) && rt && rt.gameObject.activeInHierarchy)
             {
