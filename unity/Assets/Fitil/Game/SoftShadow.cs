@@ -90,8 +90,10 @@ namespace Fitil.Game
             rt.localScale = me.localScale;
             rt.localRotation = me.localRotation;
             rt.position = me.TransformPoint(cloudMin + rt.sizeDelta / 2);
+            // прозрачность самой надписи и её CanvasGroup (проявление RiseIn висит на надписи, а сосед под ним не лежит)
             var c = cloud.color;
-            c.a = graphic.color.a;
+            var cg = GetComponent<CanvasGroup>();
+            c.a = graphic.color.a * (cg ? cg.alpha : 1);
             cloud.color = c;
         }
 

@@ -317,7 +317,7 @@ namespace Fitil.Game
 
             var plate = Ui.Round("nameplate", root, new Color32(20, 24, 38, 150)).Radius(12);
             plate.rectTransform.Box(107, 402, 186, 31);
-            eName = Ui.Label("name", plate.transform, defs.Enemies[enemyId].Name, 20, new Color32(0xF6, 0xEC, 0xD2, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f).Fit(10);
+            eName = Ui.Label("name", plate.transform, defs.Enemies[enemyId].Name, 20, new Color32(0xF6, 0xEC, 0xD2, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 4, Color.black).Fit(10);   // .ename: 0 2px 4px #000
             eName.rectTransform.Fill();
             // у босса и элиты за именем метка (.ename i): «Босс», «Финал», «Элита»
             var foeTier = defs.Enemies[enemyId].Tier;

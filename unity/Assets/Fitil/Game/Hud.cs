@@ -167,7 +167,8 @@ namespace Fitil.Game
             var face = Ui.HeroFace("face", bar, run.Cls);
             face.rectTransform.Box(9, 20, 65, 65);
 
-            var name = Ui.Label("name", bar, g.Hero.Name, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(2f, 1f);
+            // #app.skin .herobar .hero-name: 0 2px 2px #000 и тёмный ореол 0 0 8px rgba(0, 0, 0, .9)
+            var name = Ui.Label("name", bar, g.Hero.Name, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Halo(0, 2, 2, Color.black).Halo(0, 0, 8, new Color(0, 0, 0, 0.9f));
             name.rectTransform.Box(86, 8, 200, 24);
 
             // #app.skin .herobar .hpbar: без ложа и каймы (пустую часть рисует панель), заливка с переходом цвета

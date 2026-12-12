@@ -19,6 +19,8 @@ namespace Fitil.Game
         public static readonly Color GoldHi = new Color32(0xFF, 0xE0, 0x8A, 0xFF);
         public static readonly Color Night = new Color32(0x14, 0x17, 0x2A, 0xFF);
         public static readonly Color Ink = new Color32(0x1C, 0x14, 0x10, 0xFF);
+        /// <summary>--ink веб-версии (#17121f): тени надписей text-shadow 0 Npx 0 var(--ink).</summary>
+        public static readonly Color WebInk = new Color32(0x17, 0x12, 0x1F, 0xFF);
         public static readonly Color Paper = new Color32(0xF1, 0xEA, 0xD8, 0xFF);
         public static readonly Color Red = new Color32(0xE0, 0x4A, 0x3E, 0xFF);
         public static readonly Color Blue = new Color32(0x9F, 0xC3, 0xFF, 0xFF);

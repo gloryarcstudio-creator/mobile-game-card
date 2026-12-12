@@ -108,12 +108,19 @@ namespace Fitil.Game
                 glow.rectTransform.offsetMin = new Vector2(2, -6);
                 glow.rectTransform.offsetMax = new Vector2(-2, -26);
             }
-            var t = Ui.Label("name", bg.transform, name, 14, on ? Ui.GoldHi : (Color)new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.LowerCenter, true);
+            // .achtabs button.on: имя #fff4d6, подпись золотая, у обеих тёплое свечение 0 0 10px rgba(255, 200, 120, .7)
+            var t = Ui.Label("name", bg.transform, name, 14, on ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.LowerCenter, true);
             t.rectTransform.Box(3, 6, w - 6, 22);
             t.Fit(10);
             var st = Ui.Label("sub", bg.transform, sub, 13, on ? Ui.GoldHi : (Color)new Color32(0x9A, 0x90, 0xAC, 0xFF), TextAnchor.UpperCenter);
             st.rectTransform.Box(3, 28, w - 6, 20);
             st.Fit(9);
+            if (on)
+            {
+                var warm = new Color(1f, 200 / 255f, 120 / 255f, 0.7f);
+                t.Halo(0, 0, 10, warm);
+                st.Halo(0, 0, 10, warm);
+            }
             bg.raycastTarget = true;
             var b = bg.gameObject.AddComponent<Button>();
             b.targetGraphic = bg;
