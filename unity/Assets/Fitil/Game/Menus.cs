@@ -206,6 +206,7 @@ namespace Fitil.Game
             pic.rectTransform.Fill();
             pic.rectTransform.offsetMin = new Vector2(9, 8);
             pic.rectTransform.offsetMax = new Vector2(-9, -14);
+            Ui.IconLift(pic, 38);
             Ui.Label("label", box, label, 13, Ui.GoldHi).Fit(9).Pref(76, 17);
             var b = box.gameObject.AddComponent<Button>();
             b.targetGraphic = ring;
@@ -224,6 +225,7 @@ namespace Fitil.Game
             ico.preserveAspect = true;
             ico.rectTransform.anchorMin = ico.rectTransform.anchorMax = ico.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             ico.rectTransform.sizeDelta = new Vector2(36, 36);
+            Ui.IconLift(ico, 36);
             Ui.Label("label", row, label, 17, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(70, 30);
             var val = Ui.Label("val", row, "", 14, Ui.GoldHi, TextAnchor.MiddleRight);   // .sval
             var s = Slider(row, 116);
@@ -252,26 +254,45 @@ namespace Fitil.Game
             var hit = rt.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
             var s = rt.gameObject.AddComponent<Slider>();
-            var track = Ui.Round("track", rt, new Color32(0x2A, 0x23, 0x33, 0xFF)).Radius(4);
+            // .srow input[type=range]: коробка 18 вместе с тёмной каймой 2 (рамка внутри, а не снаружи, как была Outline),
+            // внутри #2a2333 и золото #d8a94a до значения, сверху тень inset 0 2px 0 rgba(0, 0, 0, .35)
+            var track = Ui.Round("track", rt, Ui.WebInk).Radius(4);
             track.rectTransform.anchorMin = new Vector2(0, 0.5f);
             track.rectTransform.anchorMax = new Vector2(1, 0.5f);
             track.rectTransform.sizeDelta = new Vector2(0, 18);
-            track.Outline(Ui.Ink, 2f);
+            var bed = Ui.Round("bed", track.transform, new Color32(0x2A, 0x23, 0x33, 0xFF)).Radius(2);
+            bed.rectTransform.Fill();
+            bed.rectTransform.offsetMin = new Vector2(2, 2);
+            bed.rectTransform.offsetMax = new Vector2(-2, -2);
             var area = Ui.Node("fill area", rt);
             area.anchorMin = new Vector2(0, 0.5f);
             area.anchorMax = new Vector2(1, 0.5f);
-            area.sizeDelta = new Vector2(0, 18);
-            var fill = Ui.Round("fill", area, new Color32(0xD8, 0xA9, 0x4A, 0xFF)).Radius(4);
+            area.sizeDelta = new Vector2(-4, 14);
+            var fill = Ui.Round("fill", area, new Color32(0xD8, 0xA9, 0x4A, 0xFF)).Radius(2);
             fill.rectTransform.sizeDelta = Vector2.zero;
+            var inset = Ui.Img("inset", rt, (Sprite)null, new Color(0, 0, 0, 0.35f));
+            inset.raycastTarget = false;
+            inset.rectTransform.anchorMin = new Vector2(0, 0.5f);
+            inset.rectTransform.anchorMax = new Vector2(1, 0.5f);
+            inset.rectTransform.pivot = new Vector2(0.5f, 1);
+            inset.rectTransform.sizeDelta = new Vector2(-6, 2);
+            inset.rectTransform.anchoredPosition = new Vector2(0, 7);
+            // ручка (::-webkit-slider-thumb): 22×32 вместе с каймой 2 var(--ink), скругление 4, linear-gradient(#c9ccd8, #7a7f90)
+            // сверху вниз; ходит внутри каймы ползунка, её середина от 13 до ширины без 13. Была ровно-светлой и на 3 больше
             var harea = Ui.Node("handle area", rt);
             harea.Fill();
-            harea.offsetMin = new Vector2(10, 0);
-            harea.offsetMax = new Vector2(-10, 0);
-            var handle = Ui.Round("handle", harea, new Color32(0xC9, 0xCC, 0xD8, 0xFF));
+            harea.offsetMin = new Vector2(13, 0);
+            harea.offsetMax = new Vector2(-13, 0);
+            var handle = Ui.Round("handle", harea, Ui.WebInk).Radius(4);
             // Slider сам растягивает ручку на всю высоту строки (32): sizeDelta по высоте — добавка к ней, а не размер
             handle.rectTransform.sizeDelta = new Vector2(22, 0);
             handle.raycastTarget = true;
-            handle.Outline(Ui.Ink, 1.5f);
+            var face = Ui.Round("face", handle.transform, Color.white).Radius(2);
+            face.raycastTarget = false;
+            face.rectTransform.Fill();
+            face.rectTransform.offsetMin = new Vector2(2, 2);
+            face.rectTransform.offsetMax = new Vector2(-2, -2);
+            VGrad.On(face, new[] { 0f, 1f }, new Color32(0xC9, 0xCC, 0xD8, 0xFF), new Color32(0x7A, 0x7F, 0x90, 0xFF));
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;
             s.targetGraphic = handle;

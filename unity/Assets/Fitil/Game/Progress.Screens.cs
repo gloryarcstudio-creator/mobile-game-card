@@ -101,12 +101,20 @@ namespace Fitil.Game
             bg.Pref(w, 54);
             if (on)
             {
-                // выбранная вкладка: тёплое свечение снизу, а не плашка
-                var glow = Ui.Img("glow", bg.transform, Ui.Soft, new Color(1f, 0.78f, 0.42f, 0.28f));
-                glow.type = Image.Type.Sliced;
-                glow.rectTransform.Fill();
-                glow.rectTransform.offsetMin = new Vector2(2, -6);
-                glow.rectTransform.offsetMax = new Vector2(-2, -26);
+                // выбранная вкладка (.achtabs button.on): radial-gradient(ellipse at 50% 100%, rgba(216, 169, 74, .35), transparent 70%)
+                // по кнопке во всю высоту плашки (66, вкладка 54 стоит посередине). Эллипс от середины низа, полуоси — √2 от половины
+                // ширины и от высоты (замерено в Chrome), обрезан кнопкой. Была светлая полоса-пилюля под подписью
+                var clip = Ui.Node("glowclip", bg.transform);
+                clip.Fill();
+                clip.offsetMin = new Vector2(0, -6);
+                clip.offsetMax = new Vector2(0, 6);
+                clip.gameObject.AddComponent<RectMask2D>();
+                var glow = Ui.Img("glow", clip, Glow.Radial("tabglow", new[] { 0f, 0.7f }, new[] { 1f, 0f }), new Color32(216, 169, 74, 89));
+                glow.raycastTarget = false;
+                glow.rectTransform.anchorMin = glow.rectTransform.anchorMax = new Vector2(0.5f, 0);
+                glow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                glow.rectTransform.anchoredPosition = Vector2.zero;
+                glow.rectTransform.sizeDelta = new Vector2(w * 1.41421f, 66 * 2 * 1.41421f);
             }
             // .achtabs button.on: имя #fff4d6, подпись золотая, у обеих тёплое свечение 0 0 10px rgba(255, 200, 120, .7)
             var t = Ui.Label("name", bg.transform, name, 14, on ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.LowerCenter, true);
@@ -310,7 +318,7 @@ namespace Fitil.Game
                         ("Сыграно карт", Fmt(Num(St, "cards"))), ("Урон врагам", Fmt(Num(St, "dmg"))), ("Монет собрано", Fmt(Num(St, "gold"))),
                         ("Время в пути", Num(St, "ms") > 0 ? FmtTime(Num(St, "ms")) : "—"),
                     });
-                    Group(s.List, Loc.Tr("Рекорды"));
+                    Group(s.List, Loc.Tr("Рекорды"), false, 4);
                     Dl(s.List, new[]
                     {
                         ("Самая быстрая доставка", Num(St, "fast") > 0 ? FmtTime(Num(St, "fast")) : "—"),
@@ -347,22 +355,24 @@ namespace Fitil.Game
             Render();
         }
 
-        static void Group(RectTransform list, string title, bool cx = false)
+        static void Group(RectTransform list, string title, bool cx = false, float above = 0)
         {
             // название раздела с тонкой золотой чертой под ним (.cxgroup: отступ сверху 12, черта 1.5).
-            // В базе знаний список шире (380): раздел стоит с полями 4 (.cxgroup margin 0 4), черта на 2 выше, до плиток 8
+            // В базе знаний список шире (380): раздел стоит с полями 4 (.cxgroup margin 0 4), черта на 2 выше, до плиток 8.
+            // В статистике от черты до рамки строк 8 (.cxgroup margin-bottom 8): рамка стояла на 2 ближе. above — добавка сверху:
+            // после списка строк отступ 16 (margin-bottom .statlist схлопывается с margin-top 12 раздела), «Рекорды» стояли на 7 выше
             var g = Ui.Node("group", list);
-            g.Pref(cx ? 380 : 364, cx ? 42 : 40);
+            g.Pref(cx ? 380 : 364, 42 + above);
             var t = Ui.Label("t", g, title, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
             t.rectTransform.Fill();
-            t.rectTransform.offsetMin = new Vector2(cx ? 4 : 0, cx ? 8 : 6);
+            t.rectTransform.offsetMin = new Vector2(cx ? 4 : 0, 8);
             if (cx) t.rectTransform.offsetMax = new Vector2(-4, 0);
             var rule = Ui.Img("rule", g, (Sprite)null, new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.3f));
             rule.rectTransform.anchorMin = new Vector2(0, 0);
             rule.rectTransform.anchorMax = new Vector2(1, 0);
             rule.rectTransform.pivot = new Vector2(0.5f, 0);
             rule.rectTransform.sizeDelta = new Vector2(cx ? -8 : 0, 1.5f);
-            rule.rectTransform.anchoredPosition = new Vector2(0, cx ? 4 : 2);
+            rule.rectTransform.anchoredPosition = new Vector2(0, 4);
         }
 
         static void Dl(RectTransform list, IEnumerable<(string k, string v)> rows)

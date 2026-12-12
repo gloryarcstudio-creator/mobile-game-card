@@ -159,6 +159,38 @@ namespace Fitil.Game
             return g;
         }
 
+        /// <summary>Значок настроек (.sicons span.pic svg, .srow .sico svg.icon): filter brightness(1.12)
+        /// drop-shadow(0 2px 2px rgba(0, 0, 0, .55)) drop-shadow(0 0 4px rgba(255, 214, 140, .35)) — светлее, с тенью на 2 ниже
+        /// и тёплым ореолом. size — сторона нарисованного значка (картинка квадратная, preserveAspect).
+        /// Тень и ореол — соседи под значком с той же рамкой, увеличенные на поля размытой копии.</summary>
+        public static void IconLift(Image pic, float size)
+        {
+            var src = pic ? pic.sprite : null;
+            if (!src) return;
+            pic.sprite = Bright(src, 1.12f);
+            var at = pic.transform.GetSiblingIndex();
+            void Under(string name, float sigma, Color c, float dy)
+            {
+                var g = DropGlow(src, sigma / size, out var pad);
+                if (!g) return;
+                var img = Img(name, pic.transform.parent, g, c);
+                img.raycastTarget = false;
+                img.preserveAspect = true;
+                var r = img.rectTransform;
+                var pr = pic.rectTransform;
+                r.anchorMin = pr.anchorMin; r.anchorMax = pr.anchorMax; r.pivot = pr.pivot;
+                r.offsetMin = pr.offsetMin; r.offsetMax = pr.offsetMax;
+                r.anchoredPosition = pr.anchoredPosition + new Vector2(0, dy);
+                r.localScale = Vector3.one * (1 + 2 * pad);
+                var le = img.gameObject.AddComponent<LayoutElement>();
+                le.ignoreLayout = true;
+                img.transform.SetSiblingIndex(at);
+            }
+            // снизу вверх: тёплый ореол (второй drop-shadow ложится под всё, что было), тёмная тень, сам значок
+            Under("lift glow", 4f, new Color32(255, 214, 140, 89), 0);
+            Under("lift shadow", 2f, new Color32(0, 0, 0, 140), -2);
+        }
+
         /// <summary>То же свечение для картинки, которую рисуют срезами (Image.Type.Sliced, рамка-border-image): sigma — в точках
         /// исходной картинки, считается в down раз мельче. Срезы свечения = срезы исходной / down + поля, поэтому оно повторяет
         /// контур растянутой рамки (арку сверху у таблички карты), а не прямоугольник. pad — поля в точках исходной картинки:
