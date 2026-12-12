@@ -1,0 +1,418 @@
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+04_achievements | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+09_map_toast | out 3 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | T
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | O
+11_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attacco
+11_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+18_chest | out 46 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+20_boss_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+20_boss_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+20_boss_fight | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | O
+26_fight_toast | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+26_fight_toast | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_toast | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Attacco
+26_fight_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+27_fight_select | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+28_fight_hit | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | Abilità
+28_fight_hit | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+26_fight_tip_t2000 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attacco
+26_fight_tip_t2000 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_tip_t2000 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_tip_t2000 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+36_pile_empty | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+36_pile_empty | out 7 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+36_pile_empty | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+36_pile_empty | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+36_pile_empty | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Abilità
+37_quick_reward_gain | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +18 monete
+38_quick_combat_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t600 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t750 | out 4 of card guard 94x153 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t750 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+60_motion_start_t950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1580 | out 7 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Vetro della lampada
+61_motion_hit_t1580 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1580 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1580 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Ottieni 3 Blocco più 2 per ogni Fiamma (
+61_motion_hit_t1580 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Abilità
+61_motion_hit_t1680 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+61_motion_hit_t1680 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1680 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1800 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1800 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Attacco
+61_motion_hit_t1800 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1800 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1950 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+61_motion_hit_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t1950 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+61_motion_hit_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+61_motion_hit_t2200 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 5 of desc 82x30 | Safe area/Safe/combat/hand/card lampglass/desc/t | Ottieni 3 Blocco più 2 per ogni Fiamma (
+61_motion_hit_t2200 | out 6 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/type | Abilità
+61_motion_hit_t2200 | out 4 of card lampglass 117x135 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t2200 | out 6 of title 75x9 | Safe area/Safe/combat/hand/card lampglass/title/t | Vetro della lampada
+61_motion_hit_t2200 | out 3 of title 75x14 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+62_motion_enemy_t1900 | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+62_motion_enemy_t1900 | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | Abilità
+62_motion_enemy_t1900 | out 6 of card spark 90x155 | Safe area/Safe/combat/hand/card spark/cost | 0
+62_motion_enemy_t2150 | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t2150 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Abilità
+62_motion_enemy_t2150 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t2400 | out 3 of title 75x14 | Safe area/Safe/combat/hand/card kindle/title/t | Accendi lo stoppino
+62_motion_enemy_t2400 | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t2400 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+32_summary_win | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | O
+63_motion_low_t1500 | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Attacco
+63_motion_low_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1950 | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Attacco
+64_motion_chest_t800 | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +30 monete
+65_motion_fallen_t1200 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 8 of card strike 129x124 | Safe area/Safe/combat/hand/card strike/type | Attacco
+65_motion_fallen_t1200 | out 19 of card spark 76x162 | Safe area/Safe/combat/hand/card spark/cost | 0
+65_motion_fallen_t1200 | out 5 of title 64x11 | Safe area/Safe/combat/hand/card strike/title/t | Colpo di lanterna
+65_motion_fallen_t1200 | out 13 of card strike 129x124 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Abilità
+65_motion_fallen_t1200 | out 3 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+75_statuses_t1500 | out 11 of card guard 129x124 | Safe area/Safe/combat/hand/card guard/type | Abilità
+75_statuses_t1500 | out 7 of title 76x2 | Safe area/Safe/combat/hand/card guard/title/t | Persiana
+75_statuses_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+75_statuses_t1500 | out 13 of card guard 129x124 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Abilità
+75_statuses_t1500 | out 20 of card kindle 76x162 | Safe area/Safe/combat/hand/card kindle/cost | 1
+75_statuses_t1500 | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Attacco
+75_statuses_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+44_cx_cards | off 187 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/type | Attacco
+44_cx_cards | off 4530 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/type | Ingombro
+44_cx_cards | off 36 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/type | Attacco
+44_cx_cards | off 1999 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/type | Attacco
+44_cx_cards | off 2745 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/type | Abilità
+44_cx_cards | off 2740 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/type | Incanto
+44_cx_cards | off 1697 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/type | Attacco
+44_cx_cards | off 1841 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/desc/t | Ottieni 10 Blocco. Il nemico perde 4 For
+44_cx_cards | off 1244 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/type | Attacco
+44_cx_cards | off 4183 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/type | Abilità
+44_cx_cards | off 778 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/desc/t | Consegna: pesca 2 carte.
+44_cx_cards | off 941 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/type | Incanto
+44_cx_cards | off 2548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/type | Abilità
+44_cx_cards | off 4172 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/desc/t | Prezzo 4. Il nemico si addormenta e salt
+44_cx_cards | off 3285 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/type | Incanto
+44_cx_cards | off 1545 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/type | Incanto
+44_cx_cards | off 338 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/type | Attacco
+44_cx_cards | off 1375 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/desc/t | All’inizio di ogni turno, +1 Fiamma.
+44_cx_cards | off 21 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/desc/t | Infliggi 5 danni. In questo scontro il s
+44_cx_cards | off 2733 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/desc/t | Spine 2. Ottieni Blocco pari al doppio d
+44_cx_cards | off 3487 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/type | Abilità
+44_cx_cards | off 3815 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/desc/t | Alla fine di ogni turno Amichetto morde 
+44_cx_cards | off 780 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/desc/t | Consegna: +2 energia.
+44_cx_cards | off 1231 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/desc/t | 4 danni per ogni carta giocata in questo
+44_cx_cards | off 942 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/type | Attacco
+44_cx_cards | off 3482 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/type | Incanto
+44_cx_cards | off 1982 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/desc/t | Infliggi 30 danni e scatena un Bagliore 
+44_cx_cards | off 488 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/type | Incanto
+44_cx_cards | off 471 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/desc/t | Infliggi 6 danni. Il nemico è Vulnerabil
+44_cx_cards | off 3483 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/type | Attacco
+44_cx_cards | off 1234 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/desc/t | Bagliore della lampada senza spendere Fi
+44_cx_cards | off 3986 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/type | Abilità
+44_cx_cards | off 342 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/type | Abilità
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/type | Abilità
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/desc/t | Ottieni 4 Blocco più la Rabbia di Amiche
+44_cx_cards | off 3619 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/desc/t | Infliggi 3 danni per ogni carta potenzia
+44_cx_cards | off 4179 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/type | Attacco
+44_cx_cards | off 3139 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/type | Abilità
+44_cx_cards | off 493 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/type | Abilità
+44_cx_cards | off 36 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowball/type | Attacco
+44_cx_cards | off 2928 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/desc/t | Bruciatura 3. Ottieni Blocco pari alla B
+44_cx_cards | off 4660 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/desc/t | Non fa nulla.
+44_cx_cards | off 1399 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/type | Abilità
+44_cx_cards | off 644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/type | Abilità
+44_cx_cards | off 2347 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/type | Attacco
+44_cx_cards | off 1399 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/type | Abilità
+44_cx_cards | off 3268 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/desc/t | Ogni Pan di zenzero che giochi infligge 
+44_cx_cards | off 1082 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/desc/t | Il nemico si addormenta e salta il suo p
+44_cx_cards | off 342 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/type | Abilità
+44_cx_cards | off 1080 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/desc/t | Bruciatura 8. +1 Fiamma.
+44_cx_cards | off 772 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/desc/t | Consegna: infliggi 14 danni.
+44_cx_cards | off 795 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/type | Abilità
+44_cx_cards | off 1852 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/type | Abilità
+44_cx_cards | off 179 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/desc/t | Recupera 3 HP. Pesca 1 carta. Si consuma
+44_cx_cards | off 479 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/desc/t | Il nemico è Vulnerabile per 2 turni. Pes
+44_cx_cards | off 3465 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/desc/t | All’inizio di ogni turno affila altre 2 
+44_cx_cards | off 3835 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/type | Abilità
+44_cx_cards | off 4530 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/type | Ingombro
+44_cx_cards | off 2149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/type | Incanto
+44_cx_cards | off 1526 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/desc/t | All’inizio di ogni turno, Bruciatura 3.
+44_cx_cards | off 3972 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/desc/t | Raddoppia la Rabbia di Amichetto. Morde 
+44_cx_cards | off 4518 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/desc/t | Non si può giocare. Si scioglie alla fin
+44_cx_cards | off 332 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/desc/t | Ripeti la carta giocata prima in questo 
+44_cx_cards | off 1852 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/type | Abilità
+44_cx_cards | off 1097 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/type | Abilità
+44_cx_cards | off 3634 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/type | Attacco
+44_cx_cards | off 1983 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/desc/t | Infliggi 6 danni. Ogni turno in mano il 
+44_cx_cards | off 644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/type | Abilità
+44_cx_cards | off 926 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/desc/t | Spendi tutte le Fiamme. 7 danni per cias
+44_cx_cards | off 1529 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/desc/t | All’inizio di ogni turno, +1 Determinazi
+44_cx_cards | off 179 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/desc/t | Ottieni 5 Blocco. +2 Determinazione in q
+44_cx_cards | off 2733 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/desc/t | Ottieni 13 Blocco. Il nemico perde 1 For
+44_cx_cards | off 2942 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/type | Abilità
+44_cx_cards | off 2003 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/type | Abilità
+44_cx_cards | off 644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/type | Abilità
+44_cx_cards | off 328 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/desc/t | Il nemico è Vulnerabile per 1 turno. Pes
+44_cx_cards | off 795 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/type | Abilità
+44_cx_cards | off 3128 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/desc/t | Ottieni 6 Blocco. Tutti i Pan di zenzero
+44_cx_cards | off 3135 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/type | Attacco
+44_cx_cards | off 925 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/desc/t | All’inizio di ogni turno ottieni 3 Blocc
+44_cx_cards | off 4681 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/type | Ingombro
+44_cx_cards | off 3470 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/desc/t | Affila tutte le carte in mano. Si consum
+44_cx_cards | off 3271 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/desc/t | Infliggi 3 danni per ogni Pan di zenzero
+44_cx_cards | off 191 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/type | Abilità
+44_cx_cards | off 1244 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/type | Attacco
+44_cx_cards | off 4183 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/type | Abilità
+44_cx_cards | off 2745 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/type | Abilità
+44_cx_cards | off 2938 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/type | Attacco
+44_cx_cards | off 3120 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/desc/t | Infliggi 6 danni. Aggiungi un Pan di zen
+44_cx_cards | off 1080 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/desc/t | +2 energia. Si consuma.
+44_cx_cards | off 472 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/desc/t | Alla fine del tuo turno ottieni 3 Blocco
+44_cx_cards | off 1545 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/type | Incanto
+44_cx_cards | off 4183 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/type | Abilità
+44_cx_cards | off 1097 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/type | Abilità
+44_cx_cards | off 4163 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/desc/t | Prezzo 3. +2 energia.
+44_cx_cards | off 1248 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/type | Abilità
+44_cx_cards | off 1678 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/desc/t | All’inizio di ogni turno, +1 energia.
+44_cx_cards | off 2723 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/desc/t | Il tuo Blocco non svanisce più all’inizi
+44_cx_cards | off 4520 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/desc/t | Non si può giocare. Sigilla un posto nel
+44_cx_cards | off 2003 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/type | Abilità
+44_cx_cards | off 3122 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/desc/t | Aggiungi 2 Pan di zenzero alla mano.
+44_cx_cards | off 3286 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/type | Attacco
+44_cx_cards | off 170 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/desc/t | Infliggi 5 danni. Consegna: +1 energia.
+44_cx_cards | off 1097 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/type | Abilità
+44_cx_cards | off 1841 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/desc/t | Il nemico è Vulnerabile per 2 turni, Ind
+44_cx_cards | off 4516 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/desc/t | Non si può giocare. Se è in mano alla fi
+44_cx_cards | off 3468 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/desc/t | Infliggi 4 danni, +2 per ogni carta pote
+44_cx_cards | off 4530 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/type | Ingombro
+44_cx_cards | off 2334 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/desc/t | Infliggi 10 danni. Bagliore della lampad
+44_cx_cards | off 1545 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/type | Incanto
+44_cx_cards | off 4160 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/desc/t | Prezzo 2. Infliggi 11 danni.
+44_cx_cards | off 1244 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/type | Attacco
+44_cx_cards | off 1382 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/desc/t | Raddoppia il tuo Blocco.
+44_cx_cards | off 2131 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/desc/t | All’inizio di ogni turno il nemico perde
+44_cx_cards | off 23 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/desc/t | Serie: 3 danni, +3 per ogni carta giocat
+44_cx_cards | off 1696 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/type | Incanto
+44_cx_cards | off 1848 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/type | Attacco
+44_cx_cards | off 941 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/type | Incanto
+44_cx_cards | off 1852 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/type | Abilità
+44_cx_cards | off 2919 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/desc/t | Infliggi 6 danni. Due volte se il nemico
+44_cx_cards | off 1529 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/desc/t | Ogni terza carta giocata in un turno: +1
+44_cx_cards | off 4509 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/desc/t | Non fa nulla.
+44_cx_cards | off 2525 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/desc/t | Infliggi 3 danni. Pesca 1 carta.
+44_cx_cards | off 795 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/type | Abilità
+44_cx_cards | off 3818 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/desc/t | Rabbia di Amichetto +3. Si consuma.
+44_cx_cards | off 3127 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/desc/t | Infliggi 3 danni. Ottieni 3 Blocco. Si c
+44_cx_cards | off 489 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/type | Attacco
+44_cx_cards | off 2534 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/desc/t | Ottieni 4 Blocco. Consegna: +1 energia e
+44_cx_cards | off 476 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/desc/t | Bruciatura 4. Pesca 1 carta.
+44_cx_cards | off 3487 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/type | Abilità
+44_cx_cards | off 2149 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/type | Incanto
+44_cx_cards | off 946 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/type | Abilità
+44_cx_cards | off 3835 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/type | Abilità
+44_cx_cards | off 791 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/type | Attacco
+44_cx_cards | off 1387 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/desc/t | Consuma tutte le altre carte in mano. +1
+44_cx_cards | off 644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/type | Abilità
+44_cx_cards | off 493 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/type | Abilità
+44_cx_cards | off 2537 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/desc/t | Serie: +1 energia ogni 2 carte giocate p
+44_cx_cards | off 3830 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/type | Incanto
+44_cx_cards | off 1687 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/desc/t | Consegna: +1 energia, 2 carte e 15 monet
+44_cx_cards | off 17 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heavybag/desc/t | Infliggi 10 danni. Ottieni 6 Blocco.
+44_cx_cards | off 1830 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/desc/t | Infliggi 4 danni 3 volte. +1 Fiamma dopo
+44_cx_cards | off 4168 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/desc/t | Ottieni 5 Blocco. Recupera 3 HP.
+44_cx_cards | off 2351 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/type | Abilità
+44_cx_cards | off 778 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/desc/t | Ottieni 7 Blocco. Trattieni.
+44_cx_cards | off 36 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/type | Attacco
+44_cx_cards | off 2548 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/type | Abilità
+44_cx_cards | off 1399 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/type | Abilità
+44_cx_cards | off 4323 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/desc/t | Recupera tanti HP quanti ne hai ceduti c
+44_cx_cards | off 632 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/desc/t | Il nemico perde 2 Forza. Ottieni 4 Blocc
+44_cx_cards | off 4530 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/type | Ingombro
+44_cx_cards | off 191 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/type | Abilità
+44_cx_cards | off 3475 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/desc/t | Ottieni 5 Blocco. Affila 1 carta in mano
+44_cx_cards | off 2336 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/desc/t | Ottieni 3 Blocco più 2 per ogni Fiamma.
+44_cx_cards | off 2930 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/desc/t | Raddoppia la Bruciatura del nemico. Si c
+44_cx_cards | off 1527 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/desc/t | Pesca 1 carta in più a ogni turno.
+44_cx_cards | off 4334 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/type | Abilità
+44_cx_cards | off 2544 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/type | Attacco
+44_cx_cards | off 3823 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/desc/t | Rabbia di Amichetto +1. Amichetto morde 
+44_cx_cards | off 36 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flurry/type | Attacco
+44_cx_cards | off 3139 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/type | Abilità
+44_cx_cards | off 630 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/desc/t | +1 Determinazione fino alla fine dello s
+44_cx_cards | off 629 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/desc/t | +2 Determinazione in questo turno.
+44_cx_cards | off 936 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/desc/t | Pesca 1 carta. Consuma gli Ingombri che 
+44_cx_cards | off 1838 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/desc/t | Consegna: gioca gratis le prime 2 carte 
+44_cx_cards | off 323 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/desc/t | Infliggi 2 danni 5 volte. Il nemico è In
+44_cx_cards | off 1394 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/type | Incanto
+44_cx_cards | off 1229 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/desc/t | Infliggi 8 danni. Ogni turno in mano: +4
+44_cx_cards | off 20 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icethrow/desc/t | Infliggi 6 danni. Il nemico perde 1 Forz
+44_cx_cards | off 1545 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/type | Incanto
+44_cx_cards | off 318 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/desc/t | Infliggi 6 danni. Due volte se il nemico
+44_cx_cards | off 1689 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/desc/t | Riprendi in mano le ultime 2 carte dagli
+44_cx_cards | off 3835 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/type | Abilità
+44_cx_cards | off 2334 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/desc/t | +1 Fiamma. Si consuma.
+44_cx_cards | off 1701 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/type | Abilità
+44_cx_cards | off 2942 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/type | Abilità
+44_cx_cards | off 338 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/type | Attacco
+44_cx_cards | off 1385 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/desc/t | Spine 5 fino alla fine dello scontro. Si
+44_cx_cards | off 629 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/desc/t | Ottieni 4 Blocco. Spine 2.
+44_cx_cards | off 1097 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/type | Abilità
+44_cx_cards | off 1999 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/type | Attacco
+44_cx_cards | off 1988 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/desc/t | Bruciatura 10. Recupera 4 HP.
+44_cx_cards | off 2132 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/desc/t | All’inizio di ogni turno, +2 Fiamme e Br
+44_cx_cards | off 3139 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/type | Abilità
+44_cx_cards | off 1227 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/desc/t | Infliggi 10 danni. Se sconfigge il nemic
+44_cx_cards | off 177 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/desc/t | Ottieni 6 Blocco. Consuma gli Ingombri c
+44_cx_cards | off 924 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/desc/t | Ogni Abilità che giochi infligge 2 danni
+44_cx_cards | off 4668 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/desc/t | Non si può giocare. Se è in mano alla fi
+44_cx_cards | off 191 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/type | Abilità
+44_cx_cards | off 4681 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/type | Ingombro
+44_cx_cards | off 1680 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/desc/t | Infliggi 2 danni per ogni carta negli sc
+44_cx_cards | off 1083 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/desc/t | Il nemico è Indebolito per 2 turni. Pesc
+44_cx_cards | off 1992 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/desc/t | Fino alla fine del turno tutte le carte 
+44_cx_cards | off 1701 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/type | Abilità
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+50_ach_path | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+51_ach_fight | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+52_ach_collect | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | O
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+53_ach_story | out 4 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | T
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | off 53 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/cost | 1
+59_hero_cards | off 60 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card lampglass/title/t | Vetro della lampada
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/cost | 0
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card firefly/title/t | Lucciola
+59_hero_cards | off 54 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/cost | 0
+59_hero_cards | off 5 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Fiamma. Pesca 1 carta.
+59_hero_cards | off 56 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card spark/title/t | Scintilla
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓

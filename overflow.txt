@@ -1,0 +1,784 @@
+07_store | out 4 of head 109x21 | Top area/Top/overlay/inner/store/scroll/content/sitem/text/head/name | Луша
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | П
+09_map_toast | out 4 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | О
+11_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+11_fight | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+11_fight | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+11_fight | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+18_chest | out 46 of chest 170x170 | Safe area/Safe/run/chest/z | z
+20_boss_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+20_boss_fight | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+20_boss_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+20_boss_fight | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+26_fight_toast | out 3 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | О
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | П
+26_fight_toast | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+26_fight_toast | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+26_fight_toast | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+27_fight_select | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+27_fight_select | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+27_fight_select | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+27_fight_select | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+28_fight_hit | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Навык
+28_fight_hit | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_tip_t2000 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_tip_t2000 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+26_fight_tip_t2000 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+26_fight_tip_t2000 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_tip_t2000 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+36_pile_empty | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+36_pile_empty | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+36_pile_empty | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+36_pile_empty | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+36_pile_empty | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+36_pile_empty | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+36_pile_empty | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+37_quick_reward_gain | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +14 монет
+38_quick_combat_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t750 | out 4 of card kindle 93x153 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t750 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+60_motion_start_t950 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+61_motion_hit_t1580 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+61_motion_hit_t1580 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1580 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+61_motion_hit_t1580 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1680 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+61_motion_hit_t1800 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+61_motion_hit_t1800 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+61_motion_hit_t1800 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1800 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 6 of card spark 90x155 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t2200 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Навык
+61_motion_hit_t2200 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | Навык
+62_motion_enemy_t1900 | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t2150 | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+62_motion_enemy_t2150 | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | Навык
+62_motion_enemy_t2150 | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+62_motion_enemy_t2400 | out 5 of title 63x17 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+62_motion_enemy_t2400 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t2400 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+32_summary_win | out 3 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | О
+32_summary_win | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | П
+63_motion_low_t1500 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+63_motion_low_t1500 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+63_motion_low_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1500 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+63_motion_low_t1950 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+63_motion_low_t1950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+64_motion_chest_t300 | out 15 of herobar 400x92 | Safe area/Safe/run/herobar/float | +43 монеты
+64_motion_chest_t800 | out 25 of herobar 400x92 | Safe area/Safe/run/herobar/float | +31 монета
+65_motion_fallen_t1200 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+65_motion_fallen_t1200 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+65_motion_fallen_t1200 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+65_motion_fallen_t1200 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+65_motion_fallen_t1200 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+70_card_fly_t1560 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+70_card_fly_t1560 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+70_card_fly_t1560 | out 9 of card strike 85x157 | Safe area/Safe/combat/fx/card strike/cost | 1
+70_card_fly_t1560 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+70_card_fly_t1640 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+70_card_fly_t1640 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+70_card_fly_t1640 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+70_card_fly_t1640 | out 3 of title 62x19 | Safe area/Safe/combat/fx/card strike/title/t | Удар фонарём+
+70_card_fly_t1640 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+70_card_fly_t1720 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+70_card_fly_t1720 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+70_card_fly_t1720 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+78_face_lunge | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+78_face_lunge | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+78_face_lunge | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+78_face_hurt | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+78_face_hurt | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+78_face_hurt | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+78_face_hurt | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+78_face_guard | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+78_face_guard | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+78_face_guard | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+78_face_guard | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+78_face_guard | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+79_enemy_hit | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+79_enemy_hit | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+79_enemy_hit | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+79_enemy_hit | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+79_relic_pop | out 22 of pop 100x84 | Safe area/Safe/combat/fx/relic scarf/pop/b | Шарф с кисточками
+79_relic_pop | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+79_relic_pop | out 27 of pop 100x84 | Safe area/Safe/combat/fx/relic bell/pop/b | Медный колокольчик
+79_relic_pop | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+79_relic_pop | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+79_relic_pop | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+79_moment_relic_t700 | out 10 of chest 177x165 | Safe area/Safe/run/chest/z | z
+72_hand10_t1500 | out 5 of desc 84x25 | Safe area/Safe/combat/hand/card chamomile/desc/t | Получить 5 защиты. Восстановить 3 HP.
+72_hand10_t1500 | out 11 of card dread 133x120 | Safe area/Safe/combat/hand/card dread/type | Помеха
+72_hand10_t1500 | out 4 of card blot 117x135 | Safe area/Safe/combat/hand/card blot/type | Помеха
+72_hand10_t1500 | out 32 of card kindle 61x168, off 3 | Safe area/Safe/combat/hand/card kindle/cost | 1
+72_hand10_t1500 | out 14 of desc 74x18 | Safe area/Safe/combat/hand/card dread/desc/t | Нельзя разыграть. В конце хода в руке: −
+72_hand10_t1500 | out 24 of card spark 71x164 | Safe area/Safe/combat/hand/card spark/cost | 0
+72_hand10_t1500 | out 10 of title 76x5 | Safe area/Safe/combat/hand/card chamomile/title/t | Ромашковый отвар
+72_hand10_t1500 | out 4 of desc 72x49 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+72_hand10_t1500 | out 22 of card fan 140x112 | Safe area/Safe/combat/hand/card fan/cost | 1
+72_hand10_t1500 | out 15 of card lampglass 81x160 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+72_hand10_t1500 | out 4 of desc 66x57 | Safe area/Safe/combat/hand/card kindle/desc/t | +1 Огонёк. Взять 1 карту.
+72_hand10_t1500 | out 8 of card blot 117x135 | Safe area/Safe/combat/hand/card blot/cost | 1
+72_hand10_t1500 | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+72_hand10_t1500 | out 21 of card dread 133x120 | Safe area/Safe/combat/hand/card dread/cost | ✕
+72_hand10_t1500 | out 10 of title 76x5 | Safe area/Safe/combat/hand/card fan/title/t | Раздуть угли
+72_hand10_t1500 | out 18 of desc 86x14 | Safe area/Safe/combat/hand/card fan/desc/t | Удвоить Поджог врага (0 → 0). Сгорает.
+72_hand10_t1500 | out 10 of card chamomile 125x128 | Safe area/Safe/combat/hand/card chamomile/cost | 1
+72_hand10_t1500 | out 12 of title 80x5 | Safe area/Safe/combat/hand/card dread/title/t | Недоставленное письмо
+72_hand10_t1500 | out 18 of card fan 140x112 | Safe area/Safe/combat/hand/card fan/type | Навык
+72_hand10_t1500 | out 10 of card chamomile 125x128 | Safe area/Safe/combat/hand/card chamomile/type | Навык
+71_statuses_t1500 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+71_statuses_t1500 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+71_statuses_t1500 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+71_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+69_nest_t200 | out 16 of card kindle 80x160, off 13 | Safe area/Safe/combat/hand/card kindle/cost | 1
+69_nest_t1500 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+69_nest_t1500 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+69_nest_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+69_nest_t1500 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+69_nest_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+68_bg_ghost_t120 | out 16 of card guard 80x160, off 14 | Safe area/Safe/combat/hand/card guard/cost | 1
+68_bg_ghost_t300 | out 16 of card guard 80x160, off 14 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_slash_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_slash_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_slash_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_slash_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_slash_t2350 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_slash_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_fire_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_fire_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_fire_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_fire_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_fire_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_fire_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+66_fx_snowball_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_snowball_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_snowball_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_snowball_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_snowball_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_shield_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_shield_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_shield_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_shield_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_heal_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_heal_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_heal_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_heal_t2350 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_blizzard_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_blizzard_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_blizzard_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_blizzard_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_beam_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_beam_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_beam_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_beam_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_beam_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_frost_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_frost_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_frost_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_frost_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_frost_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_bite_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_bite_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_bite_t2350 | out 4 of card firefly 113x139 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_bite_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_bite_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_starfall_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_starfall_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_starfall_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_starfall_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_starfall_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_stamp_t2350 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_stamp_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_stamp_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_stamp_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_stamp_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_stamp_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_weak_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+66_fx_weak_t2350 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_weak_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_weak_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_weak_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_arrive_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_arrive_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_arrive_t2350 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_arrive_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_arrive_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_aura_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_aura_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_aura_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_aura_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_avalanche_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_avalanche_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_avalanche_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_avalanche_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_bonk_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_bonk_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_bonk_t2350 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_bonk_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_bonk_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_cards_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_cards_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_cards_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_cards_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_claw_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_claw_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_claw_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_claw_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_claw_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_clock_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_clock_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_clock_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_clock_t2350 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_clock_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_coin_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_coin_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+66_fx_coin_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_coin_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_confetti_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_confetti_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_confetti_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_confetti_t2350 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_confetti_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+66_fx_crumbs_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_crumbs_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+66_fx_crumbs_t2350 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_crumbs_t2350 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_deliver_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_deliver_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_deliver_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_deliver_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_deliver_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_energy_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_energy_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_energy_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_energy_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_energy_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_fanfare_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_fanfare_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_fanfare_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_fanfare_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_fanfare_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_fanfare_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_find_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_find_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_find_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_find_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_flamelet_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_flamelet_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_flamelet_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_flamelet_t2350 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_flamelet_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_flash_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_flash_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_flash_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_flash_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_flash_t2350 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_flour_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_flour_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_flour_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_flour_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_flour_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_ginger_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_ginger_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_ginger_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_ginger_t2350 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_ginger_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_gold_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_gold_t2350 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_gold_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+66_fx_gold_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_gold_t2350 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_grind_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_grind_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_grind_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_grind_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_growl_t2350 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_growl_t2350 | out 5 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_growl_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_growl_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_growl_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_heart_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+66_fx_heart_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_heart_t2350 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_heart_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_heart_t2350 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_heavy_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_heavy_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_heavy_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_heavy_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_heavy_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_heavy_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_icicle_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_icicle_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_icicle_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_icicle_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_icicle_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_ink_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_ink_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_ink_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_ink_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_lantern_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_lantern_t2350 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_lantern_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_lantern_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_lantern_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_lantern_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_letter_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_letter_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_letter_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_letter_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_letter_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_loot_t2350 | out 4 of card firefly 113x139 | Safe area/Safe/combat/hand/card firefly/type | Навык
+66_fx_loot_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_loot_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_loot_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_mirror_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_mirror_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_mirror_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_mirror_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_notes_t2350 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_notes_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+66_fx_notes_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_notes_t2350 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_notes_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_price_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_price_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_price_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_price_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_rage_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_rage_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_rage_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_rage_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_rage_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_rage_t2350 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_roots_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_roots_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_roots_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_roots_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_shatter_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_shatter_t2350 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_shatter_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_shatter_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_shatter_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_sigil_t2350 | out 6 of title 63x15 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_sigil_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_sigil_t2350 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_sigil_t2350 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Атака
+66_fx_sigil_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_sleep_t2350 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_sleep_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_sleep_t2350 | out 3 of desc 81x32 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_sleep_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_sleep_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_snow_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_snow_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_snow_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_snow_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_snow_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_snow_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_sparks_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_sparks_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_sparks_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_sparks_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_spikes_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_spikes_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_spikes_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_spikes_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_spikes_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_spikes_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_steam_t2350 | out 13 of card firefly 85x157 | Safe area/Safe/combat/hand/card firefly/cost | 0
+66_fx_steam_t2350 | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_steam_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_steam_t2350 | out 4 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | Атака
+66_fx_sugar_t2350 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Навык
+66_fx_sugar_t2350 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+66_fx_sugar_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём+
+66_fx_sugar_t2350 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+66_fx_sugar_t2350 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+66_fx_sugar_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Ламповое стекло
+66_fx_thorns_t2350 | out 3 of title 62x19 | Safe area/Safe/combat/hand/card strike/title/t | Удар фонарём
+66_fx_thorns_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_thorns_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_thorns_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_triumph_t2350 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+66_fx_triumph_t2350 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Разжечь фитиль
+66_fx_triumph_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_triumph_t2350 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Навык
+66_fx_vuln_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_vuln_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_vuln_t2350 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+66_fx_vuln_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_wind_t2350 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_wind_t2350 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+66_fx_wind_t2350 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+66_fx_wind_t2350 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+73_relics12_fight_t1500 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Светлячок
+73_relics12_fight_t1500 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+73_relics12_fight_t1500 | out 9 of pop 100x84 | Safe area/Safe/combat/fx/relic chimneycap/pop/b | Колпак на трубу
+73_relics12_fight_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+73_relics12_fight_t1500 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Навык
+76_charms_t1500 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+76_charms_t1500 | out 27 of pop 100x84 | Safe area/Safe/combat/fx/relic bell/pop/b | Медный колокольчик
+76_charms_t1500 | out 9 of pop 100x84 | Safe area/Safe/combat/fx/relic chimneycap/pop/b | Колпак на трубу
+76_charms_t1500 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+76_charms_t1500 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Навык
+77_deck40 | off 189 | Top area/Top/overlay/inner/view/content/card guard/desc/t | Получить 5 защиты.
+77_deck40 | off 896 | Top area/Top/overlay/inner/view/content/card spark/desc/t | Нанести 3 урона. +1 Огонёк.
+77_deck40 | off 777 | Top area/Top/overlay/inner/view/content/card oselok/type | Навык
+77_deck40 | off 493 | Top area/Top/overlay/inner/view/content/card kindle/type | Навык
+77_deck40 | off 493 | Top area/Top/overlay/inner/view/content/card lampglass/type | Навык
+77_deck40 | off 350 | Top area/Top/overlay/inner/view/content/card icy/type | Помеха
+77_deck40 | off 67 | Top area/Top/overlay/inner/view/content/card guard/type | Навык
+77_deck40 | off 47 | Top area/Top/overlay/inner/view/content/card guard/desc/t | Получить 5 защиты.
+77_deck40 | off 774 | Top area/Top/overlay/inner/view/content/card poker/type | Атака
+77_deck40 | off 760 | Top area/Top/overlay/inner/view/content/card poker/desc/t | Нанести 6 урона. По горящему врагу дважд
+77_deck40 | off 1038 | Top area/Top/overlay/inner/view/content/card spark/desc/t | Нанести 3 урона. +1 Огонёк.
+77_deck40 | off 635 | Top area/Top/overlay/inner/view/content/card lullaby/type | Навык
+77_deck40 | off 1058 | Top area/Top/overlay/inner/view/content/card strike/type | Атака
+77_deck40 | off 919 | Top area/Top/overlay/inner/view/content/card redseal/type | Навык
+77_deck40 | off 47 | Top area/Top/overlay/inner/view/content/card guard/desc/t | Получить 5 защиты.
+77_deck40 | off 1058 | Top area/Top/overlay/inner/view/content/card strike/type | Атака
+77_deck40 | off 493 | Top area/Top/overlay/inner/view/content/card kindling/type | Навык
+77_deck40 | off 47 | Top area/Top/overlay/inner/view/content/card guard/desc/t | Получить 5 защиты.
+77_deck40 | off 904 | Top area/Top/overlay/inner/view/content/card redseal/desc/t | Враг Уязвим 3. Взять 1 карту.
+77_deck40 | off 916 | Top area/Top/overlay/inner/view/content/card rhythm/type | Чары
+77_deck40 | off 1200 | Top area/Top/overlay/inner/view/content/card strike/type | Атака
+77_deck40 | off 1058 | Top area/Top/overlay/inner/view/content/card spark/type | Атака
+77_deck40 | off 481 | Top area/Top/overlay/inner/view/content/card lampglass/desc/t | Получить 3 защиты и ещё 2 за каждый Огон
+77_deck40 | off 777 | Top area/Top/overlay/inner/view/content/card patch/type | Навык
+77_deck40 | off 209 | Top area/Top/overlay/inner/view/content/card hedge/type | Навык
+77_deck40 | off 1035 | Top area/Top/overlay/inner/view/content/card strike/desc/t | Нанести 6 урона.
+77_deck40 | off 342 | Top area/Top/overlay/inner/view/content/card iceprison/desc/t | Получить 10 защиты. Враг теряет 4 Силы и
+77_deck40 | off 624 | Top area/Top/overlay/inner/view/content/card moneyorder/desc/t | Доставка: +1 энергия, 2 карты и 25 монет
+77_deck40 | off 898 | Top area/Top/overlay/inner/view/content/card rhythm/desc/t | Каждая третья карта за ход: +1 Огонёк.
+77_deck40 | off 67 | Top area/Top/overlay/inner/view/content/card guard/type | Навык
+77_deck40 | off 206 | Top area/Top/overlay/inner/view/content/card hearth/type | Чары
+77_deck40 | off 67 | Top area/Top/overlay/inner/view/content/card guard/type | Навык
+77_deck40 | off 198 | Top area/Top/overlay/inner/view/content/card hedge/desc/t | Шипы 2. Получить защиту, равную двойным 
+77_deck40 | off 184 | Top area/Top/overlay/inner/view/content/card hearth/desc/t | В начале каждого хода Поджог 4.
+77_deck40 | off 916 | Top area/Top/overlay/inner/view/content/card spark/type | Атака
+77_deck40 | off 1035 | Top area/Top/overlay/inner/view/content/card strike/desc/t | Нанести 6 урона.
+77_deck40 | off 618 | Top area/Top/overlay/inner/view/content/card lastword/desc/t | Нанести 14 урона. Если враг повержен: +4
+77_deck40 | off 768 | Top area/Top/overlay/inner/view/content/card patch/desc/t | Получить 9 защиты. Сжечь помехи в руке.
+77_deck40 | off 351 | Top area/Top/overlay/inner/view/content/card hornblow/type | Навык
+77_deck40 | off 340 | Top area/Top/overlay/inner/view/content/card hornblow/desc/t | Получить 7 защиты. +3 Решимость до конца
+77_deck40 | off 635 | Top area/Top/overlay/inner/view/content/card moneyorder/type | Навык
+77_deck40 | off 478 | Top area/Top/overlay/inner/view/content/card kindle/desc/t | +1 Огонёк. Взять 1 карту.
+77_deck40 | off 768 | Top area/Top/overlay/inner/view/content/card oselok/desc/t | Заточить все карты в руке. Сгорает.
+77_deck40 | off 627 | Top area/Top/overlay/inner/view/content/card lullaby/desc/t | Враг засыпает и пропускает свой следующи
+77_deck40 | off 478 | Top area/Top/overlay/inner/view/content/card kindling/desc/t | Поджог 4. Взять 1 карту.
+77_deck40 | off 351 | Top area/Top/overlay/inner/view/content/card iceprison/type | Навык
+77_deck40 | off 209 | Top area/Top/overlay/inner/view/content/card guard/type | Навык
+77_deck40 | off 632 | Top area/Top/overlay/inner/view/content/card lastword/type | Атака
+77_deck40 | off 335 | Top area/Top/overlay/inner/view/content/card icy/desc/t | Нельзя разыграть. Тает в конце хода.
+77_deck40 | off 1177 | Top area/Top/overlay/inner/view/content/card strike/desc/t | Нанести 9 урона.
+44_cx_cards | off 4431 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/title/t | Сургуч
+44_cx_cards | off 4575 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/cost | ✕
+44_cx_cards | off 3732 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/cost | 0
+44_cx_cards | off 3731 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/cost | 1
+44_cx_cards | off 1145 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/cost | 0
+44_cx_cards | off 4081 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/title/t | Сон-трава
+44_cx_cards | off 3732 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/title/t | Взять!
+44_cx_cards | off 2647 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/title/t | Колючая изгородь
+44_cx_cards | off 3733 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card heel/title/t | Рядом!
+44_cx_cards | off 846 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/title/t | Жар-ладонь
+44_cx_cards | off 2444 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/cost | 0
+44_cx_cards | off 246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/title/t | Гашение марки
+44_cx_cards | off 1143 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/cost | 1
+44_cx_cards | off 841 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card palm/cost | 1
+44_cx_cards | off 1295 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/cost | 1
+44_cx_cards | off 4424 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/cost | ✕
+44_cx_cards | off 4424 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sealwax/cost | ✕
+44_cx_cards | off 3386 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/cost | 1
+44_cx_cards | off 1449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/cost | 1
+44_cx_cards | off 693 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/title/t | Телеграмма
+44_cx_cards | off 1597 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/cost | 1
+44_cx_cards | off 542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/title/t | Какао с перцем
+44_cx_cards | off 1752 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/title/t | Звездопад
+44_cx_cards | off 4385 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Помехи
+44_cx_cards | off 1598 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/cost | 0
+44_cx_cards | off 699 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/title/t | Бандероль с сюрпризом
+44_cx_cards | off 388 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/cost | 1
+44_cx_cards | off 4424 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/cost | 1
+44_cx_cards | off 541 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cocoa/cost | 0
+44_cx_cards | off 3185 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/cost | 2
+44_cx_cards | off 4230 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/cost | 1
+44_cx_cards | off 994 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/cost | 0
+44_cx_cards | off 1152 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/title/t | Финальный аккорд
+44_cx_cards | off 995 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/title/t | Тень-хитрость
+44_cx_cards | off 1296 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/title/t | Вечерняя лампа
+44_cx_cards | off 2402 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Тиша
+44_cx_cards | off 2247 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/cost | 1
+44_cx_cards | off 1301 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/title/t | Сжечь черновики
+44_cx_cards | off 3037 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/title/t | Пряник
+44_cx_cards | off 1449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/cost | 1
+44_cx_cards | off 995 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/title/t | Пожар
+44_cx_cards | off 2838 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/cost | 1
+44_cx_cards | off 238 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/cost | 1
+44_cx_cards | off 1603 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card moneyorder/title/t | Денежный перевод
+44_cx_cards | off 692 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/title/t | Зонтик
+44_cx_cards | off 2837 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/cost | 1
+44_cx_cards | off 2644 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/cost | 2
+44_cx_cards | off 3190 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fair/title/t | Ярмарка
+44_cx_cards | off 1748 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/cost | 1
+44_cx_cards | off 1898 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/cost | 1
+44_cx_cards | off 3382 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/cost | 1
+44_cx_cards | off 2840 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flue/title/t | Дымоход
+44_cx_cards | off 3341 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Савва
+44_cx_cards | off 1598 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/title/t | Северное сияние
+44_cx_cards | off 2603 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Марфа
+44_cx_cards | off 3733 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/title/t | Волкодав
+44_cx_cards | off 2444 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/cost | 1
+44_cx_cards | off 88 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/title/t | Заплатка
+44_cx_cards | off 240 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card carbon/title/t | Копирка
+44_cx_cards | off 4080 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/title/t | Полынь
+44_cx_cards | off 2842 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poker/title/t | Кочерга
+44_cx_cards | off 1748 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/cost | 1
+44_cx_cards | off 1448 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/title/t | Упрямство
+44_cx_cards | off 4037 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Ульяна
+44_cx_cards | off 2796 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Фома
+44_cx_cards | off 1298 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drift/title/t | Сугроб
+44_cx_cards | off 2054 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/cost | 3
+44_cx_cards | off 845 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/cost | 1
+44_cx_cards | off 247 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/title/t | Снежная буря
+44_cx_cards | off 2246 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/cost | 2
+44_cx_cards | off 4575 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/cost | 2
+44_cx_cards | off 4580 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card ash/title/t | Зола
+44_cx_cards | off 844 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/title/t | Промокашка
+44_cx_cards | off 1902 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/title/t | Бой курантов
+44_cx_cards | off 1900 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chimes/cost | 3
+44_cx_cards | off 1748 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/cost | 2
+44_cx_cards | off 540 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/cost | 1
+44_cx_cards | off 3385 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/title/t | Править лезвие
+44_cx_cards | off 843 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card inkpen/title/t | Перо и чернила
+44_cx_cards | off 2248 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/title/t | Светлячок
+44_cx_cards | off 4079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/cost | 1
+44_cx_cards | off 3384 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/cost | 0
+44_cx_cards | off 1599 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card returnaddr/title/t | Обратный адрес
+44_cx_cards | off 1750 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostbite/title/t | Обморожение
+44_cx_cards | off 2641 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/cost | 2
+44_cx_cards | off 692 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card telegram/cost | 0
+44_cx_cards | off 845 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/title/t | Варежки
+44_cx_cards | off 3383 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hone/cost | 1
+44_cx_cards | off 995 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card breath/title/t | Глубокий вдох
+44_cx_cards | off 4087 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/title/t | Горький корень
+44_cx_cards | off 2446 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/title/t | Экспресс
+44_cx_cards | off 1905 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card registered/title/t | Заказное письмо
+44_cx_cards | off 993 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/cost | 2
+44_cx_cards | off 1601 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card aurora/cost | 3
+44_cx_cards | off 2054 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/cost | 3
+44_cx_cards | off 3189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/cost | 2
+44_cx_cards | off 1143 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card finale/cost | 2
+44_cx_cards | off 3189 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerhouse/title/t | Пряничный терем
+44_cx_cards | off 1150 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card flashpoint/title/t | Подкрутить фитиль
+44_cx_cards | off 3693 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Луша
+44_cx_cards | off 845 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card mittens/cost | 1
+44_cx_cards | off 1905 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/title/t | Масленичный костёр
+44_cx_cards | off 237 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card snowstorm/cost | 2
+44_cx_cards | off 3041 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/title/t | Сахарная глазурь
+44_cx_cards | off 3882 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/cost | 1
+44_cx_cards | off 1907 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/title/t | Последний луч
+44_cx_cards | off 2205 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Ива
+44_cx_cards | off 1447 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/title/t | Сердце костра
+44_cx_cards | off 542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/title/t | Колючий шарф
+44_cx_cards | off 237 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card cancel/cost | 1
+44_cx_cards | off 542 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card frostlace/title/t | Морозный узор
+44_cx_cards | off 3734 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wolfhound/cost | 2
+44_cx_cards | off 3735 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bone/title/t | Сахарная косточка
+44_cx_cards | off 1899 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastlight/cost | 3
+44_cx_cards | off 2838 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/cost | 1
+44_cx_cards | off 540 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card prickly/cost | 1
+44_cx_cards | off 3384 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card oselok/title/t | Оселок
+44_cx_cards | off 4078 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bitterroot/cost | 1
+44_cx_cards | off 1449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stubborn/cost | 2
+44_cx_cards | off 95 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/title/t | Санный разгон
+44_cx_cards | off 993 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card shadow/cost | 1
+44_cx_cards | off 1747 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card starfall/cost | 2
+44_cx_cards | off 691 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/cost | 1
+44_cx_cards | off 3035 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/title/t | Замесить тесто
+44_cx_cards | off 4079 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sleepgrass/cost | 1
+44_cx_cards | off 1297 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/title/t | Ёжик в кармане
+44_cx_cards | off 4080 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card wormwood/cost | 0
+44_cx_cards | off 87 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card patch/cost | 1
+44_cx_cards | off 1600 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/title/t | Лавина
+44_cx_cards | off 993 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blaze/cost | 2
+44_cx_cards | off 994 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lullaby/title/t | Колыбельная
+44_cx_cards | off 692 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card parcel/title/t | Посылка
+44_cx_cards | off 2051 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firebird/title/t | Перо Жар-птицы
+44_cx_cards | off 3731 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sic/cost | 1
+44_cx_cards | off 238 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/cost | 1
+44_cx_cards | off 1447 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card compass/title/t | Компас
+44_cx_cards | off 2841 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card fan/title/t | Раздуть угли
+44_cx_cards | off 88 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/cost | 0
+44_cx_cards | off 1295 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card pockethog/cost | 1
+44_cx_cards | off 2247 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lampglass/title/t | Ламповое стекло
+44_cx_cards | off 1449 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hearth/cost | 1
+44_cx_cards | off 3038 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/title/t | Скалка
+44_cx_cards | off 4432 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/title/t | Недоставленное письмо
+44_cx_cards | off 4232 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card livingwater/title/t | Живая вода
+44_cx_cards | off 2997 | Top area/Top/overlay/inner/sheet/scroll/content/group/t | Груня
+44_cx_cards | off 2446 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rushmail/title/t | Срочная почта
+44_cx_cards | off 3035 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card glaze/cost | 1
+44_cx_cards | off 2253 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card beam/title/t | Ослепительный луч
+44_cx_cards | off 87 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/cost | 1
+44_cx_cards | off 392 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stamp/title/t | Штемпель
+44_cx_cards | off 1753 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card iceprison/title/t | Ледяная темница
+44_cx_cards | off 1447 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rhythm/title/t | Ритм шагов
+44_cx_cards | off 2248 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card firefly/cost | 0
+44_cx_cards | off 690 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card surprise/cost | 1
+44_cx_cards | off 4430 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icy/title/t | Ледышка
+44_cx_cards | off 691 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card umbrella/cost | 1
+44_cx_cards | off 1754 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card poste/title/t | До востребования
+44_cx_cards | off 87 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sbiten/title/t | Глоток сбитня
+44_cx_cards | off 4429 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blot/title/t | Клякса
+44_cx_cards | off 1150 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card secret/title/t | Тайное письмо
+44_cx_cards | off 2444 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card express/cost | 1
+44_cx_cards | off 3036 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gingerbread/cost | 0
+44_cx_cards | off 2642 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card standfast/title/t | Стоять до утра
+44_cx_cards | off 4581 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card stale/title/t | Чёрствый пряник
+44_cx_cards | off 843 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card blotter/cost | 0
+44_cx_cards | off 3034 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card rollingpin/cost | 1
+44_cx_cards | off 1295 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card drafts/cost | 1
+44_cx_cards | off 2050 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eternalwinter/title/t | Вечная зима
+44_cx_cards | off 389 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/cost | 1
+44_cx_cards | off 4085 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card chamomile/title/t | Ромашковый отвар
+44_cx_cards | off 391 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card redseal/title/t | Красная печать
+44_cx_cards | off 389 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/cost | 1
+44_cx_cards | off 89 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hornblow/title/t | Сигнал рожка
+44_cx_cards | off 3391 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card gritsparks/title/t | Искры из-под круга
+44_cx_cards | off 390 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card kindling/title/t | Растопка
+44_cx_cards | off 1899 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card bonfire/cost | 2
+44_cx_cards | off 541 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/cost | 0
+44_cx_cards | off 1298 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card eveninglamp/cost | 2
+44_cx_cards | off 3385 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card apprentice/title/t | Подмастерье
+44_cx_cards | off 2642 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icewall/title/t | Ледяная стена
+44_cx_cards | off 389 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/title/t | Ночная смена
+44_cx_cards | off 541 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card whistle/title/t | Свисток
+44_cx_cards | off 1150 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/title/t | Последнее слово
+44_cx_cards | off 86 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card sledram/cost | 1
+44_cx_cards | off 4424 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dread/cost | ✕
+44_cx_cards | off 2641 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card hedge/cost | 1
+44_cx_cards | off 1143 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card lastword/cost | 1
+44_cx_cards | off 3035 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card dough/cost | 1
+44_cx_cards | off 3537 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/title/t | Звон стали
+44_cx_cards | off 392 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card nightshift/cost | 1
+44_cx_cards | off 240 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card icelantern/title/t | Ледяной фонарь
+44_cx_cards | off 3533 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card steelring/cost | 2
+44_cx_cards | off 2448 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card urgent/title/t | Срочно!
+44_cx_cards | off 3885 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card howl/title/t | Вой на луну
+44_cx_cards | off 1596 | Top area/Top/overlay/inner/sheet/scroll/content/cxrow/cxtile/card avalanche/cost | 2
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+51_ach_fight | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | П
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 5 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | О
+59_hero_cards | off 2 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | Получить 5 защиты.
+59_hero_cards | off 7 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | +1 Огонёк. Взять 1 карту.
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
