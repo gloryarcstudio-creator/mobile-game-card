@@ -58,6 +58,9 @@ namespace Fitil.Game
         /// <summary>Сила цвета (тонировка горения и мороза) и общая прозрачность.</summary>
         public Color Tint = Color.white;
         public float Alpha = 1;
+        /// <summary>Вспышка: на сколько ярче кадр (CSS brightness(1 + Flash)). Копия кадра прибавляется сверху (шейдер Fitil/UIAdd).</summary>
+        public float Flash;
+        RawImage fl;
         public bool Dead => dead;
         public string Id => id;
 
@@ -326,6 +329,29 @@ namespace Fitil.Game
             Set(a, tex, part, i, 1, k);
             if (j >= 0 && j != i && f > 0.004f) Set(b, tex, part, j, f, k);
             else b.enabled = false;
+            Bright();
+        }
+
+        // вспышка поверх кадра: тот же кадр сложением с долей Flash (соседний кадр почти такой же, его не повторяем)
+        void Bright()
+        {
+            if (Flash <= 0.004f || !a.enabled)
+            {
+                if (fl) fl.enabled = false;
+                return;
+            }
+            if (!fl)
+            {
+                if (!Ui.AddMat) return;
+                fl = Layer("flash");
+                fl.material = Ui.AddMat;
+            }
+            fl.enabled = true;
+            if (fl.texture != a.texture) fl.texture = a.texture;
+            fl.uvRect = a.uvRect;
+            fl.rectTransform.anchoredPosition = a.rectTransform.anchoredPosition;
+            fl.rectTransform.sizeDelta = a.rectTransform.sizeDelta;
+            fl.color = new Color(Tint.r, Tint.g, Tint.b, Flash * Alpha);
         }
 
         void Set(RawImage r, Texture2D tex, Part part, int i, float w, float k)

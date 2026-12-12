@@ -227,6 +227,8 @@ namespace Fitil.Game
             var i = 0;
             foreach (var a in List) Got[Id(a)] = Now - day * (1 + i++ % 40);
             A["seenAt"] = (double)Now;
+            // победы на первых двух сложностях: галочки над делениями и у названия сложности на выборе героя (кадры 59)
+            foreach (var d in new[] { 0.0, 1.0 }) if (!Has("winsDiff", d)) Set("winsDiff").Add(d);
             Runs.Clear();
             Dictionary<string, object> Rec(bool win, string cls, int diff, int lvl, double ago, string by, string fin, params string[] relics) => new Dictionary<string, object>
             {
@@ -353,14 +355,15 @@ namespace Fitil.Game
         /// <summary>Где показывать плашку: 0 — вверху, 1 — вверху низкая (бой, награда, трофей), 2 — внизу (конец забега), 3 — внизу низкая (итоги).</summary>
         static int ToastPlace()
         {
-            var run = Boot.Instance.Safe.Find("run");
+            var run = Boot.Instance.Safe.Find("run");   // закрытый экран переименован в «run closed» (RunFlow.Page.Close)
             if (run)
             {
                 if (run.Find("summary")) return 3;
                 if (run.Find("end")) return 2;
                 if (run.Find("reward") || run.Find("trophy")) return 1;
             }
-            return UnityEngine.Object.FindFirstObjectByType<CombatScreen>() ? 1 : 0;
+            foreach (var cs in UnityEngine.Object.FindObjectsByType<CombatScreen>(FindObjectsSortMode.None)) if (!cs.Gone) return 1;
+            return 0;
         }
 
         /// <summary>Показать плашку первого достижения для снимка (обход экранов).</summary>
@@ -477,6 +480,19 @@ namespace Fitil.Game
             var last = run.St.TryGetValue("last", out var l) ? l : now;
             run.St["ms"] = (run.St.TryGetValue("ms", out var ms) ? ms : 0) + Math.Max(0, Math.Min(now - last, 120000));
             run.St["last"] = now;
+        }
+
+        /// <summary>Брошенный забег (новая игра поверх сохранения): в журнал он не попадает, но его урон, монеты и время
+        /// идут в общий счёт, ведь сыгранные карты и победы из него там уже есть (askNewGame в веб-версии).</summary>
+        public static void Abandon(RunState run)
+        {
+            if (run == null) return;
+            long S0(string k) => run.St.TryGetValue(k, out var v) ? v : 0;
+            St["dmg"] = Num(St, "dmg") + S0("dmg");
+            St["ms"] = Num(St, "ms") + S0("ms");
+            St["gold"] = Num(St, "gold") + S0("gold");
+            St["runDmg"] = Math.Max(Num(St, "runDmg"), S0("dmg"));
+            SaveStats();
         }
 
         /// <summary>После второй попытки забег возвращается к снимку, но время, урон и сыгранные карты остаются (keepSt).</summary>

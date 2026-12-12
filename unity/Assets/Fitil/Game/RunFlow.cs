@@ -22,7 +22,9 @@ namespace Fitil.Game
         public void Close()
         {
             if (Back) Object.Destroy(Back.gameObject);
-            if (Root) Object.Destroy(Root.gameObject);
+            // Destroy срабатывает в конце кадра: до того старый экран ещё лежит под тем же именем «run», и поиск
+            // по имени в этом же кадре (место плашки достижения) находил его вместо нового
+            if (Root) { Root.name = "run closed"; Object.Destroy(Root.gameObject); }
         }
     }
 
@@ -180,7 +182,7 @@ namespace Fitil.Game
         {
             page?.Close();
             page = null;
-            if (combat) Object.Destroy(combat.gameObject);
+            if (combat) { combat.Gone = true; Object.Destroy(combat.gameObject); }   // до конца кадра бой ещё на месте: Gone, чтобы его не считали открытым
             combat = null;
         }
 
@@ -257,6 +259,8 @@ namespace Fitil.Game
             var setup = G.SetupFor(id, tier);
             combat = CombatScreen.Show(defs, Run, id, tier, setup, end => AfterFight(end));
             Boot.Instance.Corner("combat");
+            // бой открывается и прямо из беседы (там сообщения стоят на 100) и из награды после возврата: .toast в бою на 470
+            Hud.ToastTop = 470;
         }
 
         void AfterFight(CombatEnd end)
@@ -288,7 +292,7 @@ namespace Fitil.Game
         public void ShowPile(List<CardInst> list, string title)
         {
             Sound.Sfx("click");
-            ShowDeck(list, title + " · " + list.Count, null);
+            ShowDeck(list, title, null);   // в веб-версии без числа: оно уже написано на самой стопке
         }
 
         /// <summary>Колода или выбор карты из неё (showDeck): карты по названию, улучшенные после обычных.
@@ -304,9 +308,12 @@ namespace Fitil.Game
             var top = 91f;
             if (!string.IsNullOrEmpty(hint))
             {
-                var h = Ui.Label("hint", root, hint, 15, new Color(0.9f, 0.88f, 0.8f, 0.85f)).Shadow();
-                h.rectTransform.Box(20, 76, 360, 22);
-                top = 104;
+                // .ovhint: 14px строками 16 с 83 (поле -8 сверху, 14 снизу), сетка с 113 и ниже на каждую лишнюю строку.
+                // Было 15px в рамке 76..98 и сетка со 104: карты стояли на 9 выше веб-версии
+                var h = Ui.Label("hint", root, hint, 14, new Color(0.9f, 0.88f, 0.8f, 0.85f)).Shadow();
+                var hh = h.Lines(16f / 14, 380);
+                h.rectTransform.Box(10, 83, 380, hh);
+                top = 83 + hh + 14;
             }
             // прокручиваемая сетка: по три карты в ряд шириной 90, как .grid в веб-версии (между рядами 16, между картами 8).
             // Кнопка закрытия стоит сразу под сеткой, а у длинной колоды держится у нижнего края (position: sticky).
@@ -314,7 +321,8 @@ namespace Fitil.Game
             const float w = 90, gap = 8, rowGap = 16;
             var hgt = w * CardView.Ratio;
             var rows = Mathf.Max(1, (sorted.Count + cols - 1) / cols);
-            var gridH = rows * (hgt + rowGap) - rowGap;
+            // пустая стопка: в .grid только «Пусто» (p.muted 16px, поля 16), сетка 50 и кнопка с 179, как в веб-версии
+            var gridH = sorted.Count == 0 ? 50 : rows * (hgt + rowGap) - rowGap;
             // у длинной колоды кнопка висит поверх сетки, а карты прокручиваются под ней до самого низа экрана (как в веб-версии)
             var longList = top + gridH + 38 > 767;
             var closeY = longList ? 767 : top + gridH + 38;
@@ -354,11 +362,13 @@ namespace Fitil.Game
             }
             if (sorted.Count == 0)
             {
-                var empty = Ui.Label("empty", content, Loc.Tr("Пусто"), 18, Ui.Paper);
-                empty.rectTransform.Box(0, 20, 384, 30);
+                var empty = Ui.Label("empty", content, Loc.Tr("Пусто"), 16, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.6f));
+                empty.rectTransform.Box(0, 24, 384, 18);
             }
-            var close = Ui.Push(root, onPick != null ? Loc.Tr("Отмена") : Loc.Tr("Закрыть"), () => { Object.Destroy(layer); onPick?.Invoke(null); }, false, 20, 130, 50);
-            ((RectTransform)close.transform).Box(135, closeY, 130, 50);
+            // .btn по ширине подписи (поля 22) посередине, а не 130 на всех языках (pt «Fechar» в веб-версии 103)
+            var close = Ui.Push(root, onPick != null ? Loc.Tr("Отмена") : Loc.Tr("Закрыть"), () => { Object.Destroy(layer); onPick?.Invoke(null); }, false, 20, 130, 50).FitWidth(44, 80, 260);
+            var cw = ((RectTransform)close.transform).sizeDelta.x;
+            ((RectTransform)close.transform).Box(200 - cw / 2, closeY, cw, 50);
         }
 
         /// <summary>Выбор карты для улучшения, удаления, копии или обмена (подсказки Prompt у событий и встреч).</summary>

@@ -311,6 +311,56 @@ namespace Fitil.Game
         /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
         public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
 
+        /// <summary>Окошко таблички пути (#app.skin .enc: radial-gradient(ellipse at 50% 40%, #3a4468, #161a2b 78%) content-box):
+        /// эллипс до дальнего угла — полуоси ширина/√2 и 0,6·√2 высоты, поэтому в долях окошка картинка одна на любой размер.</summary>
+        public static Sprite EncWindow
+        {
+            get
+            {
+                if (made.TryGetValue("encwin", out var sp) && sp) return sp;
+                const int w = 48, h = 96;
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[w * h];
+                Color c0 = new Color32(0x3A, 0x44, 0x68, 0xFF), c1 = new Color32(0x16, 0x1A, 0x2B, 0xFF);
+                for (var y = 0; y < h; y++)
+                    for (var x = 0; x < w; x++)
+                    {
+                        float u = (x + 0.5f) / w - 0.5f, v = 1 - (y + 0.5f) / h - 0.4f;   // v сверху вниз, как в CSS
+                        var d = Mathf.Sqrt(2 * u * u + v * v / 0.72f);
+                        px[y * w + x] = Color.Lerp(c0, c1, Mathf.Clamp01(d / 0.78f));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["encwin"] = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
+        /// <summary>Бирюзовый огонёк на фонаре таблички пути (#app.skin .enc::after): radial-gradient(circle,
+        /// rgba(190, 255, 244, .6) 0, rgba(96, 228, 214, .28) 38%, прозрачно 70%) — доли до угла квадрата, цвет меняется по пути.</summary>
+        public static Sprite EncLamp
+        {
+            get
+            {
+                if (made.TryGetValue("enclamp", out var sp) && sp) return sp;
+                const int n = 64;
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n * n];
+                // переход в CSS идёт по цвету, умноженному на прозрачность
+                var at = new[] { 0f, 0.38f, 0.7f };
+                var pre = new[] { new Vector4(190 / 255f * 0.6f, 1f * 0.6f, 244 / 255f * 0.6f, 0.6f), new Vector4(96 / 255f * 0.28f, 228 / 255f * 0.28f, 214 / 255f * 0.28f, 0.28f), Vector4.zero };
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        var d = new Vector2(x + 0.5f - n / 2f, y + 0.5f - n / 2f).magnitude / (n / 2f) / 1.41421f;
+                        var c = d >= at[2] ? Vector4.zero : d <= at[1] ? Vector4.Lerp(pre[0], pre[1], d / at[1]) : Vector4.Lerp(pre[1], pre[2], (d - at[1]) / (at[2] - at[1]));
+                        px[y * n + x] = c.w > 0.0001f ? new Color(c.x / c.w, c.y / c.w, c.z / c.w, c.w) : new Color(0, 0, 0, 0);
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["enclamp"] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
         /// <summary>Ровный переход сверху вниз: сверху прозрачно, снизу плотно.</summary>
         public static Sprite Ramp
         {

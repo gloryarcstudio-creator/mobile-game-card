@@ -167,15 +167,31 @@ namespace Fitil.Game
         {
             var ring = Ui.Img(icon, corner, Ui.Circle, new Color(0.08f, 0.09f, 0.15f, 0.75f));
             ring.raycastTarget = true;   // Ui.Img по умолчанию не ловит нажатия: без этого кнопка молчит
-            ring.Outline(Ui.Gold, 2f);
             ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(1, 1);
             ring.rectTransform.pivot = new Vector2(1, 1);
             ring.rectTransform.sizeDelta = new Vector2(38, 38);
+            // #app.skin :is(#gear, #menu): без каймы, фон — резной шар ui2/round (ширина 112%, место 50% 60%), обрезанный кругом
+            // кнопки (border-radius 50%): тёмное поле с бирюзовым камнем сверху и печатью снизу. Было: серый круг с золотой
+            // каймой 2 снаружи (42 вместо 38)
+            var art = Ui.Art("ui2/round");
+            if (art)
+            {
+                ring.color = Color.white;
+                ring.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                var bg = Ui.Img("round", ring.transform, art, Color.white);
+                var w = 38 * 1.12f;
+                var h = w * art.rect.height / art.rect.width;
+                bg.rectTransform.anchorMin = bg.rectTransform.anchorMax = bg.rectTransform.pivot = new Vector2(0, 1);
+                bg.rectTransform.sizeDelta = new Vector2(w, h);
+                bg.rectTransform.anchoredPosition = new Vector2((38 - w) * 0.5f, -(38 - h) * 0.6f);
+            }
+            else ring.Outline(Ui.Gold, 2f);
             var pic = Ui.Img("icon", ring.transform, "i/" + icon);
             pic.preserveAspect = true;
             pic.rectTransform.Fill();
-            pic.rectTransform.offsetMin = new Vector2(3, 3);
-            pic.rectTransform.offsetMax = new Vector2(-3, -3);
+            var pad = icon == "menu" ? 2 : 3;   // #gear padding 3, #menu 2
+            pic.rectTransform.offsetMin = new Vector2(pad, pad);
+            pic.rectTransform.offsetMax = new Vector2(-pad, -pad);
             if (!pic.sprite) Ui.Label("t", pic.transform, icon == "gear" ? "⚙" : "≡", 22, Ui.Gold).rectTransform.Fill();
             var b = ring.gameObject.AddComponent<Button>();
             b.targetGraphic = ring;
@@ -265,6 +281,8 @@ namespace Fitil.Game
             Ui.Clear(Back);
             Ui.Clear(Safe);
             Ui.Clear(Top);
+            Hud.ForgetToasts();
+            Hud.ToastTop = 470;   // .toast по умолчанию; титул, беседы и награда ставят своё место после Clear
             for (var i = transform.childCount - 1; i >= 0; i--)
             {
                 var c = transform.GetChild(i);
@@ -283,12 +301,16 @@ namespace Fitil.Game
             screen.transform.SetParent(transform, false);
             Sound.Music("title");
 
+            var save = RunFlow.LoadSave(Defs);
+            if (save != null) Hud.ToastTop = 338;   // с сохранением герой меньше и выше, сообщение тоже выше (.title-hero.small)
             var logo = Ui.Art("ui2/logo_" + Loc.Lang) ?? Ui.Art(Loc.Lang == "ru" ? "ui2/logo_ru" : "ui2/logo_en");
             if (logo)
             {
                 var img = Ui.Img("logo", Safe, logo, Color.white);
                 img.preserveAspect = true;
-                img.rectTransform.At(new Vector2(0.5f, 1f), new Vector2(0, -114), new Vector2(360, 150));
+                // .logo 360×150 с поля 40; с сохранением экран длиннее, и в веб-версии логотип ужимается до 123
+                var lh = save != null ? 123.3f : 149.3f;
+                img.rectTransform.At(new Vector2(0.5f, 1f), new Vector2(0, -(40 + lh / 2)), new Vector2(360, lh));
                 RiseIn.On(img, 0.6f);   // .logo: rise .6s
             }
             else
@@ -299,7 +321,6 @@ namespace Fitil.Game
             }
 
             // «Продолжить» с героем, сложностью, уровнем и здоровьем сохранённого забега
-            var save = RunFlow.LoadSave(Defs);
             var feet = TitleHero(save != null ? save.Run.Cls : Settings.Cls, save != null);
             // камера фона опускается герою под ноги: снег с картинки встаёт под сапоги (726 — FEET.bg_title в js/paint.js)
             if (feet) GroundBg.Make(Back, "bg/bg_title", FeetOf("bg/bg_title"), feet);
@@ -312,24 +333,26 @@ namespace Fitil.Game
                 // строка под «Продолжить» из двух половин: помещается целиком — одна строка, иначе половины одна под другой (menuAlign)
                 var half1 = hero + " · " + diff;
                 var half2 = Loc.Tr("ур. {n}", ("n", r.Step + 1)) + " · " + r.Hp + "/" + r.MaxHp + " HP";
-                var cont = Ui.Push(Safe, Loc.Tr("Продолжить"), () => { Clear(); RunFlow.Continue(Defs, save); }, false, 24, 260, 84);
-                var sm = Ui.Label("saveinfo", cont.transform, half1 + " · " + half2, 13, new Color(1f, 0.957f, 0.839f, 0.9f), TextAnchor.MiddleCenter).Shadow(1f);
+                // .menu .btn.big: подпись 28px (было 24), под ней .btn small 14px шириной 230 (было 13px и 226)
+                var cont = Ui.Push(Safe, Loc.Tr("Продолжить"), () => { Clear(); RunFlow.Continue(Defs, save); }, false, 28, 260, 84);
+                var sm = Ui.Label("saveinfo", cont.transform, half1 + " · " + half2, 14, new Color(1f, 0.957f, 0.839f, 0.9f), TextAnchor.MiddleCenter).Shadow(1f);
                 sm.raycastTarget = false;
-                var two = sm.preferredWidth > 226;
-                if (two) { sm.text = half1 + "\n" + half2; sm.lineSpacing = 0.9f; }
+                var two = sm.preferredWidth > 230;
+                if (two) { sm.text = half1 + "\n" + half2; sm.LineHeight(16f / 14); }   // .saveinfo.two: половины строками по 16
                 sm.rectTransform.anchorMin = Vector2.zero;
                 sm.rectTransform.anchorMax = new Vector2(1, 0);
                 sm.rectTransform.pivot = new Vector2(0.5f, 0);
                 sm.rectTransform.sizeDelta = new Vector2(-30, two ? 32 : 18);
-                sm.rectTransform.anchoredPosition = new Vector2(0, two ? 11 : 15);
+                sm.rectTransform.anchoredPosition = new Vector2(0, two ? 5 : 9);   // .saveinfo: низ строки в 10 от низа кнопки
                 var ct = cont.GetComponentInChildren<Text>().rectTransform;
-                ct.offsetMin = new Vector2(ct.offsetMin.x, two ? 40 : 30);
-                ct.offsetMax = new Vector2(ct.offsetMax.x, -8);
-                ((RectTransform)cont.transform).At(new Vector2(0.5f, 0f), new Vector2(0, 420), new Vector2(270, 84));
+                ct.offsetMin = new Vector2(ct.offsetMin.x, two ? 40 : 28.6f);   // строка подписи 41.4 с 10 от верха кнопки
+                ct.offsetMax = new Vector2(ct.offsetMax.x, two ? -8 : -10);
+                ((RectTransform)cont.transform).At(new Vector2(0.5f, 0f), new Vector2(0, 434.7f), new Vector2(270, 80));   // .btn.big 270×80 с 385
             }
             // без сохранения «Новая игра» — главная красная кнопка (.btn.big 270×62), с сохранением главная «Продолжить»
-            var play = save != null ? Ui.Push(Safe, Loc.Tr("Новая игра"), () => AskNewGame(save), true, 20, 220, 54) : Ui.Push(Safe, Loc.Tr("Новая игра"), () => { Sound.Sfx("click"); ShowHeroes(); }, false, 28, 270, 62);
-            ((RectTransform)play.transform).At(new Vector2(0.5f, 0f), new Vector2(0, save != null ? 340 : 348), save != null ? new Vector2(220, 54) : new Vector2(270, 62));
+            // с сохранением «Новая игра» — тёмная кнопка во всю ширину меню (.btn.ghost 270×50 с 477)
+            var play = save != null ? Ui.Push(Safe, Loc.Tr("Новая игра"), () => AskNewGame(save), true, 20, 270, 50) : Ui.Push(Safe, Loc.Tr("Новая игра"), () => { Sound.Sfx("click"); ShowHeroes(); }, false, 28, 270, 62);
+            ((RectTransform)play.transform).At(new Vector2(0.5f, 0f), new Vector2(0, save != null ? 358 : 348), save != null ? new Vector2(270, 50) : new Vector2(270, 62));
             // cta: главная кнопка титула тихо светится тёплым, круг за 2,8 с
             var main = Safe.GetChild(Safe.childCount - (save != null ? 2 : 1));
             var cta = Ui.Img("cta", main, Ui.Soft, new Color32(255, 190, 110, 140));
@@ -342,24 +365,30 @@ namespace Fitil.Game
             Breath.On(cta, 0, 1, 1.4f);
 
             // достижения, база знаний и статистика: значок, название и счёт под ним (.achbtn)
+            // с сохранением под меню строка-подсказка (.savehint: 14px, поля 6 и 8), и всё меню стоит на 16 выше
+            var up = save != null ? 16 : 0;
             var ach = Progress.List;
-            MenuRow("medal", Loc.Tr("Достижения"), Loc.Tr("{a} из {b}", ("a", ach.Count(Progress.Done)), ("b", ach.Count)), 280, () => Progress.ShowAchievements(ShowTitle), Progress.HasNew);
-            MenuRow("bookmark", Loc.Tr("База знаний"), Loc.Tr("{a} из {b}", ("a", Progress.CodexCount), ("b", Progress.CodexTotal)), 218, () => Progress.ShowCodex(ShowTitle));
-            MenuRow("ribbon", Loc.Tr("Магазин"), Loc.Tr("Герои и режим без рекламы"), 95, () => StoreScreen.Show(ShowTitle));
-            MenuRow("hourglass", Loc.Tr("Статистика"), Progress.Stat("runs") > 0 ? Loc.Tr("Забегов: {a} · доставлено писем: {b}", ("a", Progress.Stat("runs")), ("b", Progress.Stat("wins"))) : Loc.Tr("Итоги твоих забегов"), 156, () => Progress.ShowStats(ShowTitle));
+            MenuRow("medal", Loc.Tr("Достижения"), Loc.Tr("{a} из {b}", ("a", ach.Count(Progress.Done)), ("b", ach.Count)), 280 + up, () => Progress.ShowAchievements(ShowTitle), Progress.HasNew);
+            MenuRow("bookmark", Loc.Tr("База знаний"), Loc.Tr("{a} из {b}", ("a", Progress.CodexCount), ("b", Progress.CodexTotal)), 218 + up, () => Progress.ShowCodex(ShowTitle));
+            MenuRow("ribbon", Loc.Tr("Магазин"), Loc.Tr("Герои и режим без рекламы"), 95 + up, () => StoreScreen.Show(ShowTitle));
+            MenuRow("hourglass", Loc.Tr("Статистика"), Progress.Stat("runs") > 0 ? Loc.Tr("Забегов: {a} · доставлено писем: {b}", ("a", Progress.Stat("runs")), ("b", Progress.Stat("wins"))) : Loc.Tr("Итоги твоих забегов"), 156 + up, () => Progress.ShowStats(ShowTitle));
             var gloss = Ui.Push(Safe, Loc.Tr("Справочник"), () => Menus.ShowGlossary(ShowTitle), true, 17, 128, 42);
-            ((RectTransform)gloss.transform).At(new Vector2(0.5f, 0f), new Vector2(-70, 36), new Vector2(130, 44));
+            ((RectTransform)gloss.transform).At(new Vector2(0.5f, 0f), new Vector2(-70, 36 + up), new Vector2(130, 44));
             var sets = Ui.Push(Safe, Loc.Tr("Настройки"), () => Menus.ShowSettings(ShowTitle), true, 17, 128, 42);
-            ((RectTransform)sets.transform).At(new Vector2(0.5f, 0f), new Vector2(70, 36), new Vector2(130, 44));
+            ((RectTransform)sets.transform).At(new Vector2(0.5f, 0f), new Vector2(70, 36 + up), new Vector2(130, 44));
             if (save != null)
             {
-                var hint = Ui.Label("savehint", Safe, Loc.Tr("Прогресс сохраняется после каждого уровня"), 12, new Color(1, 1, 1, 0.55f));
-                hint.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0, 474), new Vector2(380, 18));
+                var hint = Ui.Label("savehint", Safe, Loc.Tr("Прогресс сохраняется после каждого уровня"), 14, new Color(1f, 0.957f, 0.839f, 0.85f)).Shadow(2f, 0.8f);
+                hint.raycastTarget = false;
+                hint.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0, 16), new Vector2(380, 18));
             }
 
-            var ver = Ui.Label("version", Safe, "Unity " + Application.unityVersion + " · " + Loc.Lang, 11, new Color(1, 1, 1, 0.45f));
+            // номер сборки: мелко внизу, с сохранением — в правом углу, чтобы не лезть на подсказку
+            var ver = Ui.Label("version", Safe, "Unity " + Application.unityVersion + " · " + Loc.Lang, 11, new Color(1, 1, 1, 0.45f), save != null ? TextAnchor.MiddleRight : TextAnchor.MiddleCenter);
             ver.fontSize = 9;
-            ver.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0, 6), new Vector2(380, 12));
+            ver.raycastTarget = false;
+            if (save != null) ver.rectTransform.At(new Vector2(1, 0), new Vector2(-50, 4), new Vector2(92, 10));
+            else ver.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0, 6), new Vector2(380, 12));
         }
 
         // ================= кнопка «Назад» на Android =================
@@ -410,7 +439,7 @@ namespace Fitil.Game
                 {
                     if (!b.interactable) continue;
                     foreach (var t in b.GetComponentsInChildren<Text>(false))
-                        if (t.text == w) { b.onClick.Invoke(); return true; }
+                        if (Typo.Plain(t.text) == w) { b.onClick.Invoke(); return true; }
                 }
             return false;
         }
@@ -421,13 +450,15 @@ namespace Fitil.Game
         {
             var art = Ui.Art("h/" + cls) ?? Ui.Art("h/lamp");
             if (!art) return null;
-            float w = small ? 170 : 230, h = small ? 200 : 272, top = small ? 176 : 196;
+            float w = small ? 170 : 230, h = small ? 200 : 272, top = small ? 171 : 196;   // .title-hero.small: под ужатым логотипом (163 + 8)
             var box = Ui.Node("title hero", Safe);
             box.anchorMin = box.anchorMax = new Vector2(0.5f, 1);
             box.pivot = new Vector2(0.5f, 0);
             box.sizeDelta = new Vector2(w, h);
             box.anchoredPosition = new Vector2(0, -(top + h));
-            var shade = Ui.Img("shade", box, Ui.Circle, new Color(0.086f, 0.055f, 0.2f, 0.5f));
+            // .title-hero::before: мягкое пятно (22, 14, 52) .66 → .38 на 55% → 0, 72% ширины, 20 высотой, низ на 6 ниже ног
+            var shade = Ui.Img("shade", box, Glow.Radial("titleshade", new[] { 0f, 0.55f, 1f }, new[] { 0.66f, 0.38f, 0f }), new Color32(22, 14, 52, 255));
+            shade.raycastTarget = false;
             shade.rectTransform.At(new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(w * 0.72f, 20));
             var img = Ui.Img("hero", box, art, Color.white);
             img.preserveAspect = true;
@@ -466,17 +497,25 @@ namespace Fitil.Game
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 22, 22, 14, 20);
             // название стоит над картинкой (#app.skin .page h1 { order: -1 })
-            var h1 = Ui.Label("title", page, Defs.StoryStr("title") ?? "", 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
+            // .page h1: 30px, длинное название (больше 14 знаков) 26px (h1.long); высота строки 1.05.
+            // Своя высота строки у шрифта больше: заголовок занимал 44 вместо 31.5 и картинка стояла на 13 ниже
+            var storyTitle = Defs.StoryStr("title") ?? "";
+            var hs = storyTitle.Length > 14 ? 26 : 30;
+            var h1 = Ui.Label("title", page, storyTitle, hs, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
             h1.LineHeight(1.05f);
-            h1.Pref(250);
+            h1.Balance(250);   // text-wrap: balance
+            var hg = h1.cachedTextGeneratorForLayout;
+            hg.Populate(h1.text, h1.GetGenerationSettings(new Vector2(250, 1000)));
+            h1.verticalOverflow = VerticalWrapMode.Overflow;
+            h1.Pref(250, hs * 1.05f * Mathf.Max(1, hg.lineCount));
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
             var brown = new Color32(0x5A, 0x2A, 0x26, 0xFF);
             // на картинке вступления нарисована Ива: другим героям вместо неё — сам герой
             var pic = cls == "lamp" ? Ui.Art("pic/story_intro") : null;
             var art = Ui.Node("art", page);
-            art.Pref(328, 220);
+            art.Pref(318, 220);   // .book-art 318×220 (поля страницы 27)
             art.gameObject.AddComponent<RectMask2D>();
             var img = Ui.Img("pic", art, pic ? pic : Ui.Art("h/" + cls), Color.white);
             img.rectTransform.Fill();
@@ -498,7 +537,7 @@ namespace Fitil.Game
                 edge.anchoredPosition = Vector2.zero;
             }
             var story = Ui.Label("story", page, Defs.StoryHero("intro", cls) ?? "", 17, Ui.Ink, TextAnchor.UpperLeft);
-            story.lineSpacing = 1.05f;
+            story.LineHeight(1.25f);   // .page p: 17px, строки 21.25 (было 19.4)
             story.Pref(328);
             var rules = new List<string>
             {
@@ -509,7 +548,7 @@ namespace Fitil.Game
             if (path != null) rules.Add(path.Replace("{total}", Defs.MaxSteps.ToString()));
             // список правил: точка слева, строки продолжения стоят под текстом, а не под точкой (ul с отступом)
             var list = Ui.Node("rules", page);
-            list.Column(4, TextAnchor.UpperLeft, 0, 0, 3, 0);
+            list.Column(0, TextAnchor.UpperLeft, 0, 0, 1, 0);   // ul: 10 под текстом, пункты вплотную (li без отступов)
             list.Pref(328);
             foreach (var r in rules)
             {
@@ -518,10 +557,11 @@ namespace Fitil.Game
                 row.Pref(328);
                 Ui.Label("dot", row, "  •", 15, Ui.Ink, TextAnchor.UpperLeft).Pref(18);
                 var rl = Ui.Label("text", row, r, 15, Ui.Ink, TextAnchor.UpperLeft);
-                rl.lineSpacing = 1.05f;
+                rl.LineHeight(1.25f);   // li: 15px, строки 18.75
                 rl.Pref(310);
             }
-            Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68);
+            // .btn.big шириной по подписи (поля 44): de «Aufbrechen» 238.6, в постоянные 178 подпись ужималась
+            Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68).FitWidth(88, 0, 360);
         }
 
         /// <summary>Строка меню на титуле: значок, название и мелкая строка под ним; точка — есть новое.</summary>
@@ -535,6 +575,17 @@ namespace Fitil.Game
             var ic = Ui.Img("icon", rt, "r2/" + icon);
             ic.preserveAspect = true;
             ic.rectTransform.At(new Vector2(0, 0.5f), new Vector2(56, 0), new Vector2(38, 38));
+            // .achbtn > .mico: filter drop-shadow(0 2px 2px rgba(0, 0, 0, .6)) — мягкая тень на 2 ниже значка
+            var pad = 0f;
+            var shade = ic.sprite ? Ui.DropGlow(ic.sprite, 2f / 38, out pad) : null;
+            if (shade)
+            {
+                var sh = Ui.Img("icon shadow", rt, shade, new Color(0, 0, 0, 0.6f));
+                sh.raycastTarget = false;
+                sh.preserveAspect = true;
+                sh.rectTransform.At(new Vector2(0, 0.5f), new Vector2(56, -2), Vector2.one * 38 * (1 + 2 * pad));
+                sh.transform.SetSiblingIndex(ic.transform.GetSiblingIndex());
+            }
             if (dot)
             {
                 var d = Ui.Img("newdot", rt, Ui.Circle, Ui.Red);
@@ -542,17 +593,27 @@ namespace Fitil.Game
             }
         }
 
-        /// <summary>Новая игра поверх сохранения: сначала спросить, ведь сохранённый забег пропадёт.</summary>
+        /// <summary>Новая игра поверх сохранения: сначала спросить, ведь сохранённый забег пропадёт. Окно то же, что «Сбросить
+        /// прогресс?» (.askbox). Как в веб-версии, «Начать заново» сразу стирает сохранение (раньше «Продолжить» оставалось,
+        /// если вернуться с выбора героя), а урон, монеты и время брошенного забега идут в общий счёт статистики.</summary>
         void AskNewGame(SaveFile save)
         {
-            var layer = Overlay.Open(out var root);
-            var col = Ui.Node("ask", root).Box(26, 250, 348, 320);
-            col.Column(14, TextAnchor.MiddleCenter, 24, 24, 50, 30);
-            Ui.Frame(col, "ui2/panel", 0.494f, 2, 49, 2, 10);
-            Ui.Label("title", col, Loc.Tr("Начать заново?"), 26, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f).Pref(290, 36);
-            Ui.Label("hint", col, Loc.Tr("Сохранённый забег на уровне {n} из {total} будет потерян.", ("n", save.Run.Step + 1), ("total", Defs.MaxSteps)), 17, Ui.Paper).Pref(290);
-            Ui.Push(col, Loc.Tr("Начать заново"), () => { Destroy(layer); ShowHeroes(); }, false, 20, 220, 52);
-            Ui.Push(col, Loc.Tr("Отмена"), () => Destroy(layer), true, 18, 160, 46);
+            Menus.Ask(Loc.Tr("Начать заново?"), Loc.Tr("Сохранённый забег на уровне {n} из {total} будет потерян.", ("n", save.Run.Step + 1), ("total", Defs.MaxSteps)),
+                Loc.Tr("Начать заново"), () =>
+                {
+                    Menus.Close();
+                    Progress.Abandon(save.Run);
+                    RunFlow.ClearSave(Defs);
+                    ShowHeroes();
+                }, Menus.Close);
+        }
+
+        /// <summary>Тур: титул и окно «Начать заново?» над сохранённым забегом (кадр 48_ask_new).</summary>
+        internal void TourAskNew()
+        {
+            ShowTitle();
+            var s = RunFlow.LoadSave(Defs);
+            if (s != null) AskNewGame(s);
         }
 
         public void ShowHeroes()

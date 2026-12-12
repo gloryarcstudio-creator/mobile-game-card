@@ -54,7 +54,7 @@ namespace Fitil.Game
         public CardInst Card { get; private set; }
         public RectTransform Rect => (RectTransform)transform;
         Text cost, desc;
-        Image glow;
+        Image glow, shade;
 
         /// <summary>Описания карт текущего языка (cardtext.&lt;lang&gt;.json).</summary>
         public static Dictionary<string, CardTextEntry> Texts;
@@ -77,6 +77,8 @@ namespace Fitil.Game
             var holder = Ui.Node(name, transform);
             holder.Frac(box[0], box[1], box[2], box[3]);
             var t = Ui.Label("t", holder, text, Mathf.RoundToInt(size * Super), color, TextAnchor.MiddleCenter, titleFont).Shadow(Super).Fit(5 * Super);
+            // текст карты не склеивается (в вебе на карте клеится только число, и то снимается, если текст не встаёт в рамку)
+            if (t is GText g) g.NoGlue();
             var rt = t.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2((box[2] * width - padX * 2) * Super, box[3] * height * Super);
@@ -92,6 +94,19 @@ namespace Fitil.Game
             var L = Layouts[type];
             var em = width / 10f;
 
+            // #app.skin .card: тень под каждой картой (box-shadow 0 .45em .8em rgba(0,0,0,.45)). Её не было: карты лежали на фоне
+            // плоско, без тёмного края снизу и по бокам. Спад как у свечения ниже: полоса Ui.Soft = 1,25 размытия
+            {
+                shade = Ui.Img("shade", transform, Ui.Soft, new Color(0, 0, 0, 0.45f));
+                shade.raycastTarget = false;
+                shade.type = Image.Type.Sliced;
+                var band = em * 0.8f * 1.25f;
+                shade.pixelsPerUnitMultiplier = 16f / band;
+                shade.rectTransform.Fill();
+                shade.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f - em * 0.45f);
+                shade.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f - em * 0.45f);
+            }
+
             // свечение редкости под картой
             if (Glow.TryGetValue(cd.Rarity ?? "", out var gc))
             {
@@ -99,10 +114,16 @@ namespace Fitil.Game
                 glow = Ui.Img("glow", transform, Ui.Soft, gc);
                 if (cd.Rarity == "legendary") Breath.On(glow, 0.35f, 1, 1.6f);   // .card.r-legendary::after: legend 1.6s
                 glow.type = Image.Type.Sliced;
-                glow.pixelsPerUnitMultiplier = 16f / em;
+                // #app.skin .card.r-*: размытие .8em (необычная), 1em, 1.1em, 1.3em. У края карты тень box-shadow вполовину силы
+                // и сходит на нет за размытие. Полоса спада Ui.Soft (16 точек) = 1,25 размытия, край её формы на 0,29 полосы внутри
+                // карты: там сила (1 − 0,29)² = 0,5. Было: полоса 1em у всех и край формы у самого края карты, свечение у края
+                // вдвое ярче веба
+                var blur = cd.Rarity == "uncommon" ? 0.8f : cd.Rarity == "rare" ? 1f : cd.Rarity == "epic" ? 1.1f : 1.3f;
+                var band = em * blur * 1.25f;
+                glow.pixelsPerUnitMultiplier = 16f / band;
                 glow.rectTransform.Fill();
-                glow.rectTransform.offsetMin = new Vector2(-em * 0.9f, -em * 0.9f);
-                glow.rectTransform.offsetMax = new Vector2(em * 0.9f, em * 0.9f);
+                glow.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                glow.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
             }
 
             var art = Ui.CircleArt("art", transform, Ui.Art("c/" + card.Id));
@@ -113,11 +134,14 @@ namespace Fitil.Game
             frame.rectTransform.Frac(L.F[0], L.F[1], L.F[2], L.F[3]);
             art.transform.SetAsLastSibling();   // окошко рамки закрашено: картинка карты лежит поверх рамки, как в веб-версии
 
-            var name = cd.Name + (card.Up ? "+" : "");
+            // знак «+» у улучшенной карты ярко-зелёный (.ctitle i: #8dff9a), у заточенной в бою голубой (.card.sharp .ctitle i: #9ad4ff);
+            // само название бледно-зелёное. Раньше «+» был цвета названия и почти не отличался
+            var name = cd.Name + (card.Up ? (card.Sharp ? "<color=#9AD4FF>+</color>" : "<color=#8DFF9A>+</color>") : "");
+            var longName = cd.Name.Length > 12;   // .ctitle.long по длине названия без «+», как c.name.length > 12 в веб-версии
             // Надписи карты набраны втрое крупнее и уменьшены: кегль получается дробным, как в веб-версии (8.6 точки
             // на маленькой карте), а не округлённым до целого. Иначе на картах в окне колоды строки переносились раньше.
             var hgt = width * Ratio;
-            var title = SuperLabel("title", L.T, width, hgt, em * 0.25f, name, em * (name.Length > 12 ? 0.84f : 0.98f), card.Up ? new Color32(0xE4, 0xFF, 0xD8, 0xFF) : new Color32(0xFB, 0xEF, 0xD2, 0xFF), true);
+            var title = SuperLabel("title", L.T, width, hgt, em * 0.25f, name, em * (longName ? 0.84f : 0.98f), card.Up ? new Color32(0xE4, 0xFF, 0xD8, 0xFF) : new Color32(0xFB, 0xEF, 0xD2, 0xFF), true);
 
             // Название как .ctitle в веб-версии: кегль .98em (длинное .84em), строки вплотную (line-height 1). На вторую строку
             // оно уходит, только когда две строки помещаются в плашку названия (атаки и помехи); на низкой плашке навыков
@@ -127,7 +151,7 @@ namespace Fitil.Game
             title.LineHeight(1.04f);
             var titleW = title.rectTransform.sizeDelta.x;
             var titleH = title.rectTransform.sizeDelta.y;
-            var steps = name.Length > 12 ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
+            var steps = longName ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
             var words = name.Split(' ');
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             foreach (var st in steps)
@@ -200,6 +224,7 @@ namespace Fitil.Game
             // длинное описание сразу мельче (.cdesc.long и .xlong), дальше текст сам ужимается до рамки
             var plain = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "").Length;
             desc.resizeTextMaxSize = desc.fontSize = Mathf.RoundToInt(descEm * Super * (plain > 64 ? 0.84f : plain > 48 ? 0.92f : 1f));
+            desc.LineHeight(plain > 64 ? 1.02f : plain > 48 ? 1.06f : 1.1f);   // .cdesc 1.1, .long 1.06, .xlong 1.02 (было 0.95 от строки шрифта = 1.045 у всех)
         }
 
         public static string Describe(CardInst card, Defs defs, Combat combat)
@@ -209,12 +234,11 @@ namespace Fitil.Game
             if (Texts != null && Texts.TryGetValue(card.Id, out var e))
             {
                 var tpl = card.Up && e.Up != null ? e.Up : e.Base;
+                tpl = Live(card, e, combat) ?? tpl;
                 var atk = cd.Type == "atk";
                 text = CardText.Render(tpl,
                     combat != null ? (k, n, spent) => combat.Num(k, n, spent, atk) : CardText.Static,
                     v => v.Up ? Ui.Paint(v.Value.ToString(), Ui.Green) : v.Down ? Ui.Paint(v.Value.ToString(), new Color32(0xFF, 0x8A, 0x7A, 0xFF)) : v.Value.ToString());
-                // Секрет и Снежный ком растут в бою: прибавка видна прямо на карте
-                if (card.Grow > 0) text += " " + Ui.Paint("+" + card.Grow, Ui.Green);
             }
             text ??= "";
             if (cd.Retain) text += " " + Loc.Tr("Удержание.");
@@ -222,34 +246,69 @@ namespace Fitil.Game
             return text.Trim();
         }
 
+        /// <summary>Боевой текст карты, зависящей от хода боя (desc с g.state в game.js): «Удвоить защиту (6 → 12)», «Нанести урон,
+        /// равный вашей защите (9)». Снежный ком, Секрет и Заказное письмо и вне боя показывают выросший урон (c.grow, c.mult).
+        /// Раньше эти 24 карты в бою показывали текст как вне боя, а прибавка Снежного кома шла отдельным «+N» в конце.</summary>
+        static string Live(CardInst card, CardTextEntry e, Combat combat)
+        {
+            if (e.Combat == null) return null;
+            var u = card.Up ? 1 : 0;
+            if (combat == null)
+            {
+                if (e.Dynamic == null || !e.Dynamic.Exists(d => d.StartsWith("c."))) return null;
+                return CardText.Fill(e.Combat[u], CardText.Slots(card.Id, card.Up, card, null));
+            }
+            if (e.Pad != null && combat.VulnPad) return e.Pad[u];
+            var last = combat.LastCard;
+            if (e.None != null && last == null) return e.None[u];
+            var tpl = e.Combat[u];
+            // Огненная ладонь без Огоньков: «(0)», без поправок урона (g.state.flame ? dmgText(…) : 0)
+            if (card.Id == "palm" && combat.FlameNow == 0) tpl = System.Text.RegularExpressions.Regex.Replace(tpl, "⟦dmg:@0[^⟧]*⟧", "0");
+            tpl = CardText.Fill(tpl, CardText.Slots(card.Id, card.Up, card, combat));
+            return last != null ? tpl.Replace("⟦last⟧", last) : tpl;
+        }
+
         /// <summary>Карту нельзя разыграть: темнее и серее (класс nope).</summary>
         Image lit;
 
-        /// <summary>Золотое свечение вокруг карты: она выбрана или поднята над рукой и сыграет, если отпустить
-        /// (.card.inhand.sel, .card.inhand.drag.ready: box-shadow 0 0 1.6em).</summary>
+        /// <summary>Золотое свечение вокруг карты: она выбрана или поднята над рукой и сыграет, если отпустить.</summary>
+        // #app.skin .card.inhand.sel, .drag.ready: box-shadow 0 0 0 .14em rgba(255,226,150,.95), 0 0 1.6em rgba(255,210,120,.9) —
+        // светлое кольцо .14em вокруг карты и мягкое свечение; тень под картой и свечение редкости этим правилом сняты.
+        // Было: только свечение, у края в полную силу и на 1,4em вокруг, без кольца
+        Image litRing;
+
         public void SetLit(bool on)
         {
             if (on && !lit)
             {
                 var em = Rect.rect.width / 10f;
                 if (em <= 0) em = W / 10f;
-                lit = Ui.Img("lit", transform, Ui.Soft, new Color32(255, 210, 120, 230));
+                lit = Ui.Img("lit", transform, Ui.Soft, new Color(1f, 0.82f, 0.47f, 0.9f));
                 lit.raycastTarget = false;
                 lit.type = Image.Type.Sliced;
-                lit.pixelsPerUnitMultiplier = 16f / (em * 1.6f);
+                var band = em * 1.6f * 1.25f;
+                lit.pixelsPerUnitMultiplier = 16f / band;
                 lit.rectTransform.Fill();
-                lit.rectTransform.offsetMin = new Vector2(-em * 1.4f, -em * 1.4f);
-                lit.rectTransform.offsetMax = new Vector2(em * 1.4f, em * 1.4f);
+                lit.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                lit.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
                 lit.transform.SetAsFirstSibling();
+                litRing = Ui.Rim("litring", transform, new Color(1f, 0.886f, 0.588f, 0.95f), em * 0.84f, em * 0.14f);
+                litRing.rectTransform.Fill();
+                litRing.rectTransform.offsetMin = new Vector2(-em * 0.14f, -em * 0.14f);
+                litRing.rectTransform.offsetMax = new Vector2(em * 0.14f, em * 0.14f);
+                litRing.transform.SetSiblingIndex(1);   // под рамкой карты, как box-shadow под ::before
             }
             if (lit) lit.gameObject.SetActive(on);
+            if (litRing) litRing.gameObject.SetActive(on);
+            if (shade) shade.gameObject.SetActive(!on);
+            if (glow) glow.gameObject.SetActive(!on);
         }
 
         public void SetPlayable(bool can)
         {
             foreach (var g in GetComponentsInChildren<Graphic>(true))
             {
-                if (g == glow || g == lit || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                if (g == glow || g == lit || g == litRing || g == shade || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
                 var keep = g.color.a;
                 if (g is Text) continue;
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);

@@ -43,7 +43,7 @@ namespace Fitil.Game
             coin.Pref(30, 30);
             Ui.Label("n", loot, RunGame.Coins(rw.Gold) + (rw.Healed > 0 ? " · +" + rw.Healed + " HP" : ""), 22, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1.5f).Pref(-1, 32);
 
-            var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).Shadow(2f, 1f).Outline(new Color(0.04f, 0.06f, 0.14f, 0.75f), 1.5f);
+            var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).HintHalo();   // .pickhint: та же мягкая тень, что у подсказки карты
             hint.Pref(380, 30);
 
             var n = rw.Ids.Count;
@@ -67,8 +67,9 @@ namespace Fitil.Game
                 b.transition = Selectable.Transition.None;
                 b.onClick.AddListener(() => { Sound.Sfx("card"); G.TakeCard(id); Hud.Flush(G); Next(); });
             }
-            Spacer(col, 14);
-            Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50);
+            // .reward-cards: поле 40 под картами; «Пропустить» — .btn.ghost по ширине подписи (поля 22), а не 151 на всех языках
+            Spacer(col, 4.5f);
+            Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50).FitWidth(44, 80, 260);
             return p;
         }
 
@@ -110,7 +111,7 @@ namespace Fitil.Game
                 text.Pref(248);
                 Ui.Label("name", text, r.Name, 19, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).Pref(248);
                 var d = Ui.Label("desc", text, r.Desc, 15, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft).Shadow(1f);
-                d.lineSpacing = 0.95f;
+                d.LineHeight(1.15f);   // .brelic small: строки 17.25 (было 15.7)
                 d.Pref(248);
                 var b = rowBtn.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
@@ -139,14 +140,18 @@ namespace Fitil.Game
             var col = Ui.Node("end", p.Root).Box(0, ribbon != null ? 40 : 81, 400, 800);   // книга на 144 с лентой и на 128 без неё, как в веб-версии
             col.Column(10, TextAnchor.UpperCenter);
             if (ribbon != null) Ui.Ribbon(col, ribbon);
-            Spacer(col, ribbon != null ? 17 : 30);   // под лентой книга ближе: в веб-версии от ленты до книги 46
+            // под лентой книга ближе: в веб-версии от ленты до книги 46, без ленты книга на 128. После того как заголовок
+            // и рассказ получили веб-строки (c71), рамка, картинка и итоги стояли на 6–8 выше веб-версии, а кнопки на месте
+            Spacer(col, ribbon != null ? 24 : 37);
             var page = Ui.Node("page", col);
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
-            Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f).Pref(250);
+            // .page h1: text-wrap balance, строки 31.5; рассказ .page p: 17px, строки 21.25. Раньше заголовок был на 12.5 выше
+            // (свой зазор шрифта), а рассказ на 2.6 за строку теснее, и одно почти гасило другое
+            Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).Balance(250).Lines(1.05f, 250);
             BookPic(page, pic, 220, dim);
-            Ui.Label("story", page, story, 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
+            Ui.Label("story", page, story, 17, Ui.Ink, TextAnchor.UpperLeft).Lines(1.25f, 318);
             var st = Ui.Label("stats", page, stats, 15, new Color32(0x5A, 0x2A, 0x26, 0xFF));
             st.Pref(318);
             // строка итогов переносится между частями, а точка-разделитель в конце строки не висит (tidyStats в веб-версии)
@@ -163,9 +168,11 @@ namespace Fitil.Game
                 }
                 st.text = best;
             }
-            Spacer(col, 14);
-            if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68);
-            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);
+            Spacer(col, 7);
+            // большая кнопка и маленькая «Главное меню» шириной по подписи (.btn: поля 44, у .ghost 20), а не одной ширины на всех языках
+            if (rec != null) Ui.Push(col, Loc.Tr("Итоги забега"), () => Summary(rec), false, 30, 268, 68).FitWidth(88, 200, 360);
+            var home = Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, rec != null, rec != null ? 17 : 24, rec != null ? 152 : 240, rec != null ? 40 : 60);
+            if (rec != null) home.FitWidth(40, 110, 300);
             return p;
         }
 
@@ -217,13 +224,11 @@ namespace Fitil.Game
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
-            var title = Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).LineHeight(1.05f);
-            // строка заголовка в веб-версии 32: у шрифта своя высота строки больше, книга выходила на 12 выше
-            title.verticalOverflow = VerticalWrapMode.Overflow;
-            var titleH = title.cachedTextGeneratorForLayout.GetPreferredHeight(title.text, title.GetGenerationSettings(new Vector2(250, 0))) / title.pixelsPerUnit;
-            title.Pref(250, Mathf.Max(32, titleH - 12));
+            var title = Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).Balance(250);
+            // строка заголовка в веб-версии 31.5 (30px × 1.05): у шрифта своя высота строки больше; в две строки (pt) было 6 короче
+            title.Lines(1.05f, 250);
             BookPic(page, "story_lose", 170, true);
-            Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Pref(318);
+            Ui.Label("story", page, Loc.Tr("Но письмо ещё можно спасти. Попробуй этот бой снова или вернись на развилку перед ним и выбери другой путь."), 17, Ui.Ink, TextAnchor.UpperLeft).Lines(1.25f, 318);   // .page p: строки 21.25
             Spacer(col, 6);   // от книги до первой кнопки 26, как в веб-версии
             var ad = !Store.NoAds;
             var fightSnap = snapFight;
@@ -249,37 +254,59 @@ namespace Fitil.Game
                 }, Loc.Tr(fight ? "Бой начнётся заново" : "Вернуться на развилку перед боем"));
             }
             // .btn.rv: над названием плашка «Реклама» (.adtag), ниже мелкая подпись
-            Button Rv(string name, string small, bool fight, string snap, int size, float h)
+            Button Rv(string name, string small, bool fight, string snap, int size)
             {
+                // .btn.rv: столбик — плашка 20 (поле 3), название строкой size × 1.1, на 2 ниже подпись 13px (строка 14.3);
+                // поля сверху и снизу 8 у большой и 10 у обычной. Раньше плашка лежала на рамке, а название
+                // в коробке 32 ужималось подбором кегля и стояло на 13 выше
+                var pad = size >= 24 ? 8f : 10f;
+                var lh = size * 1.1f;
+                var top = pad + (ad ? 23f : 0f);
+                var h = pad * 2 + (ad ? 23f : 0f) + lh + 2 + 14.3f;
                 var b = Ui.Push(col, Loc.Tr(name), () => Revive(snap, fight), false, size, 300, h);
                 // мелкая подпись обычным шрифтом под названием (.btn.rv small: var(--body) 13px, opacity .85)
                 var lbl = b.GetComponentInChildren<Text>();
                 var tx = lbl.rectTransform;
-                tx.offsetMin = new Vector2(tx.offsetMin.x, 30);
-                tx.offsetMax = new Vector2(tx.offsetMax.x, ad ? -20 : -8);
+                tx.anchorMin = new Vector2(0, 1); tx.anchorMax = new Vector2(1, 1); tx.pivot = new Vector2(0.5f, 0.5f);
+                tx.sizeDelta = new Vector2(-16, size * 1.5f);
+                tx.anchoredPosition = new Vector2(0, -(top + lh / 2));
                 var sm = Ui.Label("small", b.transform, Loc.Tr(small), 13, new Color(1f, 0.957f, 0.839f, 0.85f), TextAnchor.UpperCenter).Shadow(1f);
                 sm.raycastTarget = false;
-                sm.rectTransform.anchorMin = Vector2.zero;
-                sm.rectTransform.anchorMax = new Vector2(1, 0);
-                sm.rectTransform.pivot = new Vector2(0.5f, 0);
-                sm.rectTransform.sizeDelta = new Vector2(-16, 18);
-                sm.rectTransform.anchoredPosition = new Vector2(0, 13);
+                sm.alignment = TextAnchor.MiddleCenter;
+                sm.rectTransform.anchorMin = new Vector2(0, 1);
+                sm.rectTransform.anchorMax = new Vector2(1, 1);
+                sm.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                sm.rectTransform.sizeDelta = new Vector2(-16, 20);
+                sm.rectTransform.anchoredPosition = new Vector2(0, -(top + lh + 2 + 7.15f));
                 sm.Fit(10);
                 if (!ad) return b;
                 var pill = Ui.Bordered("adtag", b.transform, new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.raycastTarget = false;
-                var pl = Ui.Label("t", pill.transform, "▶ " + Loc.Tr("Реклама"), 12, Ui.Ink);
+                // значок рекламы 18 (i/ad) и слово, как .adtag в веб-версии; без картинки — прежний «▶»
+                var adIco = Ui.Art("i/ad");
+                var pl = Ui.Label("t", pill.transform, (adIco ? "" : "▶ ") + Loc.Tr("Реклама"), 12, Ui.Ink, TextAnchor.MiddleLeft);
+                var left = adIco ? 24f : 6f;
                 pl.rectTransform.Fill();
+                pl.rectTransform.offsetMin = new Vector2(left, 0);
+                if (adIco)
+                {
+                    var ai = Ui.Img("ic", pill.transform, adIco, Color.white);
+                    ai.preserveAspect = true;
+                    ai.raycastTarget = false;
+                    ai.rectTransform.anchorMin = ai.rectTransform.anchorMax = ai.rectTransform.pivot = new Vector2(0, 0.5f);
+                    ai.rectTransform.sizeDelta = new Vector2(18, 18);
+                    ai.rectTransform.anchoredPosition = new Vector2(3, 0);
+                }
                 var prt = pill.rectTransform;
                 prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1);
                 prt.pivot = new Vector2(0.5f, 1);
-                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
-                prt.anchoredPosition = new Vector2(0, -3);
+                prt.sizeDelta = new Vector2(Mathf.Ceil(pl.preferredWidth) + left + 6, 20);
+                prt.anchoredPosition = new Vector2(0, -pad);
                 return b;
             }
-            Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24, 82);
-            if (stepSnap != null) Rv("Вернуться до боя", "снова на развилке перед этим боем", false, stepSnap, 20, 81);
-            Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40);
+            Rv("Начать бой заново", "с теми же HP и колодой, что перед боем", true, fightSnap, 24);
+            if (stepSnap != null) Rv("Вернуться до боя", "снова на развилке перед этим боем", false, stepSnap, 20);
+            Ui.Push(col, Loc.Tr("Закончить забег"), EndRun, true, 17, 169, 40).FitWidth(40, 120, 300);
         }
 
         /// <summary>Конец забега без второй попытки: книга поражения.</summary>
@@ -307,8 +334,8 @@ namespace Fitil.Game
             Ui.Ribbon(col, Loc.Tr("Итоги забега"));
             Progress.SummaryCard(col, rec, defs);
             // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns)
-            Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68);
-            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40);
+            Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68).FitWidth(88, 200, 360);
+            Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40).FitWidth(40, 110, 300);
         }
 
         static void BookPic(RectTransform page, string pic, float h, bool dim)

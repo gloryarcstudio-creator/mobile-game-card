@@ -123,6 +123,7 @@ namespace Fitil.Game
             var boot = Boot.Instance;
             var log = new List<string>();
             var audit = new List<string>();
+            var frames = new List<string>();
             // все ошибки и исключения игры за время обхода, с именем шага: в errors.txt. Обход открывает экраны напрямую,
             // и сбой внутри обработчика нажатия или сопрограммы иначе остался бы только в журнале игры.
             var errors = new List<string>();
@@ -155,7 +156,12 @@ namespace Fitil.Game
                 Mark(name);
                 try { show(); }
                 catch (Exception e) { log.Add(name + ": " + e); Debug.LogError("Tour " + name + ": " + e); }
+                int f0 = Time.frameCount; float g0 = Time.time, r0 = Time.realtimeSinceStartup;
                 yield return new WaitForSecondsRealtime(wait);
+                // сколько кадров и игрового времени прошло до снимка: на медленной машине CI игровое время отстаёт,
+                // и кадр «через N мс» показывает более ранний миг анимации
+                if (name.Contains("_t"))
+                    frames.Add($"{name}: {Time.frameCount - f0} frames, game {(Time.time - g0) * 1000:0} ms, real {(Time.realtimeSinceStartup - r0) * 1000:0} ms");
                 try { Audit(name, audit); } catch (Exception e) { log.Add("audit " + name + ": " + e.Message); }
                 ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png"));
                 yield return new WaitForSecondsRealtime(0.35f);
@@ -167,7 +173,9 @@ namespace Fitil.Game
                 }
             }
 
-            yield return Shot("00_title", boot.ShowTitle);
+            // заставка первого запуска: вторая подпись сцены уже видна
+            yield return Shot("00_cinema", () => Cinema.Play(boot.Defs, () => { }), 5f);
+            yield return Shot("00_title", () => { Cinema.TourStop(); boot.ShowTitle(); });
             yield return Shot("01_heroes", boot.ShowHeroes);
             yield return Shot("02_settings", () => { boot.ShowTitle(); Menus.ShowSettings(); });
             yield return Shot("03_glossary", () => Menus.ShowGlossary());
@@ -208,6 +216,9 @@ namespace Fitil.Game
             yield return Shot("45_cx_card", () => Progress.ShowCodex(null, "c", "eveninglamp"));
             yield return Shot("46_cx_relics", () => Progress.ShowCodex(null, "r"));
             yield return Shot("47_cx_relic", () => Progress.ShowCodex(null, "r", "oilcan"));
+            // вопросы в рамке паузы: новая игра поверх сохранения и сброс прогресса (в веб-версии .askbox)
+            yield return Shot("48_ask_new", () => { Menus.Close(); boot.TourAskNew(); });
+            yield return Shot("49_ask_reset", () => Menus.TourAskReset());
 
             // достижения полученными, история забегов и карты героя
             Menus.Close();
@@ -228,6 +239,14 @@ namespace Fitil.Game
                 boot.ShowHeroes();
                 var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
                 if (hs) hs.TourCards("lamp");
+            });
+            // платный герой: серая плитка, зелёная кнопка «Открыть» с замком, «Магазин»
+            yield return Shot("59_hero_locked", () =>
+            {
+                Menus.Close();
+                boot.ShowHeroes();
+                var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
+                if (hs) hs.TourPick("grinder");
             });
 
             // все карты игры страницами (обычные и улучшенные): проверка надписей на каждой
@@ -346,6 +365,7 @@ namespace Fitil.Game
             Application.logMessageReceived -= onLog;
             File.WriteAllLines(Path.Combine(dir, "errors.txt"), errors.Count > 0 ? errors.ToArray() : new[] { "ok" });
             File.WriteAllLines(Path.Combine(dir, "log.txt"), log.Count > 0 ? log.ToArray() : new[] { "ok" });
+            File.WriteAllLines(Path.Combine(dir, "frames.txt"), frames.ToArray());
             Hud.Toast("Снимки готовы: папка Screens");
             running = false;
             if (Wanted) { Application.Quit(); yield break; }
@@ -354,7 +374,7 @@ namespace Fitil.Game
             static RectTransform FindLabel(string text)
         {
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
-                if (t.isActiveAndEnabled && t.text == text) return t.rectTransform;
+                if (t.isActiveAndEnabled && Typo.Plain(t.text) == text) return t.rectTransform;
             return null;
         }
 

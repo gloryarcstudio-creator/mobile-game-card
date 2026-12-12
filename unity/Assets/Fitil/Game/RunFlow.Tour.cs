@@ -45,6 +45,10 @@ namespace Fitil.Game
                 ("29_fight_enemy_turn", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, true)); }),
                 ("35_pick_upgrade", () => { Rest(false); Prompt(DeckPrompt.Upgrade, 0, _ => { }); }),
                 ("36_pick_remove", () => { Rest(false); Prompt(DeckPrompt.Remove, 0, _ => { }); }),
+                // подсказка к намерению врага (нажатие на значок)
+                ("26_fight_tip_t2000", () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourTip()); }),
+                // пустой сброс в начале боя: «Пусто» и кнопка сразу под ним
+                ("36_pile_empty", () => { Fight(foe, "fight"); ShowPile(new List<CardInst>(), Loc.Tr("Сброс")); }),
                 // короткие сообщения и числа героя: снимок через полсекунды, пока они на экране
                 ("37_quick_reward_gain", () => Reward("fight")),
                 ("38_quick_combat_toast", () => { Fight(foe, "fight"); Hud.Toast(Loc.Tr("Не хватает энергии")); Hud.Toast(Loc.Tr("Не хватает энергии")); }),
@@ -65,7 +69,7 @@ namespace Fitil.Game
             {
                 Chest();
                 var open = Boot.Instance.Safe.GetComponentsInChildren<UnityEngine.UI.Button>()
-                    .FirstOrDefault(b => b.GetComponentInChildren<UnityEngine.UI.Text>() is UnityEngine.UI.Text t && t.text == Loc.Tr("Открыть"));
+                    .FirstOrDefault(b => b.GetComponentInChildren<UnityEngine.UI.Text>() is UnityEngine.UI.Text t && Typo.Plain(t.text) == Loc.Tr("Открыть"));
                 if (open) open.onClick.Invoke();
             }));
             steps.Add(("65_motion_fallen_t1200", () => { Fight(foe, "fight"); combat.TourFallen(); }));
@@ -75,11 +79,47 @@ namespace Fitil.Game
                 {
                     Chest();
                     var c = Run.Deck[0];
+                    c.Up = true;   // карта уже улучшена, как в игре (ApplyPrompt до показа): «+» в названии
                     Hud.MomentCard(defs, c, Loc.Tr("Улучшена: {name}", ("name", G.CardName(c))), false);
                 }));
             // сыгранная карта летит к врагу (карта играется через 1.5 с после начала боя)
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var ms in new[] { 1560, 1640, 1720 }) steps.Add(("70_card_fly_t" + ms, () => { Fight(foe, "fight"); combat.StartCoroutine(combat.TourMoves(false, false)); }));
+            // лицо героя в пике выпада, раны и защиты (.portrait.lunge / .hurt / .guard на паузе): вспышка и сдвиг внутри круга
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                foreach (var k in new[] { "lunge", "hurt", "guard" }) steps.Add(("78_face_" + k, () => { Fight(foe, "fight"); combat.TourFace(k); }));
+            // удар по живому врагу в пике: сдвиг и вспышка (.enemy.hit > canvas.live, phit на 35 %)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                steps.Add(("79_enemy_hit", () => { Fight(foe, "fight"); combat.TourHit(); }));
+            // сработавшие талисманы (FX.relic): круг с золотой каймой, лучи и подпись; первый талисман героя отъехал в ряд
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                steps.Add(("79_relic_pop", () => { Fight(foe, "fight"); combat.TourRelics("oilcan", "bell", "scarf"); }));
+            // новый талисман крупно: золотая кайма, тёмное кольцо и золотое свечение вокруг круга (.moment .mrelic)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+                steps.Add(("79_moment_relic_t700", () => { Chest(); Hud.MomentRelic(defs, "oilcan"); }));
+            // элита и босс на карте: мягкий золотой и лиловый ореол вокруг карточки (#app.skin .enc.t-elite / .t-boss)
+            if (Tour.Lang == null || Tour.Lang == "ru")
+            {
+                steps.Add(("79_map_elite", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "elite", Enemy = "owl" }, new Encounter { T = "fight", Enemy = "scarfsnake" }, new Encounter { T = "shop" } };
+                    Map();
+                }));
+                steps.Add(("79_map_boss", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "boss", Enemy = Run.Bosses.Count > 0 ? Run.Bosses[0] : boss } };
+                    Map();
+                    Run.Choices = null;
+                }));
+                // выбор на карте: лавка посередине подалась вперёд, светлее и в золотом ореоле, соседи погасли (.enc.picked / .passed)
+                steps.Add(("79_map_pick", () =>
+                {
+                    Run.Choices = new List<Encounter> { new Encounter { T = "fight", Enemy = "scarfsnake" }, new Encounter { T = "shop" }, new Encounter { T = "rest" } };
+                    Map();
+                    Run.Choices = null;
+                    TourPick(1);
+                }));
+            }
             // матрёшка: после двух раскрытий стоит меньше прежней
             if (Tour.Lang == null || Tour.Lang == "ru")
             {

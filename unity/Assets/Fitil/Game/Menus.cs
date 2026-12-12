@@ -73,10 +73,14 @@ namespace Fitil.Game
             // языков тринадцать (пять рядов): окно стоит выше, чем раньше, чтобы низ рамки остался на экране
             var col = Panel(Loc.Tr("Настройки"), 114, () => { if (back != null) back(); else Close(); }, out _);
 
+            // Высоты и зазоры как в веб-версии (.sicons 84 с кнопками на 4 ниже, .sline 2 с полями 12, .srow 32 через 10,
+            // язык: подпись 24 и ряды 20 через 4, строки .trow 24 через 9). Раньше круглые кнопки стояли на 12 выше,
+            // а строки громкости и языков были выше по 44 и 24 и ползунок шире (150 вместо 116)
+            Ui.Node("gap", col).Pref(304, 8);
             // четыре круглых кнопки: достижения, справочник, статистика, сброс
             var icons = Ui.Node("sicons", col);
-            icons.Line(0, TextAnchor.MiddleCenter);
-            icons.Pref(304, 86);
+            icons.Line(0, TextAnchor.UpperCenter);
+            icons.Pref(304, 84);
             Icon(icons, "medal", Loc.Tr("Достижения"), () => Progress.ShowAchievements(() => ShowSettings(back)));
             Icon(icons, "magnifier", Loc.Tr("Справочник"), () => ShowGlossary(() => ShowSettings(back)));
             Icon(icons, "hourglass", Loc.Tr("Статистика"), () => Progress.ShowStats(() => ShowSettings(back)));
@@ -84,20 +88,24 @@ namespace Fitil.Game
             Sep(col);
 
             Volume(col, "sfx", Loc.Tr("Звуки"), "horn", Sound.SfxVolume);
+            Ui.Node("gap", col).Pref(304, 10);
             Volume(col, "music", Loc.Tr("Музыка"), "musicbox", Sound.MusicVolume);
             Sep(col);
 
             // язык: названия языков на них самих; смена языка перезапускает экран
             // название строки сверху, языки под ним по три в ряд во всю ширину
-            Ui.Label("label", col, Loc.Tr("Язык"), 15, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(304, 22);
+            var langs = Ui.Node("langrow", col);
+            langs.Column(4, TextAnchor.UpperLeft);
+            langs.Pref(304);
+            Ui.Label("label", langs, Loc.Tr("Язык"), 15, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(304, 24);
             RectTransform row = null;
             for (var li = 0; li < Loc.Langs.Length; li++)
             {
                 if (li % 3 == 0)
                 {
-                    row = Ui.Node("trow", col);
+                    row = Ui.Node("trow", langs);
                     row.Line(4, TextAnchor.MiddleLeft);
-                    row.Pref(304, 24);   // .langrow: кружок 20 и шаг рядов 4
+                    row.Pref(304, 20);   // .langrow: кружок 20 и шаг рядов 4
                 }
                 var key = Loc.Langs[li];
                 var name = Loc.LangNames[key];
@@ -109,11 +117,15 @@ namespace Fitil.Game
                 });
             }
 
-            Toggle(col, Loc.Tr("Вступление"), Loc.Tr("Показывать"), Loc.Tr("Пропускать"), !Settings.SkipIntro, v => Settings.SkipIntro = !v, back);
-            Toggle(col, Loc.Tr("Анимации"), Loc.Tr("Обычные"), Loc.Tr("Быстрые"), !Settings.Fast, v => Settings.Fast = !v, back);
-            Toggle(col, Loc.Tr("Снегопад"), Loc.Tr("Идёт"), Loc.Tr("Нет"), Settings.Snow, v => Settings.Snow = v, back);
-            Toggle(col, Loc.Tr("Розыгрыш карты"), Loc.Tr("В 2 касания"), Loc.Tr("В 1 касание"), !Settings.OneTap, v => Settings.OneTap = !v, back);
-            Toggle(col, Loc.Tr("Реплики врагов"), Loc.Tr("Показывать"), Loc.Tr("Скрывать"), Settings.Lines, v => Settings.Lines = v, back);
+            Ui.Node("gap", col).Pref(304, 9);
+            var toggles = Ui.Node("toggles", col);
+            toggles.Column(9, TextAnchor.UpperLeft);
+            toggles.Pref(304);
+            Toggle(toggles, Loc.Tr("Вступление"), Loc.Tr("Показывать"), Loc.Tr("Пропускать"), !Settings.SkipIntro, v => Settings.SkipIntro = !v, back);
+            Toggle(toggles, Loc.Tr("Анимации"), Loc.Tr("Обычные"), Loc.Tr("Быстрые"), !Settings.Fast, v => Settings.Fast = !v, back);
+            Toggle(toggles, Loc.Tr("Снегопад"), Loc.Tr("Идёт"), Loc.Tr("Нет"), Settings.Snow, v => Settings.Snow = v, back);
+            Toggle(toggles, Loc.Tr("Розыгрыш карты"), Loc.Tr("В 2 касания"), Loc.Tr("В 1 касание"), !Settings.OneTap, v => Settings.OneTap = !v, back);
+            Toggle(toggles, Loc.Tr("Реплики врагов"), Loc.Tr("Показывать"), Loc.Tr("Скрывать"), Settings.Lines, v => Settings.Lines = v, back);
             Sep(col);
             // заставку можно пересмотреть, пока не идёт забег
             if (RunFlow.Current == null && Cinema.Has(Boot.Instance.Defs))
@@ -183,8 +195,8 @@ namespace Fitil.Game
         static void Icon(RectTransform parent, string art, string label, Action onClick)
         {
             var box = Ui.Node("icon", parent);
-            box.Pref(76, 86);
-            box.Column(1, TextAnchor.UpperCenter);
+            box.Pref(76, 84);
+            box.Column(1, TextAnchor.UpperCenter, 0, 0, 4, 0);   // кнопка на 4 ниже верха .sicons
             var ring = Ui.Img("round", box, "ui2/round");
             if (!ring.sprite) { ring.sprite = Ui.Circle; ring.color = new Color32(0x3A, 0x2E, 0x48, 0xFF); }
             ring.raycastTarget = true;
@@ -194,7 +206,8 @@ namespace Fitil.Game
             pic.rectTransform.Fill();
             pic.rectTransform.offsetMin = new Vector2(9, 8);
             pic.rectTransform.offsetMax = new Vector2(-9, -14);
-            Ui.Label("label", box, label, 13, Ui.GoldHi).Fit(9).Pref(76, 20);
+            Ui.IconLift(pic, 38);
+            Ui.Label("label", box, label, 13, Ui.GoldHi).Fit(9).Pref(76, 17);
             var b = box.gameObject.AddComponent<Button>();
             b.targetGraphic = ring;
             b.onClick.AddListener(() => { Sound.Sfx("click"); onClick(); });
@@ -202,17 +215,22 @@ namespace Fitil.Game
 
         static void Volume(RectTransform col, string kind, string label, string art, float v)
         {
+            // .srow 32: значок 36 посреди места 64 (#app.skin .srow .sico), подпись 70, ползунок 116, число 30, зазоры 8
             var row = Ui.Node("srow", col);
             row.Line(8, TextAnchor.MiddleLeft);
-            row.Pref(304, 44);
-            var ico = Ui.Img("ico", row, "r2/" + art);
+            row.Pref(304, 32);
+            var sico = Ui.Node("sico", row);
+            sico.Pref(64, 32);
+            var ico = Ui.Img("ico", sico, "r2/" + art);
             ico.preserveAspect = true;
-            ico.Pref(36, 36);
+            ico.rectTransform.anchorMin = ico.rectTransform.anchorMax = ico.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            ico.rectTransform.sizeDelta = new Vector2(36, 36);
+            Ui.IconLift(ico, 36);
             Ui.Label("label", row, label, 17, Ui.Paper, TextAnchor.MiddleLeft, true).Pref(70, 30);
             var val = Ui.Label("val", row, "", 14, Ui.GoldHi, TextAnchor.MiddleRight);   // .sval
-            var s = Slider(row, 150);
+            var s = Slider(row, 116);
             val.transform.SetAsLastSibling();
-            val.Pref(32, 30);
+            val.Pref(30, 30);
             s.value = Mathf.Round(v * 20);
             val.text = Mathf.RoundToInt(s.value * 5).ToString();
             s.onValueChanged.AddListener(x =>
@@ -236,26 +254,45 @@ namespace Fitil.Game
             var hit = rt.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
             var s = rt.gameObject.AddComponent<Slider>();
-            var track = Ui.Round("track", rt, new Color32(0x2A, 0x23, 0x33, 0xFF)).Radius(4);
+            // .srow input[type=range]: коробка 18 вместе с тёмной каймой 2 (рамка внутри, а не снаружи, как была Outline),
+            // внутри #2a2333 и золото #d8a94a до значения, сверху тень inset 0 2px 0 rgba(0, 0, 0, .35)
+            var track = Ui.Round("track", rt, Ui.WebInk).Radius(4);
             track.rectTransform.anchorMin = new Vector2(0, 0.5f);
             track.rectTransform.anchorMax = new Vector2(1, 0.5f);
             track.rectTransform.sizeDelta = new Vector2(0, 18);
-            track.Outline(Ui.Ink, 2f);
+            var bed = Ui.Round("bed", track.transform, new Color32(0x2A, 0x23, 0x33, 0xFF)).Radius(2);
+            bed.rectTransform.Fill();
+            bed.rectTransform.offsetMin = new Vector2(2, 2);
+            bed.rectTransform.offsetMax = new Vector2(-2, -2);
             var area = Ui.Node("fill area", rt);
             area.anchorMin = new Vector2(0, 0.5f);
             area.anchorMax = new Vector2(1, 0.5f);
-            area.sizeDelta = new Vector2(0, 18);
-            var fill = Ui.Round("fill", area, new Color32(0xD8, 0xA9, 0x4A, 0xFF)).Radius(4);
+            area.sizeDelta = new Vector2(-4, 14);
+            var fill = Ui.Round("fill", area, new Color32(0xD8, 0xA9, 0x4A, 0xFF)).Radius(2);
             fill.rectTransform.sizeDelta = Vector2.zero;
+            var inset = Ui.Img("inset", rt, (Sprite)null, new Color(0, 0, 0, 0.35f));
+            inset.raycastTarget = false;
+            inset.rectTransform.anchorMin = new Vector2(0, 0.5f);
+            inset.rectTransform.anchorMax = new Vector2(1, 0.5f);
+            inset.rectTransform.pivot = new Vector2(0.5f, 1);
+            inset.rectTransform.sizeDelta = new Vector2(-6, 2);
+            inset.rectTransform.anchoredPosition = new Vector2(0, 7);
+            // ручка (::-webkit-slider-thumb): 22×32 вместе с каймой 2 var(--ink), скругление 4, linear-gradient(#c9ccd8, #7a7f90)
+            // сверху вниз; ходит внутри каймы ползунка, её середина от 13 до ширины без 13. Была ровно-светлой и на 3 больше
             var harea = Ui.Node("handle area", rt);
             harea.Fill();
-            harea.offsetMin = new Vector2(10, 0);
-            harea.offsetMax = new Vector2(-10, 0);
-            var handle = Ui.Round("handle", harea, new Color32(0xC9, 0xCC, 0xD8, 0xFF));
+            harea.offsetMin = new Vector2(13, 0);
+            harea.offsetMax = new Vector2(-13, 0);
+            var handle = Ui.Round("handle", harea, Ui.WebInk).Radius(4);
             // Slider сам растягивает ручку на всю высоту строки (32): sizeDelta по высоте — добавка к ней, а не размер
             handle.rectTransform.sizeDelta = new Vector2(22, 0);
             handle.raycastTarget = true;
-            handle.Outline(Ui.Ink, 1.5f);
+            var face = Ui.Round("face", handle.transform, Color.white).Radius(2);
+            face.raycastTarget = false;
+            face.rectTransform.Fill();
+            face.rectTransform.offsetMin = new Vector2(2, 2);
+            face.rectTransform.offsetMax = new Vector2(-2, -2);
+            VGrad.On(face, new[] { 0f, 1f }, new Color32(0xC9, 0xCC, 0xD8, 0xFF), new Color32(0x7A, 0x7F, 0x90, 0xFF));
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;
             s.targetGraphic = handle;
@@ -271,19 +308,25 @@ namespace Fitil.Game
             var row = Ui.Node("trow", col);
             row.Line(6, TextAnchor.MiddleLeft);
             // длинная подпись («Розыгрыш карты») встаёт в две строки, как в веб-версии, а не мельчает
-            var l = Ui.Label("label", row, label, 15, Ui.Paper, TextAnchor.MiddleLeft, true);
-            var two = l.preferredWidth > 96 && label.Contains(" ");
-            l.lineSpacing = 0.9f;
-            l.Fit(11).Pref(96, two ? 44 : 30);
-            row.Pref(304, two ? 46 : 34);
+            // .tlabel: 16px, строка 24 (normal у Kurale), в две строки 48. Было 15px с шагом 20, а одно длинное слово
+            // (de «Animationen») ужималось подбором кегля; в веб-версии оно чуть выходит за свои 84 и не мельчает
+            var l = Ui.Label("label", row, label, 16, Ui.Paper, TextAnchor.MiddleLeft, true);
+            // .trow: подпись 84, два переключателя по 104, зазоры 6 (было 96 и 100: переключатели стояли на 12 правее)
+            var cjk = Loc.Lang == "ja" || Loc.Lang == "zh";   // там слова без пробелов: кегль подбирает SolidFit, как раньше
+            var two = !cjk && l.preferredWidth > 84 && label.Contains(" ");
+            l.LineHeight(1.5f);
+            if (two || cjk) l.Fit(11);
+            else l.OneLine();
+            l.Pref(84, two ? 48 : 24);
+            row.Pref(304, two ? 48 : 24);   // .trow 24, в две строки 48
             return row;
         }
 
         static void Toggle(RectTransform col, string label, string a, string b, bool first, Action<bool> set, Action back)
         {
             var row = Row(col, label);
-            Radio(row, a, first, 100, () => { set(true); ShowSettings(back); });
-            Radio(row, b, !first, 100, () => { set(false); ShowSettings(back); });
+            Radio(row, a, first, 104, () => { set(true); ShowSettings(back); });
+            Radio(row, b, !first, 104, () => { set(false); ShowSettings(back); });
         }
 
         static void Radio(RectTransform row, string text, bool on, float w, Action pick)
@@ -323,12 +366,15 @@ namespace Fitil.Game
             var col = Panel(Loc.Tr("Пауза"), 230, Close, out _, 44);
             // отступы как у окна паузы в веб-версии: между подписями шире, чем между кнопками
             col.GetComponent<VerticalLayoutGroup>().spacing = 11;
-            col.GetComponent<VerticalLayoutGroup>().padding.bottom = 47;
+            col.GetComponent<VerticalLayoutGroup>().padding.bottom = 44;   // .pausebox: поле снизу 44
             Ui.Label("who", col, flow.Hero.Name + " · " + flow.DiffName, 14, new Color(1, 1, 1, 0.8f)).Pref(270, 30);
-            Ui.Label("hint", col, Loc.Tr(flow.InFight
+            // .ovhint: строки 17.5, поле снизу 4, до первой кнопки 11. Пустой узел-зазор давал ещё 11: кнопки стояли на 6 ниже
+            var hint = Ui.Label("hint", col, Loc.Tr(flow.InFight
                 ? "Прогресс сохранён до начала этого боя. Если выйти, бой начнётся заново."
-                : "Прогресс сохранён. Можно выйти и вернуться позже."), 14, new Color(1, 1, 1, 0.8f)).Pref(270);
-            Ui.Node("gap", col).Pref(1, 0);
+                : "Прогресс сохранён. Можно выйти и вернуться позже."), 14, new Color(1, 1, 1, 0.8f));
+            hint.Lines(1.25f, 270);
+            hint.alignment = TextAnchor.UpperCenter;
+            hint.GetComponent<LayoutElement>().preferredHeight += 4;
             Ui.Push(col, Loc.Tr("Вернуться в игру"), Close, false, 20, 260, 50);
             Ui.Push(col, Loc.Tr("Справочник"), () => ShowGlossary(ShowPause), true, 20, 260, 50);
             Ui.Push(col, Loc.Tr("Настройки"), () => ShowSettings(ShowPause), true, 20, 260, 50);
@@ -344,19 +390,36 @@ namespace Fitil.Game
         /// <summary>Справочник: ключевые слова игры и их пояснения.</summary>
         public static void ShowGlossary(Action back = null)
         {
-            // то же окно в рамке, что и настройки, во всю высоту экрана; закрывается крестиком
-            var col = Panel(Loc.Tr("Справочник"), 62, () => { if (back != null) back(); else Close(); }, out _, 58, 792, 9, 382, 0.53f);
+            // то же окно в рамке, что и настройки, во всю высоту экрана (.ov-inner: inset 58 9 10); закрывается крестиком
+            var col = Panel(Loc.Tr("Справочник"), 58, () => { if (back != null) back(); else Close(); }, out _, 90, 792, 9, 382, 0.53f);
+            // заголовок — h2 24px жирный золотой в строке 30 с поля 23 (не лента 26px, как у настроек)
+            col.GetComponent<VerticalLayoutGroup>().padding.top = 23;
+            var title = col.Find("title").GetComponent<Text>();
+            title.fontSize = 24;
+            title.fontStyle = FontStyle.Bold;
+            title.color = Ui.GoldHi;
+            title.Pref(216, 30);
+            // .gloss: поле 8 под заголовком, ширина 306 от x 47, низ на 90 выше края окна; края списка мягко гаснут
+            Ui.Node("gap", col).Pref(318, 8);
             var list = ScrollList(col, 318);
+            list.parent.GetComponent<RectMask2D>().softness = new Vector2Int(0, 8);
+            var lay = list.GetComponent<VerticalLayoutGroup>();
+            lay.spacing = 0;
+            lay.padding = new RectOffset(6, 6, 4, 16);
+            var paper = new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.92f);
             var gl = Json.Arr(Json.Get(Boot.Instance.Data.Raw, "gloss"));
+            var first = true;
             if (gl != null)
                 foreach (var item in gl)
                 {
                     var pair = Json.Arr(item);
                     if (pair == null || pair.Count < 2) continue;
-                    Ui.Label("dt", list, Json.Str(pair[0]), 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Pref(306, 31);
-                    var dd = Ui.Label("dd", list, Json.Str(pair[1]), 15, Ui.Paper, TextAnchor.UpperLeft);
-                    dd.LineHeight(1.2f);
-                    dd.Pref(306);
+                    // dt 17px (строка 26) с полем 10, у первого 4; dd 15px, строки 18, поле 2
+                    Ui.Node("gap", list).Pref(306, first ? 4 : 10);
+                    first = false;
+                    Ui.Label("dt", list, Json.Str(pair[0]), 17, Ui.GoldHi, TextAnchor.MiddleLeft, true).Pref(306, 26);
+                    Ui.Node("gap", list).Pref(306, 2);
+                    Ui.Label("dd", list, Json.Str(pair[1]), 15, paper, TextAnchor.UpperLeft).Lines(1.2f, 306);
                 }
         }
 
@@ -389,10 +452,8 @@ namespace Fitil.Game
         // ================= сброс =================
         static void AskReset(Action back)
         {
-            var col = Panel(Loc.Tr("Сбросить прогресс?"), 230, () => ShowSettings(back), out _, 44);
-            col.GetComponent<VerticalLayoutGroup>().spacing = 11;
-            Ui.Label("hint", col, Loc.Tr("Сохранённый забег, статистика и достижения будут удалены. Настройки и покупки останутся."), 14, new Color(1, 1, 1, 0.8f)).Pref(270);
-            Ui.Push(col, Loc.Tr("Сбросить"), () =>
+            Ask(Loc.Tr("Сбросить прогресс?"), Loc.Tr("Сохранённый забег, статистика и достижения будут удалены. Настройки и покупки останутся."),
+                Loc.Tr("Сбросить"), () =>
             {
                 var flow = RunFlow.Current;
                 if (flow != null && flow.FightBusy) { Hud.Toast(Loc.Tr("Дождись конца хода")); return; }
@@ -402,8 +463,31 @@ namespace Fitil.Game
                 Progress.Reset();
                 Boot.Instance.ShowTitle();
                 Hud.Toast(Loc.Tr("Прогресс сброшен"));
-            }, false, 20, 260, 52);
-            Ui.Push(col, Loc.Tr("Отмена"), () => ShowSettings(back), true, 18, 260, 48);
+            }, () => ShowSettings(back));
+        }
+
+        /// <summary>Тур: окно «Сбросить прогресс?» (кадр 49_ask_reset), «Отмена» возвращает в настройки.</summary>
+        internal static void TourAskReset() => AskReset(null);
+
+        /// <summary>Вопрос в рамке паузы (.askbox: «Начать заново?», «Сбросить прогресс?»). Как в веб-версии: рамка с 270,
+        /// заголовок 21 в одну строку (поле сверху 3, снизу 9 + 8), подсказка 14 с шагом 17.5 и полем 4, обе кнопки 260×50
+        /// через 11, снизу 44; крестик работает как «Отмена». Раньше окно стояло на 40 выше, заголовок был 26, кнопки разные.</summary>
+        internal static void Ask(string title, string hint, string yes, Action onYes, Action onNo)
+        {
+            var col = Panel(title, 270, onNo, out _, 44);
+            var v = col.GetComponent<VerticalLayoutGroup>();
+            v.spacing = 11;
+            v.padding.top = 19;
+            var t = col.Find("title").GetComponent<Text>();
+            t.fontSize = 21;
+            t.alignment = TextAnchor.UpperCenter;
+            t.OneLine().Pref(212, 37);
+            var h = Ui.Label("hint", col, hint, 14, new Color(1, 1, 1, 0.8f));
+            h.Lines(1.25f, 270);
+            h.alignment = TextAnchor.UpperCenter;
+            h.GetComponent<LayoutElement>().preferredHeight += 4;
+            Ui.Push(col, yes, onYes, false, 20, 260, 50);
+            Ui.Push(col, Loc.Tr("Отмена"), onNo, true, 20, 260, 50);
         }
     }
 

@@ -92,51 +92,58 @@ namespace Fitil.Game
 
         public static void ShowRelics(Defs defs, RunState run)
         {
-            // длинный список прокручивается, а красная «Закрыть» висит поверх него у нижнего края (как в веб-версии)
+            // окно как .ov-inner: жирный заголовок 24 на 40..75, список шириной 400 с полями 10, строки .rrow 372 с 91, шаг 9.
+            // «Закрыть» (.btn, position: sticky; bottom 14): под коротким списком на 14 ниже его поля 20, под длинным — у нижнего
+            // края, список прокручивается под ней. Раньше строки были 356 (текст 248, переносился раньше), заголовок не жирный,
+            // а кнопка всегда висела внизу, даже под одним талисманом
             Menus.Window(out var layer);
             var outer = Ui.Node("list", layer);
             outer.anchorMin = Vector2.zero;
             outer.anchorMax = Vector2.one;
             outer.offsetMin = new Vector2(0, 12);
             outer.offsetMax = new Vector2(0, -16);
-            outer.Column(5, TextAnchor.UpperCenter, 16, 16, 0, 0);
-            Ui.Node("gap", outer).Pref(1, 15);
+            outer.Column(8, TextAnchor.UpperCenter);
+            Ui.Node("gap", outer).Pref(1, 16);
             var head = Ui.Label("title", outer, Loc.Tr("Талисманы") + " · " + run.Relics.Count, 24, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(2f);
-            head.Pref(368, 44);
-            var col = Menus.ScrollList(outer, 368);
-            col.GetComponent<VerticalLayoutGroup>().spacing = 9;
+            head.fontStyle = FontStyle.Bold;
+            head.Pref(372, 35);
+            var col = Menus.ScrollList(outer, 400);
+            var lv = col.GetComponent<VerticalLayoutGroup>();
+            lv.spacing = 9;
+            lv.childAlignment = TextAnchor.UpperCenter;
+            lv.padding = new RectOffset(10, 10, 8, 12);
+            RectTransform last = null;
             foreach (var id in run.Relics)
             {
                 var r = defs.Relics[id];
                 // плитка с окошком для значка (.rrow): та же картинка и масштаб, что у услуг лавки, строка не ниже 68
                 var rt = Ui.Node("row", col);
-                rt.Line(10, TextAnchor.MiddleLeft, 20, 14, 5, 5);
-                rt.Pref(356, -1, 68);
+                rt.Line(13, TextAnchor.MiddleLeft, 20, 13, 8, 8);   // как в окне карт героя: 20+50+13+274+13 входит в 372
+                rt.Pref(372, -1, 68);
                 Ui.Frame(rt, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
-                var slot = Ui.Node("slot", rt);
-                slot.Pref(54, 42);
-                var ic = Ui.Img("icon", slot, "r2/" + id);
+                var ic = Ui.Img("icon", rt, "r2/" + id);
                 ic.preserveAspect = true;
-                ic.rectTransform.Fill();
-                ic.rectTransform.offsetMin = new Vector2(5, 0);
-                ic.rectTransform.offsetMax = new Vector2(-5, 0);
+                ic.Pref(50, 42);
                 var text = Ui.Node("text", rt);
-                text.Column(1, TextAnchor.MiddleLeft);
-                text.Pref(248);
+                text.Column(0, TextAnchor.MiddleLeft);
+                text.Pref(274);   // .rrow span 271.6 от x 98.6 (+2: целые ширины букв переносили последнее слово раньше)
                 var nm = Ui.Label("name", text, r.Name, 16, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
-                nm.Pref(248);
-                TierTag(nm, 248, r.Tier, TierLabel(r.Tier) + (r.Cls != null && Boot.Instance.Defs.Data.Classes.TryGetValue(r.Cls, out var oc) ? " · " + oc.Name : ""));
+                nm.horizontalOverflow = HorizontalWrapMode.Overflow;
+                nm.Pref(274, 24);   // .rrow b: строка 24, под ней описание
+                TierTag(nm, 274, r.Tier, TierLabel(r.Tier) + (r.Cls != null && Boot.Instance.Defs.Data.Classes.TryGetValue(r.Cls, out var oc) ? " · " + oc.Name : ""));
                 var d = Ui.Label("desc", text, r.Desc, 13, new Color(0.95f, 0.92f, 0.85f, 0.9f), TextAnchor.UpperLeft);
-                d.lineSpacing = 0.95f;
-                d.Pref(248);
+                d.Lines(1.15f, 274);   // .rrow small: 13px, строки 14.95
+                last = rt;
             }
             Ui.Node("gap", col).Pref(1, 76);
-            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 22, 124, 50);
+            // .btn 20px по ширине подписи (поля 22), как в веб-версии: была 22px шириной 124 на всех языках
+            var close = Ui.Push(layer, Loc.Tr("Закрыть"), () => { Sound.Sfx("click"); Menus.Close(); }, false, 20, 124, 50).FitWidth(44, 80, 260);
             var crt = (RectTransform)close.transform;
             crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0);
             crt.pivot = new Vector2(0.5f, 0.5f);
-            crt.sizeDelta = new Vector2(124, 50);
+            crt.sizeDelta = new Vector2(crt.sizeDelta.x, 50);
             crt.anchoredPosition = new Vector2(0, 70);
+            if (last) close.gameObject.AddComponent<StickyClose>().Last = last;
         }
 
         /// <summary>Цвет каймы талисмана по редкости (.relic.rt-*).</summary>
@@ -157,28 +164,33 @@ namespace Fitil.Game
             if (!bg.sprite) bg.color = new Color32(20, 24, 38, 235);
             else HeroLamps(bar);
 
-            var face = Ui.CircleArt("face", bar, Ui.Art("h/" + run.Cls + "_face"));
+            var face = Ui.HeroFace("face", bar, run.Cls);
             face.rectTransform.Box(9, 20, 65, 65);
 
-            var name = Ui.Label("name", bar, g.Hero.Name, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(2f, 1f);
+            // #app.skin .herobar .hero-name: 0 2px 2px #000 и тёмный ореол 0 0 8px rgba(0, 0, 0, .9)
+            var name = Ui.Label("name", bar, g.Hero.Name, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Halo(0, 2, 2, Color.black).Halo(0, 0, 8, new Color(0, 0, 0, 0.9f));
             name.rectTransform.Box(86, 8, 200, 24);
 
-            var bed = Ui.Round("hp", bar, new Color32(0x2A, 0x1A, 0x20, 0xFF)).Radius(9);
+            // #app.skin .herobar .hpbar: без ложа и каймы (пустую часть рисует панель), заливка с переходом цвета
+            var bed = Ui.Round("hp", bar, new Color(0, 0, 0, 0)).Radius(9);
             bed.rectTransform.Box(108, 50, 110, 19);
             var pct = run.MaxHp > 0 ? Mathf.Clamp01((float)run.Hp / run.MaxHp) : 0;
-            var fill = Ui.Round("fill", bed.transform, new Color32(0xD8, 0x3C, 0x34, 0xFF)).Radius(9);
+            var fill = Ui.Round("fill", bed.transform, Color.white).Radius(9);
+            VGrad.HeroHp(fill, 19);
             fill.rectTransform.anchorMin = Vector2.zero;
             fill.rectTransform.anchorMax = new Vector2(pct, 1);
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
-            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, Color.white).Shadow(1f, 1f);
+            fill.enabled = pct > 0.001f;
+            var low = run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f;
+            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white).Shadow(1f, 1f);
             hp.rectTransform.Fill();
-            if (run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f) LowHp(bed.rectTransform);
+            if (low) LowHp(bed.rectTransform);
 
             // шар энергии нарисован на самой панели: поверх только число
             var orb = Ui.Img("energy", bar, bg.sprite ? null : Ui.Circle, bg.sprite ? new Color(0, 0, 0, 0) : (Color)new Color32(0x1F, 0x8D, 0x88, 0xFF));
             orb.rectTransform.Box(238, 38, 44, 44);
-            var en = Ui.Label("n", orb.transform, MaxEnergy(run).ToString(), 23, new Color(1, 1, 1, 0.9f), TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
-            en.rectTransform.Fill();
+            // .energy.idle b: та же жирная цифра, что в бою, чуть прозрачнее
+            CombatScreen.EnergyLabel(orb.transform, 23, new Color(1, 1, 1, 0.9f)).text = "<b>" + MaxEnergy(run) + "</b>";
 
             var deck = Ui.Btn("deck", bar, Loc.Tr("Колода") + "\n<size=16><b><color=#FFE08A>" + run.Deck.Count + "</color></b></size>", () => onDeck?.Invoke(), 13, bg.sprite);
             ((RectTransform)deck.transform).Box(297, 40, 76, 40);
@@ -218,12 +230,18 @@ namespace Fitil.Game
         }
 
         // ================= сообщения =================
-        static int stack;
+        // сообщения на экране и их места в столбике: место считается по живым, как в веб-версии (app.querySelectorAll('.toast')),
+        // а не счётчиком: убранное без затухания сообщение (смена экрана) больше не сдвигает следующие на строку вниз
+        static readonly System.Collections.Generic.List<(GameObject go, int slot)> shown = new System.Collections.Generic.List<(GameObject, int)>();
         /// <summary>Где на экране встаёт сообщение (.toast top в style.css): 470, у событий и бесед 100, у награды 512, на титуле 430.</summary>
         public static float ToastTop = 470;
         // та же подсказка повторно (второе нажатие на недоступную карту) встаёт на своё место, а не второй строкой
         static readonly System.Collections.Generic.Dictionary<string, (GameObject go, int slot)> liveToasts = new System.Collections.Generic.Dictionary<string, (GameObject, int)>();
         static readonly System.Collections.Generic.HashSet<int> replaced = new System.Collections.Generic.HashSet<int>();
+
+        /// <summary>Сообщения убраны вместе с экраном (Boot.Clear): Destroy срабатывает в конце кадра, а новое сообщение
+        /// в том же кадре иначе встало бы строкой ниже уходящих.</summary>
+        internal static void ForgetToasts() { shown.Clear(); liveToasts.Clear(); }
 
         /// <summary>Сообщение посреди экрана: висит дольше, если длинное; несколько встают столбиком.</summary>
         public static void Toast(string text)
@@ -238,21 +256,31 @@ namespace Fitil.Game
             var w = Mathf.Min(312, t.preferredWidth + 2);
             rt.Column(0, TextAnchor.MiddleCenter, 14, 14, 7, 8);
             t.Pref(w);
+            t.Balance(w);   // .toast: text-wrap balance, плашка остаётся прежней ширины
             var fit = plate.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             const float h = 40;
-            var slot = stack;
+            shown.RemoveAll(x => !x.go);
+            int slot = 0, others;
             if (liveToasts.TryGetValue(text, out var old) && old.go)
             {
                 slot = old.slot;
                 replaced.Add(old.go.GetInstanceID());
+                shown.RemoveAll(x => x.go == old.go);
                 UnityEngine.Object.Destroy(old.go);
+                others = 0;   // повтор той же подсказки висит обычное время
             }
-            else stack++;
+            else
+            {
+                foreach (var x in shown) slot = Math.Max(slot, x.slot + 1);
+                if (slot > 5) slot = 0;   // веб: столбик ниже 230 точек начинается сверху
+                others = shown.Count;
+            }
+            shown.Add((plate.gameObject, slot));
             liveToasts[text] = (plate.gameObject, slot);
             rt.anchoredPosition = new Vector2(0, -(ToastTop + slot * 6) - Math.Min(slot, 4) * (h - 6));
-            var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, stack - 1) * 0.5f;
+            var life = Mathf.Min(6.5f, 1.5f + Mathf.Max(0, text.Length - 22) * 0.05f) + Mathf.Min(4, others) * 0.5f;
             Boot.Instance.StartCoroutine(Fade(plate.gameObject, life));
         }
 
@@ -263,7 +291,10 @@ namespace Fitil.Game
             Glow.Lamp(bar, 381, 72, 44, 4.3f, 0);
         }
 
-        /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.</summary>
+        /// <summary>Мало здоровья (.herobar.low .hpbar::after): красная кайма и свечение вокруг полоски, дышат прозрачностью.
+        /// Слой ::after шире полоски на 3 точки (скругление 12); кайма — тень 0 0 0 2px снаружи него (3–5 точек от полоски),
+        /// свечение — тень 0 0 12px 3px. Тени снаружи рисуются только за краем слоя, поэтому внутри видна панель героя
+        /// (раньше там были сплошные плашки, их закрывало тёмное ложе полоски, которого в веб-версии нет).</summary>
         public static GameObject LowHp(RectTransform bed)
         {
             var box = Ui.Node("lowhp", bed.parent);
@@ -271,19 +302,58 @@ namespace Fitil.Game
             box.anchoredPosition = bed.anchoredPosition;
             box.sizeDelta = bed.sizeDelta;
             box.SetSiblingIndex(bed.GetSiblingIndex());
-            var glow = Ui.Img("glow", box, Ui.Soft, new Color32(255, 50, 30, 204));
-            glow.type = Image.Type.Sliced;
-            glow.raycastTarget = false;
-            glow.rectTransform.Fill();
-            glow.rectTransform.offsetMin = new Vector2(-17, -17);
-            glow.rectTransform.offsetMax = new Vector2(17, 17);
-            var ring = Ui.Round("ring", box, new Color32(255, 96, 70, 242)).Radius(bed.sizeDelta.y / 2 + 3);
-            ring.raycastTarget = false;
-            ring.rectTransform.Fill();
-            ring.rectTransform.offsetMin = new Vector2(-3, -3);
-            ring.rectTransform.offsetMax = new Vector2(3, 3);
+            var halo = Ui.Img("halo", box, LowHalo, Color.white);
+            halo.type = Image.Type.Sliced;
+            halo.pixelsPerUnitMultiplier = 1;
+            halo.raycastTarget = false;
+            halo.rectTransform.Fill();
+            halo.rectTransform.offsetMin = new Vector2(-3 - HaloPad, -3 - HaloPad);
+            halo.rectTransform.offsetMax = new Vector2(3 + HaloPad, 3 + HaloPad);
             Breath.On(box, 0.15f, 1, 0.9f);
             return box.gameObject;
+        }
+
+        const int HaloPad = 20, HaloR = 12;
+        static Sprite lowHalo;
+
+        // кайма и свечение вокруг скруглённого слоя ::after, точка картинки = точка экрана; середина тянется
+        static Sprite LowHalo
+        {
+            get
+            {
+                if (lowHalo) return lowHalo;
+                const int b = HaloPad + HaloR, n = 2 * b + 2;
+                const float half = n / 2f - HaloPad;   // полуширина слоя ::after в картинке
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n * n];
+                for (var y = 0; y < n; y++)
+                    for (var x = 0; x < n; x++)
+                    {
+                        var qx = Mathf.Abs(x + 0.5f - n / 2f) - (half - HaloR);
+                        var qy = Mathf.Abs(y + 0.5f - n / 2f) - (half - HaloR);
+                        var d = new Vector2(Mathf.Max(qx, 0), Mathf.Max(qy, 0)).magnitude + Mathf.Min(Mathf.Max(qx, qy), 0) - HaloR;
+                        var outside = Mathf.Clamp01(d + 0.5f);
+                        var ring = 0.95f * Mathf.Clamp01(d + 0.5f) * Mathf.Clamp01(2.5f - d);
+                        var glow = 0.8f * Phi((3 - d) / 6f);   // размытие 12px = 2σ, разлёт 3
+                        var a = ring + glow * (1 - ring);
+                        if (a <= 0.0001f) { px[y * n + x] = new Color32(255, 50, 30, 0); continue; }
+                        var g = (96 * ring + 50 * glow * (1 - ring)) / a;
+                        var bl = (70 * ring + 30 * glow * (1 - ring)) / a;
+                        px[y * n + x] = new Color32(255, (byte)Mathf.RoundToInt(g), (byte)Mathf.RoundToInt(bl), (byte)Mathf.RoundToInt(255 * a * outside));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return lowHalo = Sprite.Create(tex, new UnityEngine.Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+            }
+        }
+
+        // доля нормального распределения левее x (край размытой тени)
+        static float Phi(float x)
+        {
+            var t = 1 / (1 + 0.2316419f * Mathf.Abs(x));
+            var poly = t * (0.31938153f + t * (-0.356563782f + t * (1.781477937f + t * (-1.821255978f + t * 1.330274429f))));
+            var tail = 0.39894228f * Mathf.Exp(-x * x / 2) * poly;
+            return x >= 0 ? 1 - tail : tail;
         }
 
         // ================= крупный миг =================
@@ -296,12 +366,30 @@ namespace Fitil.Game
             if (!defs.Relics.TryGetValue(id, out var r)) return;
             Moment("talis", new Vector2(124, 124), body =>
             {
+                // .moment .mrelic: box-shadow 0 0 0 3px var(--ink), 0 0 34px rgba(255, 214, 130, .8) — тёмное кольцо 3 вокруг
+                // золотой каймы и золотое свечение (σ 17, как у box-shadow 34). Их не было: круг стоял без ореола
+                var glow = Ui.DropGlow(Ui.Circle, 17f / 124, out var pad);
+                if (glow)
+                {
+                    var g = Ui.Img("glow", body, glow, new Color32(255, 214, 130, 204));
+                    g.raycastTarget = false;
+                    g.rectTransform.At(new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * 124 * (1 + 2 * pad));
+                }
+                var ink = Ui.Img("ink", body, Ui.Circle, new Color32(0x17, 0x12, 0x1F, 0xFF));
+                ink.rectTransform.Fill();
+                ink.rectTransform.offsetMin = new Vector2(-3, -3);
+                ink.rectTransform.offsetMax = new Vector2(3, 3);
                 var ring = Ui.Img("ring", body, Ui.Circle, new Color32(0xE6, 0xC4, 0x5A, 0xFF));
                 ring.rectTransform.Fill();
-                var disc = Ui.Img("disc", body, Ui.Circle, new Color32(0x2B, 0x25, 0x3D, 0xFF));
+                // фон круга radial-gradient(#3a3150, #1e1a2c): до угла квадрата 116, у края круга — 0,707 пути. Был ровный #2b253d
+                var disc = Ui.Img("disc", body, Ui.Circle, new Color32(0x1E, 0x1A, 0x2C, 0xFF));
                 disc.rectTransform.Fill();
                 disc.rectTransform.offsetMin = new Vector2(4, 4);
                 disc.rectTransform.offsetMax = new Vector2(-4, -4);
+                disc.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+                var mid = Ui.Img("mid", disc.transform, Glow.Radial("mrelicdisc", new[] { 0f, 1f }, new[] { 1f, 0.293f }), new Color32(0x3A, 0x31, 0x50, 0xFF));
+                mid.raycastTarget = false;
+                mid.rectTransform.Fill();
                 var ic = Ui.Img("i", body, "r2/" + id);
                 ic.preserveAspect = true;
                 ic.rectTransform.At(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(92, 92));
@@ -342,6 +430,20 @@ namespace Fitil.Game
             var body = Ui.Node("body", box);
             body.At(new Vector2(0.5f, 0.5f), new Vector2(0, 26), size);
             build(body);
+            if (kind == "up")
+            {
+                // .moment.up .mbody: drop-shadow(0 0 16px rgba(255, 220, 130, .95)) — золотой ореол вокруг улучшенной карты
+                // (у drop-shadow σ = 16). Полоса спада Ui.Soft = 2,5 σ, край формы на 0,29 полосы внутри карты
+                const float band = 16 * 2.5f;
+                var halo = Ui.Img("halo", body, Ui.Soft, new Color32(255, 220, 130, 242));
+                halo.type = Image.Type.Sliced;
+                halo.raycastTarget = false;
+                halo.pixelsPerUnitMultiplier = 16f / band;
+                halo.rectTransform.Fill();
+                halo.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
+                halo.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
+                halo.rectTransform.SetAsFirstSibling();
+            }
             RectTransform sheen = null;
             if (kind == "up")
             {
@@ -472,8 +574,7 @@ namespace Fitil.Game
             yield return new WaitForSeconds(Mathf.Max(0.3f, life - 0.48f));
             for (float t = 0; t < 0.3f && go; t += Time.deltaTime) { cg.alpha = 1 - t / 0.3f; yield return null; }
             if (go) UnityEngine.Object.Destroy(go);
-            if (replaced.Remove(key)) yield break;   // место занял новый показ той же подсказки
-            stack = Math.Max(0, stack - 1);
+            replaced.Remove(key);
         }
 
         /// <summary>Сообщения, которые накопила логика забега (талисманы, покупки, новые друзья).</summary>
@@ -567,6 +668,27 @@ namespace Fitil.Game
             root.offsetMin = new Vector2(400, 400);
             root.offsetMax = new Vector2(-400, -400);
             return shade.gameObject;
+        }
+    }
+
+    /// <summary>«Закрыть» окна-списка (position: sticky; bottom 14 в веб-версии): на 34 ниже последней строки (поле списка 20
+    /// и отступ кнопки 14), но не ниже своего места у нижнего края, куда её поставили при создании.</summary>
+    public sealed class StickyClose : MonoBehaviour
+    {
+        public RectTransform Last;
+        float floor = float.NaN;
+        readonly Vector3[] c = new Vector3[4];
+
+        void LateUpdate()
+        {
+            var rt = (RectTransform)transform;
+            var parent = rt.parent as RectTransform;
+            if (!Last || !parent) return;
+            if (float.IsNaN(floor)) floor = rt.anchoredPosition.y;   // центр кнопки над нижним краем слоя
+            Last.GetWorldCorners(c);
+            var bottom = parent.InverseTransformPoint(c[0]).y - parent.rect.yMin;   // низ последней строки над нижним краем
+            var y = Mathf.Max(floor, bottom - 34 - rt.sizeDelta.y / 2);
+            if (Mathf.Abs(rt.anchoredPosition.y - y) > 0.01f) rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y);
         }
     }
 }

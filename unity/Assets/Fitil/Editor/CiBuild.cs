@@ -165,6 +165,13 @@ namespace Fitil.EditorTools
             }
             SdkSetup.Apply();   // идентификаторы SDK из секретов сборки (или пробные)
             if (target == BuildTarget.Android) Signing();
+            // номер сборки iOS (CFBundleVersion): App Store Connect принимает только больший, чем у прошлой загрузки,
+            // поэтому, как код версии Android, берётся номер прогона; в Xcode его поднимать вручную не нужно
+            if (target == BuildTarget.iOS && int.TryParse(Environment.GetEnvironmentVariable("CI_VERSION_CODE"), out var iosBuild) && iosBuild > 0)
+            {
+                PlayerSettings.iOS.buildNumber = iosBuild.ToString();
+                Debug.Log("CiBuild: номер сборки iOS " + PlayerSettings.iOS.buildNumber + ", версия " + PlayerSettings.bundleVersion);
+            }
             var path = Environment.GetEnvironmentVariable("CI_BUILD_PATH");
             if (string.IsNullOrEmpty(path))
                 path = target == BuildTarget.Android ? "build/Android/LastRay.apk" : "build/" + target;

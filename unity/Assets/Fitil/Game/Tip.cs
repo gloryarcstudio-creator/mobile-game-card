@@ -47,7 +47,7 @@ namespace Fitil.Game
             Text head = null;
             if (!string.IsNullOrEmpty(title)) head = Ui.Label("b", rt, title, 17, Ui.GoldHi, TextAnchor.UpperLeft, true);
             var body = Ui.Label("t", rt, text, 15, Ink, TextAnchor.UpperLeft);
-            body.lineSpacing = 1.05f;
+            body.LineHeight(18.9f / 15);   // .tipb: 15.5px строками 1.22 = 18.9 (было 17.3)
             // ширина по тексту: от 94 до 274 (120–300 в веб-версии вместе с полями)
             var w = Mathf.Clamp(Mathf.Max(body.preferredWidth, head ? head.preferredWidth : 0) + 2, 94, 274);
             body.Pref(w);

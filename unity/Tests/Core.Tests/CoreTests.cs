@@ -153,6 +153,45 @@ namespace Fitil.Tests
             Assert.True(n == 226 * Loc.Langs.Length && bad == 0, $"{bad} из {n} расходятся, первый: {first}");
         }
 
+        // Все величины боя — метка S, как в tools/unity/export_card_text.js: числа гнёзд должны совпасть с метками из desc.
+        sealed class Marks : ISlotSource
+        {
+            const int S = 1000000;
+            public int Block => S; public int Played => S; public int Flame => S; public int DiscCount => S; public int Thorns => S;
+            public int Ginger => S; public int Dog => S; public int Paid => S; public int Burn => S;
+            public int UpInHand(CardInst self) => S; public int UpCount(CardInst self) => S;
+            public int BlkNum(int n) => n; public int ThornsGain(int n) => n; public int BurnNum(int n) => n;
+        }
+
+        /// <summary>Формулы гнёзд боевого текста (CardText.Slots) повторяют desc карт веб-версии на всех языках.</summary>
+        public static void TestCombatSlotsMatchWeb()
+        {
+            int cards = 0, bad = 0;
+            string first = null;
+            foreach (var l in Loc.Langs)
+                foreach (var kv in CardText.Parse(Program.Data($"cardtext.{l}.json")))
+                {
+                    var e = kv.Value;
+                    if (e.Combat == null) continue;
+                    cards++;
+                    for (var u = 0; u < 2; u++)
+                    {
+                        var want = e.SlotMarks[u];
+                        var got = CardText.Slots(kv.Key, u == 1, new CardInst { Id = kv.Key, Up = u == 1, Grow = 1000000, Mult = 1000000 }, new Marks());
+                        var holes = e.Combat[u].Split('@').Length - 1;
+                        var ok = want.Length == 0 ? got == null || got.Length == 0 : got != null && string.Join(",", got) == string.Join(",", want);
+                        if (!ok || holes != want.Length) { bad++; first ??= $"[{l}] {kv.Key}{(u == 1 ? "+" : "")}: {(got == null ? "null" : string.Join(",", got))} вместо {string.Join(",", want)}, гнёзд {holes}"; }
+                    }
+                }
+            Assert.True(cards == 24 * Loc.Langs.Length && bad == 0, $"карт {cards}, расходятся {bad}, первая: {first}");
+        }
+
+        public static void TestFillSlots()
+        {
+            Assert.Equal("Double (4 → 8).", CardText.Fill("Double (⟦@0⟧ → ⟦@1⟧).", new[] { 4, 8 }), "числа");
+            Assert.Equal("Deal ⟦dmg:12:spent⟧ (×3).", CardText.Fill("Deal ⟦dmg:@0:spent⟧ (×⟦@1⟧).", new[] { 12, 3 }), "метка урона");
+        }
+
         public static void TestRenderWithBonus()
         {
             var s = CardText.Render("Deal ⟦dmg:6⟧ damage.", (k, b, sp) => new CardNumber(b + 2, b), v => v.Up ? $"<up>{v.Value}</up>" : v.Value.ToString());

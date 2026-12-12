@@ -60,6 +60,18 @@
   "up": "Zadaj obrażenia równe twojemu Blokowi.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zadaj obrażenia równe twojemu Blokowi (⟦dmg:@0⟧).",
+   "Zadaj obrażenia równe twojemu Blokowi (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Zadaj ⟦dmg:7⟧ pkt. obrażeń. W tej walce jej obrażenia rosną o 4.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. W tej walce jej obrażenia rosną o 3.",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. W tej walce jej obrażenia rosną o 4."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Seria: ⟦dmg:3⟧ pkt. obrażeń, +4 za każdą kartę zagraną wcześniej w tej turze.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Seria: ⟦dmg:@0⟧ pkt. obrażeń, +3 za każdą kartę zagraną wcześniej w tej turze.",
+   "Seria: ⟦dmg:@0⟧ pkt. obrażeń, +4 za każdą kartę zagraną wcześniej w tej turze."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "Wróg jest Podatny na 2 tury. Dobierz 1 kartę. +1 Płomyk.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Wróg jest Podatny na 1 turę. Dobierz 1 kartę. +1 Płomyk.",
+   "Wróg jest Podatny na 2 tury. Dobierz 1 kartę. +1 Płomyk."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Wróg jest Podatny na 2 tury. Dobierz 1 kartę. +1 Płomyk.",
+   "Wróg jest Podatny na 3 tury. Dobierz 1 kartę. +1 Płomyk."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Powtórz poprzednią kartę zagraną w tej turze.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Powtórz poprzednią kartę zagraną w tej turze (⟦last⟧).",
+   "Powtórz poprzednią kartę zagraną w tej turze (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Powtórz poprzednią kartę zagraną w tej turze (jeszcze żadna).",
+   "Powtórz poprzednią kartę zagraną w tej turze (jeszcze żadna)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Wróg jest Podatny na 2 tury.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Wróg jest Podatny na 1 turę.",
+   "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Wróg jest Podatny na 2 tury."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Zadaj ⟦dmg:6⟧ pkt. obrażeń. Wróg jest Podatny na 2 tury.",
+   "Zadaj ⟦dmg:8⟧ pkt. obrażeń. Wróg jest Podatny na 3 tury."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "Wróg jest Podatny na 3 tury. Dobierz 1 kartę.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Wróg jest Podatny na 2 tury. Dobierz 1 kartę.",
+   "Wróg jest Podatny na 3 tury. Dobierz 1 kartę."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Wróg jest Podatny na 3 tury. Dobierz 1 kartę.",
+   "Wróg jest Podatny na 4 tury. Dobierz 1 kartę."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Wydaj wszystkie Płomyki. 9 pkt. obrażeń za każdy.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Wydaj wszystkie Płomyki. 7 pkt. obrażeń za każdy (⟦dmg:@0:spent⟧).",
+   "Wydaj wszystkie Płomyki. 9 pkt. obrażeń za każdy (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Zadaj ⟦dmg:11⟧ pkt. obrażeń. Za każdą turę w ręce: +5 obrażeń.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. Za każdą turę w ręce: +4 obrażeń.",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. Za każdą turę w ręce: +5 obrażeń."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ pkt. obrażeń za każdą kartę zagraną w tej turze, łącznie z tą.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ pkt. obrażeń za każdą kartę zagraną w tej turze, łącznie z tą (×⟦@0⟧).",
+   "⟦dmg:5⟧ pkt. obrażeń za każdą kartę zagraną w tej turze, łącznie z tą (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Podwój swój Blok.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Podwój swój Blok (⟦@0⟧ → ⟦@1⟧).",
+   "Podwój swój Blok (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Zadaj 3 pkt. obrażeń za każdą kartę na stosie odrzuconych.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zadaj 2 pkt. obrażeń za każdą kartę na stosie odrzuconych (⟦dmg:@0⟧).",
+   "Zadaj 3 pkt. obrażeń za każdą kartę na stosie odrzuconych (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "Wróg jest Podatny na 2 tury, Osłabiony na 2 tury i traci 2 pkt. Siły.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Wróg jest Podatny na 2 tury, Osłabiony na 2 tury i traci 2 pkt. Siły.",
+   "Wróg jest Podatny na 2 tury, Osłabiony na 2 tury i traci 2 pkt. Siły."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Wróg jest Podatny na 3 tury, Osłabiony na 2 tury i traci 2 pkt. Siły.",
+   "Wróg jest Podatny na 3 tury, Osłabiony na 2 tury i traci 2 pkt. Siły."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Zadaj ⟦dmg:9⟧ pkt. obrażeń. Za każdą turę w ręce obrażenia się podwajają (do ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. Za każdą turę w ręce obrażenia się podwajają (do ×8).",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń. Za każdą turę w ręce obrażenia się podwajają (do ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Zyskaj 5 pkt. Bloku i jeszcze 3 za każdy Płomyk.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zyskaj 3 pkt. Bloku i jeszcze 2 za każdy Płomyk (⟦blk:@0⟧).",
+   "Zyskaj 5 pkt. Bloku i jeszcze 3 za każdy Płomyk (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Seria: +1 energii za każde 2 karty zagrane przed tą w tej turze. Dobierz 3 karty.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Seria: +1 energii za każde 2 karty zagrane przed tą w tej turze (+⟦@0⟧). Dobierz 2 karty.",
+   "Seria: +1 energii za każde 2 karty zagrane przed tą w tej turze (+⟦@0⟧). Dobierz 3 karty."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Kolce ⟦thorns:3⟧. Zyskaj Blok równy podwojonym Kolcom.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Kolce ⟦thorns:2⟧. Zyskaj Blok równy podwojonym Kolcom (⟦blk:@0⟧).",
+   "Kolce ⟦thorns:3⟧. Zyskaj Blok równy podwojonym Kolcom (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Podwój Podpalenie wroga.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Podwój Podpalenie wroga (⟦@0⟧ → ⟦@1⟧).",
+   "Podwój Podpalenie wroga (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Zadaj 4 pkt. obrażeń za każdy Piernik zjedzony w tej walce.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń: 3 za każdy Piernik zjedzony w tej walce.",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń: 4 za każdy Piernik zjedzony w tej walce."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Zadaj ⟦dmg:6⟧ pkt. obrażeń, +3 za każdą ulepszoną kartę w ręce.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń, +2 za każdą ulepszoną kartę w ręce.",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń, +3 za każdą ulepszoną kartę w ręce."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Zadaj 4 pkt. obrażeń za każdą ulepszoną kartę w talii, ręce i na stosie odrzuconych.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń: 3 za każdą ulepszoną kartę w talii, ręce i na stosie odrzuconych.",
+   "Zadaj ⟦dmg:@0⟧ pkt. obrażeń: 4 za każdą ulepszoną kartę w talii, ręce i na stosie odrzuconych."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Zyskaj 6 pkt. Bloku i jeszcze tyle, ile wynosi Złość Kumpla.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Zyskaj 4 pkt. Bloku i jeszcze tyle, ile wynosi Złość Kumpla (⟦blk:@0⟧).",
+   "Zyskaj 6 pkt. Bloku i jeszcze tyle, ile wynosi Złość Kumpla (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Podwój Złość Kumpla. Gryzie od razu.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Podwój Złość Kumpla (⟦@0⟧ → ⟦@1⟧). Gryzie od razu.",
+   "Podwój Złość Kumpla (⟦@0⟧ → ⟦@1⟧). Gryzie od razu."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Odzyskaj tyle HP, ile oddano jako Cenę w tej walce.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Odzyskaj tyle HP, ile oddano jako Cenę w tej walce (⟦@0⟧).",
+   "Odzyskaj tyle HP, ile oddano jako Cenę w tej walce (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

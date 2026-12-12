@@ -60,6 +60,18 @@
   "up": "Blokun kadar hasar ver.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Blokun kadar hasar ver (⟦dmg:@0⟧).",
+   "Blokun kadar hasar ver (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "⟦dmg:7⟧ hasar ver. Bu dövüşte hasarı 4 artar.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver. Bu dövüşte hasarı 3 artar.",
+   "⟦dmg:@0⟧ hasar ver. Bu dövüşte hasarı 4 artar."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Seri: ⟦dmg:3⟧ hasar, bu tur daha önce oynanan her kart için +4.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Seri: ⟦dmg:@0⟧ hasar, bu tur daha önce oynanan her kart için +3.",
+   "Seri: ⟦dmg:@0⟧ hasar, bu tur daha önce oynanan her kart için +4."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "Düşman 2 tur Savunmasız olur. 1 kart çek. +1 Alev.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Düşman 1 tur Savunmasız olur. 1 kart çek. +1 Alev.",
+   "Düşman 2 tur Savunmasız olur. 1 kart çek. +1 Alev."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Düşman 2 tur Savunmasız olur. 1 kart çek. +1 Alev.",
+   "Düşman 3 tur Savunmasız olur. 1 kart çek. +1 Alev."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Bu tur oynanan önceki kartı tekrarla.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Bu tur oynanan önceki kartı tekrarla (⟦last⟧).",
+   "Bu tur oynanan önceki kartı tekrarla (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Bu tur oynanan önceki kartı tekrarla (henüz yok).",
+   "Bu tur oynanan önceki kartı tekrarla (henüz yok)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "⟦dmg:8⟧ hasar ver. Düşman 2 tur Savunmasız olur.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "⟦dmg:6⟧ hasar ver. Düşman 1 tur Savunmasız olur.",
+   "⟦dmg:8⟧ hasar ver. Düşman 2 tur Savunmasız olur."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "⟦dmg:6⟧ hasar ver. Düşman 2 tur Savunmasız olur.",
+   "⟦dmg:8⟧ hasar ver. Düşman 3 tur Savunmasız olur."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "Düşman 3 tur Savunmasız olur. 1 kart çek.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Düşman 2 tur Savunmasız olur. 1 kart çek.",
+   "Düşman 3 tur Savunmasız olur. 1 kart çek."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Düşman 3 tur Savunmasız olur. 1 kart çek.",
+   "Düşman 4 tur Savunmasız olur. 1 kart çek."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Tüm Alevleri harca. Her biri için 9 hasar.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Tüm Alevleri harca. Her biri için 7 hasar (⟦dmg:@0:spent⟧).",
+   "Tüm Alevleri harca. Her biri için 9 hasar (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "⟦dmg:11⟧ hasar ver. Elde kaldığı her tur: +5 hasar.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver. Elde kaldığı her tur: +4 hasar.",
+   "⟦dmg:@0⟧ hasar ver. Elde kaldığı her tur: +5 hasar."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "Bu dahil, bu tur oynanan her kart için ⟦dmg:5⟧ hasar.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Bu dahil, bu tur oynanan her kart için ⟦dmg:4⟧ hasar (×⟦@0⟧).",
+   "Bu dahil, bu tur oynanan her kart için ⟦dmg:5⟧ hasar (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Blokunu ikiye katla.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Blokunu ikiye katla (⟦@0⟧ → ⟦@1⟧).",
+   "Blokunu ikiye katla (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Iskartadaki her kart için 3 hasar ver.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Iskartadaki her kart için 2 hasar ver (⟦dmg:@0⟧).",
+   "Iskartadaki her kart için 3 hasar ver (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "Düşman 2 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Düşman 2 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder.",
+   "Düşman 2 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Düşman 3 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder.",
+   "Düşman 3 tur Savunmasız, 2 tur Zayıf olur ve 2 Güç kaybeder."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "⟦dmg:9⟧ hasar ver. Elde kaldığı her tur hasarı ikiye katlanır (en çok ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver. Elde kaldığı her tur hasarı ikiye katlanır (en çok ×8).",
+   "⟦dmg:@0⟧ hasar ver. Elde kaldığı her tur hasarı ikiye katlanır (en çok ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "5 Blok ve her Alev için 3 Blok daha kazan.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "3 Blok ve her Alev için 2 Blok daha kazan (⟦blk:@0⟧).",
+   "5 Blok ve her Alev için 3 Blok daha kazan (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Seri: bu tur bundan önce oynanan her 2 kart için +1 enerji. 3 kart çek.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Seri: bu tur bundan önce oynanan her 2 kart için +1 enerji (+⟦@0⟧). 2 kart çek.",
+   "Seri: bu tur bundan önce oynanan her 2 kart için +1 enerji (+⟦@0⟧). 3 kart çek."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Dikenler ⟦thorns:3⟧. Dikenlerinin iki katı kadar Blok kazan.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Dikenler ⟦thorns:2⟧. Dikenlerinin iki katı kadar Blok kazan (⟦blk:@0⟧).",
+   "Dikenler ⟦thorns:3⟧. Dikenlerinin iki katı kadar Blok kazan (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Düşmanın Yanığını ikiye katla.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Düşmanın Yanığını ikiye katla (⟦@0⟧ → ⟦@1⟧).",
+   "Düşmanın Yanığını ikiye katla (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Bu dövüşte yenen her Zencefilli kurabiye için 4 hasar ver.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver: bu dövüşte yenen her Zencefilli kurabiye için 3.",
+   "⟦dmg:@0⟧ hasar ver: bu dövüşte yenen her Zencefilli kurabiye için 4."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "⟦dmg:6⟧ hasar ver, elindeki her geliştirilmiş kart için +3.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver, elindeki her geliştirilmiş kart için +2.",
+   "⟦dmg:@0⟧ hasar ver, elindeki her geliştirilmiş kart için +3."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Destendeki, elindeki ve ıskartadaki her geliştirilmiş kart için 4 hasar ver.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:@0⟧ hasar ver: destendeki, elindeki ve ıskartadaki her geliştirilmiş kart için 3.",
+   "⟦dmg:@0⟧ hasar ver: destendeki, elindeki ve ıskartadaki her geliştirilmiş kart için 4."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "6 Blok ve Dost’un Hiddeti kadar Blok daha kazan.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "4 Blok ve Dost’un Hiddeti kadar Blok daha kazan (⟦blk:@0⟧).",
+   "6 Blok ve Dost’un Hiddeti kadar Blok daha kazan (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Dost’un Hiddetini ikiye katla. Hemen ısırır.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Dost’un Hiddetini ikiye katla (⟦@0⟧ → ⟦@1⟧). Hemen ısırır.",
+   "Dost’un Hiddetini ikiye katla (⟦@0⟧ → ⟦@1⟧). Hemen ısırır."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Bu dövüşte Bedel olarak verdiğin kadar HP yenile.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Bu dövüşte Bedel olarak verdiğin kadar HP yenile (⟦@0⟧).",
+   "Bu dövüşte Bedel olarak verdiğin kadar HP yenile (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

@@ -34,6 +34,12 @@ namespace Fitil.Game
             return true;
         }
 
+        /// <summary>Тур: убрать заставку после снимка 00_cinema.</summary>
+        internal static void TourStop()
+        {
+            foreach (var c in FindObjectsByType<Cinema>(FindObjectsSortMode.None)) Destroy(c.gameObject);
+        }
+
         public static Cinema Play(Defs defs, Action done)
         {
             var go = new GameObject("Cinema");
@@ -87,8 +93,10 @@ namespace Fitil.Game
             bottom.raycastTarget = false;
             bottom.rectTransform.Box(0, BandTop + BH - edge, BW, edge);
             cap = Ui.Node("cap", frame).Box(26, 470, 348, 240);
-            var skip = Ui.Push(inner, Loc.Tr("Пропустить"), Finish, true, 16, 160, 40);
-            ((RectTransform)skip.transform).At(new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(160, 40));
+            // .cine-skip: шириной по подписи (поля 22), высота 37.7 (строка 16 и поля 7), низ в 44 от края экрана
+            var skip = Ui.Push(inner, Loc.Tr("Пропустить"), Finish, true, 16, 160, 38);
+            ((RectTransform)skip.transform).At(new Vector2(0.5f, 0), new Vector2(0, 63), new Vector2(160, 38));
+            skip.FitWidth(44, 0, 360);
             StartCoroutine(FadeIn());
             Show();
         }
@@ -147,10 +155,15 @@ namespace Fitil.Game
             StartCoroutine(Run(layer, cg, rt, h, Vec(Json.Get(sc, "from")), Vec(Json.Get(sc, "to")), dur + 1.2f, shades, old));
 
             Ui.Clear(cap);
+            // .cine-cap p: 21px строками 1.3 (27.3), поле снизу 12, одна под другой. Раньше строки стояли в рамках 58 через 62
+            // по середине: однострочная подпись была на 15 ниже веб-версии, вторая на 38
+            var y = 0f;
             for (var k = 0; k < lines.Count; k++)
             {
                 var t = Ui.Label("line", cap, Loc.Tr(Json.Str(lines[k]) ?? ""), 21, new Color32(0xF4, 0xEA, 0xD2, 0xFF));
-                t.rectTransform.Box(0, k * 62, 348, 58);
+                var hh = t.Lines(1.3f, 348);
+                t.rectTransform.Box(0, y, 348, hh);
+                y += hh + 12;
                 t.color = new Color(t.color.r, t.color.g, t.color.b, 0);
                 StartCoroutine(Line(t, 0.5f + k * 2.3f));
             }
