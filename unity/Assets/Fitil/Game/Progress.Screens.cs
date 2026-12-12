@@ -78,6 +78,8 @@ namespace Fitil.Game
 
         static Texture2D abarTex;
 
+        static Texture2D capGlow;
+
         static Image Bar(Transform parent, int got, int total, float w, float h, bool number)
         {
             if (!number)
@@ -144,19 +146,36 @@ namespace Fitil.Game
                 var under = Color.Lerp(c0, c1, e);
                 VGrad.On(fill, new[] { 0f, e, e, 1f }, Color.Lerp(c0, hl, 0.35f), Color.Lerp(under, hl, 0.35f), under, c1);
             }
-            var glow = Ui.Img("capglow", inner.transform, Ui.Soft, new Color32(0xFF, 0xD6, 0xA0, 0xFF));
+            // ореол черты: box-shadow 0 0 8px (σ 4) у полосы шириной 4 — поперёк erf-профиль, вдоль черта длиннее полосы.
+            // Мягкая плашка Ui.Soft на такой узкой черте сжималась и светила вчетверо сильнее веба
+            if (!capGlow)
+            {
+                const int n = 64;
+                capGlow = new Texture2D(n, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n];
+                var q = 1f / (4f * Mathf.Sqrt(2f));
+                for (var i = 0; i < n; i++)
+                {
+                    var x = (i + 0.5f) / n * 32f - 16f;
+                    var v = 0.5f * (SoftShadow.Erf((x + 2) * q) - SoftShadow.Erf((x - 2) * q));
+                    px[i] = new Color32(0xFF, 0xD6, 0xA0, (byte)Mathf.RoundToInt(255 * Mathf.Clamp01(v)));
+                }
+                capGlow.SetPixels32(px);
+                capGlow.Apply();
+            }
+            var glowGo = new GameObject("capglow", typeof(RectTransform));
+            glowGo.transform.SetParent(inner.transform, false);
+            var glow = glowGo.AddComponent<RawImage>();
+            glow.texture = capGlow;
             glow.raycastTarget = false;
-            glow.type = Image.Type.Sliced;
-            const float band = 8 * 1.25f;   // box-shadow 8px: полоса Ui.Soft 1,25 размытия, край формы на 0,707 полосы снаружи
-            glow.pixelsPerUnitMultiplier = 16f / band;
             var cap = Ui.Img("cap", inner.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
             cap.raycastTarget = false;
-            foreach (var (g, pad) in new[] { (glow.rectTransform, band * 0.707f), (cap.rectTransform, 0f) })
+            foreach (var (g, wd) in new[] { (glow.rectTransform, 32f), (cap.rectTransform, 4f) })
             {
                 g.anchorMin = new Vector2(k, 0);
                 g.anchorMax = new Vector2(k, 1);
                 g.pivot = new Vector2(0.5f, 0.5f);
-                g.sizeDelta = new Vector2(4 + 2 * pad, 4 + 2 * pad);   // черта на 2 выше и ниже заполнения: её обрезает кайма
+                g.sizeDelta = new Vector2(wd, 4);   // черта на 2 выше и ниже заполнения: её обрезает кайма
                 g.anchoredPosition = Vector2.zero;
             }
             Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 0, Ui.WebInk).rectTransform.Fill();

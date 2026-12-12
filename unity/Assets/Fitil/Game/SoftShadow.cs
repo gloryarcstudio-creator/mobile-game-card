@@ -165,7 +165,7 @@ namespace Fitil.Game
         }
 
         // функция ошибок (Абрамовиц и Стиган 7.1.26, точность 1,5e-7)
-        static float Erf(float x)
+        internal static float Erf(float x)
         {
             var s = Mathf.Sign(x);
             x = Mathf.Abs(x);
