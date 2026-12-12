@@ -1335,6 +1335,16 @@ namespace Fitil.Game
             RenderHand();
         }
 
+        /// <summary>Для снимка: рука из этих карт и столько энергии (кристалл цены светится у карт, которые можно сыграть).</summary>
+        public void TourHand(string[] ids, int energy)
+        {
+            C.Hand.Clear();
+            foreach (var id in ids) if (defs.Cards.ContainsKey(id)) C.Hand.Add(new CardInst { Id = id });
+            C.EnergyNow = energy;
+            ApplySnap(C.Snap());
+            RenderHand();
+        }
+
         public void TourNest()
         {
             C.Enemy.Layer = 2;

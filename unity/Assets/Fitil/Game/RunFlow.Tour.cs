@@ -124,6 +124,8 @@ namespace Fitil.Game
             if (Tour.Lang == null || Tour.Lang == "ru")
             {
                 steps.Add(("72_hand10_t1500", () => { Fight(foe, "fight"); combat.TourFullHand(); }));
+                // кристалл цены светится бирюзой у карт, которые можно сыграть; у карт без цены серый круг; прочие тускнеют (.nope)
+                steps.Add(("79_hand_nope_t1500", () => { Fight(foe, "fight"); combat.TourHand(new[] { "strike", "heavy", "icy", "blot", "guard" }, 1); }));
                 steps.Add(("71_statuses_t1500", () => { Fight(foe, "fight"); combat.TourStatuses(); }));
                 foreach (var ms in new[] { 200, 1500 }) steps.Add(("69_nest_t" + ms, () => { Fight("matryoshka", "fight"); combat.TourNest(); }));
             }

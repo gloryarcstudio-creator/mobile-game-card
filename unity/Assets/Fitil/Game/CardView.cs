@@ -54,7 +54,7 @@ namespace Fitil.Game
         public CardInst Card { get; private set; }
         public RectTransform Rect => (RectTransform)transform;
         Text cost, desc;
-        Image glow, shade;
+        Image glow, shade, costGlow, costNone;
 
         /// <summary>Описания карт текущего языка (cardtext.&lt;lang&gt;.json).</summary>
         public static Dictionary<string, CardTextEntry> Texts;
@@ -171,6 +171,26 @@ namespace Fitil.Game
                 if (bestW <= titleW) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
             }
 
+            // #app.skin .card.inhand:not(.nope) .cost:not(.none): кристалл цены карты, которую можно сыграть, светится бирюзой
+            // (box-shadow 0 0 .32em .06em rgba(150,255,235,.85), 0 0 .9em .1em rgba(110,235,215,.45); em — шрифт цены 1,55em карты).
+            // Свечение только снаружи круга камня, поверх рамки. Включает SetPlayable (только в руке)
+            {
+                var gw = L.G[2] * 10f; var gh = L.G[3] * Ratio * 10f;   // камень в em карты
+                costGlow = Ui.Img("costglow", transform, CostGlow(type, gw, gh, out var m), Color.white);
+                costGlow.raycastTarget = false;
+                costGlow.rectTransform.Frac(L.G[0], L.G[1], L.G[2], L.G[3]);
+                costGlow.rectTransform.offsetMin -= new Vector2(m * em, m * em);
+                costGlow.rectTransform.offsetMax += new Vector2(m * em, m * em);
+                costGlow.gameObject.SetActive(false);
+                // .cost.none: у карты без цены серый круг на месте камня (radial-gradient(circle at 40% 35%, #b8b8c4, #5a5a68 65%, #2e2e38),
+                // inset 0 0 0 .1em #1a1418) и всё вместе с крестиком в 0,82 величины
+                costNone = Ui.Img("costnone", transform, NoneDisc(type, 0.155f / gw), Color.white);
+                costNone.raycastTarget = false;
+                costNone.rectTransform.Frac(L.G[0], L.G[1], L.G[2], L.G[3]);
+                costNone.rectTransform.localScale = Vector3.one * 0.82f;
+                costNone.gameObject.SetActive(false);
+            }
+
             cost = Ui.Label("cost", transform, "", Mathf.RoundToInt(em * 1.55f), Color.white, TextAnchor.MiddleCenter, true)
                 // тёмный ореол вокруг цифры (text-shadow 0 0 .2em #000 в веб-версии): на маленьких картах одна тень снизу цифру не держала
                 .Outline(new Color(0, 0, 0, 0.7f), Mathf.Clamp(em * 0.08f, 0.7f, 1.6f)).Shadow(Mathf.Clamp(em * 0.1f, 1f, 1.8f), 1f);
@@ -220,6 +240,8 @@ namespace Fitil.Game
             var cd = defs.Cards[Card.Id];
             var c = combat != null ? combat.PlayCost(Card) : cd.CostOf(Card.Up);
             cost.text = c == null ? "✕" : c.Value.ToString();
+            costNone.gameObject.SetActive(c == null);
+            cost.rectTransform.localScale = Vector3.one * (c == null ? 0.82f : 1f);
             desc.text = Describe(Card, defs, combat);
             // длинное описание сразу мельче (.cdesc.long и .xlong), дальше текст сам ужимается до рамки
             var plain = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "").Length;
@@ -308,12 +330,123 @@ namespace Fitil.Game
         {
             foreach (var g in GetComponentsInChildren<Graphic>(true))
             {
-                if (g == glow || g == lit || g == litRing || g == shade || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                if (g == glow || g == lit || g == litRing || g == shade || g == costGlow || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
                 var keep = g.color.a;
-                if (g is Text) continue;
+                // текст тускнеет вместе с картой (filter: grayscale(.6) brightness(.75) на всей карте). Было: текст не менялся,
+                // а цена краснела — в веб-версии цена белая и тускнеет, как всё остальное
+                if (g is Text)
+                {
+                    var dim = g.GetComponent<Dim>();
+                    if (!can && !dim) g.gameObject.AddComponent<Dim>();
+                    else if (dim) dim.enabled = !can;
+                    continue;
+                }
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);
             }
-            cost.color = can ? Color.white : new Color(1f, 0.55f, 0.5f);
+            costGlow.gameObject.SetActive(can && cost.text != "✕");
+        }
+
+        static readonly Dictionary<string, Sprite> made = new Dictionary<string, Sprite>();
+
+        /// <summary>Свечение кристалла цены: два box-shadow вокруг круга камня (w × h em карты) только снаружи круга.
+        /// m — поле вокруг камня (разлёт + 3σ широкого слоя), на него картинка шире камня с каждой стороны.</summary>
+        static Sprite CostGlow(string key, float w, float h, out float m)
+        {
+            const float F = 1.55f;                       // em шрифта цены в em карты
+            m = 0.1f * F + 3f * 0.45f * F;
+            if (made.TryGetValue("glow " + key, out var sp) && sp) return sp;
+            const float ppe = 16f;                       // текселей на em карты
+            int nx = Mathf.CeilToInt((w + 2 * m) * ppe), ny = Mathf.CeilToInt((h + 2 * m) * ppe);
+            float sx = nx / (w + 2 * m), sy = ny / (h + 2 * m);
+            var mm = m;
+            // покрытие эллипса с полуосями ax, ay (сглаженный край в один тексель)
+            float Cover(int x, int y, float ax, float ay)
+            {
+                float X = (x + 0.5f) / sx - (w / 2 + mm), Y = (y + 0.5f) / sy - (h / 2 + mm);
+                var d = (Mathf.Sqrt(X * X / (ax * ax) + Y * Y / (ay * ay)) - 1f) * Mathf.Min(ax, ay);
+                return Mathf.Clamp01(0.5f - d * ppe);
+            }
+            float[] Layer(float spread, float sigma)
+            {
+                var a = new float[nx * ny];
+                for (var y = 0; y < ny; y++) for (var x = 0; x < nx; x++) a[y * nx + x] = Cover(x, y, w / 2 + spread, h / 2 + spread);
+                Blur(a, nx, ny, sigma * sx, sigma * sy);
+                return a;
+            }
+            var l1 = Layer(0.06f * F, 0.16f * F);        // 0 0 .32em .06em: σ = blur / 2
+            var l2 = Layer(0.1f * F, 0.45f * F);         // 0 0 .9em .1em
+            var c1 = new Color(150 / 255f, 1f, 235 / 255f); var c2 = new Color(110 / 255f, 235 / 255f, 215 / 255f);
+            var px = new Color[nx * ny];
+            for (var y = 0; y < ny; y++)
+                for (var x = 0; x < nx; x++)
+                {
+                    var i = y * nx + x;
+                    float a1 = 0.85f * l1[i], a2 = 0.45f * l2[i] * (1 - a1);   // первая тень поверх второй
+                    var a = a1 + a2;
+                    var col = a > 0 ? (c1 * a1 + c2 * a2) / a : c1;
+                    col.a = a * (1 - Cover(x, y, w / 2, h / 2));               // внутри круга камня тени нет
+                    px[i] = col;
+                }
+            var tex = new Texture2D(nx, ny, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            tex.SetPixels(px);
+            tex.Apply();
+            return made["glow " + key] = Sprite.Create(tex, new Rect(0, 0, nx, ny), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        /// <summary>Гауссово размытие по строкам и столбцам (σ в текселях).</summary>
+        static void Blur(float[] a, int nx, int ny, float sgx, float sgy)
+        {
+            float[] Kernel(float sg, out int r)
+            {
+                r = Mathf.CeilToInt(sg * 3f);
+                var k = new float[2 * r + 1]; var sum = 0f;
+                for (var i = -r; i <= r; i++) sum += k[i + r] = Mathf.Exp(-i * i / (2 * sg * sg));
+                for (var i = 0; i < k.Length; i++) k[i] /= sum;
+                return k;
+            }
+            var kx = Kernel(sgx, out var rx); var ky = Kernel(sgy, out var ry);
+            var t = new float[a.Length];
+            for (var y = 0; y < ny; y++)
+                for (var x = 0; x < nx; x++)
+                {
+                    var v = 0f;
+                    for (var i = -rx; i <= rx; i++) { var xx = x + i; if (xx >= 0 && xx < nx) v += a[y * nx + xx] * kx[i + rx]; }
+                    t[y * nx + x] = v;
+                }
+            for (var y = 0; y < ny; y++)
+                for (var x = 0; x < nx; x++)
+                {
+                    var v = 0f;
+                    for (var i = -ry; i <= ry; i++) { var yy = y + i; if (yy >= 0 && yy < ny) v += t[yy * nx + x] * ky[i + ry]; }
+                    a[y * nx + x] = v;
+                }
+        }
+
+        /// <summary>Серый круг цены у карты без цены (.cost.none): ring — кольцо inset .1em цены в долях ширины камня.</summary>
+        static Sprite NoneDisc(string key, float ring)
+        {
+            if (made.TryGetValue("none " + key, out var sp) && sp) return sp;
+            const int n = 64;
+            var stops = new[] { 0f, 0.65f, 1f };
+            var cols = new[] { new Color32(0xB8, 0xB8, 0xC4, 0xFF), new Color32(0x5A, 0x5A, 0x68, 0xFF), new Color32(0x2E, 0x2E, 0x38, 0xFF) };
+            var far = Mathf.Sqrt(0.6f * 0.6f + 0.65f * 0.65f);   // circle at 40% 35%: до дальнего угла
+            var px = new Color[n * n];
+            for (var y = 0; y < n; y++)
+                for (var x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n, v = 1f - (y + 0.5f) / n;
+                    var t = Mathf.Sqrt((u - 0.4f) * (u - 0.4f) + (v - 0.35f) * (v - 0.35f)) / far;
+                    Color c = t < stops[1] ? Color.Lerp(cols[0], cols[1], t / stops[1]) : Color.Lerp(cols[1], cols[2], (t - stops[1]) / (1 - stops[1]));
+                    var r = Mathf.Sqrt((u - 0.5f) * (u - 0.5f) + (v - 0.5f) * (v - 0.5f)) * 2f;   // 1 — край круга
+                    var inRing = Mathf.Clamp01((r - (1f - 2f * ring)) * n / 2f + 0.5f);
+                    c = Color.Lerp(c, new Color32(0x1A, 0x14, 0x18, 0xFF), inRing);
+                    c.a = Mathf.Clamp01((1f - r) * n / 2f + 0.5f);
+                    px[y * n + x] = c;
+                }
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            tex.SetPixels(px);
+            tex.Apply();
+            return made["none " + key] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
         }
     }
 }
