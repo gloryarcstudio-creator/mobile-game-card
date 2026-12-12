@@ -66,8 +66,42 @@ namespace Fitil.Game
             return new Sheet { List = list, Tabs = tabs, Scroll = list.parent.GetComponent<ScrollRect>() };
         }
 
-        static void Bar(Transform parent, int got, int total, float w, float h, bool number)
+        static Texture2D abarTex;
+
+        static Image Bar(Transform parent, int got, int total, float w, float h, bool number)
         {
+            if (!number)
+            {
+                // .abar: 6 вместе с чёрной каймой 1 (radius 4), внутри #120f19, заполнение linear-gradient(90deg, #b08a2a, #f3d27c)
+                // по длине самого заполнения. Была ровная тёмная полоса без каймы и ровное золото
+                var box = Ui.Round("bar", parent, Color.black).Radius(4);
+                box.Pref(w, h);
+                var bed = Ui.Round("bed", box.transform, new Color32(0x12, 0x0F, 0x19, 0xFF)).Radius(3);
+                bed.rectTransform.Fill();
+                bed.rectTransform.offsetMin = new Vector2(1, 1);
+                bed.rectTransform.offsetMax = new Vector2(-1, -1);
+                var kk = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
+                if (kk > 0)
+                {
+                    if (!abarTex)
+                    {
+                        abarTex = new Texture2D(2, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                        abarTex.SetPixels32(new[] { new Color32(0xB0, 0x8A, 0x2A, 0xFF), new Color32(0xF3, 0xD2, 0x7C, 0xFF) });
+                        abarTex.Apply();
+                    }
+                    var fillGo = new GameObject("fill", typeof(RectTransform));
+                    fillGo.transform.SetParent(bed.transform, false);
+                    var raw = fillGo.AddComponent<RawImage>();
+                    raw.texture = abarTex;
+                    raw.uvRect = new Rect(0.25f, 0, 0.5f, 1);   // от середины первой точки до середины второй: ровно от #b08a2a до #f3d27c
+                    raw.raycastTarget = false;
+                    var fr = raw.rectTransform;
+                    fr.anchorMin = Vector2.zero;
+                    fr.anchorMax = new Vector2(kk, 1);
+                    fr.offsetMin = fr.offsetMax = Vector2.zero;
+                }
+                return box;
+            }
             var bar = Ui.Round("bar", parent, number ? (Color)new Color32(0x24, 0x1D, 0x2E, 0xFF) : new Color32(0x12, 0x0F, 0x19, 0xFF));
             bar.Pref(w, h);
             if (number) bar.Radius(4).Outline(Ui.Ink, 2f);   // .achbar: border 2px solid var(--ink)
@@ -92,6 +126,7 @@ namespace Fitil.Game
                 r.offsetMin = r.offsetMax = Vector2.zero;
             }
             if (number) Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f).rectTransform.Fill();
+            return bar;
         }
 
         static void Tab(RectTransform tabs, string name, string sub, bool on, float w, Action pick)
@@ -253,8 +288,25 @@ namespace Fitil.Game
             var stars = Json.Int(Json.Get(a, "stars"));
             if (stars > 0)
             {
-                var st = Ui.Label("stars", port, new string('★', stars), 12, Ui.Gold).Shadow(1f);
-                st.rectTransform.Box(0, 54, 71, 16);
+                // .arank: внизу окошка тёмная полоса 23 (linear-gradient(transparent, rgba(8, 8, 16, .82) 55%)), на ней звёзды 14px —
+                // золотые (#f3d27c), у неполученного светло-серые (#c9c2d6), с тенью 0 1px 0 и тёмным ореолом 4px и 2px.
+                // Были мелкие (12) золотые звёзды без подложки
+                var band = Ui.Img("rankbg", port, (Sprite)null, Color.white);
+                band.raycastTarget = false;
+                band.rectTransform.anchorMin = Vector2.zero;
+                band.rectTransform.anchorMax = new Vector2(1, 0);
+                band.rectTransform.pivot = new Vector2(0.5f, 0);
+                band.rectTransform.sizeDelta = new Vector2(0, 23);
+                band.rectTransform.anchoredPosition = Vector2.zero;
+                VGrad.On(band, new[] { 0f, 0.55f, 1f }, new Color(8 / 255f, 8 / 255f, 16 / 255f, 0), new Color(8 / 255f, 8 / 255f, 16 / 255f, 0.82f), new Color(8 / 255f, 8 / 255f, 16 / 255f, 0.82f));
+                var st = Ui.Label("stars", port, new string('★', stars), 14, done ? new Color32(0xF3, 0xD2, 0x7C, 0xFF) : new Color32(0xC9, 0xC2, 0xD6, 0xFF), TextAnchor.MiddleCenter)
+                    .Halo(0, 1, 0, Color.black).Halo(0, 0, 4, Color.black).Halo(0, 0, 2, Color.black);
+                st.raycastTarget = false;
+                st.rectTransform.anchorMin = Vector2.zero;
+                st.rectTransform.anchorMax = new Vector2(1, 0);
+                st.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                st.rectTransform.sizeDelta = new Vector2(0, 16);
+                st.rectTransform.anchoredPosition = new Vector2(0, 9);
             }
             if (done && Num(Got, Id(a)) > since)
             {
@@ -275,9 +327,21 @@ namespace Fitil.Game
             nameT.Balance(TextW).Pref(TextW);   // .atext h3: text-wrap balance
             var desc = (Json.Str(Json.Get(a, "desc")) ?? "").Replace("{p}", "<color=#F3D27C>" + Fmt(p) + "/" + Fmt(goal) + "</color>");
             var d = Ui.Label("desc", text, desc, tight ? 13 : 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft);
-            d.LineHeight(tight ? 14.85f / 13 : 16.675f / 14);   // .atext p: строки 16.7 (в тесной строке 14.85); было 14.6
-            d.Pref(TextW);
-            if (!done && goal > 1) Bar(text, p, goal, TextW, 6, false);
+            // .atext p: строки 16.7 (в тесной строке 14.85), рамка ровно на строки (Ui.Lines): своя высота строки шрифта
+            // больше, и описание стояло на 6 ниже веба, а полоса под ним — вплотную
+            d.Lines(tight ? 14.85f / 13 : 16.675f / 14, TextW);
+            if (!done && goal > 1)
+            {
+                // .abar: margin-top 5 (между описанием и полосой): в столбике зазор 3, полоса 6 стоит внизу места 8
+                var holder = Ui.Node("abar", text);
+                holder.Pref(TextW, 8);
+                var br = Bar(holder, p, goal, TextW, 6, false).rectTransform;
+                br.anchorMin = Vector2.zero;
+                br.anchorMax = new Vector2(1, 0);
+                br.pivot = new Vector2(0.5f, 0);
+                br.sizeDelta = new Vector2(0, 6);
+                br.anchoredPosition = Vector2.zero;
+            }
 
             if (done)
             {
