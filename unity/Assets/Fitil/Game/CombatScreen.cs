@@ -342,7 +342,8 @@ namespace Fitil.Game
 
             Bar(root, 50, 437, 300, 16, out eFill, out eTrail, out eHpText, false);
 
-            eBlock = Badge(root, "eblk", 30, 426, out eBlockText, 1);
+            // .eblk: 32×32, left -16, top -10 от рамки .ehp (бордюр 2): 36, 429
+            eBlock = Badge(root, "eblk", 36, 429, 32, out eBlockText);
 
             eStatus = Ui.Node("estatus", root).Box(4, 459, 392, 22);
             CenterPivot(eStatus);
@@ -395,7 +396,8 @@ namespace Fitil.Game
             ((RectTransform)lampHit.transform).Fill();
 
             Bar(heroBar, 108, 50, 110, 19, out hFill, out hTrail, out hHpText, true);
-            hBlock = Badge(heroBar, "hblk", 80, 42, out hBlockText, 1);
+            // .hblk: 34×34 у правого конца полосы здоровья (right -10, top -12 от .hpbar 108, 50, 110×19), а не у сердца
+            hBlock = Badge(heroBar, "hblk", 108 + 110 + 10 - 34, 50 - 12, 34, out hBlockText);
 
             // шар энергии нарисован на самой панели героя: поверх только число
             var barArt = Ui.Art("ui2/herobar");
@@ -518,13 +520,15 @@ namespace Fitil.Game
         }
 
         /// <summary>Значок защиты с числом рядом с полоской здоровья.</summary>
-        static GameObject Badge(Transform parent, string name, float x, float y, out Text text, int _)
+        static GameObject Badge(Transform parent, string name, float x, float y, float size, out Text text)
         {
             var img = Ui.Img(name, parent, "it/block");
             img.preserveAspect = true;
-            img.rectTransform.Box(x, y, 34, 34);
+            img.rectTransform.Box(x, y, size, size);
             if (!img.sprite) { img.sprite = Ui.Circle; img.color = new Color32(0x4A, 0x6A, 0xA8, 0xFF); }
-            text = Ui.Label("n", img.transform, "", 16, Color.white, TextAnchor.MiddleCenter, true).Shadow(1.5f, 1f);
+            // .hblk b, .eblk b: Neucha жирный 14 цвета текста, тень 0 1px 2px #000 (было: Kurale 16 белым с жёсткой тенью)
+            text = Ui.Label("n", img.transform, "", 14, Ui.Paper, TextAnchor.MiddleCenter).Halo(0, 1, 2, Color.black);
+            text.fontStyle = FontStyle.Bold;
             text.rectTransform.Fill();
             img.gameObject.SetActive(false);
             return img.gameObject;
@@ -683,6 +687,8 @@ namespace Fitil.Game
             {
                 var t = status ? Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft) : Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true);   // .it b: без тени
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                // .it b: Kurale жирный 20 (b), было обычное начертание — цифры тоньше и ниже на 2 px
+                if (it) t.fontStyle = FontStyle.Bold;
             }
             if (status) StatusLook(plate.transform, hero, dense);
             ChipChanged(row, icon, text, plate.rectTransform);
