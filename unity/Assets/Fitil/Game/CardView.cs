@@ -81,7 +81,7 @@ namespace Fitil.Game
         {
             var holder = Ui.Node(name, transform);
             holder.Frac(box[0], box[1], box[2], box[3]);
-            var t = Ui.Label("t", holder, text, Mathf.RoundToInt(size * Super), color, TextAnchor.MiddleCenter, titleFont).Shadow(Super).Fit(5 * Super);
+            var t = Ui.Label("t", holder, text, Mathf.RoundToInt(size * Super), color, TextAnchor.MiddleCenter, titleFont).Fit(5 * Super);
             // склейку текста карты ставит Refresh сам (в вебе на карте клеится только число, и то снимается, если текст не встаёт в рамку)
             if (t is GText g) g.NoGlue();
             var rt = t.rectTransform;
@@ -201,6 +201,10 @@ namespace Fitil.Game
                 }
                 if (bestW <= tBox.x) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
             }
+            // #app.skin .card .ctitle: text-shadow 0 .08em 0 #000, 0 0 .3em rgba(0, 0, 0, .85) — em названия, в точках надписи это доли кегля.
+            // Было: одна жёсткая тень на точку вниз, без тёмного ореола, и буквы на плашке читались бледнее веба
+            var tf = title.fontSize;
+            title.Halo(0, 0.08f * tf, 0, Color.black).Halo(0, 0, 0.3f * tf, new Color(0, 0, 0, 0.85f), true);
 
             // #app.skin .card.inhand:not(.nope) .cost:not(.none): кристалл цены карты, которую можно сыграть, светится бирюзой
             // (box-shadow 0 0 .32em .06em rgba(150,255,235,.85), 0 0 .9em .1em rgba(110,235,215,.45); em — шрифт цены 1,55em карты).
@@ -223,8 +227,9 @@ namespace Fitil.Game
             }
 
             cost = Ui.Label("cost", transform, "", Mathf.RoundToInt(em * 1.55f), Color.white, TextAnchor.MiddleCenter, true)
-                // тёмный ореол вокруг цифры (text-shadow 0 0 .2em #000 в веб-версии): на маленьких картах одна тень снизу цифру не держала
-                .Outline(new Color(0, 0, 0, 0.7f), Mathf.Clamp(em * 0.08f, 0.7f, 1.6f)).Shadow(Mathf.Clamp(em * 0.1f, 1f, 1.8f), 1f);
+                // #app.skin .card .cost: text-shadow 0 0 .2em #000, 0 .07em 0 #000, 0 0 .5em rgba(0, 0, 0, .7) (em цены).
+                // Было: Outline .7 и жёсткая тень — кайма резче и без широкого тёмного облака
+                .Halo(0, 0, 0.2f * em * 1.55f, Color.black).Halo(0, 0.07f * em * 1.55f, 0, Color.black).Halo(0, 0, 0.5f * em * 1.55f, new Color(0, 0, 0, 0.7f));
             cost.rectTransform.Frac(L.G[0], L.G[1], L.G[2], L.G[3]);
 
             descEm = em;
@@ -232,6 +237,8 @@ namespace Fitil.Game
             lay = L;
             descBox = new Vector2(L.D[2] * width, L.D[3] * hgt);
             desc = SuperLabel("desc", L.D, width, hgt, 0, "", em, Ui.Paper, false);
+            // .cdesc: text-shadow 0 .06em .12em #000 (было: жёсткая тень на точку вниз)
+            desc.Halo(0, 0.06f * desc.fontSize, 0.12f * desc.fontSize, Color.black, true);
             desc.lineSpacing = 0.95f;
 
             // подпись типа (.ctype): у атаки — прямо на нарисованной ленте, у остальных — тёмная плашка с золотой каймой.

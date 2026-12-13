@@ -25,11 +25,13 @@ namespace Fitil.Game
         Texture2D tex;
         Vector2 cloudMin;
 
-        /// <summary>Добавить слой text-shadow: x y blur цвет (как в CSS: y вниз, blur — длина размытия).</summary>
-        public SoftShadow Add(float x, float y, float blur, Color c)
+        /// <summary>Добавить слой text-shadow: x y blur цвет (как в CSS: y вниз, blur — длина размытия).
+        /// ring — кольцо копий букв при любом размытии: у надписи, набранной крупно и уменьшенной (текст карт), размытие
+        /// в её точках втрое больше экранного, а на экране оно узкое.</summary>
+        public SoftShadow Add(float x, float y, float blur, Color c, bool ring = false)
         {
             var l = new Layer { Off = new Vector2(x, -y), Sigma = blur / 2, C = c };
-            (l.Sigma > 3 ? wide : narrow).Add(l);
+            (l.Sigma > 3 && !ring ? wide : narrow).Add(l);
             if (graphic) graphic.SetVerticesDirty();
             shownMax = shownMin = Vector2.zero;
             return this;

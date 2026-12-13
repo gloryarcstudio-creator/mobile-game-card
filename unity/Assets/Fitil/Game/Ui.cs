@@ -747,11 +747,11 @@ namespace Fitil.Game
         }
 
         /// <summary>Слой мягкой тени text-shadow: x y blur цвет, как в CSS (SoftShadow). Слои идут в порядке CSS, первый сверху.</summary>
-        public static T Halo<T>(this T t, float x, float y, float blur, Color c) where T : Text
+        public static T Halo<T>(this T t, float x, float y, float blur, Color c, bool ring = false) where T : Text
         {
             var s = t.GetComponent<SoftShadow>();
             if (!s) s = t.gameObject.AddComponent<SoftShadow>();
-            s.Add(x, y, blur, c);
+            s.Add(x, y, blur, c, ring);
             return t;
         }
 
