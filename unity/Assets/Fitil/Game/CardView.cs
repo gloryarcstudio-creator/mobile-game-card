@@ -294,18 +294,23 @@ namespace Fitil.Game
         }
 
         /// <summary>Тесно ли описанию (fitCards): строки по середине рамки описания выходят выше низа рисунка или ниже верха
-        /// ярлыка вида карты (с запасом 0,8% высоты карты), или слово шире рамки. lh — высота строки в долях em.</summary>
+        /// ярлыка вида карты (с запасом 0,8% высоты карты), или слово шире рамки. lh — высота строки в долях em.
+        /// Веб меряет целыми точками (offsetTop, offsetHeight), и на границе решает округление: три строки «Ламповое стекло»
+        /// отстоят от ярлыка на 1 точку при запасе 1,008 — тесно. Здесь те же округления.</summary>
         bool Tight(float lh)
         {
             var rt = desc.rectTransform;
             var k = rt.localScale.x;
             var g = desc.cachedTextGeneratorForLayout;
             g.Populate(desc.text, desc.GetGenerationSettings(new Vector2(rt.sizeDelta.x, 100000)));
+            float R(float v) => Mathf.Floor(v + 0.5f);
             var h = Mathf.Max(1, g.lineCount) * descEm * lh;
-            var mid = (lay.D[1] + lay.D[3] / 2) * cardH;
-            var artBottom = (lay.A[1] + lay.A[3]) * cardH;
-            var typeTop = lay.YT * cardH - 0.54f * descEm;   // ярлык .ctype 1,08em высотой, по середине на YT
-            if (mid + h / 2 > typeTop - cardH * 0.008f || mid - h / 2 < artBottom) return true;
+            var boxH = lay.D[3] * cardH;
+            var top = R(lay.D[1] * cardH) + R((boxH - h) / 2);   // строки по середине рамки (flex, align-items: center)
+            var bottom = top + R(h);
+            var artBottom = R(lay.A[1] * cardH) + R(lay.A[3] * cardH);
+            var typeTop = R(lay.YT * cardH) - R(1.077f * descEm) / 2;   // ярлык .ctype 1,077em высотой, по середине на YT
+            if (typeTop - bottom < cardH * 0.008f || top < artBottom) return true;
             var gs = desc.GetGenerationSettings(Vector2.zero);
             var text = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "");
             foreach (var w in text.Split(' ', '\n'))
