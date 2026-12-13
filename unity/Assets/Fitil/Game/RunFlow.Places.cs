@@ -368,24 +368,30 @@ namespace Fitil.Game
             Apply(0);
         }
 
+        /// <summary>Для снимка: сопение и буква стоят на доле TourT цикла до TourUntil (realtime).</summary>
+        public static float TourT = -1, TourUntil;
+
         void Update()
         {
             age += Time.unscaledDeltaTime;
-            Apply(age % 2f / 2f);
+            Apply(TourT >= 0 && Time.realtimeSinceStartup < TourUntil ? TourT : age % 2f / 2f);
         }
+
+        // snore: 0 → 50% scale(1.04, .97) → 100%, ease на каждом отрезке
+        static readonly float[] SnoreAt = { 0, 0.5f, 1 }, SnoreV = { 0, 1, 0 };
+        // zrise: 0, 28% — внизу и маленькая; 100% — translate(24px, -50px) scale(1.15) rotate(10deg); ease-out на отрезке
+        static readonly float[] ZAt = { 0, 0.28f, 1 }, ZV = { 0, 0, 1 };
+        // прозрачность: 0 до 28%, 1 на 42%, .85 на 80%, 0 в конце; ease-out на каждом отрезке
+        static readonly float[] ZaAt = { 0, 0.28f, 0.42f, 0.8f, 1 }, ZaV = { 0, 0, 1, 0.85f, 0 };
 
         void Apply(float t)
         {
-            // snore: к середине вдоха сундук чуть шире и ниже
-            var b = Mathf.Sin(t * Mathf.PI);
-            b *= b;
+            var b = Anim.Key(t, SnoreAt, SnoreV, Anim.Ease);
             rt.localScale = new Vector3(1 + 0.04f * b, 1 - 0.03f * b, 1);
-            // zrise: буква ждёт до 28%, потом всплывает вправо вверх, растёт и тает
-            var k = Mathf.Clamp01((t - 0.28f) / 0.72f);
-            var e = 1 - (1 - k) * (1 - k);
-            var a = t < 0.28f ? 0 : t < 0.42f ? (t - 0.28f) / 0.14f : t < 0.8f ? 1 - 0.15f * (t - 0.42f) / 0.38f : 0.85f * (1 - (t - 0.8f) / 0.2f);
-            // left: 70%, top: 6% рамки 170×170; буква 32 px
-            z.anchoredPosition = new Vector2(119 + 9 + 24 * e, -(10 + 16) - 10 + 60 * e + RunFlow.ChestDrop);   // от места сундука, картинка опущена
+            var e = Anim.Key(t, ZAt, ZV, Anim.EaseOut);
+            var a = Anim.Key(t, ZaAt, ZaV, Anim.EaseOut);
+            // left: 70%, top: 6% рамки 170×170; «z» Kurale 32 px: ширина 13,9, высота строки 32, вращение и рост от её середины
+            z.anchoredPosition = new Vector2(119 + 6.95f + 24 * e, -(10.2f + 16) - 10 + 60 * e + RunFlow.ChestDrop);   // от места сундука, картинка опущена
             z.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.15f, e);
             z.localRotation = Quaternion.Euler(0, 0, -Mathf.Lerp(-8, 10, e));
             var c = label.color; c.a = a; label.color = c;
