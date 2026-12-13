@@ -1247,6 +1247,87 @@ namespace Fitil.Game
             }
         }
 
+        static readonly Dictionary<int, (Sprite sp, Rect vb)> flames = new Dictionary<int, (Sprite sp, Rect vb)>();
+
+        /// <summary>Art.flame(k) веб-версии крупно: flameShape(50, 44, 1.2k) в viewBox 100 (у svg overflow visible, язык выходит
+        /// за рамку). vb — кусок viewBox, который занимает картинка (x, y сверху, ширина, высота). Заливка строками, контур
+        /// по отрезкам: на большой картинке проверка каждой точки по всему контуру была бы долгой.</summary>
+        public static Sprite FlameArt(float k, out Rect vb)
+        {
+            var key = Mathf.RoundToInt(k * 100);
+            if (flames.TryGetValue(key, out var f) && f.sp) { vb = f.vb; return f.sp; }
+            var s = 1.2f * k;
+            const float x0 = 50, y0 = 44, ppu = 2f, half = 1.5f;
+            const int ss = 3;
+            var outer = QPath(x0, y0 + 26 * s, s, new float[] { -20, -8, -14, -28, 4, -12, 10, -22, 2, 12, 8, 14, 2, -12, 10, -18, 14, 22, 6, 38, -6, 12, -20, 16 });
+            var inner = QPath(x0, y0 + 22 * s, s, new float[] { -8, -6, -4, -16, 4, 4, 6, 6, 2, -6, 4, -10, 8, 12, -6, 20 });
+            float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+            foreach (var v in outer) { minX = Mathf.Min(minX, v.x); minY = Mathf.Min(minY, v.y); maxX = Mathf.Max(maxX, v.x); maxY = Mathf.Max(maxY, v.y); }
+            minX -= 2.5f; minY -= 2.5f; maxX += 2.5f; maxY += 2.5f;
+            int w = Mathf.CeilToInt((maxX - minX) * ppu), h = Mathf.CeilToInt((maxY - minY) * ppu);
+            int W = w * ss, H = h * ss;
+            var step = 1f / (ppu * ss);
+            var cls = new byte[W * H];   // 1 язык, 2 контур, 3 серединка
+            void Fill(List<Vector2> poly, byte val)
+            {
+                var xs = new List<float>();
+                for (var j = 0; j < H; j++)
+                {
+                    var y = minY + (j + 0.5f) * step;
+                    xs.Clear();
+                    for (int i = 0, m = poly.Count - 1; i < poly.Count; m = i++)
+                    {
+                        Vector2 a = poly[i], b = poly[m];
+                        if ((a.y > y) != (b.y > y)) xs.Add(a.x + (y - a.y) * (b.x - a.x) / (b.y - a.y));
+                    }
+                    xs.Sort();
+                    for (var q = 0; q + 1 < xs.Count; q += 2)
+                    {
+                        int i0 = Mathf.Max(0, Mathf.CeilToInt((xs[q] - minX) / step - 0.5f)), i1 = Mathf.Min(W - 1, Mathf.FloorToInt((xs[q + 1] - minX) / step - 0.5f));
+                        for (var i = i0; i <= i1; i++) cls[j * W + i] = val;
+                    }
+                }
+            }
+            Fill(outer, 1);
+            for (int i = 0, m = outer.Count - 1; i < outer.Count; m = i++)
+            {
+                Vector2 a = outer[m], ab = outer[i] - a;
+                int ia = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, a.x + ab.x) - half - minX) / step)), ib = Mathf.Min(W - 1, Mathf.CeilToInt((Mathf.Max(a.x, a.x + ab.x) + half - minX) / step));
+                int ja = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.y, a.y + ab.y) - half - minY) / step)), jb = Mathf.Min(H - 1, Mathf.CeilToInt((Mathf.Max(a.y, a.y + ab.y) + half - minY) / step));
+                var len2 = Mathf.Max(1e-6f, ab.sqrMagnitude);
+                for (var j = ja; j <= jb; j++)
+                    for (var ii = ia; ii <= ib; ii++)
+                    {
+                        var p = new Vector2(minX + (ii + 0.5f) * step, minY + (j + 0.5f) * step);
+                        var t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / len2);
+                        if ((a + ab * t - p).sqrMagnitude <= half * half) cls[j * W + ii] = 2;
+                    }
+            }
+            Fill(inner, 3);   // серединка лежит поверх контура
+            var cols = new[] { new Color(0, 0, 0, 0), (Color)new Color32(0xFF, 0xB2, 0x3E, 255), (Color)new Color32(0x17, 0x12, 0x1F, 255), (Color)new Color32(0xFF, 0xE3, 0x8A, 255) };
+            var px = new Color32[w * h];
+            for (var y = 0; y < h; y++)
+                for (var x = 0; x < w; x++)
+                {
+                    float r = 0, g = 0, b = 0, a = 0;
+                    for (var sy = 0; sy < ss; sy++)
+                        for (var sx = 0; sx < ss; sx++)
+                        {
+                            var c = cls[(y * ss + sy) * W + x * ss + sx];
+                            if (c == 0) continue;
+                            r += cols[c].r; g += cols[c].g; b += cols[c].b; a += 1;
+                        }
+                    px[(h - 1 - y) * w + x] = a > 0 ? (Color32)new Color(r / a, g / a, b / a, a / (ss * ss)) : new Color32(0, 0, 0, 0);
+                }
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            tex.SetPixels32(px);
+            tex.Apply();
+            vb = new Rect(minX, minY, maxX - minX, maxY - minY);
+            var sp = Sprite.Create(tex, new UnityEngine.Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            flames[key] = (sp, vb);
+            return sp;
+        }
+
         // путь из квадратичных кривых q (dx1 dy1 dx dy) от точки (x, y), каждая кривая — 12 отрезков; масштаб s
         static List<Vector2> QPath(float x, float y, float s, float[] q)
         {

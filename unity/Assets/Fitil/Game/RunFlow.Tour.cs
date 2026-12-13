@@ -168,6 +168,8 @@ namespace Fitil.Game
                 }));
                 // нарисованная гибель врага: тень под ним тает за длину ролика
                 steps.Add(("79_enemy_death_t2600", () => { Fight(foe, "fight"); combat.TourDeath(); }));
+                // «Вспышка!» лампы: большой огонёк и подпись над врагом (.burst), на 30 % пути (веб: /tmp/w/burst.js, 270 мс)
+                steps.Add(("79_burst", () => { Fight(foe, "fight"); combat.TourBurst(0.3f); }));
                 // новый экран проявляется (opacity 0 → 1 за 260 мс): путь сразу после боя
                 steps.Add(("79_screen_in_t100", () => Map()));
                 // купленная карта летит к кнопке «Колода» (flyToDeck): кадр на середине полёта (веб: /tmp/w/flydeck.js, 230 мс)

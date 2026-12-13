@@ -182,6 +182,7 @@ namespace Fitil.Game
             fx.Targets["lamp"] = lampRt;
             fx.Targets["energy"] = orbRt;
             FxPlayer.Warm("bonk", "shield", "claw");
+            Ui.FlameArt(1.4f, out _);   // огонёк «Вспышки» рисуется заранее, а не в миг вспышки
             fx.Shake = p => { if (!dying) StartCoroutine(ZoneShake(p)); };
             fx.Tint = (c, s) => StartCoroutine(EnemyTint(c, s));
 
@@ -753,23 +754,59 @@ namespace Fitil.Game
         }
 
         /// <summary>«Вспышка!» над врагом, когда лампа набрала Огоньки (.burst): вырастает, поднимается и тает.</summary>
+        // .burst в веб-версии: коробка 160 на 160 (зона врага left 50% −80, top 120, то есть середина 200, 250) с большим огоньком
+        // Art.flame(1.4) и подписью 30 px у нижнего края (bottom −10); @keyframes burst .9 с, ease на каждом отрезке:
+        // 30 % — scale 1.2, видна; 100 % — scale(1.4) translateY(−30px), тает. Огонька не было: всплывала одна подпись.
+        float tourBurstP = -1;
+
         IEnumerator BurstLabel()
         {
-            var t = Ui.Label("burst", root, Loc.Tr("Вспышка!"), 30, new Color32(0xFF, 0xE3, 0x8A, 0xFF), TextAnchor.MiddleCenter, true).Shadow(3f, 1f);
-            var rt = t.rectTransform.Box(60, 250, 280, 40);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            var home = rt.anchoredPosition + new Vector2(140, -20);
-            var dur = Settings.Fast ? 0.6f : 0.9f;
-            for (float age = 0; age < dur && t; age += Time.deltaTime)
+            var box = Ui.Node("burst", root);
+            box.anchorMin = box.anchorMax = new Vector2(0, 1);
+            box.pivot = new Vector2(0.5f, 0.5f);
+            box.sizeDelta = new Vector2(160, 160);
+            var home = new Vector2(200, -250);
+            box.anchoredPosition = home;
+            var cg = Ui.Cg(box.gameObject);
+            cg.blocksRaycasts = false;
+            cg.alpha = 0;
+            var fl = Ui.Img("flame", box, Ui.FlameArt(1.4f, out var vb), Color.white);
+            fl.raycastTarget = false;
+            var frt = fl.rectTransform;
+            frt.anchorMin = frt.anchorMax = new Vector2(0.5f, 0.5f);
+            frt.pivot = new Vector2(0, 1);
+            frt.anchoredPosition = new Vector2(-80 + vb.x * 1.6f, 80 - vb.y * 1.6f);   // viewBox 100 на 160 точек
+            frt.sizeDelta = new Vector2(vb.width * 1.6f, vb.height * 1.6f);
+            var t = Ui.Label("t", box, Loc.Tr("Вспышка!"), 30, new Color32(0xFF, 0xE3, 0x8A, 0xFF), TextAnchor.MiddleCenter, true).Shadow(3f, 1f);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var trt = t.rectTransform;
+            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0.5f);
+            trt.sizeDelta = new Vector2(160, 44);
+            trt.anchoredPosition = new Vector2(0, -68);   // низ подписи на 10 ниже коробки
+            const float dur = 0.9f;
+            for (float age = 0; age < dur && box; age += Time.deltaTime)
             {
-                var k = age / dur;
-                var sc = k < 0.3f ? Mathf.Lerp(0.3f, 1.2f, k / 0.3f) : Mathf.Lerp(1.2f, 1.4f, (k - 0.3f) / 0.7f);
-                rt.localScale = new Vector3(sc, sc, 1);
-                rt.anchoredPosition = home + new Vector2(0, k < 0.3f ? 0 : 30 * (k - 0.3f) / 0.7f);
-                t.color = new Color(t.color.r, t.color.g, t.color.b, k < 0.3f ? k / 0.3f : 1 - (k - 0.3f) / 0.7f);
+                var k = tourBurstP >= 0 ? tourBurstP : age / dur;
+                if (tourBurstP >= 0) age = 0;
+                float sc, ty, o;
+                if (k < 0.3f) { var e = Anim.Ease(k / 0.3f); sc = Mathf.Lerp(0.3f, 1.2f, e); ty = 0; o = e; }
+                else { var e = Anim.Ease((k - 0.3f) / 0.7f); sc = Mathf.Lerp(1.2f, 1.4f, e); ty = 30 * e; o = 1 - e; }
+                box.localScale = new Vector3(sc, sc, 1);
+                box.anchoredPosition = home + new Vector2(0, ty * sc);   // translateY после scale: сдвиг тоже растёт
+                cg.alpha = o;
                 yield return null;
             }
-            if (t) Destroy(t.gameObject);
+            if (box) Destroy(box.gameObject);
+        }
+
+        /// <summary>Для снимка: «Вспышка!» стоит на доле p своего пути (0,3 — самая яркая).</summary>
+        public void TourBurst(float p) => StartCoroutine(TourBurstRun(p));
+
+        IEnumerator TourBurstRun(float p)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            tourBurstP = p;
+            StartCoroutine(BurstLabel());
         }
 
         // подпись из одних цифр и знаков (число у чар) заголовком не идёт
