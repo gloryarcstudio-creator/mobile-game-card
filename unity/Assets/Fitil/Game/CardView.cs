@@ -70,20 +70,36 @@ namespace Fitil.Game
         }
 
         const int Super = 3;
-        float descEm;
+        float descEm, cardH;
+        Layout lay;
+        Vector2 descBox;
+
+        // ступени текста карты (.cdesc, .long, .xlong, .xxlong, .tiny): кегль в долях em и высота строки
+        static readonly float[] DSize = { 1f, 0.92f, 0.84f, 0.78f, 0.72f }, DLine = { 1.1f, 1.06f, 1.02f, 1.01f, 1f };
 
         Text SuperLabel(string name, float[] box, float width, float height, float padX, string text, float size, Color color, bool titleFont)
         {
             var holder = Ui.Node(name, transform);
             holder.Frac(box[0], box[1], box[2], box[3]);
             var t = Ui.Label("t", holder, text, Mathf.RoundToInt(size * Super), color, TextAnchor.MiddleCenter, titleFont).Shadow(Super).Fit(5 * Super);
-            // текст карты не склеивается (в вебе на карте клеится только число, и то снимается, если текст не встаёт в рамку)
+            // склейку текста карты ставит Refresh сам (в вебе на карте клеится только число, и то снимается, если текст не встаёт в рамку)
             if (t is GText g) g.NoGlue();
             var rt = t.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2((box[2] * width - padX * 2) * Super, box[3] * height * Super);
-            rt.localScale = Vector3.one / Super;
+            Px(t, size, new Vector2(box[2] * width - padX * 2, box[3] * height));
             return t;
+        }
+
+        /// <summary>Кегль ровно px точек карты: надпись набрана целым кеглем около px × 3 и уменьшена точно до px, рамка box в точках карты.
+        /// Раньше кегль округлялся до трети точки: на маленькой карте «Ламповое стекло» (7,56 в вебе, 7,67 в Unity) на 0,4 точки
+        /// не входило в строку и уходило на две, вылезая из плашки названия.</summary>
+        static void Px(Text t, float px, Vector2 box)
+        {
+            var f = Mathf.Max(1, Mathf.RoundToInt(px * Super));
+            var k = px / f;
+            t.fontSize = f;
+            t.rectTransform.localScale = Vector3.one * k;
+            t.rectTransform.sizeDelta = box / k;
         }
 
         void Build(CardInst card, Defs defs, Combat combat, float width)
@@ -149,18 +165,18 @@ namespace Fitil.Game
             title.resizeTextForBestFit = false;
             title.verticalOverflow = VerticalWrapMode.Overflow;
             title.LineHeight(1.04f);
-            var titleW = title.rectTransform.sizeDelta.x;
-            var titleH = title.rectTransform.sizeDelta.y;
+            var tBox = new Vector2(L.T[2] * width - em * 0.5f, L.T[3] * hgt);   // в точках карты, без полей .25em
             var steps = longName ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
             var words = name.Split(' ');
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             foreach (var st in steps)
             {
-                title.fontSize = Mathf.RoundToInt(em * st * Super);
+                Px(title, em * st, tBox);
                 var gs = title.GetGenerationSettings(Vector2.zero);
-                float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit;
-                if (W(name) <= titleW) break;                                  // вся строка входит
-                if (words.Length < 2 || title.fontSize * 2 * 1.04f > titleH * 1.16f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
+                var k = title.rectTransform.localScale.x;
+                float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit * k;
+                if (W(name) <= tBox.x) break;                                  // вся строка входит
+                if (words.Length < 2 || em * st * 2 * 1.04f > tBox.y * 1.16f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
                 // делим на две строки там, где они ровнее всего, и проверяем обе
                 var best = 0; var bestW = float.MaxValue;
                 for (var i = 1; i < words.Length; i++)
@@ -168,7 +184,7 @@ namespace Fitil.Game
                     var w2 = Mathf.Max(W(string.Join(" ", words, 0, i)), W(string.Join(" ", words, i, words.Length - i)));
                     if (w2 < bestW) { bestW = w2; best = i; }
                 }
-                if (bestW <= titleW) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
+                if (bestW <= tBox.x) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
             }
 
             // #app.skin .card.inhand:not(.nope) .cost:not(.none): кристалл цены карты, которую можно сыграть, светится бирюзой
@@ -197,6 +213,9 @@ namespace Fitil.Game
             cost.rectTransform.Frac(L.G[0], L.G[1], L.G[2], L.G[3]);
 
             descEm = em;
+            cardH = hgt;
+            lay = L;
+            descBox = new Vector2(L.D[2] * width, L.D[3] * hgt);
             desc = SuperLabel("desc", L.D, width, hgt, 0, "", em, Ui.Paper, false);
             desc.lineSpacing = 0.95f;
 
@@ -242,11 +261,56 @@ namespace Fitil.Game
             cost.text = c == null ? "✕" : c.Value.ToString();
             costNone.gameObject.SetActive(c == null);
             cost.rectTransform.localScale = Vector3.one * (c == null ? 0.82f : 1f);
-            desc.text = Describe(Card, defs, combat);
-            // длинное описание сразу мельче (.cdesc.long и .xlong), дальше текст сам ужимается до рамки
-            var plain = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "").Length;
-            desc.resizeTextMaxSize = desc.fontSize = Mathf.RoundToInt(descEm * Super * (plain > 64 ? 0.84f : plain > 48 ? 0.92f : 1f));
-            desc.LineHeight(plain > 64 ? 1.02f : plain > 48 ? 1.06f : 1.1f);   // .cdesc 1.1, .long 1.06, .xlong 1.02 (было 0.95 от строки шрифта = 1.045 у всех)
+            var raw = Describe(Card, defs, combat);
+            // длинное описание сразу мельче (.cdesc.long и .xlong по числу букв, как cardHTML в веб-версии)
+            var plain = System.Text.RegularExpressions.Regex.Replace(raw, "<[^>]+>", "").Length;
+            var step = plain > 64 ? 2 : plain > 48 ? 1 : 0;
+            if (Loc.Lang == "ja" || Loc.Lang == "zh")
+            {
+                // без пробелов строки режет и кегль подбирает SolidFit
+                desc.text = raw;
+                Px(desc, descEm * DSize[step], descBox);
+                desc.resizeTextMaxSize = desc.fontSize;
+                desc.LineHeight(DLine[step]);
+                return;
+            }
+            // Подгонка как fitCards в веб-версии (v114): число склеено со своим словом; если текст не встаёт между рисунком
+            // и ярлыком вида карты, сначала снимается склейка, потом шрифт уменьшается на ступень. Раньше текст ужимался
+            // только до своей рамки, а она заходит на ярлык: на маленьких картах три строки налезали на «Навык»
+            desc.resizeTextForBestFit = false;
+            desc.verticalOverflow = VerticalWrapMode.Overflow;
+            var glued = Typo.GlueNum(raw);
+            var ng = glued == raw;
+            desc.text = glued;
+            for (var pass = 0; pass < 8; pass++)
+            {
+                Px(desc, descEm * DSize[step], descBox);
+                desc.LineHeight(DLine[step]);
+                if (!Tight(DSize[step] * DLine[step])) break;
+                if (!ng) { ng = true; desc.text = raw; continue; }
+                if (step == DSize.Length - 1) break;
+                step++;
+            }
+        }
+
+        /// <summary>Тесно ли описанию (fitCards): строки по середине рамки описания выходят выше низа рисунка или ниже верха
+        /// ярлыка вида карты (с запасом 0,8% высоты карты), или слово шире рамки. lh — высота строки в долях em.</summary>
+        bool Tight(float lh)
+        {
+            var rt = desc.rectTransform;
+            var k = rt.localScale.x;
+            var g = desc.cachedTextGeneratorForLayout;
+            g.Populate(desc.text, desc.GetGenerationSettings(new Vector2(rt.sizeDelta.x, 100000)));
+            var h = Mathf.Max(1, g.lineCount) * descEm * lh;
+            var mid = (lay.D[1] + lay.D[3] / 2) * cardH;
+            var artBottom = (lay.A[1] + lay.A[3]) * cardH;
+            var typeTop = lay.YT * cardH - 0.54f * descEm;   // ярлык .ctype 1,08em высотой, по середине на YT
+            if (mid + h / 2 > typeTop - cardH * 0.008f || mid - h / 2 < artBottom) return true;
+            var gs = desc.GetGenerationSettings(Vector2.zero);
+            var text = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "");
+            foreach (var w in text.Split(' ', '\n'))
+                if (w.Length > 0 && desc.cachedTextGeneratorForLayout.GetPreferredWidth(w, gs) / desc.pixelsPerUnit * k > descBox.x + 1) return true;
+            return false;
         }
 
         public static string Describe(CardInst card, Defs defs, Combat combat)

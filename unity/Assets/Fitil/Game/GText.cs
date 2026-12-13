@@ -65,6 +65,13 @@ namespace Fitil.Game
             return o;
         }
 
+        /// <summary>Склейка только числа со своим словом (glue(s, true) в game.js): так клеится текст карт.</summary>
+        public static string GlueNum(string s)
+        {
+            if (string.IsNullOrEmpty(s) || s.IndexOf(' ') < 0 || Loc.Lang == "ja" || Loc.Lang == "zh") return s;
+            return ReNum.Replace(s, "$1" + NB);
+        }
+
         /// <summary>Текст без склейки: для сравнения надписи на экране с исходной строкой.</summary>
         public static string Plain(string s) => string.IsNullOrEmpty(s) || s.IndexOf(NB) < 0 ? s : s.Replace(NB, ' ');
     }
