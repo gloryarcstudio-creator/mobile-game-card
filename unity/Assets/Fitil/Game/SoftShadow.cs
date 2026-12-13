@@ -37,6 +37,17 @@ namespace Fitil.Game
             return this;
         }
 
+        /// <summary>Убрать все слои (надпись, у которой тень меняется: подпись «Конец хода», когда ходить нечем).</summary>
+        public SoftShadow Clear()
+        {
+            narrow.Clear();
+            wide.Clear();
+            if (cloud) cloud.enabled = false;
+            shownMax = shownMin = Vector2.zero;
+            if (graphic) graphic.SetVerticesDirty();
+            return this;
+        }
+
         public override void ModifyMesh(VertexHelper vh)
         {
             if (!IsActive()) return;

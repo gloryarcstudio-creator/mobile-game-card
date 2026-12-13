@@ -824,7 +824,8 @@ namespace Fitil.Game
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = face;
             b.onClick.AddListener(() => onClick?.Invoke());
-            var label = Label("label", rt, text, size, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow();   // цвет текста всех кнопок (.btn)
+            // цвет текста всех кнопок (.btn); тень #app.skin .btn: 0 2px 2px rgba(0, 0, 0, .8) (было: жёсткая тень 1,5 вниз)
+            var label = Label("label", rt, text, size, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 2, new Color(0, 0, 0, 0.8f));
             label.rectTransform.Fill();
             label.rectTransform.offsetMin = new Vector2(8, 2);
             label.rectTransform.offsetMax = new Vector2(-8, -2);

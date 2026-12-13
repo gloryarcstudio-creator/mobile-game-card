@@ -408,7 +408,7 @@ namespace Fitil.Game
             ((RectTransform)sets.transform).At(new Vector2(0.5f, 0f), new Vector2(70, 36 + up), new Vector2(130, 44));
             if (save != null)
             {
-                var hint = Ui.Label("savehint", Safe, Loc.Tr("Прогресс сохраняется после каждого уровня"), 14, new Color(1f, 0.957f, 0.839f, 0.85f)).Shadow(2f, 0.8f);
+                var hint = Ui.Label("savehint", Safe, Loc.Tr("Прогресс сохраняется после каждого уровня"), 14, new Color(1f, 0.957f, 0.839f, 0.85f)).Halo(0, 2, 4, Color.black);   // .savehint: 0 2px 4px #000
                 hint.raycastTarget = false;
                 hint.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0, 16), new Vector2(380, 18));
             }

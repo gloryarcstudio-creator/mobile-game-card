@@ -160,7 +160,8 @@ namespace Fitil.Game
             var y = 0f;
             for (var k = 0; k < lines.Count; k++)
             {
-                var t = Ui.Label("line", cap, Loc.Tr(Json.Str(lines[k]) ?? ""), 21, new Color32(0xF4, 0xEA, 0xD2, 0xFF));
+                // .cine-cap p: тёплое свечение 0 0 14px rgba(255, 200, 120, .25), его не было
+                var t = Ui.Label("line", cap, Loc.Tr(Json.Str(lines[k]) ?? ""), 21, new Color32(0xF4, 0xEA, 0xD2, 0xFF)).Halo(0, 0, 14, new Color(1f, 200 / 255f, 120 / 255f, 0.25f));
                 var hh = t.Lines(1.3f, 348);
                 t.rectTransform.Box(0, y, 348, hh);
                 y += hh + 12;

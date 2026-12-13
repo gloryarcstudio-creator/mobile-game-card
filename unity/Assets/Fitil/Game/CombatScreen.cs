@@ -226,7 +226,7 @@ namespace Fitil.Game
                 ((RectTransform)hit.transform).Fill();
             }
             var max = defs.MaxSteps;
-            stepText = Ui.Label("step", bar.transform, StepLabel(max), 15, Ui.GoldHi, TextAnchor.MiddleRight, true).Shadow();
+            stepText = Ui.Label("step", bar.transform, StepLabel(max), 15, Ui.GoldHi, TextAnchor.MiddleRight, true).Halo(0, 1, 2, Color.black);   // .stepl: 0 1px 2px #000
             stepText.rectTransform.Box(198, 8, 180, 30);
         }
 
@@ -424,6 +424,7 @@ namespace Fitil.Game
             ((RectTransform)endBtn.transform).Box(297, 40, 76, 40);
             var endText = endBtn.GetComponentInChildren<Text>();
             endText.color = new Color32(0xA8, 0xF5, 0xE6, 0xFF);
+            EndHalo(endText, false);   // .herobar .btn.end: 0 1px 2px #000
             // .btn.end: обычная (не жирная, font-weight 400) подпись заглавным шрифтом в две тесные строки (line-height 1.05).
             // Жирная выходила на треть шире и ярче, чем в веб-версии
             endText.lineSpacing = 0.69f;   // шаг строк 13, как в веб-версии (line-height 1.05); при 0.85 был 16
@@ -440,6 +441,17 @@ namespace Fitil.Game
         }
 
         RectTransform drawRt, discRt, drawHitRt, discHitRt;
+        bool endStuck;
+
+        /// <summary>Тень подписи «Конец хода»: 0 1px 2px #000, а когда ходить нечем — ещё бирюзовое свечение 0 0 8px .9.</summary>
+        void EndHalo(Text t, bool stuck)
+        {
+            endStuck = stuck;
+            var s = t.GetComponent<SoftShadow>();
+            if (s) s.Clear();
+            t.Halo(0, 1, 2, Color.black);
+            if (stuck) t.Halo(0, 0, 8, new Color(120 / 255f, 1f, 225 / 255f, 0.9f));
+        }
 
         // стопка (#app.skin .herobar .pile): rgba(20, 16, 28, .88), кайма 1.5 #b8893a, скругление 9; ширина по надписи.
         // Были плашки постоянной ширины 56 и 54: «Odrzucone 0», «버린 카드 0» вылезали за край
@@ -447,7 +459,7 @@ namespace Fitil.Game
         {
             var plate = Ui.Round(name, heroBar, new Color32(20, 16, 28, 224)).Radius(9);
             Ui.Rim("rim", plate.transform, new Color32(0xB8, 0x89, 0x3A, 0xFF), 9, 1.5f).rectTransform.Fill();
-            text = Ui.Label("t", plate.transform, "", 11, Ui.Paper).Shadow(1f).OneLine();
+            text = Ui.Label("t", plate.transform, "", 11, Ui.Paper).OneLine();   // .pile: без тени
             text.rectTransform.Fill();
             return plate.rectTransform;
         }
@@ -489,7 +501,9 @@ namespace Fitil.Game
             fill.rectTransform.Fill();
             if (hero) VGrad.HeroHp(fill, h);
             else VGrad.EnemyHp(fill);
-            text = Ui.Label("n", bed.transform, "", Mathf.RoundToInt(h * 0.72f), Color.white).Shadow(1f, 1f);
+            // .herobar .hpbar span: 0 1px 2px #000, 0 0 3px #000; .ehp span: 0 1px 2px #000 (было: жёсткая тень на точку)
+            text = Ui.Label("n", bed.transform, "", Mathf.RoundToInt(h * 0.72f), Color.white).Halo(0, 1, 2, Color.black);
+            if (hero) text.Halo(0, 0, 3, Color.black);
             text.rectTransform.Fill();
         }
 
@@ -497,11 +511,8 @@ namespace Fitil.Game
         /// (0 2px 0 #06302e и ореол 6px), «/3» — обычным начертанием 11. Было 24 без жирности, чёрная тень, «/3» 13.</summary>
         internal static Text EnergyLabel(Transform orb, int size, Color color)
         {
-            var t = Ui.Label("n", orb, "", size, color, TextAnchor.MiddleCenter, true);
-            t.Outline(new Color(6 / 255f, 48 / 255f, 46 / 255f, 0.45f), 1f);
-            var sh = t.gameObject.AddComponent<UnityEngine.UI.Shadow>();
-            sh.effectColor = new Color(6 / 255f, 48 / 255f, 46 / 255f, 1f);
-            sh.effectDistance = new Vector2(0, -2);
+            var ink = new Color(6 / 255f, 48 / 255f, 46 / 255f, 1f);
+            var t = Ui.Label("n", orb, "", size, color, TextAnchor.MiddleCenter, true).Halo(0, 2, 0, ink).Halo(0, 0, 6, ink);   // было: Outline .45 и жёсткая тень
             t.rectTransform.Fill();
             return t;
         }
@@ -670,7 +681,7 @@ namespace Fitil.Game
             }
             if (!string.IsNullOrEmpty(text))
             {
-                var t = status ? Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft) : Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true).Shadow(1f);
+                var t = status ? Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft) : Ui.Label("t", plate.transform, text, size, color, TextAnchor.MiddleLeft, true);   // .it b: без тени
                 t.horizontalOverflow = HorizontalWrapMode.Overflow;
             }
             if (status) StatusLook(plate.transform, hero, dense);
@@ -1200,10 +1211,8 @@ namespace Fitil.Game
                 endGlow.SetActive(stuck);
                 var et = endBtn.GetComponentInChildren<Text>();
                 et.color = stuck ? new Color32(0xF2, 0xFF, 0xFC, 0xFF) : new Color32(0xA8, 0xF5, 0xE6, 0xFF);
-                // и сама подпись светится бирюзой: text-shadow 0 0 8px rgba(120, 255, 225, .9)
-                var halo = et.GetComponent<SoftShadow>();
-                if (stuck && !halo) et.Halo(0, 0, 8, new Color(120 / 255f, 1f, 225 / 255f, 0.9f));
-                else if (!stuck && halo) Destroy(halo);
+                // и сама подпись светится бирюзой: text-shadow 0 1px 2px #000, 0 0 8px rgba(120, 255, 225, .9)
+                if (stuck != endStuck) EndHalo(et, stuck);
             }
             const float W = CardView.W, avail = 384;
             var step = n > 1 ? Mathf.Min(W + 4, (avail - W) / (n - 1)) : 0;

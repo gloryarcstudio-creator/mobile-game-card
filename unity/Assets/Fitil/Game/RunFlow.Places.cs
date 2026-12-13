@@ -126,7 +126,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", plate.transform, "i/coin");
             coin.preserveAspect = true;
             coin.rectTransform.Box(6, 2, 22, 22);
-            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1f);
+            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft).Halo(0, 1, 2, Color.black);   // .ware .price: 0 1px 2px #000
             t.rectTransform.Box(30, 0, 36, 26);
             if (item.Sold) plate.gameObject.SetActive(false);
         }
@@ -151,12 +151,12 @@ namespace Fitil.Game
                 var col = Ui.Node("text", row);
                 col.Column(0, TextAnchor.MiddleLeft);
                 col.Pref(214);
-                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
+                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft, true);   // .svc b: без тени
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
                 if (nm.preferredWidth > (tier != null ? 150 : 214)) nm.fontSize = 13;
                 nm.Pref(214, 21);
                 if (tier != null) Hud.TierTag(nm, 214, tier, Hud.TierLabel(tier));
-                var ds = Ui.Label("desc", col, desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.85f), TextAnchor.UpperLeft).Shadow(1f);
+                var ds = Ui.Label("desc", col, desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.85f), TextAnchor.UpperLeft);   // .svc small: без тени
                 ds.lineSpacing = 0.95f;
                 ds.Pref(214);
             }
@@ -167,7 +167,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", cost, "i/coin");
             coin.preserveAspect = true;
             coin.Pref(18, 18);
-            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter).Shadow(1f);
+            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter);   // .svc i: без тени
             price.Pref(34, 20);
             var hit = row.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
@@ -289,7 +289,7 @@ namespace Fitil.Game
             bg.rectTransform.Fill();
             bg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             // плашка по ширине текста, как в веб-версии; длинный текст переносится в пределах 320
-            var t = Ui.Label("text", plate, text, 19, Ui.Paper).Shadow(2f);
+            var t = Ui.Label("text", plate, text, 19, Ui.Paper).Halo(0, 2, 4, Color.black);   // 0 2px 4px #000 (было: жёсткая тень 2)
             // плашка рассчитана на две строки: текст длиннее (японский, китайский) мельчает, а не уходит под кнопку
             var one = t.preferredWidth;
             if (one > 620) t.fontSize = Mathf.Max(13, Mathf.FloorToInt(19 * 620 / one));

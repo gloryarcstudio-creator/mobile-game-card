@@ -158,7 +158,8 @@ namespace Fitil.Game
                 halo.rectTransform.SetAsFirstSibling();
             }
 
-            var tagT = Ui.Label("tag", rt, tag, boss ? 16 : 13, new Color32(0xFF, 0xF1, 0xCC, 0xFF), TextAnchor.MiddleCenter).Shadow(1.5f, 1f);
+            var tagT = Ui.Label("tag", rt, tag, boss ? 16 : 13, new Color32(0xFF, 0xF1, 0xCC, 0xFF), TextAnchor.MiddleCenter)
+                .Halo(0, 1, 2, Color.black).Halo(0, 0, 6, new Color(0, 0, 0, 0.8f));   // .enc-tag: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, .8)
             tagT.rectTransform.Box(0, 91 * s - 11, w, 22);
 
             var cw = w - 2 * padS;
@@ -166,7 +167,7 @@ namespace Fitil.Game
             if (!boss && title.Length > 12 && !title.Contains(" ") && title.Contains("-")) title = title.Replace("-", "-\n");
             // .enc-title: 14px (у босса 18), строки 1.05. Было 15px с lineSpacing 0.9 от строки шрифта 1.48: две строки
             // имени шли с шагом 20 вместо 14.7 (de «Kochender / Samowar»)
-            var t = Ui.Label("title", rt, title, boss ? 18 : 14, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f, 1f);
+            var t = Ui.Label("title", rt, title, boss ? 18 : 14, new Color32(0xFF, 0xE2, 0xA0, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 2, Color.black);   // .enc-title: 0 2px 2px #000
             t.rectTransform.Box(padS, padT, cw, 36);
             t.LineHeight(1.05f);
             t.Fit(10);
@@ -182,7 +183,7 @@ namespace Fitil.Game
             fl.Period = i == 1 ? 4.5f : i == 2 ? 4.1f : 3.8f;
             fl.Phase = i == 1 ? 1.6f : i == 2 ? 2.9f : 0f;
 
-            var body = Ui.Label("text", rt, text, 13, Ui.Paper).Shadow(1f, 1f);
+            var body = Ui.Label("text", rt, text, 13, Ui.Paper).Halo(0, 1, 2, Color.black);   // .enc-text: 0 1px 2px #000
             body.LineHeight(1.12f);   // .enc-text: 13px, строки 14.56 (было 13.2)
             body.rectTransform.Box(padS + 2, padT + 38 + artH, cw - 4, h0 - padB - padT - 40 - artH);
             body.Fit(9);

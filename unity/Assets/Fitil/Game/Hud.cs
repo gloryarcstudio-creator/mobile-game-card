@@ -35,14 +35,14 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", gold, "i/coin");
             coin.preserveAspect = true;
             coin.rectTransform.Box(10.5f, 3, 17, 17);
-            var gt = Ui.Label("n", gold, run.Gold.ToString(), 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(1f);
+            var gt = Ui.Label("n", gold, run.Gold.ToString(), 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Halo(0, 1, 2, Color.black);   // .gold b: 0 1px 2px #000
             gt.rectTransform.Box(-6, 19, 50, 17);
 
             var si = Math.Max(0, d.StageOf(run.Step));
             var st = d.Stages[si];
             var left = st.End - run.Step;
             var pct = st.Len > 1 ? Mathf.Max(0, (float)left / (st.Len - 1)) : 0;
-            var title = Ui.Label("stage", bar, st.Name, 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Shadow(1f);
+            var title = Ui.Label("stage", bar, st.Name, 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Halo(0, 1, 2, Color.black);   // .ch-title: 0 1px 2px #000
             title.rectTransform.Box(83, 25, 188, 17);
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             var candle = Ui.Round("candle", bar, new Color32(0x0E, 0x12, 0x20, 0xFF));
@@ -53,7 +53,7 @@ namespace Fitil.Game
             wax.rectTransform.anchorMax = new Vector2(pct, 1);
             wax.rectTransform.offsetMin = wax.rectTransform.offsetMax = Vector2.zero;
             wax.gameObject.SetActive(pct > 0.001f);
-            var sub = Ui.Label("sub", bar, d.Countdown(run.Step), 11, new Color(0.95f, 0.92f, 0.85f, 0.85f)).Shadow(1f);
+            var sub = Ui.Label("sub", bar, d.Countdown(run.Step), 11, new Color(0.95f, 0.92f, 0.85f, 0.85f));   // .ch-sub: без тени
             sub.rectTransform.Box(83, 57, 188, 14);
             sub.horizontalOverflow = HorizontalWrapMode.Overflow;
 
@@ -182,7 +182,8 @@ namespace Fitil.Game
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
             fill.enabled = pct > 0.001f;
             var low = run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f;
-            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white).Shadow(1f, 1f);
+            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white)
+                .Halo(0, 1, 2, Color.black).Halo(0, 0, 3, Color.black);   // .herobar .hpbar span: 0 1px 2px #000, 0 0 3px #000
             hp.rectTransform.Fill();
             if (low) LowHp(bed.rectTransform);
 
@@ -196,6 +197,8 @@ namespace Fitil.Game
             ((RectTransform)deck.transform).Box(297, 40, 76, 40);
             var deckText = deck.GetComponentInChildren<Text>();
             deckText.color = new Color32(0xE8, 0xDC, 0xC0, 0xFF);
+            deckText.GetComponent<SoftShadow>().Clear();
+            deckText.Halo(0, 1, 2, Color.black);   // .herobar .btn.deckbtn: 0 1px 2px #000
             // .deckbtn: 12.5 и число 16, line-height 1. Подгонка под высоту кнопки уменьшала надпись почти вдвое
             deckText.resizeTextForBestFit = false;
             deckText.verticalOverflow = VerticalWrapMode.Overflow;
