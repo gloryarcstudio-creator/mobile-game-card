@@ -172,6 +172,8 @@ namespace Fitil.Game
                 steps.Add(("79_burst", () => { Fight(foe, "fight"); combat.TourBurst(0.3f); }));
                 // новый экран проявляется (opacity 0 → 1 за 260 мс): путь сразу после боя
                 steps.Add(("79_screen_in_t100", () => Map()));
+                // щиты защиты: у героя на правом конце полосы здоровья (.hblk), у врага слева от полосы (.eblk)
+                steps.Add(("79_blocks", () => { Fight(foe, "fight"); combat.TourBlocks(); }));
                 // сундук-соня: буква «z» на 65 % цикла zrise (веб: /tmp/w/chestz.js, 1300 мс; «z» 253..264 × 420..433)
                 steps.Add(("79_chest_z", () => { ChestSnore.TourT = 0.65f; ChestSnore.TourUntil = UnityEngine.Time.realtimeSinceStartup + 8; Chest(); }));
                 // купленная карта летит к кнопке «Колода» (flyToDeck): кадр на середине полёта (веб: /tmp/w/flydeck.js, 230 мс)

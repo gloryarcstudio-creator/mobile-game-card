@@ -1729,6 +1729,18 @@ namespace Fitil.Game
         /// Ставится через секунду, когда зона врага уже проявилась (ZoneIn двигает её сама).</summary>
         public void TourHit() => StartCoroutine(HoldHit());
 
+        /// <summary>Для снимка: щиты защиты у героя (5) и врага (7), только на экране (веб: /tmp/w/blk.js).</summary>
+        public void TourBlocks() => StartCoroutine(TourBlocksRun());
+
+        IEnumerator TourBlocksRun()
+        {
+            yield return new WaitForSecondsRealtime(0.8f);
+            var s = C.Snap();
+            s.Block = 5;
+            s.EBlock = 7;
+            ApplySnap(s);
+        }
+
         /// <summary>Для снимка: через секунду враг играет свою гибель, тень под ним тает (без конца боя).</summary>
         public void TourDeath() => StartCoroutine(TourDeathRun());
 
