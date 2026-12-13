@@ -128,7 +128,6 @@ namespace Fitil.Game
             {
                 // размытое свечение вокруг карты (box-shadow 0 0 1em), а не плашка с резким краем
                 glow = Ui.Img("glow", transform, Ui.Soft, gc);
-                if (cd.Rarity == "legendary") Breath.On(glow, 0.35f, 1, 1.6f);   // .card.r-legendary::after: legend 1.6s
                 glow.type = Image.Type.Sliced;
                 // #app.skin .card.r-*: размытие .8em (необычная), 1em, 1.1em, 1.3em. У края карты тень box-shadow вполовину силы
                 // и сходит на нет за размытие. Полоса спада Ui.Soft (16 точек) = 1,25 размытия, край её формы на 0,29 полосы внутри
@@ -140,6 +139,22 @@ namespace Fitil.Game
                 glow.rectTransform.Fill();
                 glow.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f);
                 glow.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f);
+                if (cd.Rarity == "legendary")
+                {
+                    // .card.r-legendary::after: второе свечение вокруг рамки на .35em шире карты, box-shadow 0 0 1em .25em
+                    // rgba(255, 190, 80, .55), дышит .35 → 1 за 1,6 с туда и обратно (legend); основное свечение 1.3em ровное.
+                    // Было: дышало основное, второго не было, и у легендарной карты свет за краем был втрое слабее веба
+                    var legend = Ui.Img("legend", transform, Ui.Soft, new Color(1f, 190 / 255f, 80 / 255f, 0.55f));
+                    legend.raycastTarget = false;
+                    legend.type = Image.Type.Sliced;
+                    var lband = em * 1.25f;
+                    legend.pixelsPerUnitMultiplier = 16f / lband;
+                    legend.rectTransform.Fill();
+                    var o = em * (0.35f + 0.25f) + lband * 0.707f;
+                    legend.rectTransform.offsetMin = new Vector2(-o, -o);
+                    legend.rectTransform.offsetMax = new Vector2(o, o);
+                    Breath.On(legend, 0.35f, 1, 1.6f);
+                }
             }
 
             var art = Ui.CircleArt("art", transform, Ui.Art("c/" + card.Id));
@@ -413,7 +428,7 @@ namespace Fitil.Game
                 // картинки — тем же фильтром по точкам (шейдер Fitil/UIDim), вместе со свечением редкости, плашкой типа и камешком,
                 // как filter на всей карте в веб-версии. Было: цвет × (.62, .6, .64) — тёплая картинка оставалась тёплой
                 if (mat) { g.material = can ? null : mat; continue; }
-                if (g == glow || g == lit || g == litRing || g == shade || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
+                if (g == glow || g == lit || g == litRing || g == shade || g.name == "legend" || g.name == "plate" || g.name == "gem") continue;   // плашка типа карты тёмная: её цвет не трогаем
                 var keep = g.color.a;
                 g.color = can ? new Color(1, 1, 1, keep) : new Color(0.62f, 0.6f, 0.64f, keep);
             }
