@@ -137,7 +137,7 @@ namespace Fitil.Game
             if (Tour.Lang == null || Tour.Lang == "ru")
                 foreach (var kind in ("slash fire snowball shield heal blizzard beam frost bite starfall stamp weak arrive aura avalanche bonk cards claw clock coin confetti crumbs deliver energy "
                     + "fanfare find flamelet flash flour ginger gold grind growl heart heavy icicle ink lantern letter loot mirror notes price rage roots shatter sigil sleep snow sparks spikes "
-                    + "steam sugar thorns triumph vuln wind").Split(' '))
+                    + "steam sugar thorns triumph vuln wind parcel").Split(' '))
                 {
                     var k = kind;
                     var onHero = Array.IndexOf(FxOnHero, k) >= 0;

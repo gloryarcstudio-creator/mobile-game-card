@@ -246,6 +246,12 @@ namespace Fitil.Game
         /// <summary>Снаряд от одной точки к другой (fly в fx.js): дуга, поворот, остриём в цель.</summary>
         IEnumerator Fly(string clip, float w, Opt so, Spot from, Spot to, float ms, FlyOpt o)
         {
+            yield return FlyRt(Sprite(clip, w, so), from, to, ms, o);
+        }
+
+        /// <summary>То же для готовой картинки (рисунок карты, значок).</summary>
+        IEnumerator FlyRt(RectTransform sp, Spot from, Spot to, float ms, FlyOpt o)
+        {
             var tx = to.X + o.Ox;
             var ty = to.Y + o.Oy;
             var dx = tx - from.X;
@@ -253,7 +259,6 @@ namespace Fitil.Game
             var ang = o.Aim ? Mathf.Atan2(dy, dx) * Mathf.Rad2Deg : 0;
             var r0 = o.Aim ? ang : o.R0;
             var r1 = o.Aim ? ang : o.Spin;
-            var sp = Sprite(clip, w, so);
             var dur = ms / 1000f * K;
             if (sp)
             {
@@ -314,7 +319,7 @@ namespace Fitil.Game
         {
             ["slash"] = 120, ["snowball"] = 300, ["blizzard"] = 200, ["avalanche"] = 300, ["icicle"] = 240, ["stamp"] = 120,
             ["letter"] = 320, ["arrive"] = 320, ["starfall"] = 400, ["beam"] = 260, ["roots"] = 260, ["coin"] = 300,
-            ["flamelet"] = 300, ["deliver"] = 520, ["bite"] = 410,
+            ["flamelet"] = 300, ["deliver"] = 520, ["bite"] = 410, ["parcel"] = 520,
         };
 
         /// <summary>Эффект kind над целью target (enemy, hero, c:<карта>, null). Возвращает секунды до удара.</summary>
@@ -421,6 +426,7 @@ namespace Fitil.Game
                         Sfx("fair"); Sfx("coin"); DoShake(0.6f);
                     });
                 case "deliver": return Deliver();
+                case "parcel": return Parcel();
                 case "sigil": return One(() => Sigil(t));
                 case "clock": return One(() => { Put("clock", At(200, 480), 210, O(1000)); Sfx("chime"); });
                 case "mirror": return One(() => { Put("mirror", At(200, 480), 320, O(700)); Sfx("mirror"); });
@@ -540,6 +546,25 @@ namespace Fitil.Game
             var lamp = Anchor("lamp");
             yield return Fly("flamelet_p", 52, new Opt(), At(200, Height - 340), lamp, 300, new FlyOpt { Arc = 40, Linger = 40 });
             Put("flamelet", lamp, 100, O(460));
+        }
+
+        // посылка (K.parcel: нарисованного ролика нет, летит рисунок карты 62 px): от героя за правый край экрана, дугой 90, поворот 40°.
+        // Её не было: карты «Посылка», «До востребования», «Денежный перевод» играли только звук
+        IEnumerator Parcel()
+        {
+            Sfx("paper");
+            var sp = Ui.Art("c/parcel");
+            RectTransform rt = null;
+            if (sp)
+            {
+                rt = Ui.Node("fx parcel", layer);
+                rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
+                rt.sizeDelta = new Vector2(62, 62);
+                var img = Ui.Img("pic", rt, sp, Color.white);
+                img.raycastTarget = false;
+                img.rectTransform.Fill();
+            }
+            yield return FlyRt(rt, Anchor("hero"), At(430, 330), 520, new FlyOpt { Arc = 90, Spin = 40 });
         }
 
         IEnumerator Deliver()
