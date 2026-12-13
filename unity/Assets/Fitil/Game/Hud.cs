@@ -204,6 +204,73 @@ namespace Fitil.Game
             return bar;
         }
 
+        // ================= карта летит в колоду =================
+        /// <summary>flyToDeck (game.js): купленная или взятая в награду карта — её копия едет к кнопке «Колода» (460 мс, в быстром
+        /// режиме 240; на 40 % пути ×.35 по x, ×.25 по y и 30 вверх, .8 величины; в конце .16 и прозрачность .2; яркость 1.4 → 1.1 → 1),
+        /// потом кнопка подпрыгивает (1 → 1.22 и brightness 1.5 → 1, 260 мс). Копия живёт над экранами: следующий экран её не обрывает.
+        /// Этого не было: карта пропадала вместе с экраном, число колоды менялось молча.</summary>
+        public static void FlyToDeck(RectTransform card)
+        {
+            var boot = Boot.Instance;
+            if (!card || !boot) return;
+            var to = DeckBtn(boot);
+            if (!to) return;
+            var layer = boot.Above;
+            var copy = Object.Instantiate(card.gameObject, layer, true);
+            copy.name = "flycard";
+            foreach (var c in copy.GetComponentsInChildren<MonoBehaviour>(true))
+                if (c is RiseIn || c is Selectable || c is CardView || c is CardTouch || c is Glide) Object.DestroyImmediate(c);
+            var cg = Ui.Cg(copy);
+            cg.alpha = 1; cg.blocksRaycasts = false; cg.interactable = false;
+            var rt = (RectTransform)copy.transform;
+            var a = (Vector2)rt.localPosition;
+            var b = (Vector2)layer.InverseTransformPoint(((RectTransform)to.transform).TransformPoint(((RectTransform)to.transform).rect.center));
+            var s0 = rt.localScale;
+            var bright = Ui.Brighten(rt, 0.4f);
+            var mid = new Vector2((b.x - a.x) * 0.35f, (b.y - a.y) * 0.25f + 30);
+            boot.StartCoroutine(FlyDeckRun(rt, cg, bright, a, mid, b - a, s0, Settings.Fast ? 0.24f : 0.46f));
+        }
+
+        /// <summary>Для снимка: полёт стоит на доле TourFlyP пути до TourFlyUntil (realtime), потом идёт дальше.</summary>
+        public static float TourFlyP = -1, TourFlyUntil;
+
+        static Button DeckBtn(Boot boot) => boot.Safe.GetComponentsInChildren<Button>().FirstOrDefault(x => x.name == "deck" && x.gameObject.activeInHierarchy);
+
+        static IEnumerator FlyDeckRun(RectTransform rt, CanvasGroup cg, Action<float> bright, Vector2 a, Vector2 mid, Vector2 end, Vector3 s0, float dur)
+        {
+            for (var t = 0f; rt; t += Time.unscaledDeltaTime)
+            {
+                if (TourFlyP >= 0 && Time.realtimeSinceStartup < TourFlyUntil) t = TourFlyP * dur;
+                var e = Anim.Bezier(0.4f, 0f, 0.7f, 0.4f, Mathf.Clamp01(t / dur));
+                Vector2 d; float s, o, k;
+                if (e < 0.4f) { var q = e / 0.4f; d = mid * q; s = Mathf.Lerp(1, 0.8f, q); o = 1; k = Mathf.Lerp(1, 0.25f, q); }
+                else { var q = (e - 0.4f) / 0.6f; d = Vector2.Lerp(mid, end, q); s = Mathf.Lerp(0.8f, 0.16f, q); o = Mathf.Lerp(1, 0.2f, q); k = Mathf.Lerp(0.25f, 0, q); }
+                rt.localPosition = a + d;
+                rt.localScale = s0 * s;
+                cg.alpha = o;
+                bright(k);
+                if (t >= dur) break;
+                yield return null;
+            }
+            if (rt) Object.Destroy(rt.gameObject);
+            // кнопка «Колода» уже на новом экране: подпрыгивает
+            var boot = Boot.Instance;
+            var btn = boot ? DeckBtn(boot) : null;
+            if (!btn) yield break;
+            var br = (RectTransform)btn.transform;
+            var lift = Ui.Brighten(br, 0.5f);
+            for (var t = 0f; br; t += Time.unscaledDeltaTime)
+            {
+                var e = Anim.EaseOut(Mathf.Clamp01(t / 0.26f));
+                var w = e < 0.5f ? e / 0.5f : (1 - e) / 0.5f;
+                br.localScale = Vector3.one * (1 + 0.22f * w);
+                lift(w);
+                if (t >= 0.26f) break;
+                yield return null;
+            }
+            if (br) { br.localScale = Vector3.one; lift(0); }
+        }
+
         static int MaxEnergy(RunState run) => Balance.MaxEnergy + new[] { "hourglass", "bottomless", "crown", "sunstone" }.Count(run.HasRelic);
 
         // ================= редкость талисмана =================

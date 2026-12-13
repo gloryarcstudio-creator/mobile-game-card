@@ -166,8 +166,19 @@ namespace Fitil.Game
                     Map();
                     ShowDeck(Run.Deck, Loc.Tr("Колода") + " · " + Run.Deck.Count, null);
                 }));
+                // купленная карта летит к кнопке «Колода» (flyToDeck): кадр на середине полёта (веб: /tmp/w/flydeck.js, 230 мс)
+                steps.Add(("79_fly_deck", () => { Run.Gold = 999; Shop(false); Boot.Instance.StartCoroutine(TourBuy()); }));
             }
             return steps;
+        }
+
+        static System.Collections.IEnumerator TourBuy()
+        {
+            yield return new UnityEngine.WaitForSecondsRealtime(0.9f);
+            Hud.TourFlyP = 0.5f;
+            Hud.TourFlyUntil = UnityEngine.Time.realtimeSinceStartup + 1.5f;
+            var cards = Boot.Instance.Safe.GetComponentsInChildren<UnityEngine.UI.Button>().Where(b => b.name.StartsWith("card ")).ToList();
+            if (cards.Count > 1) cards[1].onClick.Invoke();
         }
     }
 }

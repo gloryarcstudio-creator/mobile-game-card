@@ -60,7 +60,7 @@ namespace Fitil.Game
                 catcher.color = new Color(0, 0, 0, 0);
                 var b = v.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
-                b.onClick.AddListener(() => ShopAct(shop, last, () => G.BuyCard(shop, k)));
+                b.onClick.AddListener(() => ShopAct(shop, last, () => { var ok = G.BuyCard(shop, k); if (ok) Hud.FlyToDeck(rt); return ok; }));
                 Price(root, item, x + cw / 2, 210 + cw * CardView.Ratio);
             }
 

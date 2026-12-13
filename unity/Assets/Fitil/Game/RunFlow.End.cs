@@ -65,7 +65,7 @@ namespace Fitil.Game
                 catcher.color = new Color(0, 0, 0, 0);
                 var b = v.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
-                b.onClick.AddListener(() => { Sound.Sfx("card"); G.TakeCard(id); Hud.Flush(G); Next(); });
+                b.onClick.AddListener(() => { Sound.Sfx("card"); Hud.FlyToDeck(rt); G.TakeCard(id); Hud.Flush(G); Next(); });
             }
             // .reward-cards: поле 40 под картами; «Пропустить» — .btn.ghost по ширине подписи (поля 22), а не 151 на всех языках
             Spacer(col, 4.5f);

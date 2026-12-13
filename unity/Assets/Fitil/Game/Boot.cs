@@ -25,6 +25,8 @@ namespace Fitil.Game
         public RectTransform Safe { get; private set; }  // кнопки и текст: только безопасная зона
         public RectTransform Top { get; private set; }   // окна поверх экрана и всплывающие сообщения
         RectTransform corner;                            // шестерёнка и меню в правом верхнем углу
+        /// <summary>Слой над экраном, который смена экрана не чистит (шестерёнка, меню, летящая в колоду карта).</summary>
+        public RectTransform Above => corner;
         Button gearBtn, menuBtn;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
