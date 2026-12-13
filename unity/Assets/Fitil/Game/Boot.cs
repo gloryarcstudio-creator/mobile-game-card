@@ -340,6 +340,7 @@ namespace Fitil.Game
                 // .logo 360×150 с поля 40; с сохранением экран длиннее, и в веб-версии логотип ужимается до 123
                 var lh = save != null ? 123.3f : 149.3f;
                 img.rectTransform.At(new Vector2(0.5f, 1f), new Vector2(0, -(40 + lh / 2)), new Vector2(360, lh));
+                LogoLamp(img, lh);
                 RiseIn.On(img, 0.6f);   // .logo: rise .6s
             }
             else
@@ -475,6 +476,24 @@ namespace Fitil.Game
 
         /// <summary>Герой на титуле (.title-hero): тот, кто идёт в сохранённом забеге, или выбранный в прошлый раз.
         /// Стоит между названием и кнопками, под ногами мягкая тень, чуть покачивается. С сохранением — поменьше.</summary>
+        /// <summary>v112: фонарь Ивы на вывеске дышит тёплым светом (#app.skin .logo::before). Свет считается в прямоугольнике самой картинки,
+        /// вписанной в рамку 360 × lh: эллипс 6,4% её ширины на lry высоты с серединой в lx, ly; lampglow 4,9 с со сдвигом −2 с.
+        /// У каждой вывески своё место фонаря; другие языки показывают английскую вывеску и берут её место
+        /// (в веб-версии у них остаются места русской вывески, и свет висит мимо фонаря).</summary>
+        static void LogoLamp(Image logo, float lh)
+        {
+            var name = logo.sprite.texture.name;   // у спрайта из Ui.Art имени нет, у картинки — имя файла
+            float lx = 0.292f, ly = 0.372f, lry = 0.157f;
+            if (name.EndsWith("_ru")) { lx = 0.227f; ly = 0.414f; lry = 0.154f; }
+            else if (name.EndsWith("_uk")) { lx = 0.317f; ly = 0.346f; lry = 0.165f; }
+            var a = logo.sprite.rect.width / logo.sprite.rect.height;
+            float w = 360, h = lh;
+            if (w / h > a) w = h * a; else h = w / a;
+            var sp = Glow.Tinted("logolamp", new[] { 0f, 0.42f, 1f },
+                new[] { new Color(1f, 226 / 255f, 150 / 255f, 0.55f), new Color(1f, 186 / 255f, 96 / 255f, 0.26f), new Color(1f, 150 / 255f, 50 / 255f, 0) });
+            Glow.Breath(logo.transform, sp, new Vector2(0.5f, 0.5f), new Vector2((lx - 0.5f) * w, (ly - 0.5f) * h), new Vector2(2 * 0.064f * w, 2 * lry * h), 4.9f, 2f);
+        }
+
         RectTransform TitleHero(string cls, bool small)
         {
             var art = Ui.Art("h/" + cls) ?? Ui.Art("h/lamp");
@@ -492,6 +511,12 @@ namespace Fitil.Game
             var img = Ui.Img("hero", box, art, Color.white);
             img.preserveAspect = true;
             img.rectTransform.Fill();
+            // v106: фонарь в руке Ивы дышит тёплым светом и качается вместе с ней (.title-hero[data-h="lamp"]::after):
+            // круг 34% ширины с серединой на 69,2% / 40,6% рамки, lampglow 4,6 с. У других героев фонаря нет
+            if (cls == "lamp")
+                Glow.Breath(box, Glow.Tinted("herolamp", new[] { 0f, 0.36f, 1f },
+                        new[] { new Color(1f, 226 / 255f, 150 / 255f, 0.62f), new Color(1f, 186 / 255f, 96 / 255f, 0.3f), new Color(1f, 150 / 255f, 50 / 255f, 0) }),
+                    new Vector2(0.692f, 0.406f), Vector2.zero, new Vector2(w * 0.34f, w * 0.34f), 4.6f, 0);
             box.gameObject.AddComponent<HeroSway>();
             box.SetAsFirstSibling();   // кнопки и название — поверх героя
             // неподвижная метка линии ног: сама фигура поднимается и покачивается, фон за ней ходить не должен
@@ -541,6 +566,7 @@ namespace Fitil.Game
             h1.Pref(250, hs * 1.05f * Mathf.Max(1, hg.lineCount));
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Glow.ParchLamp(page);   // v109: фонарь над пергаментом дышит тёплым светом
             var brown = new Color32(0x5A, 0x2A, 0x26, 0xFF);
             // на картинке вступления нарисована Ива: другим героям вместо неё — сам герой
             var pic = cls == "lamp" ? Ui.Art("pic/story_intro") : null;

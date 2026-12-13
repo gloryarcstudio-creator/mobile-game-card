@@ -138,6 +138,7 @@ namespace Fitil.Game
             row.Line(10, TextAnchor.MiddleLeft, 20, 18, 4, 4);
             row.Pref(358, -1, 60);
             Ui.Frame(row, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
+            Glow.RowLamp(row, row.GetSiblingIndex() + 1);   // v109: бирюзовый фонарик слева дышит (.svc::before)
             var slot = Ui.Node("slot", row);
             slot.Pref(54, 42);
             var ic = Ui.Img("icon", slot, icon);

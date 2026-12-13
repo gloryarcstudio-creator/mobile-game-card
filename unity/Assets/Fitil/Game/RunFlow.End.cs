@@ -98,6 +98,7 @@ namespace Fitil.Game
                 rowBtn.Pref(356, -1, 68);
                 RiseIn.On(rowBtn, 0.4f, opts.IndexOf(id) * 0.12f);   // .brelic: rise .4s, плитки идут через 120 мс
                 var frame = Ui.Frame(rowBtn, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
+                Glow.RowLamp(rowBtn, opts.IndexOf(id) + 1);   // v109: бирюзовый фонарик слева дышит (.brelic::before)
                 frame.raycastTarget = true;
                 var slot = Ui.Node("slot", rowBtn);
                 slot.Pref(54, 42);
@@ -147,6 +148,7 @@ namespace Fitil.Game
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Glow.ParchLamp(page);   // v109: фонарь над пергаментом дышит тёплым светом
             // .page h1: text-wrap balance, строки 31.5; рассказ .page p: 17px, строки 21.25. Раньше заголовок был на 12.5 выше
             // (свой зазор шрифта), а рассказ на 2.6 за строку теснее, и одно почти гасило другое
             Ui.Label("title", page, title, 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).Balance(250).Lines(1.05f, 250);
@@ -224,6 +226,7 @@ namespace Fitil.Game
             page.Column(9, TextAnchor.UpperCenter, 27, 27, 14, 17);
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Glow.ParchLamp(page);   // v109: фонарь над пергаментом дышит тёплым светом
             var title = Ui.Label("title", page, Loc.Tr("Тени настигли"), 30, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true).Outline(new Color32(0x5A, 0x2A, 0x26, 0xB0), 0.45f).Balance(250);
             // строка заголовка в веб-версии 31.5 (30px × 1.05): у шрифта своя высота строки больше; в две строки (pt) было 6 короче
             title.Lines(1.05f, 250);

@@ -81,6 +81,7 @@ namespace Fitil.Game
             sc.Box.Column(5, TextAnchor.UpperCenter, 28, 28, 16, 15);
             sc.Box.Pref(348);
             Ui.Frame(sc.Box, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Glow.ParchLamp(sc.Box);   // v109: фонарь над пергаментом дышит тёплым светом (.ev-box::before)
             sc.Title = Ui.Label("title", sc.Box, title, 24, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             sc.Title.lineSpacing = 0.95f;
             // h2 в веб-версии чуть утолщён; жирное начертание в Unity подменяло шрифт заголовков чужим
