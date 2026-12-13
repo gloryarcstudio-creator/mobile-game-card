@@ -145,6 +145,7 @@ namespace Fitil.Game
             var boot = Boot.Instance;
             back = Ui.Node("combat back", boot.Back).Fill();
             root = Ui.Node("combat", boot.Safe).Fill();
+            boot.ScreenIn("combat");
             // нажатие мимо карт снимает выбор
             Ui.Hit("tap", root, () => { if (!busy) Select(-1); }).GetComponent<RectTransform>().Fill();
 
@@ -1676,6 +1677,20 @@ namespace Fitil.Game
         /// Ставится через секунду, когда зона врага уже проявилась (ZoneIn двигает её сама).</summary>
         public void TourHit() => StartCoroutine(HoldHit());
 
+        /// <summary>Для снимка: через секунду враг играет свою гибель, тень под ним тает (без конца боя).</summary>
+        public void TourDeath() => StartCoroutine(TourDeathRun());
+
+        IEnumerator TourDeathRun()
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            if (!live) yield break;
+            var dur = live.Duration("death", animSpeed);
+            if (dur <= 0) yield break;
+            dying = true;
+            live.Play("death", animSpeed);
+            if (enemyShade) StartCoroutine(FadeShade(dur));
+        }
+
         IEnumerator HoldHit()
         {
             yield return new WaitForSecondsRealtime(1.2f);
@@ -1740,6 +1755,16 @@ namespace Fitil.Game
             else if (enemyImg) enemyImg.color = new Color(c.r, c.g, c.b, enemyImg.color.a);
         }
 
+        IEnumerator FadeShade(float dur)
+        {
+            for (var t = 0f; t < dur && enemyShade; t += Time.deltaTime)
+            {
+                enemyShade.canvasRenderer.SetAlpha(1 - Anim.Bezier(0.6f, 0f, 0.9f, 0.6f, t / dur));
+                yield return null;
+            }
+            if (enemyShade) enemyShade.canvasRenderer.SetAlpha(0);
+        }
+
         // гибель без своей раскадровки (.enemy.dying): враг оседает, уменьшается и тает
         IEnumerator Dying(float dur)
         {
@@ -1777,6 +1802,9 @@ namespace Fitil.Game
             if (dur > 0)
             {
                 var flash = live.Play("death", animSpeed);
+                // тень под ногами тает вместе с нарисованной гибелью (.enemy.dying.drawn::before: opacity 0 за длину ролика,
+                // cubic-bezier(.6, 0, .9, .6)). Раньше тень оставалась на снегу под пустым местом
+                if (enemyShade) StartCoroutine(FadeShade(dur));
                 var lead = dur * 0.4f;
                 var gone = 0f;
                 if (C.Blast > 0)

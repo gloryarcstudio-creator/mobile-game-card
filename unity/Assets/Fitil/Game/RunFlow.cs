@@ -161,10 +161,11 @@ namespace Fitil.Game
 
         // ================= экраны =================
         /// <summary>Новый экран на месте прежнего. place — нарисованная сцена (shop, rest, meet), иначе фон пути.</summary>
-        Page Open(string place = null)
+        Page Open(string place = null, [System.Runtime.CompilerServices.CallerMemberName] string who = "")
         {
             Close();
             var boot = Boot.Instance;
+            boot.ScreenIn("run " + who);   // экран узнаётся по тому, кто его строит: перерисовка того же экрана не мигает
             page = new Page
             {
                 Back = Ui.Node("run back", boot.Back).Fill(),

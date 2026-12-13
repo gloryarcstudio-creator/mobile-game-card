@@ -166,6 +166,10 @@ namespace Fitil.Game
                     Map();
                     ShowDeck(Run.Deck, Loc.Tr("Колода") + " · " + Run.Deck.Count, null);
                 }));
+                // нарисованная гибель врага: тень под ним тает за длину ролика
+                steps.Add(("79_enemy_death_t2600", () => { Fight(foe, "fight"); combat.TourDeath(); }));
+                // новый экран проявляется (opacity 0 → 1 за 260 мс): путь сразу после боя
+                steps.Add(("79_screen_in_t100", () => Map()));
                 // купленная карта летит к кнопке «Колода» (flyToDeck): кадр на середине полёта (веб: /tmp/w/flydeck.js, 230 мс)
                 steps.Add(("79_fly_deck", () => { Run.Gold = 999; Shop(false); Boot.Instance.StartCoroutine(TourBuy()); }));
             }

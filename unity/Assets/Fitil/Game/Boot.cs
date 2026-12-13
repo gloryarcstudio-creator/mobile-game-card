@@ -276,6 +276,32 @@ namespace Fitil.Game
             return t < 0.34f ? "bg/bg_stage1_town_day" : t < 0.67f ? "bg/bg_stage1_town_mid" : "bg/bg_stage1_town_sunset";
         }
 
+        string screenKind;
+        Coroutine screenFade;
+
+        /// <summary>Новый экран проявляется мягко (#screen в game.js: opacity 0 → 1, 260 мс ease-out, в быстром режиме 120),
+        /// только когда экран действительно сменился (другой класс), а не при перерисовке того же экрана (покупка в лавке).
+        /// Фон не участвует: у него своя тень прежнего вида (bgGhost). Раньше экран появлялся сразу.</summary>
+        public void ScreenIn(string kind)
+        {
+            if (kind == screenKind) return;
+            screenKind = kind;
+            var cg = Ui.Cg(Safe.gameObject);
+            if (screenFade != null) StopCoroutine(screenFade);
+            cg.alpha = 0;
+            screenFade = StartCoroutine(FadeSafe(cg, Settings.Fast ? 0.12f : 0.26f));
+        }
+
+        static System.Collections.IEnumerator FadeSafe(CanvasGroup cg, float dur)
+        {
+            for (var t = 0f; t < dur && cg; t += Time.unscaledDeltaTime)
+            {
+                cg.alpha = Anim.EaseOut(t / dur);
+                yield return null;
+            }
+            if (cg) cg.alpha = 1;
+        }
+
         internal void Clear()
         {
             if (screen) Destroy(screen);
@@ -297,6 +323,7 @@ namespace Fitil.Game
         {
             RunFlow.Drop();
             Clear();
+            ScreenIn("title");
             Corner("title");
             Hud.ToastTop = 430;
             screen = new GameObject("Title");
@@ -490,6 +517,7 @@ namespace Fitil.Game
         internal void ShowIntro(string cls, System.Action start)
         {
             Clear();
+            ScreenIn("intro");
             Corner("heroes");
             screen = new GameObject("Intro");
             screen.transform.SetParent(transform, false);
@@ -621,6 +649,7 @@ namespace Fitil.Game
         public void ShowHeroes()
         {
             Clear();
+            ScreenIn("heroes");
             Corner("heroes");
             screen = HeroSelect.Show(Data, Defs, Settings.Cls, Settings.Diff, (cls, diff) =>
             {
