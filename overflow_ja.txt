@@ -1,0 +1,245 @@
+00_cinema | web 0 moved, 0 not moved, 18 unity
+00_title | web 0 moved, 0 not moved, 15 unity
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+01_heroes | web 0 moved, 0 not moved, 31 unity
+02_settings | web 0 moved, 0 not moved, 56 unity
+03_glossary | web 0 moved, 0 not moved, 31 unity
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | web 0 moved, 0 not moved, 66 unity
+05_codex | web 0 moved, 0 not moved, 34 unity
+06_stats | web 0 moved, 0 not moved, 53 unity
+07_store | web 0 moved, 0 not moved, 40 unity
+08_intro | web 0 moved, 0 not moved, 9 unity
+10_map | web 0 moved, 0 not moved, 18 unity
+09_map_toast | web 0 moved, 0 not moved, 23 unity
+11_fight | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+11_fight | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+11_fight | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | アタック
+11_fight | web 0 moved, 0 not moved, 31 unity
+12_talk | web 0 moved, 0 not moved, 15 unity
+13_plea | web 0 moved, 0 not moved, 13 unity
+14_meet | web 0 moved, 0 not moved, 17 unity
+15_event | web 0 moved, 0 not moved, 18 unity
+16_shop | web 0 moved, 0 not moved, 38 unity
+17_rest | web 0 moved, 0 not moved, 14 unity
+18_chest | out 46 of chest 170x170 | Safe area/Safe/run/chest/z | z
+18_chest | web 0 moved, 0 not moved, 11 unity
+19_reward | web 0 moved, 0 not moved, 23 unity
+20_boss_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | スキル
+20_boss_fight | out 3 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | ホタル
+20_boss_fight | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+20_boss_fight | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+20_boss_fight | web 0 moved, 0 not moved, 30 unity
+21_boss_talk | web 0 moved, 0 not moved, 13 unity
+22_boss_relic | web 0 moved, 0 not moved, 16 unity
+23_pause | web 0 moved, 0 not moved, 23 unity
+24_deck | web 0 moved, 0 not moved, 66 unity
+25_relics | web 0 moved, 0 not moved, 23 unity
+26_fight_toast | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+26_fight_toast | out 5 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/type | アタック
+26_fight_toast | out 8 of card spark 121x132 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_toast | web 0 moved, 0 not moved, 36 unity
+27_fight_select | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+27_fight_select | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+27_fight_select | out 3 of desc 83x27 | Safe area/Safe/combat/hand/card guard/desc/t | ブロック5を得 る。
+27_fight_select | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+27_fight_select | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+27_fight_select | web 0 moved, 0 not moved, 31 unity
+28_fight_hit | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+28_fight_hit | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+28_fight_hit | web 0 moved, 0 not moved, 27 unity
+29_fight_enemy_turn | web 0 moved, 0 not moved, 12 unity
+35_pick_upgrade | web 0 moved, 0 not moved, 65 unity
+36_pick_remove | web 0 moved, 0 not moved, 64 unity
+26_fight_tip_t2000 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | スキル
+26_fight_tip_t2000 | out 3 of desc 83x27 | Safe area/Safe/combat/hand/card guard/desc/t | ブロック5を得 る。
+26_fight_tip_t2000 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_tip_t2000 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+26_fight_tip_t2000 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+26_fight_tip_t2000 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_tip_t2000 | web 0 moved, 0 not moved, 32 unity
+36_pile_empty | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+36_pile_empty | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+36_pile_empty | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+36_pile_empty | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+36_pile_empty | web 0 moved, 0 not moved, 34 unity
+37_quick_reward_gain | out 24 of herobar 400x92 | Safe area/Safe/run/herobar/float | +12コイン
+37_quick_reward_gain | web 0 moved, 0 not moved, 24 unity
+38_quick_combat_toast | out 13 of card strike 81x160 | Safe area/Safe/combat/hand/card strike/cost | 1
+38_quick_combat_toast | out 8 of card guard 89x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+38_quick_combat_toast | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+38_quick_combat_toast | web 0 moved, 0 not moved, 19 unity
+39_quick_talk_toast | web 0 moved, 0 not moved, 17 unity
+60_motion_start_t450 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | web 0 moved, 0 not moved, 11 unity
+60_motion_start_t600 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 23 of card strike 69x165 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | out 7 of card strike 87x156 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t600 | web 0 moved, 0 not moved, 27 unity
+60_motion_start_t750 | out 5 of card firefly 114x138 | Safe area/Safe/combat/hand/card firefly/type | スキル
+60_motion_start_t750 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t750 | web 0 moved, 0 not moved, 30 unity
+60_motion_start_t950 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | ランプのガラス
+60_motion_start_t950 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+60_motion_start_t950 | out 7 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | ブロック3を得る。 さらに、ともしび1 つにつき2（3）。
+60_motion_start_t950 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t950 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t950 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+60_motion_start_t950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+60_motion_start_t950 | web 0 moved, 0 not moved, 31 unity
+61_motion_hit_t1580 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+61_motion_hit_t1580 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t1580 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+61_motion_hit_t1580 | web 0 moved, 0 not moved, 31 unity
+61_motion_hit_t1680 | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | ランプのガラス
+61_motion_hit_t1680 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1680 | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1680 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1680 | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+61_motion_hit_t1680 | out 7 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | ブロック3を得る。 さらに、ともしび1 つにつき2（3）。
+61_motion_hit_t1680 | web 0 moved, 0 not moved, 31 unity
+61_motion_hit_t1800 | web 0 moved, 0 not moved, 21 unity
+61_motion_hit_t1950 | out 4 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | out 6 of card guard 117x135 | Safe area/Safe/combat/hand/card guard/type | スキル
+61_motion_hit_t1950 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1950 | web 0 moved, 0 not moved, 27 unity
+61_motion_hit_t2200 | out 7 of card guard 90x155 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t2200 | out 5 of card strike 117x135 | Safe area/Safe/combat/hand/card strike/cost | 1
+61_motion_hit_t2200 | web 0 moved, 0 not moved, 27 unity
+62_motion_enemy_t1900 | out 6 of card guard 87x93 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 9 of card kindle 91x90 | Safe area/Safe/combat/hand/card kindle/cost | 1
+62_motion_enemy_t1900 | out 7 of desc 61x14 | Safe area/Safe/combat/hand/card guard/desc/t | ブロック5を得 る。
+62_motion_enemy_t1900 | out 12 of card guard 94x86 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 8 of desc 60x16 | Safe area/Safe/combat/hand/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+62_motion_enemy_t1900 | out 3 of title 54x4 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+62_motion_enemy_t1900 | out 6 of title 54x0 | Safe area/Safe/combat/hand/card guard/title/t | よろい戸
+62_motion_enemy_t1900 | out 6 of title 54x2 | Safe area/Safe/combat/hand/card kindle/title/t | 芯に火をともす
+62_motion_enemy_t1900 | out 6 of card guard 87x93 | Safe area/Safe/combat/hand/card guard/type | スキル
+62_motion_enemy_t1900 | out 8 of card kindle 91x90 | Safe area/Safe/combat/hand/card kindle/type | スキル
+62_motion_enemy_t1900 | out 10 of card guard 94x86 | Safe area/Safe/combat/hand/card guard/type | スキル
+62_motion_enemy_t1900 | web 0 moved, 0 not moved, 24 unity
+62_motion_enemy_t2150 | web 0 moved, 0 not moved, 12 unity
+62_motion_enemy_t2400 | web 0 moved, 0 not moved, 11 unity
+62_motion_enemy_t2700 | web 0 moved, 0 not moved, 11 unity
+62_motion_enemy_t3000 | web 0 moved, 0 not moved, 12 unity
+30_defeat | web 0 moved, 0 not moved, 9 unity
+31_victory | web 0 moved, 0 not moved, 6 unity
+32_summary_win | web 0 moved, 0 not moved, 34 unity
+33_lose | web 0 moved, 0 not moved, 5 unity
+34_summary_lose | web 0 moved, 0 not moved, 29 unity
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+63_motion_low_t1500 | out 11 of card kindle 85x157 | Safe area/Safe/combat/hand/card kindle/cost | 1
+63_motion_low_t1500 | web 0 moved, 0 not moved, 31 unity
+63_motion_low_t1950 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+63_motion_low_t1950 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | スキル
+63_motion_low_t1950 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1950 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | web 0 moved, 0 not moved, 31 unity
+64_motion_chest_t300 | web 0 moved, 0 not moved, 10 unity
+64_motion_chest_t800 | out 28 of herobar 400x92 | Safe area/Safe/run/herobar/float | +32コイン
+64_motion_chest_t800 | web 0 moved, 0 not moved, 11 unity
+64_motion_chest_t1600 | web 0 moved, 0 not moved, 10 unity
+65_motion_fallen_t1200 | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | スキル
+65_motion_fallen_t1200 | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 4 of card firefly 113x139 | Safe area/Safe/combat/hand/card firefly/type | スキル
+65_motion_fallen_t1200 | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+65_motion_fallen_t1200 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | 芯に火をともす
+65_motion_fallen_t1200 | web 0 moved, 0 not moved, 31 unity
+75_statuses_t1500 | out 4 of card lampglass 113x139 | Safe area/Safe/combat/hand/card lampglass/type | スキル
+75_statuses_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | アタック
+75_statuses_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | web 0 moved, 0 not moved, 42 unity
+40_cx_heroes | web 0 moved, 0 not moved, 34 unity
+41_cx_hero | web 0 moved, 0 not moved, 41 unity
+42_cx_enemies | web 0 moved, 0 not moved, 45 unity
+43_cx_enemy | web 0 moved, 0 not moved, 44 unity
+44_cx_cards | web 0 moved, 0 not moved, 91 unity
+45_cx_card | web 0 moved, 0 not moved, 37 unity
+46_cx_relics | web 0 moved, 0 not moved, 47 unity
+47_cx_relic | web 0 moved, 0 not moved, 30 unity
+48_ask_new | web 0 moved, 0 not moved, 19 unity
+49_ask_reset | web 0 moved, 0 not moved, 19 unity
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | web 0 moved, 0 not moved, 66 unity
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | web 0 moved, 0 not moved, 68 unity
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | web 0 moved, 0 not moved, 68 unity
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | web 0 moved, 0 not moved, 68 unity
+55_stats_sum | web 0 moved, 0 not moved, 53 unity
+56_stats_runs | web 0 moved, 0 not moved, 36 unity
+57_stats_run_win | web 0 moved, 0 not moved, 49 unity
+58_stats_run_lose | web 0 moved, 0 not moved, 50 unity
+59_hero_cards | off 11 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card kindle/desc/t | ともしび+1。 カード1枚を引 く。
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | off 5 | Top area/Top/overlay/inner/cards/scroll/content/line/slot/card guard/desc/t | ブロック5を得 る。
+59_hero_cards | web 0 moved, 0 not moved, 87 unity
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | web 0 moved, 0 not moved, 33 unity
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | web 0 moved, 0 not moved, 113 unity
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | web 0 moved, 0 not moved, 113 unity
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | web 0 moved, 0 not moved, 113 unity
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | web 0 moved, 0 not moved, 113 unity
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | web 0 moved, 0 not moved, 113 unity
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | web 0 moved, 0 not moved, 113 unity
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | web 0 moved, 0 not moved, 113 unity
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | web 0 moved, 0 not moved, 113 unity
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | web 0 moved, 0 not moved, 113 unity
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | web 0 moved, 0 not moved, 113 unity
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | web 0 moved, 0 not moved, 113 unity

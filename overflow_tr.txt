@@ -1,0 +1,341 @@
+00_cinema | web 14 moved, 0 not moved, 4 unity
+00_title | web 11 moved, 0 not moved, 4 unity
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+01_heroes | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+01_heroes | web 28 moved, 0 not moved, 3 unity
+02_settings | web 49 moved, 0 not moved, 7 unity
+03_glossary | web 29 moved, 0 not moved, 4 unity
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+04_achievements | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+04_achievements | web 99 moved, 0 not moved, 9 unity
+05_codex | web 29 moved, 0 not moved, 5 unity
+06_stats | web 48 moved, 0 not moved, 5 unity
+07_store | out 4 of head 96x21 | Top area/Top/overlay/inner/store/scroll/content/sitem/text/head/name | Luşa
+07_store | out 4 of head 96x21 | Top area/Top/overlay/inner/store/scroll/content/sitem/text/head/name | Ulyana
+07_store | web 36 moved, 0 not moved, 4 unity
+08_intro | web 9 moved, 0 not moved, 0 unity
+10_map | web 17 moved, 0 not moved, 1 unity
+09_map_toast | out 6 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | K
+09_map_toast | out 5 of ink 35x59 | Top area/Top/achtoast/stamp/ink/c | A
+09_map_toast | web 29 moved, 0 not moved, 1 unity
+11_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+11_fight | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+11_fight | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+11_fight | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+11_fight | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+11_fight | web 29 moved, 0 not moved, 1 unity
+12_talk | web 13 moved, 0 not moved, 2 unity
+13_plea | web 12 moved, 0 not moved, 1 unity
+14_meet | web 15 moved, 0 not moved, 2 unity
+15_event | web 15 moved, 0 not moved, 3 unity
+16_shop | out 5 of desc 79x34 | Safe area/Safe/run/card nightshift/desc/t | Turunun sonunda harcanmayan her enerji i
+16_shop | out 5 of title 58x13 | Safe area/Safe/run/card nightshift/title/t | Gece Vardiyası
+16_shop | web 36 moved, 0 not moved, 2 unity
+17_rest | web 13 moved, 0 not moved, 1 unity
+18_chest | out 45 of chest 170x170 | Safe area/Safe/run/chest/z | z
+18_chest | web 10 moved, 0 not moved, 1 unity
+19_reward | web 22 moved, 0 not moved, 1 unity
+20_boss_fight | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+20_boss_fight | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+20_boss_fight | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+20_boss_fight | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+20_boss_fight | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+20_boss_fight | web 29 moved, 0 not moved, 1 unity
+21_boss_talk | web 12 moved, 0 not moved, 1 unity
+22_boss_relic | web 14 moved, 0 not moved, 2 unity
+23_pause | web 21 moved, 0 not moved, 2 unity
+24_deck | web 64 moved, 0 not moved, 2 unity
+25_relics | web 22 moved, 0 not moved, 1 unity
+26_fight_toast | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | K
+26_fight_toast | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+26_fight_toast | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+26_fight_toast | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+26_fight_toast | out 4 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | A
+26_fight_toast | out 7 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+26_fight_toast | web 42 moved, 0 not moved, 1 unity
+27_fight_select | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+27_fight_select | out 8 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+27_fight_select | out 3 of title 76x7 | Safe area/Safe/combat/hand/card kindle/title/t | Fitili Yak
+27_fight_select | out 7 of card kindle 121x132 | Safe area/Safe/combat/hand/card kindle/cost | 1
+27_fight_select | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+27_fight_select | web 30 moved, 0 not moved, 1 unity
+28_fight_hit | out 5 of card spark 117x135 | Safe area/Safe/combat/hand/card spark/cost | 0
+28_fight_hit | out 4 of card strike 90x155 | Safe area/Safe/combat/hand/card strike/cost | 1
+28_fight_hit | web 26 moved, 0 not moved, 1 unity
+29_fight_enemy_turn | web 11 moved, 0 not moved, 1 unity
+35_pick_upgrade | web 64 moved, 0 not moved, 1 unity
+36_pick_remove | web 63 moved, 0 not moved, 1 unity
+26_fight_tip_t2000 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+26_fight_tip_t2000 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+26_fight_tip_t2000 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+26_fight_tip_t2000 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+26_fight_tip_t2000 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+26_fight_tip_t2000 | web 31 moved, 0 not moved, 1 unity
+36_pile_empty | out 4 of title 76x7 | Safe area/Safe/combat/hand/card lampglass/title/t | Lamba Camı
+36_pile_empty | out 7 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+36_pile_empty | out 8 of card lampglass 121x132 | Safe area/Safe/combat/hand/card lampglass/type | Beceri
+36_pile_empty | out 8 of desc 83x27 | Safe area/Safe/combat/hand/card lampglass/desc/t | 3 Blok ve her Alev için 2 Blok daha kaza
+36_pile_empty | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+36_pile_empty | web 33 moved, 0 not moved, 1 unity
+37_quick_reward_gain | out 23 of herobar 400x92 | Safe area/Safe/run/herobar/float | +19 altın
+37_quick_reward_gain | web 23 moved, 0 not moved, 1 unity
+38_quick_combat_toast | out 8 of card lampglass 89x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+38_quick_combat_toast | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+38_quick_combat_toast | out 15 of card spark 81x160 | Safe area/Safe/combat/hand/card spark/cost | 0
+38_quick_combat_toast | web 18 moved, 0 not moved, 1 unity
+39_quick_talk_toast | web 15 moved, 0 not moved, 2 unity
+60_motion_start_t450 | out 9 of card strike 85x157 | Safe area/Safe/combat/hand/card strike/cost | 1
+60_motion_start_t450 | web 10 moved, 0 not moved, 1 unity
+60_motion_start_t600 | out 22 of card spark 73x163 | Safe area/Safe/combat/hand/card spark/cost | 0
+60_motion_start_t600 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 17 of card guard 79x161 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t600 | out 10 of card firefly 88x156 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t600 | web 30 moved, 0 not moved, 1 unity
+60_motion_start_t750 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t750 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+60_motion_start_t750 | out 7 of title 76x7 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+60_motion_start_t750 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+60_motion_start_t750 | out 8 of card firefly 121x132 | Safe area/Safe/combat/hand/card firefly/cost | 0
+60_motion_start_t750 | web 29 moved, 0 not moved, 1 unity
+60_motion_start_t950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+60_motion_start_t950 | out 11 of card lampglass 85x157 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+60_motion_start_t950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+60_motion_start_t950 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+60_motion_start_t950 | web 30 moved, 0 not moved, 1 unity
+61_motion_hit_t1580 | out 5 of card spark 76x129 | Safe area/Safe/combat/fx/card spark/cost | 0
+61_motion_hit_t1580 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1580 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+61_motion_hit_t1580 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+61_motion_hit_t1580 | web 30 moved, 0 not moved, 1 unity
+61_motion_hit_t1680 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+61_motion_hit_t1680 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t1680 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+61_motion_hit_t1680 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+61_motion_hit_t1680 | out 4 of card guard 113x139 | Safe area/Safe/combat/hand/card guard/type | Beceri
+61_motion_hit_t1680 | out 5 of card spark 76x128 | Safe area/Safe/combat/fx/card spark/cost | 0
+61_motion_hit_t1680 | web 30 moved, 0 not moved, 1 unity
+61_motion_hit_t1800 | web 20 moved, 0 not moved, 1 unity
+61_motion_hit_t1950 | out 6 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+61_motion_hit_t1950 | out 4 of card kindle 117x135 | Safe area/Safe/combat/hand/card kindle/cost | 1
+61_motion_hit_t1950 | out 7 of card lampglass 90x155 | Safe area/Safe/combat/hand/card lampglass/cost | 1
+61_motion_hit_t1950 | web 26 moved, 0 not moved, 1 unity
+61_motion_hit_t2200 | out 5 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/cost | 0
+61_motion_hit_t2200 | out 6 of card firefly 117x135 | Safe area/Safe/combat/hand/card firefly/type | Beceri
+61_motion_hit_t2200 | out 5 of title 75x9 | Safe area/Safe/combat/hand/card firefly/title/t | Ateş Böceği
+61_motion_hit_t2200 | out 6 of card spark 90x155 | Safe area/Safe/combat/hand/card spark/cost | 0
+61_motion_hit_t2200 | web 27 moved, 0 not moved, 1 unity
+62_motion_enemy_t1900 | out 7 of card guard 85x86 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 8 of card guard 88x83 | Safe area/Safe/combat/hand/card guard/type | Beceri
+62_motion_enemy_t1900 | out 5 of title 51x3 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+62_motion_enemy_t1900 | out 12 of card strike 91x80 | Safe area/Safe/combat/hand/card strike/cost | 1
+62_motion_enemy_t1900 | out 6 of title 51x1 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+62_motion_enemy_t1900 | out 10 of card guard 88x83 | Safe area/Safe/combat/hand/card guard/cost | 1
+62_motion_enemy_t1900 | out 6 of card guard 85x86 | Safe area/Safe/combat/hand/card guard/type | Beceri
+62_motion_enemy_t1900 | out 7 of card strike 91x80 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+62_motion_enemy_t1900 | out 4 of title 44x6 | Safe area/Safe/combat/hand/card strike/title/t | Fener Darbesi
+62_motion_enemy_t1900 | web 23 moved, 0 not moved, 1 unity
+62_motion_enemy_t2150 | web 11 moved, 0 not moved, 1 unity
+62_motion_enemy_t2400 | web 10 moved, 0 not moved, 1 unity
+62_motion_enemy_t2700 | web 10 moved, 0 not moved, 1 unity
+62_motion_enemy_t3000 | web 11 moved, 0 not moved, 1 unity
+30_defeat | web 9 moved, 0 not moved, 0 unity
+31_victory | web 6 moved, 0 not moved, 0 unity
+32_summary_win | out 4 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | A
+32_summary_win | out 5 of ink 28x47 | Top area/Top/achtoast/stamp/ink/c | K
+32_summary_win | web 41 moved, 0 not moved, 0 unity
+33_lose | web 5 moved, 0 not moved, 0 unity
+34_summary_lose | web 29 moved, 0 not moved, 0 unity
+63_motion_low_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+63_motion_low_t1500 | out 4 of card kindle 113x139 | Safe area/Safe/combat/hand/card kindle/type | Beceri
+63_motion_low_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1500 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+63_motion_low_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+63_motion_low_t1500 | web 30 moved, 0 not moved, 1 unity
+63_motion_low_t1950 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+63_motion_low_t1950 | out 11 of card spark 85x157 | Safe area/Safe/combat/hand/card spark/cost | 0
+63_motion_low_t1950 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+63_motion_low_t1950 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+63_motion_low_t1950 | web 30 moved, 0 not moved, 1 unity
+64_motion_chest_t300 | out 17 of herobar 400x92 | Safe area/Safe/run/herobar/float | +41 altın
+64_motion_chest_t300 | web 9 moved, 0 not moved, 1 unity
+64_motion_chest_t800 | out 27 of herobar 400x92 | Safe area/Safe/run/herobar/float | +40 altın
+64_motion_chest_t800 | web 9 moved, 0 not moved, 1 unity
+64_motion_chest_t1600 | web 8 moved, 0 not moved, 1 unity
+65_motion_fallen_t1200 | out 4 of card firefly 95x152 | Safe area/Safe/combat/hand/card firefly/cost | 0
+65_motion_fallen_t1200 | out 8 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/type | Beceri
+65_motion_fallen_t1200 | out 5 of title 76x7 | Safe area/Safe/combat/hand/card guard/title/t | Kepenk
+65_motion_fallen_t1200 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | out 7 of card guard 121x132 | Safe area/Safe/combat/hand/card guard/cost | 1
+65_motion_fallen_t1200 | web 30 moved, 0 not moved, 1 unity
+75_statuses_t1500 | out 8 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/cost | 1
+75_statuses_t1500 | out 4 of card strike 121x132 | Safe area/Safe/combat/hand/card strike/type | Saldırı
+75_statuses_t1500 | out 11 of card guard 85x157 | Safe area/Safe/combat/hand/card guard/cost | 1
+75_statuses_t1500 | web 41 moved, 0 not moved, 1 unity
+40_cx_heroes | web 29 moved, 0 not moved, 5 unity
+41_cx_hero | web 36 moved, 0 not moved, 5 unity
+42_cx_enemies | web 40 moved, 0 not moved, 5 unity
+43_cx_enemy | web 39 moved, 0 not moved, 5 unity
+44_cx_cards | web 86 moved, 0 not moved, 5 unity
+45_cx_card | web 32 moved, 0 not moved, 5 unity
+46_cx_relics | web 42 moved, 0 not moved, 5 unity
+47_cx_relic | web 25 moved, 0 not moved, 5 unity
+48_ask_new | web 15 moved, 0 not moved, 4 unity
+49_ask_reset | web 15 moved, 0 not moved, 4 unity
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+50_ach_path | web 99 moved, 0 not moved, 9 unity
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+51_ach_fight | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+51_ach_fight | web 99 moved, 0 not moved, 11 unity
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+52_ach_collect | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+52_ach_collect | web 99 moved, 0 not moved, 11 unity
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 30 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/waves | ~~~ ~~~ ~~~
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | A
+53_ach_story | out 7 of ink 44x72 | Top area/Top/overlay/inner/sheet/scroll/content/arow/stamp/ink/c | K
+53_ach_story | web 99 moved, 0 not moved, 11 unity
+55_stats_sum | web 48 moved, 0 not moved, 5 unity
+56_stats_runs | web 31 moved, 0 not moved, 5 unity
+57_stats_run_win | web 43 moved, 0 not moved, 6 unity
+58_stats_run_lose | web 44 moved, 0 not moved, 6 unity
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_cards | web 84 moved, 0 not moved, 3 unity
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+59_hero_locked | web 30 moved, 0 not moved, 3 unity
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+700_quick_cards | web 110 moved, 0 not moved, 3 unity
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+701_quick_cards | web 110 moved, 0 not moved, 3 unity
+702_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card nightshift/title/t | Gece Vardiyası+
+702_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card nightshift/title/t | Gece Vardiyası
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card nightshift/desc/t | Turunun sonunda harcanmayan her enerji i
+702_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+702_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card nightshift/desc/t | Turunun sonunda harcanmayan her enerji i
+702_quick_cards | web 110 moved, 0 not moved, 3 unity
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+703_quick_cards | web 110 moved, 0 not moved, 3 unity
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card inkpen/title/t | Tüy Kalem ve Mürekkep
+704_quick_cards | out 8 of title 49x11 | Top area/Top/overlay/inner/card inkpen/title/t | Tüy Kalem ve Mürekkep+
+704_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+704_quick_cards | web 110 moved, 0 not moved, 3 unity
+705_quick_cards | out 3 of title 49x11 | Top area/Top/overlay/inner/card hearth/title/t | Ateşin Kalbi+
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | out 3 of title 49x11 | Top area/Top/overlay/inner/card hearth/title/t | Ateşin Kalbi
+705_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+705_quick_cards | web 110 moved, 0 not moved, 3 unity
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card aurora/title/t | Kuzey Işıkları
+706_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card aurora/title/t | Kuzey Işıkları+
+706_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+706_quick_cards | web 108 moved, 0 not moved, 5 unity
+707_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card eternalwinter/desc/t | Her turun başında düşman 2 Güç kaybeder,
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card eternalwinter/desc/t | Her turun başında düşman 2 Güç kaybeder,
+707_quick_cards | out 6 of title 49x11 | Top area/Top/overlay/inner/card eternalwinter/title/t | Sonsuz Kış+
+707_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card firebird/title/t | Ateş Kuşu Tüyü
+707_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+707_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card firebird/title/t | Ateş Kuşu Tüyü+
+707_quick_cards | web 110 moved, 0 not moved, 3 unity
+708_quick_cards | out 8 of title 49x11 | Top area/Top/overlay/inner/card standfast/title/t | Şafağa Kadar Dayan+
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card standfast/title/t | Şafağa Kadar Dayan
+708_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+708_quick_cards | web 110 moved, 0 not moved, 3 unity
+709_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card gingerhouse/desc/t | Oynadığın her Zencefilli kurabiye düşman
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | out 5 of desc 68x29 | Top area/Top/overlay/inner/card gingerhouse/desc/t | Oynadığın her Zencefilli kurabiye düşman
+709_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card gingerhouse/title/t | Kurabiye Sarayı
+709_quick_cards | out 4 of title 49x11 | Top area/Top/overlay/inner/card gingerhouse/title/t | Kurabiye Sarayı+
+709_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+709_quick_cards | web 110 moved, 0 not moved, 3 unity
+710_quick_cards | out 5 of title 49x11 | Top area/Top/overlay/inner/card wolfhound/title/t | Kurt Köpeği+
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | out 5 of title 49x11 | Top area/Top/overlay/inner/card wolfhound/title/t | Kurt Köpeği
+710_quick_cards | out 10 of pip 44x16 | Safe area/Safe/heroes/bottom/diffbox/pip/won | ✓
+710_quick_cards | web 104 moved, 0 not moved, 9 unity
