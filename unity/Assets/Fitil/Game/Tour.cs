@@ -64,7 +64,8 @@ namespace Fitil.Game
             int webMoved = 0, webOther = 0, unity = 0;
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
             {
-                if (!t.isActiveAndEnabled || string.IsNullOrEmpty(t.text) || t.color.a < 0.05f) continue;
+                // скрытые маской (за краем списка) не рисуются: их генератор хранит старые места букв
+                if (!t.isActiveAndEnabled || string.IsNullOrEmpty(t.text) || t.color.a < 0.05f || t.canvasRenderer.cull) continue;
                 var hidden = false;
                 foreach (var g in t.GetComponentsInParent<CanvasGroup>()) if (g.alpha < 0.05f) hidden = true;
                 if (hidden) continue;
