@@ -251,7 +251,7 @@ namespace Fitil.Game
             // Если она так наезжает на кнопки (ближе 4), включается плотный вид (data-tight): строки 1.06 и отступы 3.
             // Раньше особенность была всегда 92 с подбором кегля, а сложность стояла на 646: у описания в три строки шрифт
             // мельчал, а при одной строке между картами и сложностью оставалась щель до 33.
-            int LinesAt(Text t, float w) { var g = t.cachedTextGeneratorForLayout; g.Populate(t.text, t.GetGenerationSettings(new Vector2(w, 4000))); return Mathf.Max(1, g.lineCount); }
+            int LinesAt(Text t, float w) => t.LinesAt(w);
             var cjk = Loc.Lang == "ja" || Loc.Lang == "zh";   // строки там режет SolidFit: раскладка прежняя
             var listLines = Mathf.Min(2, LinesAt(cs, 336 - tx));
             var aboutLines = LinesAt(about, 208);

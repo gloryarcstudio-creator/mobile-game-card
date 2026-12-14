@@ -61,6 +61,7 @@ namespace Fitil.Game
                 return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
             }
             var screen = In(root);
+            int webMoved = 0, webOther = 0, unity = 0;
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
             {
                 if (!t.isActiveAndEnabled || string.IsNullOrEmpty(t.text) || t.color.a < 0.05f) continue;
@@ -101,11 +102,19 @@ namespace Fitil.Game
                 }
                 var off = Mathf.Max(screen.xMin - x0, x1 - screen.xMax, screen.yMin - y0, y1 - screen.yMax);
                 if (off > 2f) kinds.Add("off " + off.ToString("0"));
+                // строки и буквы как в Chrome (GText.Place): «noquad» — буквы не сдвинулись, число букв на экране не сошлось с текстом
+                if (t is GText gt)
+                {
+                    if (gt.WebState == "web moved") webMoved++;
+                    else if (gt.WebState == null) unity++;
+                    else { webOther++; kinds.Add(gt.WebState); }
+                }
                 if (kinds.Count == 0) continue;
                 var path = t.name;
                 for (var p = t.transform.parent; p != null && p != root && path.Length < 90; p = p.parent) path = p.name + "/" + path;
                 outp.Add(step + " | " + string.Join(", ", kinds) + " | " + path + " | " + plain.Replace("\n", " ").Substring(0, Mathf.Min(40, plain.Length)));
             }
+            outp.Add(step + " | web " + webMoved + " moved, " + webOther + " not moved, " + unity + " unity");
         }
 
         public static void Start()

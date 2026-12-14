@@ -560,10 +560,8 @@ namespace Fitil.Game
             h1.fontStyle = FontStyle.Bold;   // .page h1: заголовок жирный
             h1.LineHeight(1.05f);
             h1.Balance(250);   // text-wrap: balance
-            var hg = h1.cachedTextGeneratorForLayout;
-            hg.Populate(h1.text, h1.GetGenerationSettings(new Vector2(250, 1000)));
             h1.verticalOverflow = VerticalWrapMode.Overflow;
-            h1.Pref(250, hs * 1.05f * Mathf.Max(1, hg.lineCount));
+            h1.Pref(250, hs * 1.05f * h1.LinesAt(250));
             page.Pref(372);
             Ui.Frame(page, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
             Glow.ParchLamp(page);   // v109: фонарь над пергаментом дышит тёплым светом
@@ -594,7 +592,7 @@ namespace Fitil.Game
             }
             var story = Ui.Label("story", page, Defs.StoryHero("intro", cls) ?? "", 17, Ui.Ink, TextAnchor.UpperLeft);
             story.LineHeight(1.25f);   // .page p: 17px, строки 21.25 (было 19.4)
-            story.Pref(328);
+            story.Pref(318);   // .page p: 318 (поля страницы 27); было 328 — под более широкие буквы Unity
             var rules = new List<string>
             {
                 Loc.Tr("<b>Огонёк.</b> Каждый даёт атакам +{b} урона. На {m} Огоньках лампа бьёт врага на {d}.", ("b", Balance.FlameBonus), ("m", Balance.FlameMax), ("d", Balance.BurstDmg)),
@@ -605,16 +603,16 @@ namespace Fitil.Game
             // список правил: точка слева, строки продолжения стоят под текстом, а не под точкой (ul с отступом)
             var list = Ui.Node("rules", page);
             list.Column(0, TextAnchor.UpperLeft, 0, 0, 1, 0);   // ul: 10 под текстом, пункты вплотную (li без отступов)
-            list.Pref(328);
+            list.Pref(318);
             foreach (var r in rules)
             {
                 var row = Ui.Node("rule", list);
                 row.Line(0, TextAnchor.UpperLeft);
-                row.Pref(328);
+                row.Pref(318);
                 Ui.Label("dot", row, "  •", 15, Ui.Ink, TextAnchor.UpperLeft).Pref(18);
                 var rl = Ui.Label("text", row, r, 15, Ui.Ink, TextAnchor.UpperLeft);
                 rl.LineHeight(1.25f);   // li: 15px, строки 18.75
-                rl.Pref(310);
+                rl.Pref(300);   // li: 300 (ul отступ 18)
             }
             // .btn.big шириной по подписи (поля 44): de «Aufbrechen» 238.6, в постоянные 178 подпись ужималась
             Ui.Push(col, Loc.Tr("В путь"), () => { Sound.Sfx("click"); start(); }, false, 30, 178, 68).FitWidth(88, 0, 360);

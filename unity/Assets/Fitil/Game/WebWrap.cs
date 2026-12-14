@@ -30,6 +30,7 @@ namespace Fitil.Game
         readonly Dictionary<long, int> kern = new Dictionary<long, int>();
         readonly Dictionary<long, int> lig2 = new Dictionary<long, int>();
         readonly Dictionary<long, int> lig3 = new Dictionary<long, int>();   // ключ: первые две буквы, третья в старших битах
+        readonly Dictionary<int, (int lo, int hi)> outline = new Dictionary<int, (int, int)>();   // края очертания буквы
         float upm = 1000;
 
         static WebWrap Load(string name)
@@ -44,6 +45,7 @@ namespace Fitil.Game
                 else if (p.Length == 3 && p[0] == "a") m.adv[int.Parse(p[1])] = int.Parse(p[2]);
                 else if (p.Length == 4 && p[0] == "k") m.kern[Key(int.Parse(p[1]), int.Parse(p[2]))] = int.Parse(p[3]);
                 else if (p.Length == 4 && p[0] == "l") m.lig2[Key(int.Parse(p[1]), int.Parse(p[2]))] = int.Parse(p[3]);
+                else if (p.Length == 4 && p[0] == "g") m.outline[int.Parse(p[1])] = (int.Parse(p[2]), int.Parse(p[3]));
                 else if (p.Length == 5 && p[0] == "l") m.lig3[Key3(int.Parse(p[1]), int.Parse(p[2]), int.Parse(p[3]))] = int.Parse(p[4]);
             }
             return m.adv.Count > 0 ? m : null;
@@ -88,6 +90,47 @@ namespace Fitil.Game
         }
 
         public float Width(string s, float px) => Width(s, 0, s.Length, px);
+
+        /// <summary>Где Chrome рисует каждую букву строки s[from..to): середина её очертания от начала строки, в точках
+        /// при кегле px (с кернингом и лигатурами; буквы лигатуры — в её ширине по своим долям), NaN — у пробела.
+        /// Возвращает ширину строки или -1, если какой-то буквы нет.</summary>
+        public float Centres(string s, int from, int to, float px, float[] centre)
+        {
+            long pen = 0;
+            var prev = -1;
+            var k1 = px / upm;
+            for (var i = from; i < to;)
+            {
+                var c = Cp(s[i]);
+                if (!adv.TryGetValue(c, out var a)) return -1;
+                var step = 1;
+                var sub = Subset(c);
+                if (i + 2 < to && Subset(Cp(s[i + 1])) == sub && Subset(Cp(s[i + 2])) == sub
+                    && lig3.TryGetValue(Key3(c, Cp(s[i + 1]), Cp(s[i + 2])), out var l3)) { a = l3; step = 3; }
+                else if (i + 1 < to && Subset(Cp(s[i + 1])) == sub && lig2.TryGetValue(Key(c, Cp(s[i + 1])), out var l2)) { a = l2; step = 2; }
+                if (prev >= 0 && Subset(prev) == sub && kern.TryGetValue(Key(prev, c), out var k)) pen += k;
+                if (step == 1) centre[i - from] = outline.TryGetValue(c, out var o) ? (pen + (o.lo + o.hi) / 2f) * k1 : float.NaN;
+                else
+                {
+                    // Unity рисует буквы лигатуры по отдельности: они встают в её ширину в долях своих ширин
+                    long sum = 0;
+                    for (var j = 0; j < step; j++) sum += adv.TryGetValue(Cp(s[i + j]), out var aj) ? aj : 0;
+                    long part = 0;
+                    for (var j = 0; j < step; j++)
+                    {
+                        var cj = Cp(s[i + j]);
+                        var aj = adv.TryGetValue(cj, out var x) ? x : 0;
+                        var mid = outline.TryGetValue(cj, out var oj) ? (oj.lo + oj.hi) / 2f : aj / 2f;
+                        centre[i + j - from] = sum > 0 ? (pen + (part + mid) * a / (float)sum) * k1 : float.NaN;
+                        part += aj;
+                    }
+                }
+                pen += a;
+                prev = Cp(s[i + step - 1]);
+                i += step;
+            }
+            return pen * k1;
+        }
 
         /// <summary>Текст с «\n» на местах переноса Chrome при ширине строки max (white-space normal: перенос на пробеле
         /// и после дефиса между буквами; неразрывный пробел держит слова вместе; слово шире строки остаётся целым).

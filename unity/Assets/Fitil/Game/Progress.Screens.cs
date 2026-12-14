@@ -515,7 +515,7 @@ namespace Fitil.Game
                 // по середине строки название выходило на 2 выше
                 var dtBox = Ui.Node("dtbox", row);
                 var dt = Ui.Label("dt", dtBox, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft);
-                var dtH = dt.cachedTextGeneratorForLayout.GetPreferredHeight(dt.text, dt.GetGenerationSettings(new Vector2(218, 0))) / dt.pixelsPerUnit;
+                var dtH = dt.HeightAt(218);
                 dtBox.Pref(218, Mathf.Max(31, dtH));   // длинное название в две строки растит строку, как раньше
                 dt.rectTransform.Fill();
                 dt.rectTransform.offsetMin = new Vector2(0, -2);
@@ -871,9 +871,7 @@ namespace Fitil.Game
                 le.flexibleHeight = 1;
                 if (kind != "h")
                 {
-                    var g = n.cachedTextGeneratorForLayout;
-                    g.Populate(n.text, n.GetGenerationSettings(new Vector2(79.75f, 400)));
-                    if (g.lineCount > 2) { n.rectTransform.Box(5, 82, 79.75f, 44); le.preferredHeight = 132; }
+                    if (n.LinesAt(79.75f) > 2) { n.rectTransform.Box(5, 82, 79.75f, 44); le.preferredHeight = 132; }
                 }
                 n.Fit(11);
             }

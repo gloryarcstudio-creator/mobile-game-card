@@ -483,15 +483,26 @@ namespace Fitil.Game
         public static float Lines(this Text t, float lh, float width)
         {
             t.LineHeight(lh);
-            var g = t.cachedTextGeneratorForLayout;
-            g.Populate(t.text, t.GetGenerationSettings(new Vector2(width, 4000)));
-            var h = Mathf.Max(1, g.lineCount) * t.fontSize * lh;
+            var h = t.LinesAt(width) * t.fontSize * lh;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             var a = (int)t.alignment % 3;   // 0 слева, 1 по центру, 2 справа
             t.alignment = a == 0 ? TextAnchor.MiddleLeft : a == 1 ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
             t.Pref(width, h);
             return h;
         }
+
+        /// <summary>Сколько строк займёт надпись в ширину w: у GText по переносам Chrome (как она и покажется), иначе по Unity.</summary>
+        public static int LinesAt(this Text t, float w)
+        {
+            if (t is GText g) return g.WebLines(w);
+            var gen = t.cachedTextGeneratorForLayout;
+            gen.Populate(t.text, t.GetGenerationSettings(new Vector2(w, 4000)));
+            return Mathf.Max(1, gen.lineCount);
+        }
+
+        /// <summary>Высота надписи в ширину w с теми переносами, которые будут на экране.</summary>
+        public static float HeightAt(this Text t, float w) => t is GText g ? g.WebHeight(w)
+            : t.cachedTextGeneratorForLayout.GetPreferredHeight(t.text, t.GetGenerationSettings(new Vector2(w, 0))) / t.pixelsPerUnit;
 
         /// <summary>text-wrap: balance из веб-версии: если текст в ширину width ложится в несколько строк, строки делаются
         /// примерно равными (самая узкая ширина, при которой строк столько же), переносы ставятся явно. Только для
@@ -500,6 +511,19 @@ namespace Fitil.Game
         {
             var s = t.text;
             if (string.IsNullOrEmpty(s) || s.IndexOf(' ') < 0 || s.IndexOf('<') >= 0 || s.IndexOf('\n') >= 0 || s.IndexOf('\u00AD') >= 0) return t;
+            // переносы Chrome (GText.WebAt), если надпись режется по ним: та же ширина, что и на экране
+            var gt = t as GText;
+            if (gt != null && t.horizontalOverflow == HorizontalWrapMode.Wrap && !t.resizeTextForBestFit && gt.WebAt(s, width) != null)
+            {
+                int WebCount(float w) { var r = gt.WebAt(s, w); return r == null ? int.MaxValue : r.Split('\n').Length; }
+                var wn = WebCount(width);
+                if (wn < 2) return t;
+                float wlo = 1, whi = width;
+                for (var i = 0; i < 14; i++) { var mid = (wlo + whi) / 2; if (WebCount(mid) > wn) wlo = mid; else whi = mid; }
+                var best = gt.WebAt(s, whi);
+                if (best != null && best.Split('\n').Length == wn) t.text = best;
+                return t;
+            }
             var g = new TextGenerator();
             int Count(float w) { g.Populate(s, t.GetGenerationSettings(new Vector2(w, 4000))); return g.lineCount; }
             var n = Count(width);

@@ -14,8 +14,8 @@ Unity округляет ширину каждой буквы до целой т
   python3 tools/fonts/font_metrics.py unity/Assets/Fitil/Resources/Fonts/Neucha.ttf unity/Assets/Fitil/Resources/Data/neucha_metrics.txt
   python3 tools/fonts/font_metrics.py unity/Assets/Fitil/Resources/Fonts/Kurale.ttf unity/Assets/Fitil/Resources/Data/kurale_metrics.txt
 
-Формат: «upm N»; «a код ширина»; «k код1 код2 поправка»; «l код1 код2 [код3] ширина» (коды десятичные, ширины в единицах
-шрифта)."""
+Формат: «upm N»; «a код ширина»; «k код1 код2 поправка»; «l код1 код2 [код3] ширина»; «g код xMin xMax» — края
+очертания буквы (по ним Unity ставит каждую букву туда, где её рисует Chrome; коды десятичные, размеры в единицах шрифта)."""
 import sys
 import itertools
 import uharfbuzz as hb
@@ -56,6 +56,13 @@ def shape(s):
 
 adv = {c: shape(chr(c))[0] for c in cps}
 lines = ['upm %d' % upm] + ['a %d %d' % (c, adv[c]) for c in cps]
+gs = f.getGlyphSet()
+from fontTools.pens.boundsPen import BoundsPen
+for c in cps:
+    bp = BoundsPen(gs)
+    gs[cmap[c]].draw(bp)
+    if bp.bounds:
+        lines.append('g %d %d %d' % (c, round(bp.bounds[0]), round(bp.bounds[2])))
 groups = {}
 for c in cps:
     groups.setdefault(subset(c), []).append(c)

@@ -322,9 +322,7 @@ namespace Fitil.Game
             if (!final)
             {
                 var w = Mathf.Min(320, msg.preferredWidth + 2);
-                var gen = msg.cachedTextGeneratorForLayout;
-                gen.Populate(msg.text, msg.GetGenerationSettings(new Vector2(w, 1000)));
-                top += Mathf.Max(0, gen.lineCount - 1) * 21;
+                top += Mathf.Max(0, msg.LinesAt(w) - 1) * 21;
             }
             var col = Ui.Node("scrolls", p.Root).Box(0, final ? 470 : top, 400, 470);
             col.Column(13, TextAnchor.UpperCenter);
