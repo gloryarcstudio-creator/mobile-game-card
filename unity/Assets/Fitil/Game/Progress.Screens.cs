@@ -590,8 +590,11 @@ namespace Fitil.Game
             var cardBg = Ui.Round("sumcard", parent, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             var card = cardBg.rectTransform;
             RiseIn.On(card, 0.5f);   // .sumcard: rise .5s
-            card.Column(8, TextAnchor.UpperLeft, 17, 17, 17, 15);
+            // зазоры как в вебе (раньше везде 8): .sumlast 8, .sumgrid 10 и 6 между рядами, .sumrel 8, .sumnote 8;
+            // плитки шли на 2 выше веба в первом ряду и на 4 ниже в последнем
+            card.Column(0, TextAnchor.UpperLeft, 17, 17, 17, 15);
             card.Pref(w);
+            void Gap(float h) => Ui.Node("gap", card).Pref(w - 34, h);
             var inner = w - 34;
             var tileW = (inner - 6) / 2;
             var resW = w > 360 ? 115f : 112f;
@@ -619,7 +622,15 @@ namespace Fitil.Game
 
             string Foe(string k) { var id = Json.Str(Json.Get(rec, k)); return id != null && defs.Enemies.TryGetValue(id, out var e) ? e.Name : null; }
             var last = win ? (Foe("fin") is string f ? Loc.Tr("Финальный бой: {name}", ("name", f)) : null) : (Foe("by") is string b ? Loc.Tr("Последний бой: {name}", ("name", b)) : null);
-            if (last != null) Ui.Label("last", card, last, w > 360 ? 15 : 14, Soft, TextAnchor.MiddleLeft).Pref(inner);
+            if (last != null)
+            {
+                // .sumlast: margin 8px 2px 0
+                Gap(8);
+                var lr = Ui.Node("lastrow", card);
+                lr.Line(0, TextAnchor.MiddleLeft, 2, 2, 0, 0);
+                lr.Pref(inner);
+                Ui.Label("last", lr, last, w > 360 ? 15 : 14, Soft, TextAnchor.MiddleLeft).Pref(inner - 4);
+            }
 
             var maxSteps = defs.MaxSteps;
             int N(string k) => Json.Int(Json.Get(rec, k));
@@ -637,6 +648,7 @@ namespace Fitil.Game
             var gold34 = new Color(0.85f, 0.66f, 0.29f, 0.34f);
             for (var i = 0; i < tiles.Length; i += 2)
             {
+                Gap(i == 0 ? 10 : 6);
                 var line = Ui.Node("tiles", card);
                 line.Line(6, TextAnchor.UpperLeft);
                 line.Pref(inner);
@@ -662,13 +674,16 @@ namespace Fitil.Game
             }
 
             var relics = (Json.Arr(Json.Get(rec, "relics")) ?? new List<object>()).Select(x => Json.Str(x)).Where(r => r != null && defs.Relics.ContainsKey(r)).ToList();
-            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
+            // .sumrel: margin-top 8, подпись в строке 18 (шрифт карточки 16px), значки ниже на 3, ряды через 4
+            Gap(8);
+            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner, 18);
             // значки мельче, когда их больше трёх рядов (v170)
             var size = relics.Count <= 24 ? 34f : relics.Count <= 40 ? 28 : relics.Count <= 60 ? 22 : 18;
             var perRow = Mathf.Max(1, (int)((inner + 4) / (size + 4)));
             var pad = size >= 34 ? 4 : 2;
             for (var i = 0; i < relics.Count; i += perRow)
             {
+                Gap(i == 0 ? 3 : 4);
                 var line = Ui.Node("relics", card);
                 line.Line(4, TextAnchor.MiddleLeft);
                 line.Pref(inner, size);
@@ -690,7 +705,15 @@ namespace Fitil.Game
                 N("fallen") > 0 ? Loc.Tr("Ушли в Тень: {n}", ("n", N("fallen"))) : null,
                 N("revives") > 0 ? Loc.Tr("Повторных боёв: {n}", ("n", N("revives"))) : null,
             }.Where(x => x != null).ToList();
-            if (notes.Count > 0) Ui.Label("note", card, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
+            if (notes.Count > 0)
+            {
+                // .sumnote: margin 8px 2px 0
+                Gap(8);
+                var nr = Ui.Node("noterow", card);
+                nr.Line(0, TextAnchor.MiddleLeft, 2, 2, 0, 0);
+                nr.Pref(inner);
+                Ui.Label("note", nr, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner - 4);
+            }
             return card;
         }
 

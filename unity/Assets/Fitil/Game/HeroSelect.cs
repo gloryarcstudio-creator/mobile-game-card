@@ -99,18 +99,44 @@ namespace Fitil.Game
                     halo.rectTransform.offsetMin = new Vector2(-12, -12);
                     halo.rectTransform.offsetMax = new Vector2(12, 12);
                 }
-                var edge = Ui.Round("edge", rt, on ? Ui.GoldHi : (Color)new Color32(0x5A, 0x50, 0x70, 0xFF)).Radius(8).Outline(Ui.Ink, 1.5f);
-                edge.rectTransform.Fill();
-                var plate = Ui.Round("plate", rt, new Color32(0x21, 0x1B, 0x30, 0xFF)).Radius(6);
+                // .clscard: тень 0 4px 8px rgba(0,0,0,.45) (у выбранной 0 6px 10px .5), кайма 2 чернилами внутри плитки,
+                // под ней кольцо 2 (inset box-shadow) #5a5070, у выбранной --gold-hi, фон #2b2440 → #171320.
+                // Было: кайма Outline снаружи плитки, светлое кольцо у самого края и ровный фон
+                var sb = (on ? 10 : 8) * 1.25f;
+                var shade = Ui.Img("shade", rt, Ui.Soft, new Color(0, 0, 0, on ? 0.5f : 0.45f));
+                shade.raycastTarget = false;
+                shade.type = Image.Type.Sliced;
+                shade.pixelsPerUnitMultiplier = 16f / sb;
+                shade.rectTransform.Fill();
+                shade.rectTransform.offsetMin = new Vector2(-sb * 0.707f, -sb * 0.707f - (on ? 6 : 4));
+                shade.rectTransform.offsetMax = new Vector2(sb * 0.707f, sb * 0.707f - (on ? 6 : 4));
+                Ui.Round("edge", rt, Ui.WebInk).Radius(8).rectTransform.Fill();
+                var ring = Ui.Round("ring", rt, on ? (Color)new Color32(0xF3, 0xD2, 0x7C, 0xFF) : new Color32(0x5A, 0x50, 0x70, 0xFF)).Radius(6);
+                ring.rectTransform.Fill();
+                ring.rectTransform.offsetMin = new Vector2(2, 2);
+                ring.rectTransform.offsetMax = new Vector2(-2, -2);
+                var plate = Ui.Round("plate", rt, Color.white).Radius(4);
+                VGrad.On(plate, new[] { 0f, 1f }, new Color32(0x2B, 0x24, 0x40, 0xFF), new Color32(0x17, 0x13, 0x20, 0xFF));
                 plate.rectTransform.Fill();
-                plate.rectTransform.offsetMin = new Vector2(2, 2);
-                plate.rectTransform.offsetMax = new Vector2(-2, -2);
-                // портрет на цветном фоне героя (.clscard .cp: во всю ширину плитки, высота 60)
-                var face = Ui.Portrait("face", rt, h.Id, 78, 58);
-                face.rectTransform.Box(6, 5, 78, 58);
+                plate.rectTransform.offsetMin = new Vector2(4, 4);
+                plate.rectTransform.offsetMax = new Vector2(-4, -4);
+                // портрет на цветном фоне героя (.clscard .cp): 78×60 с каймой 2 чернилами, место под рисунок 74×56;
+                // у Ивы (класс .lamp) в вебе ещё поля 2 и 6 из правила .lamp верхней панели — рисунок 62×52 (было 78×58 у всех)
+                var cp = Ui.Round("cp", rt, Ui.WebInk).Radius(6);
+                cp.rectTransform.Box(6, 6, 78, 60);
+                var face = Ui.Portrait("face", cp.transform, h.Id, 74, 56).Radius(4);
+                face.rectTransform.Box(2, 2, 74, 56);
+                var fi = face.transform.Find("face") is Transform ft ? ft.GetComponent<Image>() : null;
+                if (fi && h.Id == "lamp")
+                {
+                    var art = Ui.Node("art", face.transform).Box(6, 2, 62, 52);
+                    art.gameObject.AddComponent<RectMask2D>();
+                    fi.transform.SetParent(art, false);
+                    fi.rectTransform.At(new Vector2(0.5f, 1), new Vector2(0, -31), new Vector2(62, 62));
+                }
                 // невыбранный герой приглушён, закрытый почти серый; цветной фон остаётся (.clscard .cp svg: grayscale и brightness)
                 // закрытый герой серый и выбранным: правило .clscard.locked стоит в css после .clscard.on (имя тоже #a89cbc)
-                if ((!on || !owned) && face.transform.Find("face") is Transform ft && ft.GetComponent<Image>() is Image fi)
+                if ((!on || !owned) && fi)
                 {
                     fi.sprite = Ui.Gray(fi.sprite, owned ? 0.55f : 0.9f);
                     var br = owned ? 0.8f : 0.55f;
@@ -120,10 +146,10 @@ namespace Fitil.Game
                 {
                     var lockIc = Ui.Img("lock", rt, "i/lock");
                     lockIc.preserveAspect = true;
-                    lockIc.rectTransform.Box(58, 36, 26, 26);
+                    lockIc.rectTransform.Box(54, 36, 26, 26);   // .lockico: right 2, bottom 2 в .cp
                 }
                 var name = Ui.Label("name", rt, h.Name, 16, !owned ? (Color)new Color32(0xA8, 0x9C, 0xBC, 0xFF) : on ? Ui.GoldHi : (Color)new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleCenter, true).Shadow().Fit(9);
-                name.rectTransform.Box(2, 68, 86, 24);
+                name.rectTransform.Box(6, 68, 78, 24);   // .clscard b: 78 шириной под портретом
                 i++;
             }
         }
@@ -143,18 +169,25 @@ namespace Fitil.Game
             var card = Ui.Round("card", info, new Color32(0x24, 0x1E, 0x36, 0xF5));
             card.rectTransform.Box(0, 0, 372, 180);
             card.Dark();
-            var big = Ui.Round("big", info, new Color32(0x4A, 0x3F, 0x7A, 0xFF));
+            // .clsbig 128×160: кайма 2 чернилами, внутри кольцо 2 --gold (inset box-shadow) поверх фона героя, рисунок
+            // в полях 4 (116×148). Было: золотая кайма Outline снаружи и лиловая полоса внутри, рисунок в полях 2
+            var big = Ui.Round("big", info, Ui.WebInk).Radius(8);
             big.rectTransform.Box(12, 10, 128, 160);
-            big.Outline(Ui.Gold, 1.5f);
-            var grad = Ui.Img("grad", big.transform, Ui.HeroBg(id), Color.white);
+            var grad = Ui.Round("grad", big.transform, Color.white).Radius(6);
+            grad.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             grad.rectTransform.Fill();
             grad.rectTransform.offsetMin = new Vector2(2, 2);
             grad.rectTransform.offsetMax = new Vector2(-2, -2);
+            Ui.Img("bg", grad.transform, Ui.HeroBg(id), Color.white).rectTransform.Fill();
+            var goldRing = Ui.Rim("gold", big.transform, new Color32(0xD8, 0xA9, 0x4A, 0xFF), 6, 2);
+            goldRing.rectTransform.Fill();
+            goldRing.rectTransform.offsetMin = new Vector2(2, 2);
+            goldRing.rectTransform.offsetMax = new Vector2(-2, -2);
             var body = Ui.Img("body", big.transform, "h/" + id);
             body.preserveAspect = true;
             body.rectTransform.Fill();
-            body.rectTransform.offsetMin = new Vector2(4, 4);
-            body.rectTransform.offsetMax = new Vector2(-4, -4);
+            body.rectTransform.offsetMin = new Vector2(6, 6);
+            body.rectTransform.offsetMax = new Vector2(-6, -6);
             var name = Ui.Label("name", info, h.Name, 26, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(2f);
             name.rectTransform.Box(152, 8, 208, 30);
             var role = Ui.Label("role", info, h.Role, 15, new Color32(0xE8, 0xDC, 0xC0, 0xFF), TextAnchor.MiddleLeft);
