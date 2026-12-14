@@ -609,7 +609,13 @@ namespace Fitil.Game
                 var row = Ui.Node("rule", list);
                 row.Line(0, TextAnchor.UpperLeft);
                 row.Pref(318);
-                Ui.Label("dot", row, "  •", 15, Ui.Ink, TextAnchor.UpperLeft).Pref(18);
+                // маркер списка: середина точки на 4,5 правее начала строки, как у веба (буквы теперь стоят на местах Chrome,
+                // и «  •» с двумя пробелами уходил на 6 правее)
+                var dotBox = Ui.Node("dotbox", row);
+                dotBox.Pref(18, 18.75f);
+                var dot = Ui.Label("dot", dotBox, "•", 15, Ui.Ink, TextAnchor.UpperLeft);
+                dot.rectTransform.Fill();
+                dot.rectTransform.offsetMin = new Vector2(2.2f, 0);
                 var rl = Ui.Label("text", row, r, 15, Ui.Ink, TextAnchor.UpperLeft);
                 rl.LineHeight(1.25f);   // li: 15px, строки 18.75
                 rl.Pref(300);   // li: 300 (ul отступ 18)

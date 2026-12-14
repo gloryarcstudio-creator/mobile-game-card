@@ -141,6 +141,10 @@ namespace Fitil.Game
         /// «web moved» — и буквы на местах Chrome; «noquad N/M» — число букв на экране не сошлось с текстом (буквы не сдвинуты).</summary>
         public string WebState { get; private set; }
 
+        /// <summary>Края видимых букв после Place (в координатах надписи): для проверки обхода, у генератора Unity
+        /// остаются места букв до сдвига.</summary>
+        public Rect WebBounds { get; private set; }
+
         static float[] centres = new float[128];
 
         /// <summary>Каждая буква встаёт туда, где её рисует Chrome: Unity округляет ширину буквы до целой точки в кегле
@@ -210,6 +214,15 @@ namespace Fitil.Game
                 }
                 start = end + 1;
             }
+            float x0b = float.MaxValue, y0b = float.MaxValue, x1b = float.MinValue, y1b = float.MinValue;
+            for (var i = 0; i < n; i++)
+            {
+                vh.PopulateUIVertex(ref v, i);
+                if (v.color.a == 0) continue;
+                x0b = Mathf.Min(x0b, v.position.x); x1b = Mathf.Max(x1b, v.position.x);
+                y0b = Mathf.Min(y0b, v.position.y); y1b = Mathf.Max(y1b, v.position.y);
+            }
+            WebBounds = x0b <= x1b ? Rect.MinMaxRect(x0b, y0b, x1b, y1b) : Rect.zero;
             WebState = "web moved";
         }
 

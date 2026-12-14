@@ -159,6 +159,7 @@ namespace Fitil.Game
                 var w = Width(s, a, b, px);
                 return w < 0 ? -1 : w + (b == s.Length ? tail : 0);
             }
+            var slack = Mathf.Abs(px - Mathf.Round(px)) < 0.001f ? 0.02f : max * 0.0015f;
             var cuts = new List<(int pos, bool space)>();   // перенос: пробел становится «\n», после дефиса «\n» вставляется
             var lineStart = 0;
             var lastBreak = -1;
@@ -170,9 +171,11 @@ namespace Fitil.Game
                 if (!end && !hyphenEnd) continue;
                 var w = W(lineStart, i);
                 if (w < 0) return null;
-                // Chrome оставляет в строке текст шире рамки на 0,06–0,07 точки (при рамке 68,3), а переносит с 0,13:
-                // запас 0,15% ширины (проверено на 440 описаниях карт ru, en, de, pl: все строки как в вебе)
-                if (w > max * 1.0015f && lastBreak >= 0)
+                // Строка входит, если её ширина не больше рамки на 1/64 точки (LayoutUnit Chrome; замерено при кеглях 9–30
+                // в рамках 133–612: «…Число — сколько» 306,203 в 306 уже переносится). При дробном кегле карт (7–8,3)
+                // Chrome меряет буквы чуть уже точных ширин (до 0,3 на строку) и оставлял строки шире рамки на 0,07,
+                // а переносил с 0,13: там запас 0,15% ширины (проверено на 440 описаниях карт ru, en, de, pl).
+                if (w > max + slack && lastBreak >= 0)
                 {
                     cuts.Add((lastBreak, lastIsSpace));
                     widest = Mathf.Max(widest, W(lineStart, lastBreak));

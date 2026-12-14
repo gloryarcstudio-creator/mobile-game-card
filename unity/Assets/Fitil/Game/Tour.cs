@@ -73,13 +73,25 @@ namespace Fitil.Game
                 if (verts.Count == 0) continue;
                 float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
                 var any = false;
-                for (var i = 0; i < verts.Count; i++)
+                void Add(Vector3 local)
                 {
-                    if (verts[i].color.a == 0) continue;
-                    var w = root.InverseTransformPoint(t.rectTransform.TransformPoint(verts[i].position / t.pixelsPerUnit));
+                    var w = root.InverseTransformPoint(t.rectTransform.TransformPoint(local));
                     x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y);
                     any = true;
                 }
+                // буквы, сдвинутые на места Chrome (GText.Place): края после сдвига
+                if (t is GText moved && moved.WebState == "web moved")
+                {
+                    var r = moved.WebBounds;
+                    if (r.width > 0 || r.height > 0)
+                    {
+                        Add(new Vector3(r.xMin, r.yMin)); Add(new Vector3(r.xMax, r.yMin));
+                        Add(new Vector3(r.xMin, r.yMax)); Add(new Vector3(r.xMax, r.yMax));
+                    }
+                }
+                else
+                    for (var i = 0; i < verts.Count; i++)
+                        if (verts[i].color.a != 0) Add(verts[i].position / t.pixelsPerUnit);
                 if (!any) continue;
                 var plain = System.Text.RegularExpressions.Regex.Replace(t.text, "<[^>]+>", "");
                 var kinds = new List<string>();
