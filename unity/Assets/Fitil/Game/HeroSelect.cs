@@ -67,7 +67,7 @@ namespace Fitil.Game
             sub.rectTransform.Box(0, 48.5f, 400, 20);   // .clshead p 51..68: буквы на 54..63; было на 4,5 выше
 
             // размеры и места — как у .clsrow, .clsinfo, .clsrelic, .clscards, .diffbox и .clsbtns в веб-версии
-            grid = Ui.Node("grid", root).Box(11, 75, 378, 205);
+            grid = Ui.Node("grid", root).Box(11, 78, 378, 205);   // .clsrow 78: плитки с каймой внутри (было 75 под кайму снаружи)
             info = Ui.Node("info", root).Box(14, 282, 372, 358);
             bottom = Ui.Node("bottom", root).Box(0, 860 - 214, 400, 214, 0);   // сложность и кнопки — у нижнего края
             // .clshead: rise .4s, .clsinfo: rise .3s

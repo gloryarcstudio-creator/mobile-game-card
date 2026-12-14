@@ -333,11 +333,15 @@ namespace Fitil.Game
             var p = Open();
             Boot.Instance.Corner("end");
             var col = Ui.Node("summary", p.Root).Box(0, 44, 400, 800);
-            col.Column(12, TextAnchor.UpperCenter);
+            col.Column(0, TextAnchor.UpperCenter);
             Ui.Ribbon(col, Loc.Tr("Итоги забега"));
+            Ui.Node("gap", col).Pref(400, 12);
             Progress.SummaryCard(col, rec, defs);
-            // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns)
+            // кнопки одна под другой: большая «Новый забег» и малая «Главное меню» (.endbtns): .sumcard margin-bottom 18,
+            // между кнопками gap 10 (было 12 и 12: кнопки стояли на 5 выше веба)
+            Ui.Node("gap", col).Pref(400, 18);
             Ui.Push(col, Loc.Tr("Новый забег"), () => { Close(); Boot.Instance.ShowHeroes(); }, false, 30, 265, 68).FitWidth(88, 200, 360);
+            Ui.Node("gap", col).Pref(400, 10);
             Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40).FitWidth(40, 110, 300);
         }
 
