@@ -30,9 +30,12 @@ namespace Fitil.Game
             Hud.ToastTop = 512;
             Bars(p);
             var col = Ui.Node("reward", p.Root).Box(0, 70, 400, 686);   // лента на 70, как .ribbon в веб-версии
-            col.Column(13, TextAnchor.UpperCenter);
+            // места как в вебе: лента 70, .loot 141.7 (38), .pickhint 199.7 (27), карты 238.7, «Пропустить» 443.9.
+            // Было через 13 везде: подсказка на 4 выше веба, кнопка на 3
+            col.Column(0, TextAnchor.UpperCenter);
             col.SetAsFirstSibling();   // лента уходит под верхнюю панель, как в веб-версии
-            Ui.Ribbon(col, rw.Boss ? Loc.Tr("Босс повержен!") : Loc.Tr("Победа!"));
+            Ui.Ribbon(col, rw.Boss ? Loc.Tr("Босс повержен!") : Loc.Tr("Победа!"));   // 70..130
+            Spacer(col, 11.7f);
             var loot = Ui.Node("loot", col);
             loot.Line(6, TextAnchor.MiddleCenter, 10, 16, 3, 3);
             var lootBg = Ui.Bordered("bg", loot, new Color32(0x1A, 0x1E, 0x30, 0xFF), new Color32(0x8A, 0x70, 0x40, 0xFF), 18);
@@ -43,8 +46,11 @@ namespace Fitil.Game
             coin.Pref(30, 30);
             Ui.Label("n", loot, RunGame.Coins(rw.Gold) + (rw.Healed > 0 ? " · +" + rw.Healed + " HP" : ""), 22, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1.5f).Pref(-1, 32);
 
+            // .pickhint 18px: рамка 27 на 199.7; буквы Unity в рамке на 2.5 ниже Chrome, поэтому рамка на 197.2
+            Spacer(col, 17.5f);
             var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).HintHalo();   // .pickhint: та же мягкая тень, что у подсказки карты
-            hint.Pref(380, 30);
+            hint.Pref(380, 27);
+            Spacer(col, 10.5f);   // карты на 238.7 (ряд начинается на 4 выше карты)
 
             var n = rw.Ids.Count;
             var w = n >= 4 ? 92f : 118f;
@@ -68,7 +74,7 @@ namespace Fitil.Game
                 b.onClick.AddListener(() => { Sound.Sfx("card"); Hud.FlyToDeck(rt); G.TakeCard(id); Hud.Flush(G); Next(); });
             }
             // .reward-cards: поле 40 под картами; «Пропустить» — .btn.ghost по ширине подписи (поля 22), а не 151 на всех языках
-            Spacer(col, 4.5f);
+            Spacer(col, 36);
             Ui.Push(col, Loc.Tr("Пропустить"), Next, true, 20, 151, 50).FitWidth(44, 80, 260);
             return p;
         }
