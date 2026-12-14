@@ -303,23 +303,34 @@ namespace Fitil.Game
             desc.verticalOverflow = VerticalWrapMode.Overflow;
             var glued = Typo.GlueNum(raw);
             var ng = glued == raw;
-            desc.text = glued;
+            var src = glued;
             for (var pass = 0; pass < 8; pass++)
             {
                 Px(desc, descEm * DSize[step], descBox);
                 desc.LineHeight(DLine[step]);
-                if (!Tight(DSize[step] * DLine[step])) break;
-                if (!ng) { ng = true; desc.text = raw; continue; }
+                SetDesc(src, descEm * DSize[step]);
+                if (!Tight(DSize[step] * DLine[step], descEm * DSize[step])) break;
+                if (!ng) { ng = true; src = raw; continue; }
                 if (step == DSize.Length - 1) break;
                 step++;
             }
+        }
+
+        /// <summary>Описание со строками, разрезанными как в браузере (WebWrap: точные ширины букв Neucha). Unity мерила
+        /// целыми ширинами в 27-м кегле и делила «Получить 8 защиты.» на две строки там, где веб пишет одну.
+        /// Если в шрифте нет какой-то буквы (×, −), строки режет сама Unity.</summary>
+        void SetDesc(string s, float px)
+        {
+            var wrapped = WebWrap.Wrap(s, px, descBox.x);
+            desc.horizontalOverflow = wrapped != null ? HorizontalWrapMode.Overflow : HorizontalWrapMode.Wrap;
+            desc.text = wrapped ?? s;
         }
 
         /// <summary>Тесно ли описанию (fitCards): строки по середине рамки описания выходят выше низа рисунка или ниже верха
         /// ярлыка вида карты (с запасом 0,8% высоты карты), или слово шире рамки. lh — высота строки в долях em.
         /// Веб меряет целыми точками (offsetTop, offsetHeight), и на границе решает округление: три строки «Ламповое стекло»
         /// отстоят от ярлыка на 1 точку при запасе 1,008 — тесно. Здесь те же округления.</summary>
-        bool Tight(float lh)
+        bool Tight(float lh, float px)
         {
             var rt = desc.rectTransform;
             var k = rt.localScale.x;
@@ -336,7 +347,13 @@ namespace Fitil.Game
             var gs = desc.GetGenerationSettings(Vector2.zero);
             var text = System.Text.RegularExpressions.Regex.Replace(desc.text, "<[^>]+>", "");
             foreach (var w in text.Split(' ', '\n'))
-                if (w.Length > 0 && desc.cachedTextGeneratorForLayout.GetPreferredWidth(w, gs) / desc.pixelsPerUnit * k > descBox.x + 1) return true;
+            {
+                if (w.Length == 0) continue;
+                // веб: ds.scrollWidth > d.clientWidth + 1, обе ширины целые
+                var ww = WebWrap.Width(w, px);
+                if (ww < 0) ww = desc.cachedTextGeneratorForLayout.GetPreferredWidth(w, gs) / desc.pixelsPerUnit * k - 1;
+                if (R(ww) > R(descBox.x) + 1) return true;
+            }
             return false;
         }
 
