@@ -77,6 +77,60 @@ namespace Fitil.Game
         // ступени текста карты (.cdesc, .long, .xlong, .xxlong, .tiny): кегль в долях em и высота строки
         static readonly float[] DSize = { 1f, 0.92f, 0.84f, 0.78f, 0.72f }, DLine = { 1.1f, 1.06f, 1.02f, 1.01f, 1f };
 
+        /// <summary>Название как fitCards в веб-версии (v114): .98em (длинное, больше 12 букв, — .84em), строки режутся по ширине
+        /// плашки без полей .25em, как в браузере (WebWrap.Kurale), и могут выходить за низкую плашку; кегль на ступень меньше
+        /// (.84, .75em), только если самая длинная строка шире плашки больше чем на точку (ts.offsetWidth > t.clientWidth + 1).
+        /// Раньше Unity делила название на две строки, только когда они входили в плашку, иначе уменьшала его в одну строку
+        /// до .5em («Вечная зима+», «Разжечь фитиль+» мельче веба), и делила по середине, а не как браузер («Перо Жар- / птицы+»).
+        /// false — в шрифте нет букв (CJK): режет Unity по-старому.</summary>
+        bool WebTitle(Text title, string name, bool longName, bool up, float width, float hgt, float em, Layout lay)
+        {
+            var kurale = WebWrap.Kurale;
+            if (kurale == null) return false;
+            var steps = longName ? new[] { 0.84f, 0.75f } : new[] { 0.98f, 0.84f, 0.75f };
+            float R(float v) => Mathf.Floor(v + 0.5f);
+            var boxW = lay.T[2] * width;   // .ctitle вместе с полями
+            string text = null;
+            for (var i = 0; i < steps.Length; i++)
+            {
+                var fs = em * steps[i];
+                var content = boxW - 0.5f * fs;   // padding: 0 .25em в кегле названия
+                text = kurale.Wrap(name, fs, content, up ? 0.1f * fs : 0, out var widest);   // .ctitle i: margin-left .1em
+                if (text == null) return false;
+                Px(title, fs, new Vector2(content, lay.T[3] * hgt));
+                if (R(widest) > R(boxW) + 1 && i < steps.Length - 1) continue;
+                break;
+            }
+            title.text = text;
+            return true;
+        }
+
+        /// <summary>Прежняя подгонка названия (для языков, которых нет в Kurale): на вторую строку, только когда две строки
+        /// помещаются в плашку названия, иначе мельче в одну строку.</summary>
+        void OldTitle(Text title, string name, bool longName, float width, float hgt, float em, Layout lay)
+        {
+            var tBox = new Vector2(lay.T[2] * width - em * 0.5f, lay.T[3] * hgt);   // в точках карты, без полей .25em
+            var steps = longName ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
+            var words = name.Split(' ');
+            foreach (var st in steps)
+            {
+                Px(title, em * st, tBox);
+                var gs = title.GetGenerationSettings(Vector2.zero);
+                var k = title.rectTransform.localScale.x;
+                float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit * k;
+                if (W(name) <= tBox.x) break;                                  // вся строка входит
+                if (words.Length < 2 || em * st * 2 * 1.04f > tBox.y * 1.16f) continue;
+                // делим на две строки там, где они ровнее всего, и проверяем обе
+                var best = 0; var bestW = float.MaxValue;
+                for (var i = 1; i < words.Length; i++)
+                {
+                    var w2 = Mathf.Max(W(string.Join(" ", words, 0, i)), W(string.Join(" ", words, i, words.Length - i)));
+                    if (w2 < bestW) { bestW = w2; best = i; }
+                }
+                if (bestW <= tBox.x) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
+            }
+        }
+
         Text SuperLabel(string name, float[] box, float width, float height, float padX, string text, float size, Color color, bool titleFont)
         {
             var holder = Ui.Node(name, transform);
@@ -174,33 +228,12 @@ namespace Fitil.Game
             var hgt = width * Ratio;
             var title = SuperLabel("title", L.T, width, hgt, em * 0.25f, name, em * (longName ? 0.84f : 0.98f), card.Up ? new Color32(0xE4, 0xFF, 0xD8, 0xFF) : new Color32(0xFB, 0xEF, 0xD2, 0xFF), true);
 
-            // Название как .ctitle в веб-версии: кегль .98em (длинное .84em), строки вплотную (line-height 1). На вторую строку
-            // оно уходит, только когда две строки помещаются в плашку названия (атаки и помехи); на низкой плашке навыков
-            // и чар название остаётся в одну строку и мельчает, пока не войдёт в ширину. Иначе текст вылезал за рамку.
+            // Название как .ctitle в веб-версии: кегль .98em (длинное .84em), строки вплотную (line-height 1).
             title.resizeTextForBestFit = false;
             title.verticalOverflow = VerticalWrapMode.Overflow;
             title.LineHeight(1.04f);
-            var tBox = new Vector2(L.T[2] * width - em * 0.5f, L.T[3] * hgt);   // в точках карты, без полей .25em
-            var steps = longName ? new[] { 0.84f, 0.75f, 0.66f, 0.58f, 0.5f } : new[] { 0.98f, 0.84f, 0.75f, 0.66f, 0.58f, 0.5f };
-            var words = name.Split(' ');
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
-            foreach (var st in steps)
-            {
-                Px(title, em * st, tBox);
-                var gs = title.GetGenerationSettings(Vector2.zero);
-                var k = title.rectTransform.localScale.x;
-                float W(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit * k;
-                if (W(name) <= tBox.x) break;                                  // вся строка входит
-                if (words.Length < 2 || em * st * 2 * 1.04f > tBox.y * 1.16f) continue;   // две строки в плашку не входят (в веб-версии две строки .84em чуть выше низкой плашки навыка и всё же стоят в ней)
-                // делим на две строки там, где они ровнее всего, и проверяем обе
-                var best = 0; var bestW = float.MaxValue;
-                for (var i = 1; i < words.Length; i++)
-                {
-                    var w2 = Mathf.Max(W(string.Join(" ", words, 0, i)), W(string.Join(" ", words, i, words.Length - i)));
-                    if (w2 < bestW) { bestW = w2; best = i; }
-                }
-                if (bestW <= tBox.x) { title.text = string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best); break; }
-            }
+            if (!WebTitle(title, name, longName, card.Up, width, hgt, em, L)) OldTitle(title, name, longName, width, hgt, em, L);
             // #app.skin .card .ctitle: text-shadow 0 .08em 0 #000, 0 0 .3em rgba(0, 0, 0, .85) — em названия, в точках надписи это доли кегля.
             // Было: одна жёсткая тень на точку вниз, без тёмного ореола, и буквы на плашке читались бледнее веба
             var tf = title.fontSize;
@@ -321,7 +354,7 @@ namespace Fitil.Game
         /// Если в шрифте нет какой-то буквы (×, −), строки режет сама Unity.</summary>
         void SetDesc(string s, float px)
         {
-            var wrapped = WebWrap.Wrap(s, px, descBox.x);
+            var wrapped = WebWrap.Neucha?.Wrap(s, px, descBox.x);
             desc.horizontalOverflow = wrapped != null ? HorizontalWrapMode.Overflow : HorizontalWrapMode.Wrap;
             desc.text = wrapped ?? s;
         }
@@ -350,7 +383,7 @@ namespace Fitil.Game
             {
                 if (w.Length == 0) continue;
                 // веб: ds.scrollWidth > d.clientWidth + 1, обе ширины целые
-                var ww = WebWrap.Width(w, px);
+                var ww = WebWrap.Neucha?.Width(w, px) ?? -1;
                 if (ww < 0) ww = desc.cachedTextGeneratorForLayout.GetPreferredWidth(w, gs) / desc.pixelsPerUnit * k - 1;
                 if (R(ww) > R(descBox.x) + 1) return true;
             }
