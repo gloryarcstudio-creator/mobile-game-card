@@ -845,10 +845,12 @@ namespace Fitil.Game
                 var side = slotRt.rect.width > 1 ? slotRt.rect.width : 58f;
                 var tier = defs.Relics.TryGetValue(id, out var rr) ? rr.Tier : null;
                 Ui.Img("edge", slotRt, Ui.Circle, RelicEdge(tier)).rectTransform.Fill();
+                // подложка на 3 внутри: край маски (без сглаживания) прячется под кольцом 2..4, иначе между каймой
+                // и кольцом проступали тёмные точки
                 var disc = Ui.Img("disc", slotRt, Ui.Circle, Color.white);
                 disc.rectTransform.Fill();
-                disc.rectTransform.offsetMin = new Vector2(2, 2);
-                disc.rectTransform.offsetMax = new Vector2(-2, -2);
+                disc.rectTransform.offsetMin = new Vector2(3, 3);
+                disc.rectTransform.offsetMax = new Vector2(-3, -3);
                 disc.gameObject.AddComponent<Mask>().showMaskGraphic = false;
                 Ui.Img("bg", disc.transform, Ui.HeroBg("cx"), Color.white).rectTransform.Fill();
                 var ring = Ui.Img("ring", slotRt, Ui.Ring(2f / Mathf.Max(4f, side / 2 - 2)), on ? RelicRing(tier) : (Color)RingOff);

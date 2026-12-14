@@ -616,6 +616,9 @@ namespace Fitil.Game
             }
             var img = Img(name, parent, sp, color);
             img.type = Image.Type.Sliced;
+            // середина рамки всегда пустая: при толщине, равной скруглению (кольцо 2 при радиусе 2), середина картинки
+            // выходила полупрозрачной, и окошки базы знаний заливало золотом
+            img.fillCenter = false;
             img.raycastTarget = false;
             return img.Radius(radius);
         }
