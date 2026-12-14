@@ -434,7 +434,11 @@ namespace Fitil.Game
             var lang = Fitil.Core.Loc.Lang;
             if (lang == "ja" || lang == "zh" || string.IsNullOrEmpty(t.text) || t.supportRichText && t.text.IndexOf('<') >= 0) return t;
             var gs = t.GetGenerationSettings(Vector2.zero);
-            float W(string x) => t.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / t.pixelsPerUnit;
+            float W(string x)
+            {
+                var c = t is GText g ? g.WebWidth(x) : -1;   // ширина Chrome (кеглем Css), как в вебе
+                return c >= 0 ? c : t.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / t.pixelsPerUnit;
+            }
             var words = t.text.Split(' ');
             var changed = false;
             for (var i = 0; i < words.Length; i++)
@@ -469,11 +473,25 @@ namespace Fitil.Game
             return t;
         }
 
+        /// <summary>Дробный font-size веб-версии (13.5px): буквы рисуются целым кеглем (прежним, если он ближе точки,
+        /// иначе ближайшим) и растягиваются до px, строки, ширины и шаг строк (LineHeight, Lines) считаются по px.
+        /// Вызывать до LineHeight и Lines.</summary>
+        public static Text Css(this Text t, float px)
+        {
+            if (Mathf.Abs(t.fontSize - px) >= 1f) t.fontSize = Mathf.Max(1, Mathf.RoundToInt(px));
+            if (t is GText g) g.CssPx = Mathf.Abs(px - t.fontSize) < 0.001f ? 0 : px;
+            return t;
+        }
+
+        /// <summary>Кегль надписи в точках веба: дробный из Css, если он есть, иначе fontSize.</summary>
+        public static float EmPx(this Text t) => t is GText g ? g.EmPx : t.fontSize;
+
         /// <summary>Высота строки как line-height в CSS (в долях кегля): у шрифтов своя высота строки больше, строки расходились.</summary>
         public static Text LineHeight(this Text t, float css)
         {
             var f = t.font;
-            if (f && f.lineHeight > 0 && f.fontSize > 0) t.lineSpacing = Mathf.Clamp(css * f.fontSize / f.lineHeight, 0.5f, 1.3f);
+            if (f && f.lineHeight > 0 && f.fontSize > 0 && t.fontSize > 0)
+                t.lineSpacing = Mathf.Clamp(css * t.EmPx() / t.fontSize * f.fontSize / f.lineHeight, 0.5f, 1.3f);
             return t;
         }
 
@@ -483,7 +501,7 @@ namespace Fitil.Game
         public static float Lines(this Text t, float lh, float width)
         {
             t.LineHeight(lh);
-            var h = t.LinesAt(width) * t.fontSize * lh;
+            var h = t.LinesAt(width) * t.EmPx() * lh;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             var a = (int)t.alignment % 3;   // 0 слева, 1 по центру, 2 справа
             t.alignment = a == 0 ? TextAnchor.MiddleLeft : a == 1 ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
@@ -1010,9 +1028,8 @@ namespace Fitil.Game
             t.Lines(1.12f, width - 80);
             if (hasHint)
             {
-                var h = Label("hint", rt, hint, 13, new Color32(0x4A, 0x38, 0x2A, 0xFF));
-                if (h is GText gh) gh.CssPx = 13.5f;   // .scroll small: 13.5px — строки и места букв по нему
-                h.Lines(14.85f / 13, width - 80);   // строки 14.85
+                var h = Label("hint", rt, hint, 13, new Color32(0x4A, 0x38, 0x2A, 0xFF)).Css(13.5f);   // .scroll small: 13.5px
+                h.Lines(1.1f, width - 80);   // строки 14.85
             }
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = frame;

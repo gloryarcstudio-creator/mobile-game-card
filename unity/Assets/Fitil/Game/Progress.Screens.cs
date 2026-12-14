@@ -375,16 +375,17 @@ namespace Fitil.Game
             const float TextW = 183f;   // .atext 182.9: справа поле 70 под круг или печать
             text.Pref(TextW);
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
-            // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
-            if (tight || nameT.preferredWidth > TextW) nameT.fontSize = 15;
+            // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче только
+            // в .arow.tight (15.5px); иначе 17px в две строки, как в вебе (было: длиннее строки по Unity — 15)
+            if (tight) nameT.Css(15.5f);
             nameT.Balance(TextW);   // .atext h3: text-wrap balance
             // .atext h3: line-height 1.06, рамка ровно на строки: своя высота строки шрифта больше, описание под ним уходило на 5 ниже
             nameT.Lines(1.06f, TextW);
             var desc = (Json.Str(Json.Get(a, "desc")) ?? "").Replace("{p}", "<color=#F3D27C>" + Fmt(p) + "/" + Fmt(goal) + "</color>");
-            var d = Ui.Label("desc", text, desc, tight ? 13 : 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft);
+            var d = Ui.Label("desc", text, desc, tight ? 13 : 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft).Css(tight ? 13.5f : 14.5f);
             // .atext p: строки 16.7 (в тесной строке 14.85), рамка ровно на строки (Ui.Lines): своя высота строки шрифта
             // больше, и описание стояло на 6 ниже веба, а полоса под ним — вплотную
-            d.Lines(tight ? 14.85f / 13 : 16.675f / 14, TextW);
+            d.Lines(tight ? 1.1f : 1.15f, TextW);
             if (!done && goal > 1)
             {
                 // .abar: margin-top 5 (между описанием и полосой): в столбике зазор 3, полоса 6 стоит внизу места 8
@@ -553,8 +554,8 @@ namespace Fitil.Game
             nm.Pref(158);
             var small = new Color32(0xC9, 0xC0, 0xD8, 0xFF);
             var lvl = Loc.Tr("Уровень {a} из {b}", ("a", Json.Int(Json.Get(r, "lvl"))), ("b", maxSteps)) + " · " + FmtTime(Num(r, "ms"));
-            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Pref(158);
-            var lv = Ui.Label("lvl", text, lvl, 13, small, TextAnchor.MiddleLeft);
+            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Css(13.5f).Pref(158);   // .runtext small 13.5px
+            var lv = Ui.Label("lvl", text, lvl, 13, small, TextAnchor.MiddleLeft).Css(13.5f);
             lv.horizontalOverflow = HorizontalWrapMode.Overflow;
             lv.Pref(158);
 
@@ -564,7 +565,7 @@ namespace Fitil.Game
             var pill = Ui.Round("em", res, win ? new Color32(0xDE, 0xB6, 0x5B, 0xFF) : new Color32(0x46, 0x2E, 0x37, 0xFF)).Radius(5);
             pill.rectTransform.Pref(88, 26);
             Ui.Label("t", pill.transform, win ? Loc.Tr("Доставлено") : Loc.Tr("Поражение"), 13,
-                win ? new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true).rectTransform.Fill();
+                win ? new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true).Css(13.5f).rectTransform.Fill();   // .runres em 13.5px
             Ui.Label("date", res, FmtDate(Num(r, "at")), 13, new Color32(0xA8, 0x9C, 0xBC, 0xFF), TextAnchor.MiddleRight).Pref(88);
 
             var hit = Ui.Img("hit", rt, (Sprite)null, new Color(0, 0, 0, 0));
@@ -858,8 +859,8 @@ namespace Fitil.Game
                 var slot = Ui.Node("slot", rt);
                 if (kind == "r") slot.Box(15.9f, 16, 58, 58); else slot.Box(10.9f, 11, 68, 68);
                 CxPic(slot, kind, id, defs, on, kind == "r" ? 8 : 3);
-                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter);
-                n.LineHeight(13.75f / 13);   // .cxname: строки 13.75 (было 12.9)
+                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter).Css(12.5f);
+                n.LineHeight(1.1f);   // .cxname 12.5px: строки 13.75 (было 12.9)
                 n.rectTransform.Box(5, 82, 79.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px шириной 79.8: длинные названия встают в две строки
                 // длинное название через дефис переносится после него, как в веб-версии (overflow-wrap)
                 if (on && n.preferredWidth > 79 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
@@ -925,7 +926,7 @@ namespace Fitil.Game
             var used = 0f;
             foreach (var (icon, text) in items)
             {
-                var probe = Ui.Label("t", list, text, Mathf.RoundToInt(size), CxName2);
+                var probe = Ui.Label("t", list, text, Mathf.RoundToInt(size), CxName2).Css(size);
                 probe.horizontalOverflow = HorizontalWrapMode.Overflow;
                 var w = probe.preferredWidth + (icon != null ? 41.5f : 23);
                 if (row == null || used + w > CxW)

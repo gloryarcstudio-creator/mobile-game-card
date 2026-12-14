@@ -49,16 +49,21 @@ namespace Fitil.Game
         bool cRich, cFit, cWrap, cBest, cOn;
 
         float css;
+        int cssBase;
 
         /// <summary>Кегль веб-версии, если он дробный (13.5px у пояснения на свитке): Unity рисует буквы целым кеглем
-        /// fontSize, а строки режутся и буквы встают по ширинам этого кегля.</summary>
+        /// fontSize и растягивает их до этого кегля, строки режутся и буквы встают по ширинам этого кегля.
+        /// Действует, пока fontSize тот же, что был при установке (кегль поменяли — снова целый). Ставится через Ui.Css.</summary>
         public float CssPx
         {
-            get => css;
-            set { css = value; cOn = false; SetAllDirty(); }
+            get => css > 0 && fontSize == cssBase ? css : 0;
+            set { css = value; cssBase = fontSize; cOn = false; cW = null; SetAllDirty(); }
         }
 
-        float Em(int px) => css > 0 && px == fontSize ? css : px;
+        /// <summary>Кегль в точках веба, которым считаются строки и ширины (дробный CssPx или fontSize).</summary>
+        public float EmPx => Em(fontSize);
+
+        float Em(int px) => css > 0 && px == cssBase && fontSize == cssBase ? css : px;
 
         /// <summary>Строки режет сам Unity (для надписей, которые подгоняются своим кодом).</summary>
         public GText NoWebWrap()
@@ -196,6 +201,9 @@ namespace Fitil.Game
             var r = rectTransform.rect;
             var align = (int)alignment % 3;
             var ppu = pixelsPerUnit;
+            // дробный кегль веба (CssPx): буква, нарисованная целым кеглем, растягивается до него от своей середины
+            var k = Em(px) / px;
+            var scale = Mathf.Abs(k - 1) > 0.001f;
             var v = new UIVertex();
             var q = 0;
             for (var start = 0; start <= s.Length;)
@@ -216,21 +224,32 @@ namespace Fitil.Game
                     var cx = centres[i - start];
                     if (!float.IsNaN(cx))
                     {
-                        float lo = float.MaxValue, hi = float.MinValue;
-                        for (var k = 0; k < 4; k++)
+                        float lo = float.MaxValue, hi = float.MinValue, bot = float.MaxValue, top = float.MinValue;
+                        for (var j = 0; j < 4; j++)
                         {
-                            vh.PopulateUIVertex(ref v, q * 4 + k);
+                            vh.PopulateUIVertex(ref v, q * 4 + j);
                             lo = Mathf.Min(lo, v.position.x);
                             hi = Mathf.Max(hi, v.position.x);
+                            bot = Mathf.Min(bot, v.position.y);
+                            top = Mathf.Max(top, v.position.y);
                         }
-                        var dx = Mathf.Round((x0 + cx - (lo + hi) / 2) * ppu) / ppu;
-                        if (dx != 0)
-                            for (var k = 0; k < 4; k++)
+                        var mid = (lo + hi) / 2;
+                        var dx = Mathf.Round((x0 + cx - mid) * ppu) / ppu;
+                        if (dx != 0 || scale)
+                        {
+                            var midY = (bot + top) / 2;
+                            for (var j = 0; j < 4; j++)
                             {
-                                vh.PopulateUIVertex(ref v, q * 4 + k);
+                                vh.PopulateUIVertex(ref v, q * 4 + j);
+                                if (scale)
+                                {
+                                    v.position.x = mid + (v.position.x - mid) * k;
+                                    v.position.y = midY + (v.position.y - midY) * k;
+                                }
                                 v.position.x += dx;
-                                vh.SetUIVertex(v, q * 4 + k);
+                                vh.SetUIVertex(v, q * 4 + j);
                             }
+                        }
                     }
                     q++;
                 }
@@ -305,6 +324,59 @@ namespace Fitil.Game
         }
 
         public override float preferredHeight => WebHeight(GetPixelAdjustedRect().size.x);
+
+        string cW;
+        float cWv;
+        int cWSize;
+        Font cWFont;
+        bool cWRich;
+
+        /// <summary>Ширина без переносов (max-content) как в Chrome: самая длинная строка между «\n» по ширинам веба.
+        /// Буквы и так встают по Chrome, а рамки по ширине текста (кнопки, плашки, облачка) на CI выходили на 1–3,5%
+        /// шире веба, и решения «влезает ли» шли по ширинам Unity.</summary>
+        public override float preferredWidth
+        {
+            get
+            {
+                var s = m_Text;
+                if (s != null && ReferenceEquals(s, cW) && fontSize == cWSize && font == cWFont && supportRichText == cWRich) return cWv;
+                var w = WebMaxWidth(s);
+                if (w < 0) return base.preferredWidth;
+                cW = s; cWv = w; cWSize = fontSize; cWFont = font; cWRich = supportRichText;
+                return w;
+            }
+        }
+
+        float WebMaxWidth(string s)
+        {
+            if (webOff || !CanWeb || string.IsNullOrEmpty(s)) return -1;
+            var lang = Loc.Lang;
+            if (lang == "ja" || lang == "zh") return -1;
+            if (s.IndexOf('<') >= 0)
+            {
+                if (!supportRichText || s.IndexOf("<size", StringComparison.OrdinalIgnoreCase) >= 0) return -1;
+                s = Tags.Replace(s, "");
+            }
+            var m = Metrics();
+            if (m == null) return -1;
+            var px = Em(fontSize);
+            var max = 0f;
+            for (var start = 0; start <= s.Length;)
+            {
+                var end = s.IndexOf('\n', start);
+                if (end < 0) end = s.Length;
+                var trim = end;
+                while (trim > start && (s[trim - 1] == ' ' || s[trim - 1] == Typo.NB)) trim--;
+                if (trim > start)
+                {
+                    var w = m.Width(s, start, trim, px);
+                    if (w < 0) return -1;
+                    max = Mathf.Max(max, w);
+                }
+                start = end + 1;
+            }
+            return max;
+        }
     }
 
     public static class Typo

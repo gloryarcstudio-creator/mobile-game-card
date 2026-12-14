@@ -42,7 +42,7 @@ namespace Fitil.Game
             var st = d.Stages[si];
             var left = st.End - run.Step;
             var pct = st.Len > 1 ? Mathf.Max(0, (float)left / (st.Len - 1)) : 0;
-            var title = Ui.Label("stage", bar, st.Name, 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Halo(0, 1, 2, Color.black);   // .ch-title: 0 1px 2px #000
+            var title = Ui.Label("stage", bar, st.Name, 14, Ui.GoldHi, TextAnchor.MiddleCenter, true).Css(13.5f).Halo(0, 1, 2, Color.black);   // .ch-title 13.5px: 0 1px 2px #000
             title.rectTransform.Box(83, 25, 188, 17);
             title.horizontalOverflow = HorizontalWrapMode.Overflow;
             var candle = Ui.Round("candle", bar, new Color32(0x0E, 0x12, 0x20, 0xFF));
@@ -53,7 +53,7 @@ namespace Fitil.Game
             wax.rectTransform.anchorMax = new Vector2(pct, 1);
             wax.rectTransform.offsetMin = wax.rectTransform.offsetMax = Vector2.zero;
             wax.gameObject.SetActive(pct > 0.001f);
-            var sub = Ui.Label("sub", bar, d.Countdown(run.Step), 11, new Color(0.95f, 0.92f, 0.85f, 0.85f));   // .ch-sub: без тени
+            var sub = Ui.Label("sub", bar, d.Countdown(run.Step), 11, new Color(0.95f, 0.92f, 0.85f, 0.85f)).Css(10.5f);   // .ch-sub 10.5px: без тени
             sub.rectTransform.Box(83, 57, 188, 14);
             sub.horizontalOverflow = HorizontalWrapMode.Overflow;
 
@@ -78,7 +78,7 @@ namespace Fitil.Game
                     var m = Ui.Round("more", bar, new Color32(0x1A, 0x15, 0x24, 0xFF));
                     m.rectTransform.Box(359, 53, 23, 23);
                     m.Outline(new Color32(0xD8, 0xA9, 0x4A, 0xFF), 1.2f);
-                    var mt = Ui.Label("n", m.transform, "+" + more, 11, Ui.Paper, TextAnchor.MiddleCenter, true);
+                    var mt = Ui.Label("n", m.transform, "+" + more, 11, Ui.Paper, TextAnchor.MiddleCenter, true).Css(11.5f);   // .relic.more 11.5px
                     mt.rectTransform.Fill();
                     var list = Ui.Hit("relics", bar, () => ShowRelics(g));
                     ((RectTransform)list.transform).Box(352, 46, 38, 36);
@@ -182,7 +182,7 @@ namespace Fitil.Game
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
             fill.enabled = pct > 0.001f;
             var low = run.Hp > 0 && run.Hp <= run.MaxHp * 0.25f;
-            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white)
+            var hp = Ui.Label("n", bed.transform, run.Hp + "/" + run.MaxHp, 14, low ? new Color32(0xFF, 0xE0, 0xD6, 0xFF) : (Color32)Color.white).Css(13.5f)   // .hpbar span 13.5px
                 .Halo(0, 1, 2, Color.black).Halo(0, 0, 3, Color.black);   // .herobar .hpbar span: 0 1px 2px #000, 0 0 3px #000
             hp.rectTransform.Fill();
             if (low) LowHp(bed.rectTransform);

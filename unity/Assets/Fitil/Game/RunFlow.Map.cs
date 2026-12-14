@@ -158,7 +158,7 @@ namespace Fitil.Game
                 halo.rectTransform.SetAsFirstSibling();
             }
 
-            var tagT = Ui.Label("tag", rt, tag, boss ? 16 : 13, new Color32(0xFF, 0xF1, 0xCC, 0xFF), TextAnchor.MiddleCenter)
+            var tagT = Ui.Label("tag", rt, tag, boss ? 16 : 13, new Color32(0xFF, 0xF1, 0xCC, 0xFF), TextAnchor.MiddleCenter).Css(boss ? 16 : 12.5f)   // .enc-tag 12.5px, у босса 16
                 .Halo(0, 1, 2, Color.black).Halo(0, 0, 6, new Color(0, 0, 0, 0.8f));   // .enc-tag: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, .8)
             tagT.rectTransform.Box(0, 91 * s - 11, w, 22);
 

@@ -429,7 +429,8 @@ namespace Fitil.Game
             EndHalo(endText, false);   // .herobar .btn.end: 0 1px 2px #000
             // .btn.end: обычная (не жирная, font-weight 400) подпись заглавным шрифтом в две тесные строки (line-height 1.05).
             // Жирная выходила на треть шире и ярче, чем в веб-версии
-            endText.lineSpacing = 0.69f;   // шаг строк 13, как в веб-версии (line-height 1.05); при 0.85 был 16
+            // .herobar .btn.end 13.5px, строки 13.5 (в вебе line-height 13.5px): было 14 с шагом 14, вторая строка на 1 ниже
+            endText.Css(13.5f).LineHeight(1f);
             // в руке есть карты, но ни одну нельзя сыграть: кнопка мягко дышит светом (endglow)
             var eg = Ui.Img("endglow", endBtn.transform, Glow.EndGlow, new Color32(120, 255, 225, 255));
             eg.raycastTarget = false;
@@ -461,7 +462,7 @@ namespace Fitil.Game
         {
             var plate = Ui.Round(name, heroBar, new Color32(20, 16, 28, 224)).Radius(9);
             Ui.Rim("rim", plate.transform, new Color32(0xB8, 0x89, 0x3A, 0xFF), 9, 1.5f).rectTransform.Fill();
-            text = Ui.Label("t", plate.transform, "", 11, Ui.Paper).OneLine();   // .pile: без тени
+            text = Ui.Label("t", plate.transform, "", 11, Ui.Paper).Css(11.5f).OneLine();   // .pile 11.5px: без тени
             text.rectTransform.Fill();
             return plate.rectTransform;
         }
@@ -504,7 +505,7 @@ namespace Fitil.Game
             if (hero) VGrad.HeroHp(fill, h);
             else VGrad.EnemyHp(fill);
             // .herobar .hpbar span: 0 1px 2px #000, 0 0 3px #000; .ehp span: 0 1px 2px #000 (было: жёсткая тень на точку)
-            text = Ui.Label("n", bed.transform, "", Mathf.RoundToInt(h * 0.72f), Color.white).Halo(0, 1, 2, Color.black);
+            text = Ui.Label("n", bed.transform, "", hero ? 14 : 13, Color.white).Css(hero ? 13.5f : 13).Halo(0, 1, 2, Color.black);   // .herobar .hpbar span 13.5px, .ehp span 13px (было 14 и 12)
             if (hero) text.Halo(0, 0, 3, Color.black);
             text.rectTransform.Fill();
         }

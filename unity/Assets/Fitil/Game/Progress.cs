@@ -408,8 +408,7 @@ namespace Fitil.Game
             Ui.Label("small", box, small, low ? 11 : 13, Ui.GoldHi, TextAnchor.LowerLeft).rectTransform.Box(tx, low ? 9 : 14, tw, low ? 14 : 20);
             var t = Ui.Label("name", box, name, low ? 16 : 18, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.UpperLeft, true).Shadow(1f);
             t.rectTransform.Box(tx, low ? 23 : 35, tw, low ? 24 : 34);
-            t.LineHeight(1.04f);
-            t.Fit(11);
+            AchFit(t, tw, low);
             // штемпель «Получено» с сегодняшней датой на нарисованном месте плитки (.achtoast .astamp): ставится на глазах
             var host = Ui.Node("stamp", box);
             host.anchorMin = host.anchorMax = host.pivot = new Vector2(0, 0.5f);
@@ -420,6 +419,23 @@ namespace Fitil.Game
             stampCg = Ui.Cg(stamp.gameObject);
             StampIn(0);
             return cg;
+        }
+
+        /// <summary>achFit веб-версии: название в одну строку мельчает на шаг (.long 15.5, .xlong 14; в низкой плашке
+        /// 14.5 и 13), и только потом переносится в две строки (.long.two, .xlong.two; в низкой 13 строками 1.04).
+        /// Раньше подбор Unity ужимал до 11 без шагов. Строки считаются по ширинам Chrome (Ui.LinesAt).</summary>
+        static void AchFit(Text t, float w, bool low)
+        {
+            float[] one = low ? new[] { 16f, 14.5f, 13f } : new[] { 18f, 15.5f, 14f };
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            foreach (var px in one)
+            {
+                t.Css(px);
+                if (t.LinesAt(w) <= 1) { t.LineHeight(1.1f); return; }
+            }
+            t.Css(low ? 13 : 15.5f);
+            if (!low && t.LinesAt(w) > 2) t.Css(14);
+            t.LineHeight(low ? 1.04f : 1.1f);
         }
 
         static RectTransform stamp;
