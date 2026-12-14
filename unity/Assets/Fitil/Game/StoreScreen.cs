@@ -54,7 +54,7 @@ namespace Fitil.Game
             var col = Ui.Node("store", layer);
             col.anchorMin = Vector2.zero;
             col.anchorMax = Vector2.one;
-            col.offsetMin = new Vector2(0, 12);
+            col.offsetMin = new Vector2(0, 10);   // .clsbtns: bottom 10 (кнопки стояли на 6 выше веба)
             col.offsetMax = new Vector2(0, -9);   // заголовок на той же высоте, что в веб-версии
             // поля 11: список 378 от края 11, в нём поля 3 — плитки 372 от 14, как .sitem в веб-версии.
             // При полях 14 список ужимался до 372, плитки до 360, и столбик текста переносил слова раньше
@@ -121,7 +121,7 @@ namespace Fitil.Game
 
             var btns = Ui.Node("btns", col);
             btns.Line(26, TextAnchor.MiddleCenter);   // #app.skin .clsbtns gap 26
-            btns.Pref(372, 52);
+            btns.Pref(372, 44);   // ряд ровно по кнопкам 44: низ кнопок на 850, как в вебе
             var backBtn = Ui.Push(btns, Loc.Tr("Назад"), () => { Sound.Sfx("click"); back(); }, true, 17, 150, 44);
             var restoreBtn = Ui.Push(btns, Loc.Tr("Восстановить покупки"), () =>
             {

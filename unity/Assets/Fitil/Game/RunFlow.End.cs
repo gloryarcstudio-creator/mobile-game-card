@@ -46,11 +46,11 @@ namespace Fitil.Game
             coin.Pref(30, 30);
             Ui.Label("n", loot, RunGame.Coins(rw.Gold) + (rw.Healed > 0 ? " · +" + rw.Healed + " HP" : ""), 22, Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1.5f).Pref(-1, 32);
 
-            // .pickhint 18px: рамка 27 на 199.7; буквы Unity в рамке на 2.5 ниже Chrome, поэтому рамка на 197.2
-            Spacer(col, 17.5f);
+            // .pickhint 18px: рамка 27 на 199.7; на кадрах буквы стояли на 2 выше веба при рамке на 197.2, теперь рамка на 199.2
+            Spacer(col, 19.5f);
             var hint = Ui.Label("hint", col, Loc.Tr("Возьми одну карту в колоду"), 18, Ui.Paper, TextAnchor.MiddleCenter, true).HintHalo();   // .pickhint: та же мягкая тень, что у подсказки карты
             hint.Pref(380, 27);
-            Spacer(col, 10.5f);   // карты на 238.7 (ряд начинается на 4 выше карты)
+            Spacer(col, 8.5f);   // карты на 238.7 (ряд начинается на 4 выше карты)
 
             var n = rw.Ids.Count;
             var w = n >= 4 ? 92f : 118f;

@@ -524,7 +524,9 @@ namespace Fitil.Game
             mark.anchorMin = mark.anchorMax = new Vector2(0.5f, 1);
             mark.pivot = new Vector2(0.5f, 0);
             mark.sizeDelta = new Vector2(w, 1);
-            mark.anchoredPosition = new Vector2(0, -(top + h) + 6);
+            // линия ног веба: offsetTop + offsetHeight .title-hero (197 + 270 = 467, у малого 171 + 200 = 371). Метка стояла
+            // на 6 выше (462 и 365): фон на титуле был поднят на 5–6 точек выше веба (дома и фонари выше)
+            mark.anchoredPosition = new Vector2(0, -(small ? 371 : 467));
             mark.SetAsFirstSibling();
             return mark;
         }
