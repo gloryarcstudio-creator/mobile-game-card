@@ -9,6 +9,7 @@ namespace Fitil.Game
     {
         static readonly Color Bg = new Color32(15, 18, 30, 255);
         static readonly Color Ink = new Color32(0xF1, 0xEA, 0xD8, 0xFF);
+        static readonly Color WebGold = new Color32(0xD8, 0xA9, 0x4A, 0xFF);   // --gold
         static Tip open;
 
         CanvasGroup group;
@@ -36,21 +37,31 @@ namespace Fitil.Game
             box.anchorMin = box.anchorMax = new Vector2(0.5f, 0.5f);
             box.pivot = new Vector2(0, 1);
 
-            var arrow = Ui.Img("arrow", box, null, Ui.Gold);
-            var plate = Ui.Round("plate", box, Bg);
-            plate.Outline(Ui.Gold, 1.6f);
+            // .tipb (border-box): кайма 2 --gold внутри плашки со скруглением 11, поля 8 13 9, ширина 120–300,
+            // тень 0 6px 16px rgba(0,0,0,.55); строки 15.5px × 1.22. Было: светлая кайма 1.6 снаружи (Outline),
+            // плашка на 4 ниже веба (строка короче 18.9) и без тени
+            var shade = Ui.Img("shade", box, Ui.Soft, new Color(0, 0, 0, 0.55f));
+            shade.raycastTarget = false;
+            shade.type = Image.Type.Sliced;
+            const float band = 16 * 1.25f;
+            shade.pixelsPerUnitMultiplier = 16f / band;
+            var arrow = Ui.Img("arrow", box, null, WebGold);
+            var plate = Ui.Round("plate", box, Bg).Radius(11);
             var rt = plate.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0, 1);
             rt.pivot = new Vector2(0, 1);
             rt.anchoredPosition = Vector2.zero;
-            rt.Column(3, TextAnchor.UpperLeft, 13, 13, 8, 9);
+            var rim = Ui.Rim("rim", rt, WebGold, 11, 2);
+            rim.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            rim.rectTransform.Fill();
+            rt.Column(3, TextAnchor.UpperLeft, 15, 15, 10, 11);
             Text head = null;
             if (!string.IsNullOrEmpty(title)) head = Ui.Label("b", rt, title, 17, Ui.GoldHi, TextAnchor.UpperLeft, true);
-            var body = Ui.Label("t", rt, text, 15, Ink, TextAnchor.UpperLeft);
-            body.lineSpacing = 1.05f;
-            // ширина по тексту: от 94 до 274 (120–300 в веб-версии вместе с полями)
-            var w = Mathf.Clamp(Mathf.Max(body.preferredWidth, head ? head.preferredWidth : 0) + 2, 94, 274);
-            body.Pref(w);
+            var body = Ui.Label("t", rt, text, 15, Ink, TextAnchor.UpperLeft).Css(15.5f);
+            // ширина по тексту (ширины Chrome): от 90 до 270 (120–300 в веб-версии вместе с полями и каймой)
+            var w = Mathf.Clamp(Mathf.Max(body.preferredWidth, head ? head.preferredWidth : 0) + 0.02f, 90, 270);
+            body.Lines(1.22f, w);   // рамка ровно на строки 18.9
+            body.alignment = TextAnchor.MiddleLeft;
             if (head) head.Pref(w);
             var fit = plate.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -58,6 +69,11 @@ namespace Fitil.Game
             LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
             var size = rt.rect.size;
             box.sizeDelta = size;
+            var srt = shade.rectTransform;
+            srt.anchorMin = srt.anchorMax = new Vector2(0, 1);
+            srt.pivot = new Vector2(0, 1);
+            srt.sizeDelta = size + new Vector2(2 * band * 0.707f, 2 * band * 0.707f);
+            srt.anchoredPosition = new Vector2(-band * 0.707f, band * 0.707f - 6);
 
             // где значок — в координатах верхнего слоя
             var c = new Vector3[4];
@@ -73,13 +89,14 @@ namespace Fitil.Game
             var below = fitsBelow && ((lo.y + hi.y) / 2 > area.center.y || !fitsAbove);
             box.localPosition = new Vector3(left, below ? lo.y - 10 : hi.y + 10 + size.y, 0);
 
-            // стрелка к значку: золотой ромб под плашкой и тёмный поверх её края
-            var ax = Mathf.Clamp(cx - left, 16, size.x - 16);
+            // стрелка (.tipb::before): квадрат 12 с каймой 2 сверху и слева, повёрнут на 45°, середина на внешнем крае
+            // плашки и на 1 правее --ax; тёмная часть (10) сдвинута внутрь на √2 и закрывает кайму плашки
+            var ax = Mathf.Clamp(cx - left, 16, size.x - 16) + 1;
             var ay = below ? 0 : -size.y;
-            Diamond(arrow.rectTransform, ax, ay, 13);
+            Diamond(arrow.rectTransform, ax, ay, 12);
             var inner = Ui.Img("arrow2", rt, null, Bg);
             inner.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            Diamond(inner.rectTransform, ax, ay + (below ? -1.6f : 1.6f), 11);
+            Diamond(inner.rectTransform, ax, ay + (below ? -1.41f : 1.41f), 10);
 
             open = box.gameObject.AddComponent<Tip>();
             open.group = Ui.Cg(box.gameObject);

@@ -60,6 +60,18 @@
   "up": "Deal damage equal to your Block.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Deal damage equal to your Block (⟦dmg:@0⟧).",
+   "Deal damage equal to your Block (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Deal ⟦dmg:7⟧ damage. Its damage grows by 4 this combat.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage. Its damage grows by 3 this combat.",
+   "Deal ⟦dmg:@0⟧ damage. Its damage grows by 4 this combat."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Combo: ⟦dmg:3⟧ damage, +4 for each card played before it this turn.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Combo: ⟦dmg:@0⟧ damage, +3 for each card played before it this turn.",
+   "Combo: ⟦dmg:@0⟧ damage, +4 for each card played before it this turn."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "Enemy is Vulnerable for 2 turns. Draw 1 card. +1 Flame.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Enemy is Vulnerable for 1 turn. Draw 1 card. +1 Flame.",
+   "Enemy is Vulnerable for 2 turns. Draw 1 card. +1 Flame."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Enemy is Vulnerable for 2 turns. Draw 1 card. +1 Flame.",
+   "Enemy is Vulnerable for 3 turns. Draw 1 card. +1 Flame."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Repeat the previous card played this turn.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Repeat the previous card played this turn (⟦last⟧).",
+   "Repeat the previous card played this turn (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Repeat the previous card played this turn (nothing yet).",
+   "Repeat the previous card played this turn (nothing yet)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Deal ⟦dmg:8⟧ damage. Enemy is Vulnerable for 2 turns.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Deal ⟦dmg:6⟧ damage. Enemy is Vulnerable for 1 turn.",
+   "Deal ⟦dmg:8⟧ damage. Enemy is Vulnerable for 2 turns."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Deal ⟦dmg:6⟧ damage. Enemy is Vulnerable for 2 turns.",
+   "Deal ⟦dmg:8⟧ damage. Enemy is Vulnerable for 3 turns."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "Enemy is Vulnerable for 3 turns. Draw 1 card.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Enemy is Vulnerable for 2 turns. Draw 1 card.",
+   "Enemy is Vulnerable for 3 turns. Draw 1 card."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Enemy is Vulnerable for 3 turns. Draw 1 card.",
+   "Enemy is Vulnerable for 4 turns. Draw 1 card."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Spend all Flames. 9 damage for each.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Spend all Flames. 7 damage for each (⟦dmg:@0:spent⟧).",
+   "Spend all Flames. 9 damage for each (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Deal ⟦dmg:11⟧ damage. Each turn in your hand: +5 damage.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage. Each turn in your hand: +4 damage.",
+   "Deal ⟦dmg:@0⟧ damage. Each turn in your hand: +5 damage."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ damage for each card played this turn, including this one.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ damage for each card played this turn, including this one (×⟦@0⟧).",
+   "⟦dmg:5⟧ damage for each card played this turn, including this one (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Double your Block.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Double your Block (⟦@0⟧ → ⟦@1⟧).",
+   "Double your Block (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Deal 3 damage for each card in your discard pile.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Deal 2 damage for each card in your discard pile (⟦dmg:@0⟧).",
+   "Deal 3 damage for each card in your discard pile (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "Enemy is Vulnerable for 2 turns, Weak for 2 turns and loses 2 Strength.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Enemy is Vulnerable for 2 turns, Weak for 2 turns and loses 2 Strength.",
+   "Enemy is Vulnerable for 2 turns, Weak for 2 turns and loses 2 Strength."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Enemy is Vulnerable for 3 turns, Weak for 2 turns and loses 2 Strength.",
+   "Enemy is Vulnerable for 3 turns, Weak for 2 turns and loses 2 Strength."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Deal ⟦dmg:9⟧ damage. Each turn in your hand, its damage doubles (up to ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage. Each turn in your hand, its damage doubles (up to ×8).",
+   "Deal ⟦dmg:@0⟧ damage. Each turn in your hand, its damage doubles (up to ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Gain 5 Block plus 3 for each Flame.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Gain 3 Block plus 2 for each Flame (⟦blk:@0⟧).",
+   "Gain 5 Block plus 3 for each Flame (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Combo: +1 energy for every 2 cards played before this one this turn. Draw 3 cards.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Combo: +1 energy for every 2 cards played before this one this turn (+⟦@0⟧). Draw 2 cards.",
+   "Combo: +1 energy for every 2 cards played before this one this turn (+⟦@0⟧). Draw 3 cards."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Thorns ⟦thorns:3⟧. Gain Block equal to double your Thorns.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Thorns ⟦thorns:2⟧. Gain Block equal to double your Thorns (⟦blk:@0⟧).",
+   "Thorns ⟦thorns:3⟧. Gain Block equal to double your Thorns (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Double the enemy’s Burn.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Double the enemy’s Burn (⟦@0⟧ → ⟦@1⟧).",
+   "Double the enemy’s Burn (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Deal 4 damage for each Gingerbread eaten this combat.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage: 3 for each Gingerbread eaten this combat.",
+   "Deal ⟦dmg:@0⟧ damage: 4 for each Gingerbread eaten this combat."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Deal ⟦dmg:6⟧ damage, +3 for each upgraded card in your hand.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage, +2 for each upgraded card in your hand.",
+   "Deal ⟦dmg:@0⟧ damage, +3 for each upgraded card in your hand."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Deal 4 damage for each upgraded card in your deck, hand and discard pile.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Deal ⟦dmg:@0⟧ damage: 3 for each upgraded card in your deck, hand and discard pile.",
+   "Deal ⟦dmg:@0⟧ damage: 4 for each upgraded card in your deck, hand and discard pile."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Gain 6 Block plus as much as Buddy’s Rage.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Gain 4 Block plus as much as Buddy’s Rage (⟦blk:@0⟧).",
+   "Gain 6 Block plus as much as Buddy’s Rage (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Double Buddy’s Rage. He bites right away.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Double Buddy’s Rage (⟦@0⟧ → ⟦@1⟧). He bites right away.",
+   "Double Buddy’s Rage (⟦@0⟧ → ⟦@1⟧). He bites right away."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Heal as much HP as you have paid as Price this combat.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Heal as much HP as you have paid as Price this combat (⟦@0⟧).",
+   "Heal as much HP as you have paid as Price this combat (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

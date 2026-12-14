@@ -34,14 +34,25 @@ namespace Fitil.Game
             sc.ArtSize = sc.Art.Pref(pic ? 330 : artW, artH);
             if (pic)
             {
-                var border = Ui.Round("border", sc.Art, new Color32(0x3A, 0x26, 0x16, 0xFF));
-                border.rectTransform.Fill();
-                border.rectTransform.offsetMin = new Vector2(-3, -3);
-                border.rectTransform.offsetMax = new Vector2(3, 3);
-                border.Outline(new Color32(0xB9, 0x8A, 0x4A, 0xFF), 1f);
-                sc.Art.gameObject.AddComponent<RectMask2D>();
+                // .ev-pic-wrap: кайма 3 чернилами со скруглением 8, рисунок срезан по скруглённому краю (overflow hidden),
+                // тень 0 8px 18px rgba(0,0,0,.45); золотое кольцо inset веба лежит под рисунком и не видно.
+                // Было: прямые углы (RectMask2D) и четыре полоски каймы поверх рисунка
+                var band = 18 * 1.25f;
+                var shade = Ui.Img("shade", sc.Art, Ui.Soft, new Color(0, 0, 0, 0.45f));
+                shade.raycastTarget = false;
+                shade.type = Image.Type.Sliced;
+                shade.pixelsPerUnitMultiplier = 16f / band;
+                shade.rectTransform.Fill();
+                shade.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f - 8);
+                shade.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f - 8);
+                Ui.Round("border", sc.Art, Ui.WebInk).Radius(8).rectTransform.Fill();
+                var clip = Ui.Round("clip", sc.Art, Color.white).Radius(5);
+                clip.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                clip.rectTransform.Fill();
+                clip.rectTransform.offsetMin = new Vector2(3, 3);
+                clip.rectTransform.offsetMax = new Vector2(-3, -3);
                 RiseIn.On(sc.Art, 0.5f);   // .ev-pic-wrap: rise .5s
-                var img = Ui.Img("pic", sc.Art, art);
+                var img = Ui.Img("pic", clip.transform, art);
                 img.rectTransform.Fill();
                 if (img.sprite)
                 {
@@ -50,15 +61,6 @@ namespace Fitil.Game
                     fit.aspectRatio = (float)img.sprite.texture.width / img.sprite.texture.height;
                 }
                 else img.color = new Color32(0x1C, 0x27, 0x40, 0xFF);
-                // тёмная кайма поверх рисунка: внешнюю рамку срезает маска
-                for (var e = 0; e < 4; e++)
-                {
-                    var edge = Ui.Img("edge", sc.Art, (Sprite)null, new Color32(0x1A, 0x16, 0x26, 0xFF)).rectTransform;
-                    edge.anchorMin = new Vector2(e == 1 ? 1 : 0, e == 2 ? 1 : 0);
-                    edge.anchorMax = new Vector2(e == 0 ? 0 : 1, e == 3 ? 0 : 1);
-                    edge.offsetMin = new Vector2(e == 1 ? -3 : 0, e == 2 ? -3 : 0);
-                    edge.offsetMax = new Vector2(e == 0 ? 3 : 0, e == 3 ? 3 : 0);
-                }
             }
             else
             {
@@ -66,7 +68,12 @@ namespace Fitil.Game
                 img.preserveAspect = true;
                 img.rectTransform.Fill();
                 if (!img.sprite) img.color = new Color(0, 0, 0, 0);
-                else p.Bg.StandOn(sc.Art);   // собеседник стоит на снегу, а не на фоне неба
+                else
+                {
+                    p.Bg.StandOn(sc.Art);   // собеседник стоит на снегу, а не на фоне неба
+                    // тень под ногами (.talk-art::before, .ev-art::before)
+                    if (art.StartsWith("e/")) Ui.EnemyShade(sc.Art, art.Substring(2)); else Ui.GroundShade(sc.Art);
+                }
                 // собеседник-враг оживает (Art.enemyLive)
                 if (art != null && art.StartsWith("e/")) LiveIn(sc, art.Substring(2));
             }
@@ -76,6 +83,7 @@ namespace Fitil.Game
             sc.Box.Column(5, TextAnchor.UpperCenter, 28, 28, 16, 15);
             sc.Box.Pref(348);
             Ui.Frame(sc.Box, "ui2/parch", 0.47f, 4.7f, 35.7f, 4.7f, 8.5f);
+            Glow.ParchLamp(sc.Box);   // v109: фонарь над пергаментом дышит тёплым светом (.ev-box::before)
             sc.Title = Ui.Label("title", sc.Box, title, 24, new Color32(0x5A, 0x2A, 0x26, 0xFF), TextAnchor.MiddleCenter, true);
             sc.Title.lineSpacing = 0.95f;
             // h2 в веб-версии чуть утолщён; жирное начертание в Unity подменяло шрифт заголовков чужим
@@ -104,7 +112,7 @@ namespace Fitil.Game
         {
             if (sc.Live) UnityEngine.Object.Destroy(sc.Live.gameObject);
             sc.Live = EnemyAnim.Make(sc.Art, id);
-            var img = sc.Art.GetComponentInChildren<Image>();
+            var img = sc.Art.Find("img")?.GetComponent<Image>();
             if (img) img.enabled = !sc.Live;
         }
 
@@ -124,12 +132,44 @@ namespace Fitil.Game
                 var free = tag == '\u0002';
                 var pill = Ui.Bordered("adtag", b.transform, free ? new Color32(0x4F, 0x9A, 0x54, 0xFF) : new Color32(0xF3, 0xD2, 0x7C, 0xFF), Ui.Ink, 7, 1.5f);
                 pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                var pl = Ui.Label("t", pill.transform, free ? Loc.Tr("Бонус") : "▶ " + Loc.Tr("Реклама"), 12, free ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : Ui.Ink);
+                // .adtag: значок рекламы 18 (i/ad) и слово 12px, поля 3 и 6; у «Бонус» значка нет
+                var adIco = free ? null : Ui.Art("i/ad");
+                var pl = Ui.Label("t", pill.transform, free ? Loc.Tr("Бонус") : (adIco ? "" : "▶ ") + Loc.Tr("Реклама"), 12, free ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : Ui.Ink, TextAnchor.MiddleLeft);
+                var left = adIco ? 24f : 6f;
                 pl.rectTransform.Fill();
+                pl.rectTransform.offsetMin = new Vector2(left, 0);
+                if (adIco)
+                {
+                    var ai = Ui.Img("ic", pill.transform, adIco, Color.white);
+                    ai.preserveAspect = true;
+                    ai.rectTransform.anchorMin = ai.rectTransform.anchorMax = ai.rectTransform.pivot = new Vector2(0, 0.5f);
+                    ai.rectTransform.sizeDelta = new Vector2(18, 18);
+                    ai.rectTransform.anchoredPosition = new Vector2(3, 0);
+                }
+                var pw = Mathf.Ceil(pl.preferredWidth) + left + 6;
                 var prt = pill.rectTransform;
                 prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0, 1);
-                prt.sizeDelta = new Vector2(pl.preferredWidth + 12, 19);
-                prt.anchoredPosition = new Vector2(42, -9);
+                prt.sizeDelta = new Vector2(pw, 20);
+                // плашка стоит в строке названия перед ним, и вместе они по центру свитка (inline-flex, margin-right 6).
+                // Место под неё в названии — неразрывные пробелы; если название в две строки, плашка остаётся слева
+                var px = 42f;
+                var title = b.transform.Find("text") ? b.transform.Find("text").GetComponent<Text>() : null;
+                if (title && title.text.IndexOf('\n') < 0)
+                {
+                    var gs = title.GetGenerationSettings(Vector2.zero);
+                    var gt = title as GText;
+                    // ширина как на экране: буквы GText стоят по ширинам Chrome
+                    float TW(string x) { var w = gt ? gt.WebWidth(x) : -1; return w >= 0 ? w : title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit; }
+                    var rest = title.text.TrimStart('\u00A0');
+                    var sp = Mathf.Max(1f, TW("\u00A0\u00A0") - TW("\u00A0"));
+                    var line = new string('\u00A0', Mathf.CeilToInt((pw + 6) / sp)) + rest;
+                    if (TW(line) <= 240)
+                    {
+                        title.text = line;
+                        px = (320 - TW(line)) / 2;
+                    }
+                }
+                prt.anchoredPosition = new Vector2(px, -8);
             }
             Boot.Instance.StartCoroutine(FitScene(sc));
         }
@@ -246,7 +286,7 @@ namespace Fitil.Game
             if (res.Fight != null && res.Fight != id)
             {
                 sc.Title.text = defs.Enemies[res.Fight].Name;
-                var img = sc.Art.GetComponentInChildren<Image>(true);
+                var img = sc.Art.Find("img")?.GetComponent<Image>();
                 if (img) img.sprite = Ui.Art("e/" + res.Fight);
                 LiveIn(sc, res.Fight);
             }
@@ -266,7 +306,8 @@ namespace Fitil.Game
             var boss = e.Tier == "boss";
             var sc = StoryScene(p, "e/" + id, false, 66, boss ? 320 : 260, boss ? 310 : 290, e.Name, Quote(G.PleaLine(id)), null, 14, true);
             // побеждённый враг стоит чуть накренившись (.talk-art.beaten)
-            sc.Art.GetChild(0).localRotation = Quaternion.Euler(0, 0, 7);
+            var still = sc.Art.Find("img");
+            if (still) still.localRotation = Quaternion.Euler(0, 0, 7);
             if (sc.Live)
             {
                 sc.Live.transform.localRotation = Quaternion.Euler(0, 0, 5);

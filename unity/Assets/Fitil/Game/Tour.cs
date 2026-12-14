@@ -61,9 +61,11 @@ namespace Fitil.Game
                 return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
             }
             var screen = In(root);
+            int webMoved = 0, webOther = 0, unity = 0;
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
             {
-                if (!t.isActiveAndEnabled || string.IsNullOrEmpty(t.text) || t.color.a < 0.05f) continue;
+                // скрытые маской (за краем списка) не рисуются: их генератор хранит старые места букв
+                if (!t.isActiveAndEnabled || string.IsNullOrEmpty(t.text) || t.color.a < 0.05f || t.canvasRenderer.cull) continue;
                 var hidden = false;
                 foreach (var g in t.GetComponentsInParent<CanvasGroup>()) if (g.alpha < 0.05f) hidden = true;
                 if (hidden) continue;
@@ -72,13 +74,25 @@ namespace Fitil.Game
                 if (verts.Count == 0) continue;
                 float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
                 var any = false;
-                for (var i = 0; i < verts.Count; i++)
+                void Add(Vector3 local)
                 {
-                    if (verts[i].color.a == 0) continue;
-                    var w = root.InverseTransformPoint(t.rectTransform.TransformPoint(verts[i].position / t.pixelsPerUnit));
+                    var w = root.InverseTransformPoint(t.rectTransform.TransformPoint(local));
                     x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y);
                     any = true;
                 }
+                // буквы, сдвинутые на места Chrome (GText.Place): края после сдвига
+                if (t is GText moved && moved.WebState == "web moved")
+                {
+                    var r = moved.WebBounds;
+                    if (r.width > 0 || r.height > 0)
+                    {
+                        Add(new Vector3(r.xMin, r.yMin)); Add(new Vector3(r.xMax, r.yMin));
+                        Add(new Vector3(r.xMin, r.yMax)); Add(new Vector3(r.xMax, r.yMax));
+                    }
+                }
+                else
+                    for (var i = 0; i < verts.Count; i++)
+                        if (verts[i].color.a != 0) Add(verts[i].position / t.pixelsPerUnit);
                 if (!any) continue;
                 var plain = System.Text.RegularExpressions.Regex.Replace(t.text, "<[^>]+>", "");
                 var kinds = new List<string>();
@@ -101,11 +115,19 @@ namespace Fitil.Game
                 }
                 var off = Mathf.Max(screen.xMin - x0, x1 - screen.xMax, screen.yMin - y0, y1 - screen.yMax);
                 if (off > 2f) kinds.Add("off " + off.ToString("0"));
+                // строки и буквы как в Chrome (GText.Place): «noquad» — буквы не сдвинулись, число букв на экране не сошлось с текстом
+                if (t is GText gt)
+                {
+                    if (gt.WebState == "web moved") webMoved++;
+                    else if (gt.WebState == null) unity++;
+                    else { webOther++; kinds.Add(gt.WebState); }
+                }
                 if (kinds.Count == 0) continue;
                 var path = t.name;
                 for (var p = t.transform.parent; p != null && p != root && path.Length < 90; p = p.parent) path = p.name + "/" + path;
                 outp.Add(step + " | " + string.Join(", ", kinds) + " | " + path + " | " + plain.Replace("\n", " ").Substring(0, Mathf.Min(40, plain.Length)));
             }
+            outp.Add(step + " | web " + webMoved + " moved, " + webOther + " not moved, " + unity + " unity");
         }
 
         public static void Start()
@@ -123,6 +145,7 @@ namespace Fitil.Game
             var boot = Boot.Instance;
             var log = new List<string>();
             var audit = new List<string>();
+            var frames = new List<string>();
             // все ошибки и исключения игры за время обхода, с именем шага: в errors.txt. Обход открывает экраны напрямую,
             // и сбой внутри обработчика нажатия или сопрограммы иначе остался бы только в журнале игры.
             var errors = new List<string>();
@@ -155,7 +178,12 @@ namespace Fitil.Game
                 Mark(name);
                 try { show(); }
                 catch (Exception e) { log.Add(name + ": " + e); Debug.LogError("Tour " + name + ": " + e); }
+                int f0 = Time.frameCount; float g0 = Time.time, r0 = Time.realtimeSinceStartup;
                 yield return new WaitForSecondsRealtime(wait);
+                // сколько кадров и игрового времени прошло до снимка: на медленной машине CI игровое время отстаёт,
+                // и кадр «через N мс» показывает более ранний миг анимации
+                if (name.Contains("_t"))
+                    frames.Add($"{name}: {Time.frameCount - f0} frames, game {(Time.time - g0) * 1000:0} ms, real {(Time.realtimeSinceStartup - r0) * 1000:0} ms");
                 try { Audit(name, audit); } catch (Exception e) { log.Add("audit " + name + ": " + e.Message); }
                 ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png"));
                 yield return new WaitForSecondsRealtime(0.35f);
@@ -167,7 +195,9 @@ namespace Fitil.Game
                 }
             }
 
-            yield return Shot("00_title", boot.ShowTitle);
+            // заставка первого запуска: вторая подпись сцены уже видна
+            yield return Shot("00_cinema", () => Cinema.Play(boot.Defs, () => { }), 5f);
+            yield return Shot("00_title", () => { Cinema.TourStop(); boot.ShowTitle(); });
             yield return Shot("01_heroes", boot.ShowHeroes);
             yield return Shot("02_settings", () => { boot.ShowTitle(); Menus.ShowSettings(); });
             yield return Shot("03_glossary", () => Menus.ShowGlossary());
@@ -208,6 +238,9 @@ namespace Fitil.Game
             yield return Shot("45_cx_card", () => Progress.ShowCodex(null, "c", "eveninglamp"));
             yield return Shot("46_cx_relics", () => Progress.ShowCodex(null, "r"));
             yield return Shot("47_cx_relic", () => Progress.ShowCodex(null, "r", "oilcan"));
+            // вопросы в рамке паузы: новая игра поверх сохранения и сброс прогресса (в веб-версии .askbox)
+            yield return Shot("48_ask_new", () => { Menus.Close(); boot.TourAskNew(); });
+            yield return Shot("49_ask_reset", () => Menus.TourAskReset());
 
             // достижения полученными, история забегов и карты героя
             Menus.Close();
@@ -228,6 +261,14 @@ namespace Fitil.Game
                 boot.ShowHeroes();
                 var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
                 if (hs) hs.TourCards("lamp");
+            });
+            // платный герой: серая плитка, зелёная кнопка «Открыть» с замком, «Магазин»
+            yield return Shot("59_hero_locked", () =>
+            {
+                Menus.Close();
+                boot.ShowHeroes();
+                var hs = UnityEngine.Object.FindFirstObjectByType<HeroSelect>();
+                if (hs) hs.TourPick("grinder");
             });
 
             // все карты игры страницами (обычные и улучшенные): проверка надписей на каждой
@@ -346,6 +387,7 @@ namespace Fitil.Game
             Application.logMessageReceived -= onLog;
             File.WriteAllLines(Path.Combine(dir, "errors.txt"), errors.Count > 0 ? errors.ToArray() : new[] { "ok" });
             File.WriteAllLines(Path.Combine(dir, "log.txt"), log.Count > 0 ? log.ToArray() : new[] { "ok" });
+            File.WriteAllLines(Path.Combine(dir, "frames.txt"), frames.ToArray());
             Hud.Toast("Снимки готовы: папка Screens");
             running = false;
             if (Wanted) { Application.Quit(); yield break; }
@@ -354,7 +396,7 @@ namespace Fitil.Game
             static RectTransform FindLabel(string text)
         {
             foreach (var t in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None))
-                if (t.isActiveAndEnabled && t.text == text) return t.rectTransform;
+                if (t.isActiveAndEnabled && Typo.Plain(t.text) == text) return t.rectTransform;
             return null;
         }
 

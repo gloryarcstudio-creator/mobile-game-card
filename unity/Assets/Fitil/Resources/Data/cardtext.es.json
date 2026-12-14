@@ -60,6 +60,18 @@
   "up": "Inflige daño igual a tu Bloqueo.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Inflige daño igual a tu Bloqueo (⟦dmg:@0⟧).",
+   "Inflige daño igual a tu Bloqueo (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Inflige ⟦dmg:7⟧ de daño. Su daño crece en 4 durante este combate.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño. Su daño crece en 3 durante este combate.",
+   "Inflige ⟦dmg:@0⟧ de daño. Su daño crece en 4 durante este combate."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Racha: ⟦dmg:3⟧ de daño, +4 por cada carta jugada antes en este turno.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Racha: ⟦dmg:@0⟧ de daño, +3 por cada carta jugada antes en este turno.",
+   "Racha: ⟦dmg:@0⟧ de daño, +4 por cada carta jugada antes en este turno."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "El enemigo queda Vulnerable 2 turnos. Roba 1 carta. +1 Llama.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "El enemigo queda Vulnerable 1 turno. Roba 1 carta. +1 Llama.",
+   "El enemigo queda Vulnerable 2 turnos. Roba 1 carta. +1 Llama."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "El enemigo queda Vulnerable 2 turnos. Roba 1 carta. +1 Llama.",
+   "El enemigo queda Vulnerable 3 turnos. Roba 1 carta. +1 Llama."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Repite la carta anterior jugada este turno.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Repite la carta anterior jugada este turno (⟦last⟧).",
+   "Repite la carta anterior jugada este turno (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Repite la carta anterior jugada este turno (aún ninguna).",
+   "Repite la carta anterior jugada este turno (aún ninguna)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Inflige ⟦dmg:8⟧ de daño. El enemigo queda Vulnerable 2 turnos.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:6⟧ de daño. El enemigo queda Vulnerable 1 turno.",
+   "Inflige ⟦dmg:8⟧ de daño. El enemigo queda Vulnerable 2 turnos."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Inflige ⟦dmg:6⟧ de daño. El enemigo queda Vulnerable 2 turnos.",
+   "Inflige ⟦dmg:8⟧ de daño. El enemigo queda Vulnerable 3 turnos."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "El enemigo queda Vulnerable 3 turnos. Roba 1 carta.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "El enemigo queda Vulnerable 2 turnos. Roba 1 carta.",
+   "El enemigo queda Vulnerable 3 turnos. Roba 1 carta."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "El enemigo queda Vulnerable 3 turnos. Roba 1 carta.",
+   "El enemigo queda Vulnerable 4 turnos. Roba 1 carta."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Gasta todas las Llamas. 9 de daño por cada una.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Gasta todas las Llamas. 7 de daño por cada una (⟦dmg:@0:spent⟧).",
+   "Gasta todas las Llamas. 9 de daño por cada una (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Inflige ⟦dmg:11⟧ de daño. Cada turno en tu mano: +5 de daño.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño. Cada turno en tu mano: +4 de daño.",
+   "Inflige ⟦dmg:@0⟧ de daño. Cada turno en tu mano: +5 de daño."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ de daño por cada carta jugada este turno, incluida esta.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ de daño por cada carta jugada este turno, incluida esta (×⟦@0⟧).",
+   "⟦dmg:5⟧ de daño por cada carta jugada este turno, incluida esta (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Duplica tu Bloqueo.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Duplica tu Bloqueo (⟦@0⟧ → ⟦@1⟧).",
+   "Duplica tu Bloqueo (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Inflige 3 de daño por cada carta de tu descarte.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Inflige 2 de daño por cada carta de tu descarte (⟦dmg:@0⟧).",
+   "Inflige 3 de daño por cada carta de tu descarte (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "El enemigo queda Vulnerable 2 turnos, Débil 2 turnos y pierde 2 de Fuerza.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "El enemigo queda Vulnerable 2 turnos, Débil 2 turnos y pierde 2 de Fuerza.",
+   "El enemigo queda Vulnerable 2 turnos, Débil 2 turnos y pierde 2 de Fuerza."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "El enemigo queda Vulnerable 3 turnos, Débil 2 turnos y pierde 2 de Fuerza.",
+   "El enemigo queda Vulnerable 3 turnos, Débil 2 turnos y pierde 2 de Fuerza."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Inflige ⟦dmg:9⟧ de daño. Cada turno en tu mano, su daño se duplica (hasta ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño. Cada turno en tu mano, su daño se duplica (hasta ×8).",
+   "Inflige ⟦dmg:@0⟧ de daño. Cada turno en tu mano, su daño se duplica (hasta ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Obtén 5 de Bloqueo más 3 por cada Llama.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Obtén 3 de Bloqueo más 2 por cada Llama (⟦blk:@0⟧).",
+   "Obtén 5 de Bloqueo más 3 por cada Llama (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Racha: +1 de energía por cada 2 cartas jugadas antes de esta en este turno. Roba 3 cartas.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Racha: +1 de energía por cada 2 cartas jugadas antes de esta en este turno (+⟦@0⟧). Roba 2 cartas.",
+   "Racha: +1 de energía por cada 2 cartas jugadas antes de esta en este turno (+⟦@0⟧). Roba 3 cartas."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Espinas ⟦thorns:3⟧. Obtén Bloqueo igual al doble de tus Espinas.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Espinas ⟦thorns:2⟧. Obtén Bloqueo igual al doble de tus Espinas (⟦blk:@0⟧).",
+   "Espinas ⟦thorns:3⟧. Obtén Bloqueo igual al doble de tus Espinas (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Duplica la Quemadura del enemigo.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Duplica la Quemadura del enemigo (⟦@0⟧ → ⟦@1⟧).",
+   "Duplica la Quemadura del enemigo (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Inflige 4 de daño por cada Pan de jengibre comido en este combate.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño: 3 por cada Pan de jengibre comido en este combate.",
+   "Inflige ⟦dmg:@0⟧ de daño: 4 por cada Pan de jengibre comido en este combate."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Inflige ⟦dmg:6⟧ de daño, +3 por cada carta mejorada de tu mano.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño, +2 por cada carta mejorada de tu mano.",
+   "Inflige ⟦dmg:@0⟧ de daño, +3 por cada carta mejorada de tu mano."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Inflige 4 de daño por cada carta mejorada de tu mazo, mano y descarte.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Inflige ⟦dmg:@0⟧ de daño: 3 por cada carta mejorada de tu mazo, mano y descarte.",
+   "Inflige ⟦dmg:@0⟧ de daño: 4 por cada carta mejorada de tu mazo, mano y descarte."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Obtén 6 de Bloqueo más tanto como la Rabia de Amiguito.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Obtén 4 de Bloqueo más tanto como la Rabia de Amiguito (⟦blk:@0⟧).",
+   "Obtén 6 de Bloqueo más tanto como la Rabia de Amiguito (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Duplica la Rabia de Amiguito. Muerde al instante.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Duplica la Rabia de Amiguito (⟦@0⟧ → ⟦@1⟧). Muerde al instante.",
+   "Duplica la Rabia de Amiguito (⟦@0⟧ → ⟦@1⟧). Muerde al instante."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Recupera tanto HP como has pagado de Precio en este combate.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Recupera tanto HP como has pagado de Precio en este combate (⟦@0⟧).",
+   "Recupera tanto HP como has pagado de Precio en este combate (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

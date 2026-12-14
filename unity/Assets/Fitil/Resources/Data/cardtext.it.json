@@ -60,6 +60,18 @@
   "up": "Infliggi danni pari al tuo Blocco.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infliggi danni pari al tuo Blocco (⟦dmg:@0⟧).",
+   "Infliggi danni pari al tuo Blocco (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Infliggi ⟦dmg:7⟧ danni. In questo scontro il suo danno cresce di 4.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni. In questo scontro il suo danno cresce di 3.",
+   "Infliggi ⟦dmg:@0⟧ danni. In questo scontro il suo danno cresce di 4."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Serie: ⟦dmg:3⟧ danni, +4 per ogni carta giocata prima in questo turno.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Serie: ⟦dmg:@0⟧ danni, +3 per ogni carta giocata prima in questo turno.",
+   "Serie: ⟦dmg:@0⟧ danni, +4 per ogni carta giocata prima in questo turno."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta. +1 Fiamma.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Il nemico è Vulnerabile per 1 turno. Pesca 1 carta. +1 Fiamma.",
+   "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta. +1 Fiamma."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta. +1 Fiamma.",
+   "Il nemico è Vulnerabile per 3 turni. Pesca 1 carta. +1 Fiamma."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Ripeti la carta giocata prima in questo turno.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Ripeti la carta giocata prima in questo turno (⟦last⟧).",
+   "Ripeti la carta giocata prima in questo turno (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Ripeti la carta giocata prima in questo turno (ancora nessuna).",
+   "Ripeti la carta giocata prima in questo turno (ancora nessuna)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Infliggi ⟦dmg:8⟧ danni. Il nemico è Vulnerabile per 2 turni.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:6⟧ danni. Il nemico è Vulnerabile per 1 turno.",
+   "Infliggi ⟦dmg:8⟧ danni. Il nemico è Vulnerabile per 2 turni."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Infliggi ⟦dmg:6⟧ danni. Il nemico è Vulnerabile per 2 turni.",
+   "Infliggi ⟦dmg:8⟧ danni. Il nemico è Vulnerabile per 3 turni."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "Il nemico è Vulnerabile per 3 turni. Pesca 1 carta.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Il nemico è Vulnerabile per 2 turni. Pesca 1 carta.",
+   "Il nemico è Vulnerabile per 3 turni. Pesca 1 carta."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Il nemico è Vulnerabile per 3 turni. Pesca 1 carta.",
+   "Il nemico è Vulnerabile per 4 turni. Pesca 1 carta."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Spendi tutte le Fiamme. 9 danni per ciascuna.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Spendi tutte le Fiamme. 7 danni per ciascuna (⟦dmg:@0:spent⟧).",
+   "Spendi tutte le Fiamme. 9 danni per ciascuna (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Infliggi ⟦dmg:11⟧ danni. Ogni turno in mano: +5 danni.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni. Ogni turno in mano: +4 danni.",
+   "Infliggi ⟦dmg:@0⟧ danni. Ogni turno in mano: +5 danni."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ danni per ogni carta giocata in questo turno, inclusa questa.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ danni per ogni carta giocata in questo turno, inclusa questa (×⟦@0⟧).",
+   "⟦dmg:5⟧ danni per ogni carta giocata in questo turno, inclusa questa (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Raddoppia il tuo Blocco.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Raddoppia il tuo Blocco (⟦@0⟧ → ⟦@1⟧).",
+   "Raddoppia il tuo Blocco (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Infliggi 3 danni per ogni carta negli scarti.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infliggi 2 danni per ogni carta negli scarti (⟦dmg:@0⟧).",
+   "Infliggi 3 danni per ogni carta negli scarti (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "Il nemico è Vulnerabile per 2 turni, Indebolito per 2 turni e perde 2 Forza.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Il nemico è Vulnerabile per 2 turni, Indebolito per 2 turni e perde 2 Forza.",
+   "Il nemico è Vulnerabile per 2 turni, Indebolito per 2 turni e perde 2 Forza."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Il nemico è Vulnerabile per 3 turni, Indebolito per 2 turni e perde 2 Forza.",
+   "Il nemico è Vulnerabile per 3 turni, Indebolito per 2 turni e perde 2 Forza."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Infliggi ⟦dmg:9⟧ danni. Ogni turno in mano il danno raddoppia (fino a ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni. Ogni turno in mano il danno raddoppia (fino a ×8).",
+   "Infliggi ⟦dmg:@0⟧ danni. Ogni turno in mano il danno raddoppia (fino a ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Ottieni 5 Blocco più 3 per ogni Fiamma.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Ottieni 3 Blocco più 2 per ogni Fiamma (⟦blk:@0⟧).",
+   "Ottieni 5 Blocco più 3 per ogni Fiamma (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Serie: +1 energia ogni 2 carte giocate prima di questa in questo turno. Pesca 3 carte.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Serie: +1 energia ogni 2 carte giocate prima di questa in questo turno (+⟦@0⟧). Pesca 2 carte.",
+   "Serie: +1 energia ogni 2 carte giocate prima di questa in questo turno (+⟦@0⟧). Pesca 3 carte."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Spine ⟦thorns:3⟧. Ottieni Blocco pari al doppio delle tue Spine.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Spine ⟦thorns:2⟧. Ottieni Blocco pari al doppio delle tue Spine (⟦blk:@0⟧).",
+   "Spine ⟦thorns:3⟧. Ottieni Blocco pari al doppio delle tue Spine (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Raddoppia la Bruciatura del nemico.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Raddoppia la Bruciatura del nemico (⟦@0⟧ → ⟦@1⟧).",
+   "Raddoppia la Bruciatura del nemico (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Infliggi 4 danni per ogni Pan di zenzero mangiato in questo scontro.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni: 3 per ogni Pan di zenzero mangiato in questo scontro.",
+   "Infliggi ⟦dmg:@0⟧ danni: 4 per ogni Pan di zenzero mangiato in questo scontro."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Infliggi ⟦dmg:6⟧ danni, +3 per ogni carta potenziata in mano.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni, +2 per ogni carta potenziata in mano.",
+   "Infliggi ⟦dmg:@0⟧ danni, +3 per ogni carta potenziata in mano."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Infliggi 4 danni per ogni carta potenziata nel mazzo, in mano e negli scarti.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infliggi ⟦dmg:@0⟧ danni: 3 per ogni carta potenziata nel mazzo, in mano e negli scarti.",
+   "Infliggi ⟦dmg:@0⟧ danni: 4 per ogni carta potenziata nel mazzo, in mano e negli scarti."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Ottieni 6 Blocco più la Rabbia di Amichetto.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Ottieni 4 Blocco più la Rabbia di Amichetto (⟦blk:@0⟧).",
+   "Ottieni 6 Blocco più la Rabbia di Amichetto (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Raddoppia la Rabbia di Amichetto. Morde subito.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Raddoppia la Rabbia di Amichetto (⟦@0⟧ → ⟦@1⟧). Morde subito.",
+   "Raddoppia la Rabbia di Amichetto (⟦@0⟧ → ⟦@1⟧). Morde subito."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Recupera tanti HP quanti ne hai ceduti come Prezzo in questo scontro.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Recupera tanti HP quanti ne hai ceduti come Prezzo in questo scontro (⟦@0⟧).",
+   "Recupera tanti HP quanti ne hai ceduti come Prezzo in questo scontro (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

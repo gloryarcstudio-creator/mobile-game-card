@@ -60,6 +60,18 @@
   "up": "Infligez des dégâts égaux à votre Blocage.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infligez des dégâts égaux à votre Blocage (⟦dmg:@0⟧).",
+   "Infligez des dégâts égaux à votre Blocage (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Infligez ⟦dmg:7⟧ dégâts. Ses dégâts augmentent de 4 pendant ce combat.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts. Ses dégâts augmentent de 3 pendant ce combat.",
+   "Infligez ⟦dmg:@0⟧ dégâts. Ses dégâts augmentent de 4 pendant ce combat."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Série : ⟦dmg:3⟧ dégâts, +4 par carte jouée avant elle ce tour-ci.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Série : ⟦dmg:@0⟧ dégâts, +3 par carte jouée avant elle ce tour-ci.",
+   "Série : ⟦dmg:@0⟧ dégâts, +4 par carte jouée avant elle ce tour-ci."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte. +1 Flamme.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "L’ennemi est Vulnérable pendant 1 tour. Piochez 1 carte. +1 Flamme.",
+   "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte. +1 Flamme."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte. +1 Flamme.",
+   "L’ennemi est Vulnérable pendant 3 tours. Piochez 1 carte. +1 Flamme."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Répétez la carte précédente jouée ce tour-ci.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Répétez la carte précédente jouée ce tour-ci (⟦last⟧).",
+   "Répétez la carte précédente jouée ce tour-ci (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Répétez la carte précédente jouée ce tour-ci (aucune pour l’instant).",
+   "Répétez la carte précédente jouée ce tour-ci (aucune pour l’instant)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Infligez ⟦dmg:8⟧ dégâts. L’ennemi est Vulnérable pendant 2 tours.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:6⟧ dégâts. L’ennemi est Vulnérable pendant 1 tour.",
+   "Infligez ⟦dmg:8⟧ dégâts. L’ennemi est Vulnérable pendant 2 tours."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Infligez ⟦dmg:6⟧ dégâts. L’ennemi est Vulnérable pendant 2 tours.",
+   "Infligez ⟦dmg:8⟧ dégâts. L’ennemi est Vulnérable pendant 3 tours."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "L’ennemi est Vulnérable pendant 3 tours. Piochez 1 carte.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "L’ennemi est Vulnérable pendant 2 tours. Piochez 1 carte.",
+   "L’ennemi est Vulnérable pendant 3 tours. Piochez 1 carte."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "L’ennemi est Vulnérable pendant 3 tours. Piochez 1 carte.",
+   "L’ennemi est Vulnérable pendant 4 tours. Piochez 1 carte."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Dépensez toutes les Flammes. 9 dégâts pour chacune.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Dépensez toutes les Flammes. 7 dégâts pour chacune (⟦dmg:@0:spent⟧).",
+   "Dépensez toutes les Flammes. 9 dégâts pour chacune (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Infligez ⟦dmg:11⟧ dégâts. Chaque tour passé dans votre main : +5 dégâts.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts. Chaque tour passé dans votre main : +4 dégâts.",
+   "Infligez ⟦dmg:@0⟧ dégâts. Chaque tour passé dans votre main : +5 dégâts."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ dégâts par carte jouée ce tour-ci, celle-ci comprise.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ dégâts par carte jouée ce tour-ci, celle-ci comprise (×⟦@0⟧).",
+   "⟦dmg:5⟧ dégâts par carte jouée ce tour-ci, celle-ci comprise (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Doublez votre Blocage.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Doublez votre Blocage (⟦@0⟧ → ⟦@1⟧).",
+   "Doublez votre Blocage (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Infligez 3 dégâts par carte de votre défausse.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infligez 2 dégâts par carte de votre défausse (⟦dmg:@0⟧).",
+   "Infligez 3 dégâts par carte de votre défausse (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "L’ennemi est Vulnérable pendant 2 tours, Affaibli pendant 2 tours et perd 2 de Force.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "L’ennemi est Vulnérable pendant 2 tours, Affaibli pendant 2 tours et perd 2 de Force.",
+   "L’ennemi est Vulnérable pendant 2 tours, Affaibli pendant 2 tours et perd 2 de Force."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "L’ennemi est Vulnérable pendant 3 tours, Affaibli pendant 2 tours et perd 2 de Force.",
+   "L’ennemi est Vulnérable pendant 3 tours, Affaibli pendant 2 tours et perd 2 de Force."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Infligez ⟦dmg:9⟧ dégâts. À chaque tour passé dans votre main, ses dégâts doublent (jusqu’à ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts. À chaque tour passé dans votre main, ses dégâts doublent (jusqu’à ×8).",
+   "Infligez ⟦dmg:@0⟧ dégâts. À chaque tour passé dans votre main, ses dégâts doublent (jusqu’à ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Gagnez 5 de Blocage plus 3 par Flamme.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Gagnez 3 de Blocage plus 2 par Flamme (⟦blk:@0⟧).",
+   "Gagnez 5 de Blocage plus 3 par Flamme (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Série : +1 énergie toutes les 2 cartes jouées avant celle-ci ce tour-ci. Piochez 3 cartes.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Série : +1 énergie toutes les 2 cartes jouées avant celle-ci ce tour-ci (+⟦@0⟧). Piochez 2 cartes.",
+   "Série : +1 énergie toutes les 2 cartes jouées avant celle-ci ce tour-ci (+⟦@0⟧). Piochez 3 cartes."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Épines ⟦thorns:3⟧. Gagnez un Blocage égal au double de vos Épines.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Épines ⟦thorns:2⟧. Gagnez un Blocage égal au double de vos Épines (⟦blk:@0⟧).",
+   "Épines ⟦thorns:3⟧. Gagnez un Blocage égal au double de vos Épines (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Doublez la Brûlure de l’ennemi.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Doublez la Brûlure de l’ennemi (⟦@0⟧ → ⟦@1⟧).",
+   "Doublez la Brûlure de l’ennemi (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Infligez 4 dégâts par Pain d’épices mangé pendant ce combat.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts : 3 par Pain d’épices mangé pendant ce combat.",
+   "Infligez ⟦dmg:@0⟧ dégâts : 4 par Pain d’épices mangé pendant ce combat."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Infligez ⟦dmg:6⟧ dégâts, +3 par carte améliorée de votre main.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts, +2 par carte améliorée de votre main.",
+   "Infligez ⟦dmg:@0⟧ dégâts, +3 par carte améliorée de votre main."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Infligez 4 dégâts par carte améliorée de votre deck, main et défausse.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Infligez ⟦dmg:@0⟧ dégâts : 3 par carte améliorée de votre deck, main et défausse.",
+   "Infligez ⟦dmg:@0⟧ dégâts : 4 par carte améliorée de votre deck, main et défausse."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Gagnez 6 de Blocage plus autant que la Rage de Copain.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Gagnez 4 de Blocage plus autant que la Rage de Copain (⟦blk:@0⟧).",
+   "Gagnez 6 de Blocage plus autant que la Rage de Copain (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Doublez la Rage de Copain. Il mord tout de suite.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Doublez la Rage de Copain (⟦@0⟧ → ⟦@1⟧). Il mord tout de suite.",
+   "Doublez la Rage de Copain (⟦@0⟧ → ⟦@1⟧). Il mord tout de suite."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Récupérez autant de HP que vous en avez payé en Prix pendant ce combat.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Récupérez autant de HP que vous en avez payé en Prix pendant ce combat (⟦@0⟧).",
+   "Récupérez autant de HP que vous en avez payé en Prix pendant ce combat (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {

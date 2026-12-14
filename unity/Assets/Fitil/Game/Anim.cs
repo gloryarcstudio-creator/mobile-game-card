@@ -311,6 +311,98 @@ namespace Fitil.Game
         /// <summary>Свечение кнопки конца хода (.btn.end::after): бирюзовый овал.</summary>
         public static Sprite EndGlow => Radial("endglow", new[] { 0f, 0.68f, 1f }, new[] { 0.62f, 0.3f, 0f });
 
+        /// <summary>Окошко таблички пути (#app.skin .enc: radial-gradient(ellipse at 50% 40%, #3a4468, #161a2b 78%) content-box):
+        /// эллипс до дальнего угла — полуоси ширина/√2 и 0,6·√2 высоты, поэтому в долях окошка картинка одна на любой размер.</summary>
+        public static Sprite EncWindow
+        {
+            get
+            {
+                if (made.TryGetValue("encwin", out var sp) && sp) return sp;
+                const int w = 48, h = 96;
+                var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[w * h];
+                Color c0 = new Color32(0x3A, 0x44, 0x68, 0xFF), c1 = new Color32(0x16, 0x1A, 0x2B, 0xFF);
+                for (var y = 0; y < h; y++)
+                    for (var x = 0; x < w; x++)
+                    {
+                        float u = (x + 0.5f) / w - 0.5f, v = 1 - (y + 0.5f) / h - 0.4f;   // v сверху вниз, как в CSS
+                        var d = Mathf.Sqrt(2 * u * u + v * v / 0.72f);
+                        px[y * w + x] = Color.Lerp(c0, c1, Mathf.Clamp01(d / 0.78f));
+                    }
+                tex.SetPixels32(px);
+                tex.Apply();
+                return made["encwin"] = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+            }
+        }
+
+        /// <summary>Бирюзовый огонёк на фонаре таблички пути (#app.skin .enc::after): radial-gradient(circle,
+        /// rgba(190, 255, 244, .6) 0, rgba(96, 228, 214, .28) 38%, прозрачно 70%) — доли до угла квадрата, цвет меняется по пути.</summary>
+        public static Sprite EncLamp => Tinted("enclamp", new[] { 0f, 0.38f, 0.7f },
+            new[] { new Color(190 / 255f, 1f, 244 / 255f, 0.6f), new Color(96 / 255f, 228 / 255f, 214 / 255f, 0.28f), Color.clear }, 1.41421f);
+
+        /// <summary>Цветное пятно света (radial-gradient closest-side с цветными точками, at — доли радиуса, at[0] = 0).
+        /// Переход в CSS идёт по цвету, умноженному на прозрачность; reach — во сколько раз 100% дальше края картинки (√2 — до угла).
+        /// Растянутая по сторонам картинка даёт эллипс (radial-gradient(ellipse rx ry)).</summary>
+        public static Sprite Tinted(string key, float[] at, Color[] c, float reach = 1)
+        {
+            if (made.TryGetValue(key, out var sp) && sp) return sp;
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[n * n];
+            var pre = new Vector4[c.Length];
+            for (var i = 0; i < c.Length; i++) pre[i] = new Vector4(c[i].r * c[i].a, c[i].g * c[i].a, c[i].b * c[i].a, c[i].a);
+            for (var y = 0; y < n; y++)
+                for (var x = 0; x < n; x++)
+                {
+                    var d = new Vector2(x + 0.5f - n / 2f, y + 0.5f - n / 2f).magnitude / (n / 2f) / reach;
+                    var v = pre[pre.Length - 1];
+                    for (var i = 1; i < at.Length; i++)
+                        if (d <= at[i]) { v = Vector4.Lerp(pre[i - 1], pre[i], (d - at[i - 1]) / (at[i] - at[i - 1])); break; }
+                    px[y * n + x] = v.w > 0.0001f ? new Color(v.x / v.w, v.y / v.w, v.z / v.w, v.w) : new Color(0, 0, 0, 0);
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return made[key] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        /// <summary>Дышащий свет над нарисованным фонарём (lampglow, меняется только прозрачность) поверх всего в parent, вне раскладки.
+        /// at — середина в долях parent от левого верхнего угла, off — сдвиг вправо и вниз, size — ширина и высота пятна.
+        /// phase — минус animation-delay, секунды.</summary>
+        public static Image Breath(Transform parent, Sprite sp, Vector2 at, Vector2 off, Vector2 size, float period, float phase)
+        {
+            var img = Ui.Img("lampglow", parent, sp, Color.white);
+            img.raycastTarget = false;
+            var rt = img.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(at.x, 1 - at.y);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(off.x, -off.y);
+            rt.sizeDelta = size;
+            img.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            Flicker.On(img, period, 0).Phase = phase;
+            return img;
+        }
+
+        /// <summary>Тёплый фонарь над пергаментом события, разговора, вступления и финалов (v109, :is(.ev-box, .page)::before):
+        /// круг 104·s с серединой на 19·s выше верхнего края плашки, по центру; lampglow 4,7 с со сдвигом −1,3 с. s — масштаб рамки.</summary>
+        public static Image ParchLamp(RectTransform box, float s = 0.47f)
+        {
+            var sp = Tinted("parchlamp", new[] { 0f, 0.45f, 1f },
+                new[] { new Color(1f, 220 / 255f, 150 / 255f, 0.5f), new Color(1f, 180 / 255f, 90 / 255f, 0.24f), new Color(1f, 150 / 255f, 50 / 255f, 0) });
+            return Breath(box, sp, new Vector2(0.5f, 0), new Vector2(0, -19 * s), new Vector2(104 * s, 104 * s), 4.7f, 1.3f);
+        }
+
+        /// <summary>Бирюзовый фонарик слева у строки лавки и трофея босса (v109, :is(.svc, .brelic)::before): круг 66·s,
+        /// середина на 7·s от левого края и на 7 ниже середины строки. nth — номер строки в списке с 1: чётные дышат 5,3 с
+        /// со сдвигом −2,1 с, каждая третья со сдвигом −3,4 с, остальные 4,5 с без сдвига.</summary>
+        public static Image RowLamp(RectTransform row, int nth, float s = 0.41f)
+        {
+            var sp = Tinted("rowlamp", new[] { 0f, 0.5f, 1f },
+                new[] { new Color(150 / 255f, 250 / 255f, 232 / 255f, 0.42f), new Color(90 / 255f, 226 / 255f, 210 / 255f, 0.2f), new Color(70 / 255f, 210 / 255f, 200 / 255f, 0) });
+            var period = nth % 2 == 0 ? 5.3f : 4.5f;
+            var phase = nth % 3 == 0 ? 3.4f : nth % 2 == 0 ? 2.1f : 0f;
+            return Breath(row, sp, new Vector2(0, 0.5f), new Vector2(7 * s, 7), new Vector2(66 * s, 66 * s), period, phase);
+        }
+
         /// <summary>Ровный переход сверху вниз: сверху прозрачно, снизу плотно.</summary>
         public static Sprite Ramp
         {

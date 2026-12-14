@@ -6,8 +6,24 @@ using System.Linq;
 
 namespace Fitil.Core
 {
-    public sealed partial class Combat
+    public sealed partial class Combat : ISlotSource
     {
+        // величины для боевого текста карт (CardText.Slots)
+        int ISlotSource.Block => BlockNow;
+        int ISlotSource.Flame => FlameNow;
+        int ISlotSource.DiscCount => Disc.Count;
+        int ISlotSource.Thorns => ThornsNow;
+        int ISlotSource.Ginger => GingerCount;
+        int ISlotSource.Dog => DogNow;
+        int ISlotSource.Paid => Paid;
+        int ISlotSource.Burn => Enemy.Burn;
+        int ISlotSource.UpInHand(CardInst self) => Hand.Count(x => x.Up && x != self);
+        int ISlotSource.BlkNum(int n) => Frailed(n);
+        int ISlotSource.ThornsGain(int n) => Has("wreath") ? n * 2 : n;
+        int ISlotSource.BurnNum(int n) => n + (Has("matchbox") ? 2 : 0);
+        /// <summary>Уязвимость на карте с поправкой Штемпельной подушки (g.vulnNum): тексты Pad.</summary>
+        public bool VulnPad => Has("stamppad");
+
         // ---------- то, что карты читают ----------
         public int Played => PlayedTurn;
         public bool EnemyDead => Enemy.Hp <= 0;

@@ -23,6 +23,7 @@ namespace Fitil.Game
 
             // ёж за прилавком и его слова
             var keeperBox = Ui.Node("keeper", root).Box(20, 60, 140, 130);
+            Ui.GroundShade(keeperBox, 0.48f, 17, -4);   // .shopkeeper::before: тень поуже и потоньше
             var keeper = Ui.Img("hedgehog", keeperBox, "e/hedgehog");
             EnemyAnim.Stand(keeper, "hedgehog", 130);
             p.Bg.StandOn(keeperBox);
@@ -59,7 +60,7 @@ namespace Fitil.Game
                 catcher.color = new Color(0, 0, 0, 0);
                 var b = v.gameObject.AddComponent<Button>();
                 b.transition = Selectable.Transition.None;
-                b.onClick.AddListener(() => ShopAct(shop, last, () => G.BuyCard(shop, k)));
+                b.onClick.AddListener(() => ShopAct(shop, last, () => { var ok = G.BuyCard(shop, k); if (ok) Hud.FlyToDeck(rt); return ok; }));
                 Price(root, item, x + cw / 2, 210 + cw * CardView.Ratio);
             }
 
@@ -86,9 +87,17 @@ namespace Fitil.Game
 
             var price = G.RerollPrice(shop).ToString();
             var reroll = Ui.Push(root, Loc.Tr("Обновить товар") + "       " + Coin(G.RerollPrice(shop)), () => ShopAct(shop, last, () => G.Reroll(shop)), true, 16, 190, 46);
-            ((RectTransform)reroll.transform).Box(20, 714, 196, 42);
-            // монета перед ценой, как в веб-версии: место под неё оставлено пробелами
+            // ширина по надписи, как .btn.reroll в веб-версии (поля 14, высота 38 от 718): во французском надпись
+            // ужималась в кнопке 196 и монета наезжала на цену, в английском кнопка была пустой наполовину
             var rl = reroll.GetComponentInChildren<Text>();
+            var rw = 196f;
+            if (rl)
+            {
+                var set0 = rl.GetGenerationSettings(Vector2.zero);
+                rw = Mathf.Clamp(Mathf.Ceil(rl.cachedTextGeneratorForLayout.GetPreferredWidth(rl.text, set0) / rl.pixelsPerUnit) + 20, 100, 236);
+            }
+            ((RectTransform)reroll.transform).Box(20, 718, rw, 38);
+            // монета перед ценой, как в веб-версии: место под неё оставлено пробелами
             if (rl)
             {
                 var set = rl.GetGenerationSettings(Vector2.zero);
@@ -100,7 +109,10 @@ namespace Fitil.Game
                 coinR.rectTransform.anchoredPosition = new Vector2(W(rl.text) / 2 - W(price) - 12, 0);
             }
             var leave = Ui.Push(root, Loc.Tr("Уйти"), Next, false, 17, 130, 46);
-            ((RectTransform)leave.transform).Box(262, 712, 104, 44);
+            // красная «Уйти» по надписи (поля 18) у правого края 366, высота 40 от 716, как в веб-версии
+            var ll = leave.GetComponentInChildren<Text>();
+            var lw = ll ? Mathf.Clamp(Mathf.Ceil(ll.preferredWidth) + 36, 74, 150) : 104;
+            ((RectTransform)leave.transform).Box(366 - lw, 716, lw, 40);
         }
 
         static readonly Color Poor = new Color32(0xFF, 0x7A, 0x6A, 0xFF);   // .poor в веб-версии
@@ -114,7 +126,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", plate.transform, "i/coin");
             coin.preserveAspect = true;
             coin.rectTransform.Box(6, 2, 22, 22);
-            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft).Shadow(1f);
+            var t = Ui.Label("n", plate.transform, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleLeft).Halo(0, 1, 2, Color.black);   // .ware .price: 0 1px 2px #000
             t.rectTransform.Box(30, 0, 36, 26);
             if (item.Sold) plate.gameObject.SetActive(false);
         }
@@ -126,6 +138,7 @@ namespace Fitil.Game
             row.Line(10, TextAnchor.MiddleLeft, 20, 18, 4, 4);
             row.Pref(358, -1, 60);
             Ui.Frame(row, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
+            Glow.RowLamp(row, row.GetSiblingIndex() + 1);   // v109: бирюзовый фонарик слева дышит (.svc::before)
             var slot = Ui.Node("slot", row);
             slot.Pref(54, 42);
             var ic = Ui.Img("icon", slot, icon);
@@ -138,12 +151,12 @@ namespace Fitil.Game
                 var col = Ui.Node("text", row);
                 col.Column(0, TextAnchor.MiddleLeft);
                 col.Pref(214);
-                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f);
+                var nm = Ui.Label("name", col, title, 15, Ui.GoldHi, TextAnchor.MiddleLeft, true);   // .svc b: без тени
                 nm.horizontalOverflow = HorizontalWrapMode.Overflow;
                 if (nm.preferredWidth > (tier != null ? 150 : 214)) nm.fontSize = 13;
                 nm.Pref(214, 21);
                 if (tier != null) Hud.TierTag(nm, 214, tier, Hud.TierLabel(tier));
-                var ds = Ui.Label("desc", col, desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.85f), TextAnchor.UpperLeft).Shadow(1f);
+                var ds = Ui.Label("desc", col, desc, 13, new Color(Ui.Paper.r, Ui.Paper.g, Ui.Paper.b, 0.85f), TextAnchor.UpperLeft);   // .svc small: без тени
                 ds.lineSpacing = 0.95f;
                 ds.Pref(214);
             }
@@ -154,7 +167,7 @@ namespace Fitil.Game
             var coin = Ui.Img("coin", cost, "i/coin");
             coin.preserveAspect = true;
             coin.Pref(18, 18);
-            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter).Shadow(1f);
+            var price = Ui.Label("n", cost, item.Price.ToString(), 18, Run.Gold < item.Price ? Poor : Ui.GoldHi, TextAnchor.MiddleCenter);   // .svc i: без тени
             price.Pref(34, 20);
             var hit = row.gameObject.AddComponent<Image>();
             hit.color = new Color(0, 0, 0, 0);
@@ -182,11 +195,16 @@ namespace Fitil.Game
         {
             var p = Open();
             Bars(p);
+            // место сундука (.chest-wrap { padding-top: 428px }): по нему камера фона и тень под ним (.chest::before),
+            // тень лежит на снегу отдельно, сам сундук сопит и подпрыгивает
+            var place = Ui.Node("chest place", p.Root).Box(115, 428, 170, 170);
+            Ui.GroundShade(place);
+            p.Bg.StandOn(place);
+            // сама картинка в веб-версии опущена на 9% (.chest > svg.painted: translateY(9%)), иначе сундук висел над тенью
             var chest = Ui.Img("chest", p.Root, "i/chest2");
             chest.preserveAspect = true;
-            chest.rectTransform.Box(115, 428, 170, 170);   // .chest-wrap { padding-top: 428px }: сундук стоит на снегу перед домами
+            chest.rectTransform.Box(115, 428 + ChestDrop, 170, 170);
             Anim.Center(chest.rectTransform);   // сопение и прыжок идут от середины, как в веб-версии
-            p.Bg.StandOn(chest.rectTransform);
             var snore = chest.gameObject.AddComponent<ChestSnore>();
             var msg = Plate(p.Root, Loc.Tr("Сундук-соня сладко храпит."), 612);
             var row = Ui.Node("row", p.Root).Box(0, 649, 400, 56);
@@ -241,7 +259,7 @@ namespace Fitil.Game
                 });
                 // из щели под крышкой льётся тёплый свет и поднимается мягким столбом (.chest.open::after)
                 var lit = Ui.Node("lit", chest.transform);
-                lit.Frac(-0.1f, -0.34f, 1.2f, 1.2f);
+                lit.Frac(-0.1f, -0.34f - ChestDrop / 170f, 1.2f, 1.2f);   // свет считается от места сундука, а не от опущенной картинки
                 var col = Ui.Img("column", lit, Glow.Column, new Color32(255, 226, 150, 255));
                 col.raycastTarget = false;
                 col.rectTransform.Frac(0.18f, 0.12f, 0.64f, 0.84f);
@@ -254,6 +272,8 @@ namespace Fitil.Game
             });
             Ui.PushFit(row, Loc.Tr("Не будить"), Next, true);
         }
+
+        internal const float ChestDrop = 170 * 0.09f;
 
         // pop в style.css: на 40% размер 1,25 и наклон 6°, в конце размер 1,1 без наклона
         static readonly float[] PopAt = { 0f, 0.4f, 1f }, PopScale = { 1f, 1.25f, 1.1f }, PopTurn = { 0f, 6f, 0f };
@@ -269,7 +289,7 @@ namespace Fitil.Game
             bg.rectTransform.Fill();
             bg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             // плашка по ширине текста, как в веб-версии; длинный текст переносится в пределах 320
-            var t = Ui.Label("text", plate, text, 19, Ui.Paper).Shadow(2f);
+            var t = Ui.Label("text", plate, text, 19, Ui.Paper).Halo(0, 2, 4, Color.black);   // 0 2px 4px #000 (было: жёсткая тень 2)
             // плашка рассчитана на две строки: текст длиннее (японский, китайский) мельчает, а не уходит под кнопку
             var one = t.preferredWidth;
             if (one > 620) t.fontSize = Mathf.Max(13, Mathf.FloorToInt(19 * 620 / one));
@@ -296,7 +316,15 @@ namespace Fitil.Game
             }
             var msg = Plate(p.Root, talk, final ? 150 : 218);
             msg.fontSize = final ? 17 : 19;
-            var col = Ui.Node("scrolls", p.Root).Box(0, final ? 470 : 280, 400, 470);
+            // свитки идут под текстом (.scrolls margin-top 16): в испанском и других языках текст в две строки,
+            // и в веб-версии свитки ниже на строку (21). Раньше они стояли на 280 и подпирали текст
+            var top = 280f;
+            if (!final)
+            {
+                var w = Mathf.Min(320, msg.preferredWidth + 2);
+                top += Mathf.Max(0, msg.LinesAt(w) - 1) * 21;
+            }
+            var col = Ui.Node("scrolls", p.Root).Box(0, final ? 470 : top, 400, 470);
             col.Column(13, TextAnchor.UpperCenter);
             var noHeal = !G.CanRestHeal;
             Ui.Scroll(col, Loc.Tr("Отдохнуть"), noHeal ? Loc.Tr("Бездонная сумка не даёт присесть") : G.RestText(), () =>
@@ -326,7 +354,10 @@ namespace Fitil.Game
         void Start()
         {
             rt = (RectTransform)transform;
-            label = Ui.Label("z", rt, "z", 32, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(2f);
+            // text-shadow: 0 2px 3px rgba(8, 10, 22, .85), 0 0 8px rgba(8, 10, 22, .5) — мягкая тень и тёмный ореол (была жёсткая тень)
+            var night = new Color(8 / 255f, 10 / 255f, 22 / 255f, 1);
+            label = Ui.Label("z", rt, "z", 32, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true)
+                .Halo(0, 2, 3, new Color(night.r, night.g, night.b, 0.85f)).Halo(0, 0, 8, new Color(night.r, night.g, night.b, 0.5f));
             label.raycastTarget = false;
             z = label.rectTransform;
             z.anchorMin = z.anchorMax = new Vector2(0, 1);
@@ -335,24 +366,30 @@ namespace Fitil.Game
             Apply(0);
         }
 
+        /// <summary>Для снимка: сопение и буква стоят на доле TourT цикла до TourUntil (realtime).</summary>
+        public static float TourT = -1, TourUntil;
+
         void Update()
         {
             age += Time.unscaledDeltaTime;
-            Apply(age % 2f / 2f);
+            Apply(TourT >= 0 && Time.realtimeSinceStartup < TourUntil ? TourT : age % 2f / 2f);
         }
+
+        // snore: 0 → 50% scale(1.04, .97) → 100%, ease на каждом отрезке
+        static readonly float[] SnoreAt = { 0, 0.5f, 1 }, SnoreV = { 0, 1, 0 };
+        // zrise: 0, 28% — внизу и маленькая; 100% — translate(24px, -50px) scale(1.15) rotate(10deg); ease-out на отрезке
+        static readonly float[] ZAt = { 0, 0.28f, 1 }, ZV = { 0, 0, 1 };
+        // прозрачность: 0 до 28%, 1 на 42%, .85 на 80%, 0 в конце; ease-out на каждом отрезке
+        static readonly float[] ZaAt = { 0, 0.28f, 0.42f, 0.8f, 1 }, ZaV = { 0, 0, 1, 0.85f, 0 };
 
         void Apply(float t)
         {
-            // snore: к середине вдоха сундук чуть шире и ниже
-            var b = Mathf.Sin(t * Mathf.PI);
-            b *= b;
+            var b = Anim.Key(t, SnoreAt, SnoreV, Anim.Ease);
             rt.localScale = new Vector3(1 + 0.04f * b, 1 - 0.03f * b, 1);
-            // zrise: буква ждёт до 28%, потом всплывает вправо вверх, растёт и тает
-            var k = Mathf.Clamp01((t - 0.28f) / 0.72f);
-            var e = 1 - (1 - k) * (1 - k);
-            var a = t < 0.28f ? 0 : t < 0.42f ? (t - 0.28f) / 0.14f : t < 0.8f ? 1 - 0.15f * (t - 0.42f) / 0.38f : 0.85f * (1 - (t - 0.8f) / 0.2f);
-            // left: 70%, top: 6% рамки 170×170; буква 32 px
-            z.anchoredPosition = new Vector2(119 + 9 + 24 * e, -(10 + 16) - 10 + 60 * e);
+            var e = Anim.Key(t, ZAt, ZV, Anim.EaseOut);
+            var a = Anim.Key(t, ZaAt, ZaV, Anim.EaseOut);
+            // left: 70%, top: 6% рамки 170×170; «z» Kurale 32 px: ширина 13,9, высота строки 32, вращение и рост от её середины
+            z.anchoredPosition = new Vector2(119 + 6.95f + 24 * e, -(10.2f + 16) - 10 + 60 * e + RunFlow.ChestDrop);   // от места сундука, картинка опущена
             z.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.15f, e);
             z.localRotation = Quaternion.Euler(0, 0, -Mathf.Lerp(-8, 10, e));
             var c = label.color; c.a = a; label.color = c;

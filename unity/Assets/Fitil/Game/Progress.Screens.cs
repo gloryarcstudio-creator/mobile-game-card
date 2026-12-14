@@ -54,7 +54,17 @@ namespace Fitil.Game
             ((RectTransform)x.transform).Box(328, -1, 44, 44);
             // .achbar: margin-top 14 (между блоками колонки уже 8); у статистики полосы нет, место под шапкой то же
             Ui.Node("gap", col).Pref(1, got >= 0 ? 0 : 9);
-            if (got >= 0) Bar(col, got, total, 368, 21, true);
+            if (got >= 0)
+            {
+                // .achbar 372×24 вместе с каймой стоит в 69..93; список под ней начинается там же, где раньше (место в столбике 21)
+                var hb = Ui.Node("achbar", col);
+                hb.Pref(372, 21);
+                var br = Bar(hb, got, total, 372, 24, true).rectTransform;
+                br.anchorMin = Vector2.zero;
+                br.anchorMax = Vector2.one;
+                br.offsetMin = new Vector2(0, -2);
+                br.offsetMax = new Vector2(0, 1);
+            }
             var list = Menus.ScrollList(col, listW);
             var tabs = Ui.Node("tabs", col);
             tabs.Line(0, TextAnchor.MiddleCenter, 14, 14, 0, 0);
@@ -66,32 +76,110 @@ namespace Fitil.Game
             return new Sheet { List = list, Tabs = tabs, Scroll = list.parent.GetComponent<ScrollRect>() };
         }
 
-        static void Bar(Transform parent, int got, int total, float w, float h, bool number)
+        static Texture2D abarTex;
+
+        static Texture2D capGlow;
+
+        static Image Bar(Transform parent, int got, int total, float w, float h, bool number)
         {
-            var bar = Ui.Round("bar", parent, number ? (Color)new Color32(0x24, 0x1D, 0x2E, 0xFF) : new Color32(0x12, 0x0F, 0x19, 0xFF));
-            bar.Pref(w, h);
-            if (number) bar.Radius(4).Outline(Ui.Ink, 2f);   // .achbar: border 2px solid var(--ink)
-            var k = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
-            // светлая кромка большой полосы видна и на нуле (.achbar i::after выступает на 2px)
-            if (k > 0 || number)
+            if (!number)
             {
-                // большая полоса с числом — красная со светлой кромкой (.achbar i), малая под достижением — золотая (.abar i)
-                var fill = Ui.Round("fill", bar.transform, number ? (Color)new Color32(0xBC, 0x44, 0x3A, 0xFF) : new Color32(0xD9, 0xA8, 0x4A, 0xFF));
-                if (number)
+                // .abar: 6 вместе с чёрной каймой 1 (radius 4), внутри #120f19, заполнение linear-gradient(90deg, #b08a2a, #f3d27c)
+                // по длине самого заполнения. Была ровная тёмная полоса без каймы и ровное золото
+                var box = Ui.Round("bar", parent, Color.black).Radius(4);
+                box.Pref(w, h);
+                var bed = Ui.Round("bed", box.transform, new Color32(0x12, 0x0F, 0x19, 0xFF)).Radius(3);
+                bed.rectTransform.Fill();
+                bed.rectTransform.offsetMin = new Vector2(1, 1);
+                bed.rectTransform.offsetMax = new Vector2(-1, -1);
+                var kk = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
+                if (kk > 0)
                 {
-                    var cap = Ui.Img("cap", fill.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
-                    cap.rectTransform.anchorMin = new Vector2(1, 0);
-                    cap.rectTransform.anchorMax = new Vector2(1, 1);
-                    cap.rectTransform.pivot = new Vector2(k > 0 ? 1 : 0, 0.5f);
-                    cap.rectTransform.sizeDelta = new Vector2(2.5f, 0);
-                    cap.rectTransform.anchoredPosition = Vector2.zero;
+                    if (!abarTex)
+                    {
+                        abarTex = new Texture2D(2, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                        abarTex.SetPixels32(new[] { new Color32(0xB0, 0x8A, 0x2A, 0xFF), new Color32(0xF3, 0xD2, 0x7C, 0xFF) });
+                        abarTex.Apply();
+                    }
+                    var fillGo = new GameObject("fill", typeof(RectTransform));
+                    fillGo.transform.SetParent(bed.transform, false);
+                    var raw = fillGo.AddComponent<RawImage>();
+                    raw.texture = abarTex;
+                    raw.uvRect = new Rect(0.25f, 0, 0.5f, 1);   // от середины первой точки до середины второй: ровно от #b08a2a до #f3d27c
+                    raw.raycastTarget = false;
+                    var fr = raw.rectTransform;
+                    fr.anchorMin = Vector2.zero;
+                    fr.anchorMax = new Vector2(kk, 1);
+                    fr.offsetMin = fr.offsetMax = Vector2.zero;
                 }
-                var r = fill.rectTransform;
-                r.anchorMin = Vector2.zero;
-                r.anchorMax = new Vector2(k, 1);
-                r.offsetMin = r.offsetMax = Vector2.zero;
+                return box;
             }
-            if (number) Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Shadow(1f).rectTransform.Fill();
+            // .achbar: 372×24 вместе с каймой 2 var(--ink) (radius 4), внутри #241d2e и тень inset 0 2px 0 rgba(0, 0, 0, .4);
+            // заполнение linear-gradient(#e0574a, #8a2a24) со светлой кромкой inset 0 2px 0 rgba(255, 210, 180, .35);
+            // на конце светлая черта 4 (#fff4d6) с ореолом 0 0 8px #ffd6a0, всё обрезано по каёмке (overflow hidden);
+            // число 17px #fff4d6 с тенью 0 2px 0 var(--ink). Было: ровная красная полоса, кайма снаружи, черта 2,5 без ореола
+            var bar = Ui.Round("bar", parent, Ui.WebInk).Radius(4);
+            bar.Pref(w, h);
+            var inner = Ui.Round("bed", bar.transform, new Color32(0x24, 0x1D, 0x2E, 0xFF)).Radius(2);
+            inner.rectTransform.Fill();
+            inner.rectTransform.offsetMin = new Vector2(2, 2);
+            inner.rectTransform.offsetMax = new Vector2(-2, -2);
+            inner.gameObject.AddComponent<RectMask2D>();
+            var ih = h - 4;
+            var shadeTop = Ui.Img("inset", inner.transform, (Sprite)null, new Color(0, 0, 0, 0.4f));
+            shadeTop.raycastTarget = false;
+            shadeTop.rectTransform.anchorMin = new Vector2(0, 1);
+            shadeTop.rectTransform.anchorMax = Vector2.one;
+            shadeTop.rectTransform.pivot = new Vector2(0.5f, 1);
+            shadeTop.rectTransform.sizeDelta = new Vector2(0, 2);
+            shadeTop.rectTransform.anchoredPosition = Vector2.zero;
+            var k = total > 0 ? Mathf.Clamp01((float)got / total) : 0;
+            var fill = Ui.Img("fill", inner.transform, (Sprite)null, Color.white);
+            fill.raycastTarget = false;
+            var r = fill.rectTransform;
+            r.anchorMin = Vector2.zero;
+            r.anchorMax = new Vector2(k, 1);
+            r.offsetMin = r.offsetMax = Vector2.zero;
+            {
+                Color c0 = new Color32(0xE0, 0x57, 0x4A, 0xFF), c1 = new Color32(0x8A, 0x2A, 0x24, 0xFF), hl = new Color32(255, 210, 180, 255);
+                var e = 2f / Mathf.Max(1f, ih);
+                var under = Color.Lerp(c0, c1, e);
+                VGrad.On(fill, new[] { 0f, e, e, 1f }, Color.Lerp(c0, hl, 0.35f), Color.Lerp(under, hl, 0.35f), under, c1);
+            }
+            // ореол черты: box-shadow 0 0 8px (σ 4) у полосы шириной 4 — поперёк erf-профиль, вдоль черта длиннее полосы.
+            // Мягкая плашка Ui.Soft на такой узкой черте сжималась и светила вчетверо сильнее веба
+            if (!capGlow)
+            {
+                const int n = 64;
+                capGlow = new Texture2D(n, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                var px = new Color32[n];
+                var q = 1f / (4f * Mathf.Sqrt(2f));
+                for (var i = 0; i < n; i++)
+                {
+                    var x = (i + 0.5f) / n * 32f - 16f;
+                    var v = 0.5f * (SoftShadow.Erf((x + 2) * q) - SoftShadow.Erf((x - 2) * q));
+                    px[i] = new Color32(0xFF, 0xD6, 0xA0, (byte)Mathf.RoundToInt(255 * Mathf.Clamp01(v)));
+                }
+                capGlow.SetPixels32(px);
+                capGlow.Apply();
+            }
+            var glowGo = new GameObject("capglow", typeof(RectTransform));
+            glowGo.transform.SetParent(inner.transform, false);
+            var glow = glowGo.AddComponent<RawImage>();
+            glow.texture = capGlow;
+            glow.raycastTarget = false;
+            var cap = Ui.Img("cap", inner.transform, (Sprite)null, new Color32(0xFF, 0xF4, 0xD6, 0xFF));
+            cap.raycastTarget = false;
+            foreach (var (g, wd) in new[] { (glow.rectTransform, 32f), (cap.rectTransform, 4f) })
+            {
+                g.anchorMin = new Vector2(k, 0);
+                g.anchorMax = new Vector2(k, 1);
+                g.pivot = new Vector2(0.5f, 0.5f);
+                g.sizeDelta = new Vector2(wd, 4);   // черта на 2 выше и ниже заполнения: её обрезает кайма
+                g.anchoredPosition = Vector2.zero;
+            }
+            Ui.Label("n", bar.transform, got + "/" + total, 17, new Color32(0xFF, 0xF4, 0xD6, 0xFF), TextAnchor.MiddleCenter, true).Halo(0, 2, 0, Ui.WebInk).rectTransform.Fill();
+            return bar;
         }
 
         static void Tab(RectTransform tabs, string name, string sub, bool on, float w, Action pick)
@@ -101,19 +189,35 @@ namespace Fitil.Game
             bg.Pref(w, 54);
             if (on)
             {
-                // выбранная вкладка: тёплое свечение снизу, а не плашка
-                var glow = Ui.Img("glow", bg.transform, Ui.Soft, new Color(1f, 0.78f, 0.42f, 0.28f));
-                glow.type = Image.Type.Sliced;
-                glow.rectTransform.Fill();
-                glow.rectTransform.offsetMin = new Vector2(2, -6);
-                glow.rectTransform.offsetMax = new Vector2(-2, -26);
+                // выбранная вкладка (.achtabs button.on): radial-gradient(ellipse at 50% 100%, rgba(216, 169, 74, .35), transparent 70%)
+                // по кнопке во всю высоту плашки (66, вкладка 54 стоит посередине). Эллипс от середины низа, полуоси — √2 от половины
+                // ширины и от высоты (замерено в Chrome), обрезан кнопкой. Была светлая полоса-пилюля под подписью
+                var clip = Ui.Node("glowclip", bg.transform);
+                clip.Fill();
+                clip.offsetMin = new Vector2(0, -6);
+                clip.offsetMax = new Vector2(0, 6);
+                clip.gameObject.AddComponent<RectMask2D>();
+                var glow = Ui.Img("glow", clip, Glow.Radial("tabglow", new[] { 0f, 0.7f }, new[] { 1f, 0f }), new Color32(216, 169, 74, 89));
+                glow.raycastTarget = false;
+                glow.rectTransform.anchorMin = glow.rectTransform.anchorMax = new Vector2(0.5f, 0);
+                glow.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                glow.rectTransform.anchoredPosition = Vector2.zero;
+                glow.rectTransform.sizeDelta = new Vector2(w * 1.41421f, 66 * 2 * 1.41421f);
             }
-            var t = Ui.Label("name", bg.transform, name, 14, on ? Ui.GoldHi : (Color)new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.LowerCenter, true);
-            t.rectTransform.Box(3, 6, w - 6, 22);
+            // .achtabs button.on: имя #fff4d6, подпись золотая, у обеих тёплое свечение 0 0 10px rgba(255, 200, 120, .7)
+            var t = Ui.Label("name", bg.transform, name, 14, on ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xC9, 0xC0, 0xD8, 0xFF), TextAnchor.LowerCenter, true);
+            // строки подписей на 3 ниже прежнего: буквы имени и подписи стояли на 3 выше веба во всех окнах (замерено на кадрах)
+            t.rectTransform.Box(3, 9, w - 6, 22);
             t.Fit(10);
             var st = Ui.Label("sub", bg.transform, sub, 13, on ? Ui.GoldHi : (Color)new Color32(0x9A, 0x90, 0xAC, 0xFF), TextAnchor.UpperCenter);
-            st.rectTransform.Box(3, 28, w - 6, 20);
+            st.rectTransform.Box(3, 31, w - 6, 20);
             st.Fit(9);
+            if (on)
+            {
+                var warm = new Color(1f, 200 / 255f, 120 / 255f, 0.7f);
+                t.Halo(0, 0, 10, warm);
+                st.Halo(0, 0, 10, warm);
+            }
             bg.raycastTarget = true;
             var b = bg.gameObject.AddComponent<Button>();
             b.targetGraphic = bg;
@@ -146,10 +250,11 @@ namespace Fitil.Game
             Sheet s = null;
             void Render()
             {
-                s = MakeSheet(Loc.Tr("Достижения"), "medal", () => Close(back), all.Count(Done), all.Count);
+                // список во всю ширину окна (.achlist 400, поля 10): строки 380 от края 10, как в веб-версии (были 360 от 20)
+                s = MakeSheet(Loc.Tr("Достижения"), "medal", () => Close(back), all.Count(Done), all.Count, 400);
                 var lg = s.List.GetComponent<VerticalLayoutGroup>();
                 lg.spacing = 16;                       // рамки плиток выступают за строку: без зазора они ложились бы друг на друга
-                lg.padding = new RectOffset(6, 6, 16, 16);
+                lg.padding = new RectOffset(10, 10, 16, 16);
                 foreach (var a in all.Where(a => Json.Str(Json.Get(a, "cat")) == tab)) AchRow(s.List, a, since);
                 var w = 354f / Math.Max(1, cats.Count);
                 foreach (var (id, name) in cats)
@@ -218,7 +323,7 @@ namespace Fitil.Game
             // плитка с окошком для значка (.arow в веб-версии: рамка ui2/tile, окошко 71×71 слева, строка 93)
             var rt = Ui.Node("arow", list);
             rt.Line(12, TextAnchor.MiddleLeft, 34, 10, 12, 10);
-            rt.Pref(360, -1, 93);
+            rt.Pref(380, -1, 93);
             var frame = Ui.Frame(rt, "ui2/tile", 0.5205f, 9.4f, 15.6f, 6.2f, 8.8f);
             if (!frame.sprite) frame.color = done ? RowDone : RowBg;
 
@@ -237,8 +342,25 @@ namespace Fitil.Game
             var stars = Json.Int(Json.Get(a, "stars"));
             if (stars > 0)
             {
-                var st = Ui.Label("stars", port, new string('★', stars), 12, Ui.Gold).Shadow(1f);
-                st.rectTransform.Box(0, 54, 71, 16);
+                // .arank: внизу окошка тёмная полоса 23 (linear-gradient(transparent, rgba(8, 8, 16, .82) 55%)), на ней звёзды 14px —
+                // золотые (#f3d27c), у неполученного светло-серые (#c9c2d6), с тенью 0 1px 0 и тёмным ореолом 4px и 2px.
+                // Были мелкие (12) золотые звёзды без подложки
+                var band = Ui.Img("rankbg", port, (Sprite)null, Color.white);
+                band.raycastTarget = false;
+                band.rectTransform.anchorMin = Vector2.zero;
+                band.rectTransform.anchorMax = new Vector2(1, 0);
+                band.rectTransform.pivot = new Vector2(0.5f, 0);
+                band.rectTransform.sizeDelta = new Vector2(0, 23);
+                band.rectTransform.anchoredPosition = Vector2.zero;
+                VGrad.On(band, new[] { 0f, 0.55f, 1f }, new Color(8 / 255f, 8 / 255f, 16 / 255f, 0), new Color(8 / 255f, 8 / 255f, 16 / 255f, 0.82f), new Color(8 / 255f, 8 / 255f, 16 / 255f, 0.82f));
+                var st = Ui.Label("stars", port, new string('★', stars), 14, done ? new Color32(0xF3, 0xD2, 0x7C, 0xFF) : new Color32(0xC9, 0xC2, 0xD6, 0xFF), TextAnchor.MiddleCenter)
+                    .Halo(0, 1, 0, Color.black).Halo(0, 0, 4, Color.black).Halo(0, 0, 2, Color.black);
+                st.raycastTarget = false;
+                st.rectTransform.anchorMin = Vector2.zero;
+                st.rectTransform.anchorMax = new Vector2(1, 0);
+                st.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                st.rectTransform.sizeDelta = new Vector2(0, 16);
+                st.rectTransform.anchoredPosition = new Vector2(0, 9);
             }
             if (done && Num(Got, Id(a)) > since)
             {
@@ -248,25 +370,47 @@ namespace Fitil.Game
             }
 
             var text = Ui.Node("text", rt);
-            text.Column(3, TextAnchor.MiddleLeft);
-            var TextW = done ? 142f : 170f;   // печать шире пустого круга
+            // .arow.tight (название длиннее 20 знаков и описание длиннее 28): название 15.5, описание 13.5 строками 1.1, отступ 2
+            var tight = (Json.Str(Json.Get(a, "name")) ?? "").Length > 20 && (Json.Str(Json.Get(a, "desc")) ?? "").Length > 28;
+            text.Column(tight ? 2 : 3, TextAnchor.MiddleLeft);
+            const float TextW = 183f;   // .atext 182.9: справа поле 70 под круг или печать
             text.Pref(TextW);
             var nameT = Ui.Label("name", text, Json.Str(Json.Get(a, "name")), 17, done ? new Color32(0xFF, 0xF4, 0xD6, 0xFF) : new Color32(0xB8, 0xB0, 0xC8, 0xFF), TextAnchor.MiddleLeft, true).LineHeight(1.08f)   /* .atext h3, .arow.locked h3 */;
-            // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче (.arow.tight)
-            if (nameT.preferredWidth > TextW) nameT.fontSize = 15;
-            nameT.Pref(TextW);
+            // справа круг печати: текст до него не доходит (.atext padding-right 70), длинное название мельче только
+            // в .arow.tight (15.5px); иначе 17px в две строки, как в вебе (было: длиннее строки по Unity — 15)
+            if (tight) nameT.Css(15.5f);
+            nameT.Balance(TextW);   // .atext h3: text-wrap balance
+            // .atext h3: line-height 1.06, рамка ровно на строки: своя высота строки шрифта больше, описание под ним уходило на 5 ниже
+            nameT.Lines(1.06f, TextW);
             var desc = (Json.Str(Json.Get(a, "desc")) ?? "").Replace("{p}", "<color=#F3D27C>" + Fmt(p) + "/" + Fmt(goal) + "</color>");
-            var d = Ui.Label("desc", text, desc, 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft);
-            d.lineSpacing = 0.95f;
-            d.Pref(TextW);
-            if (!done && goal > 1) Bar(text, p, goal, TextW, 6, false);
+            var d = Ui.Label("desc", text, desc, tight ? 13 : 14, new Color32(0xD8, 0xD0, 0xE4, 0xFF), TextAnchor.MiddleLeft).Css(tight ? 13.5f : 14.5f);
+            // .atext p: строки 16.7 (в тесной строке 14.85), рамка ровно на строки (Ui.Lines): своя высота строки шрифта
+            // больше, и описание стояло на 6 ниже веба, а полоса под ним — вплотную
+            d.Lines(tight ? 1.1f : 1.15f, TextW);
+            if (!done && goal > 1)
+            {
+                // .abar: margin-top 5 (между описанием и полосой): в столбике зазор 3, полоса 6 стоит внизу места 8
+                var holder = Ui.Node("abar", text);
+                holder.Pref(TextW, 8);
+                var br = Bar(holder, p, goal, TextW, 6, false).rectTransform;
+                br.anchorMin = Vector2.zero;
+                br.anchorMax = new Vector2(1, 0);
+                br.pivot = new Vector2(0.5f, 0);
+                br.sizeDelta = new Vector2(0, 6);
+                br.anchoredPosition = Vector2.zero;
+            }
 
             if (done)
             {
                 // штемпель «Получено» с датой, как в списке веб-версии
+                // штемпель стоит не в строке, а у правого края плитки, как .astamp (right 22.4, ширина 70.4,
+                // кольцо на 58.7% ширины): центр кольца в 51.5 от правого края. В строке он съезжал вслед за текстом
                 var stamp = Ui.Node("stamp", rt);
-                stamp.Pref(42, 50);
-                Stamp(stamp, Num(Got, Id(a)), new Vector2(-12, 0));
+                stamp.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                stamp.anchorMin = stamp.anchorMax = stamp.pivot = new Vector2(1, 0.5f);
+                stamp.sizeDelta = new Vector2(60, 60);
+                stamp.anchoredPosition = new Vector2(-51.5f + 30, 0);
+                Stamp(stamp, Num(Got, Id(a)), Vector2.zero);
             }
         }
 
@@ -295,7 +439,7 @@ namespace Fitil.Game
                         ("Сыграно карт", Fmt(Num(St, "cards"))), ("Урон врагам", Fmt(Num(St, "dmg"))), ("Монет собрано", Fmt(Num(St, "gold"))),
                         ("Время в пути", Num(St, "ms") > 0 ? FmtTime(Num(St, "ms")) : "—"),
                     });
-                    Group(s.List, Loc.Tr("Рекорды"));
+                    Group(s.List, Loc.Tr("Рекорды"), false, 4);
                     Dl(s.List, new[]
                     {
                         ("Самая быстрая доставка", Num(St, "fast") > 0 ? FmtTime(Num(St, "fast")) : "—"),
@@ -332,42 +476,60 @@ namespace Fitil.Game
             Render();
         }
 
-        static void Group(RectTransform list, string title)
+        static void Group(RectTransform list, string title, bool cx = false, float above = 0)
         {
-            // название раздела с тонкой золотой чертой под ним (.cxgroup: отступ сверху 12, черта 1.5)
+            // название раздела с тонкой золотой чертой под ним (.cxgroup: отступ сверху 12, черта 1.5).
+            // В базе знаний список шире (380): раздел стоит с полями 4 (.cxgroup margin 0 4), черта на 2 выше, до плиток 8.
+            // В статистике от черты до рамки строк 8 (.cxgroup margin-bottom 8): рамка стояла на 2 ближе. above — добавка сверху:
+            // после списка строк отступ 16 (margin-bottom .statlist схлопывается с margin-top 12 раздела), «Рекорды» стояли на 7 выше
             var g = Ui.Node("group", list);
-            g.Pref(364, 40);
+            g.Pref(cx ? 380 : 372, 42 + above);   // статистика: h4.cxgroup 372 от края 14 (было 364: название и черта на 4 правее)
             var t = Ui.Label("t", g, title, 17, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f);
             t.rectTransform.Fill();
-            t.rectTransform.offsetMin = new Vector2(0, 6);
+            t.rectTransform.offsetMin = new Vector2(cx ? 4 : 0, 8);
+            if (cx) t.rectTransform.offsetMax = new Vector2(-4, 0);
             var rule = Ui.Img("rule", g, (Sprite)null, new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.3f));
             rule.rectTransform.anchorMin = new Vector2(0, 0);
             rule.rectTransform.anchorMax = new Vector2(1, 0);
             rule.rectTransform.pivot = new Vector2(0.5f, 0);
-            rule.rectTransform.sizeDelta = new Vector2(0, 1.5f);
-            rule.rectTransform.anchoredPosition = new Vector2(0, 2);
+            rule.rectTransform.sizeDelta = new Vector2(cx ? -8 : 0, 1.5f);
+            rule.rectTransform.anchoredPosition = new Vector2(0, 4);
         }
 
         static void Dl(RectTransform list, IEnumerable<(string k, string v)> rows)
         {
             // строки в общей тёмной рамке, между ними тонкие черты (.statlist: строка 36, название 16, число 17)
             var box = Ui.Node("statlist", list);
-            box.Column(0, TextAnchor.UpperCenter, 18, 18, 10, 10);
-            box.Pref(366);   // .statp .statlist: поля листа 3, внутри 18
+            box.Column(0, TextAnchor.UpperCenter, 18, 18, 12, 13);   // #app.skin .statp .statlist: поля 12 18 13
+            // .statp .statlist: поля листа 3 в списке 380 — рамка 374 от края 13, строки 338 от 31 (было 366 и 330:
+            // названия стояли на 4 правее, числа на 4 левее веба)
+            box.Pref(374);
             var bg = Ui.Round("bg", box, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             bg.rectTransform.Fill();
             bg.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             var first = true;
+            RectTransform last = null;
             foreach (var (k, v) in rows)
             {
-                if (!first) Ui.Img("rule", box, null, new Color(1, 1, 1, 0.1f)).Pref(330, 1);
+                // черта под строкой rgba(216, 169, 74, .16) во всю ширину списка (была белая .1)
+                if (!first) Ui.Img("rule", box, null, new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.16f)).Pref(338, 1);
                 first = false;
-                var row = Ui.Node("dl", box);
+                var row = last = Ui.Node("dl", box);
                 row.Line(8, TextAnchor.MiddleLeft, 0, 0, 2, 2);
-                row.Pref(330, -1, 35);
-                Ui.Label("dt", row, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft).Pref(218);
+                row.Pref(338, -1, 35);
+                // название стоит на одной опорной линии с числом (align-items: baseline): у крупного числа она ниже,
+                // по середине строки название выходило на 2 выше
+                var dtBox = Ui.Node("dtbox", row);
+                var dt = Ui.Label("dt", dtBox, Loc.Tr(k), 16, Ui.Paper, TextAnchor.MiddleLeft);
+                var dtH = dt.HeightAt(226);
+                dtBox.Pref(226, Mathf.Max(31, dtH));   // длинное название в две строки растит строку, как раньше
+                dt.rectTransform.Fill();
+                dt.rectTransform.offsetMin = new Vector2(0, -2);
+                dt.rectTransform.offsetMax = new Vector2(0, -2);
                 Ui.Label("dd", row, v, 17, Ui.GoldHi, TextAnchor.MiddleRight, true).Pref(104);
             }
+            // в вебе каждая строка 36 вместе с чертой, и последняя тоже (черта у неё просто не видна): список был на 1 ниже
+            if (last) last.Pref(338, -1, 36);
         }
 
         static void RunRow(RectTransform list, Dictionary<string, object> r, int maxSteps, Action open)
@@ -399,8 +561,8 @@ namespace Fitil.Game
             nm.Pref(158);
             var small = new Color32(0xC9, 0xC0, 0xD8, 0xFF);
             var lvl = Loc.Tr("Уровень {a} из {b}", ("a", Json.Int(Json.Get(r, "lvl"))), ("b", maxSteps)) + " · " + FmtTime(Num(r, "ms"));
-            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Pref(158);
-            var lv = Ui.Label("lvl", text, lvl, 13, small, TextAnchor.MiddleLeft);
+            Ui.Label("diff", text, diff.Name, 13, small, TextAnchor.MiddleLeft).Css(13.5f).Pref(158);   // .runtext small 13.5px
+            var lv = Ui.Label("lvl", text, lvl, 13, small, TextAnchor.MiddleLeft).Css(13.5f);
             lv.horizontalOverflow = HorizontalWrapMode.Overflow;
             lv.Pref(158);
 
@@ -410,7 +572,7 @@ namespace Fitil.Game
             var pill = Ui.Round("em", res, win ? new Color32(0xDE, 0xB6, 0x5B, 0xFF) : new Color32(0x46, 0x2E, 0x37, 0xFF)).Radius(5);
             pill.rectTransform.Pref(88, 26);
             Ui.Label("t", pill.transform, win ? Loc.Tr("Доставлено") : Loc.Tr("Поражение"), 13,
-                win ? new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true).rectTransform.Fill();
+                win ? new Color32(0x2A, 0x1C, 0x0C, 0xFF) : new Color32(0xF1, 0xD8, 0xD4, 0xFF), TextAnchor.MiddleCenter, true).Css(13.5f).rectTransform.Fill();   // .runres em 13.5px
             Ui.Label("date", res, FmtDate(Num(r, "at")), 13, new Color32(0xA8, 0x9C, 0xBC, 0xFF), TextAnchor.MiddleRight).Pref(88);
 
             var hit = Ui.Img("hit", rt, (Sprite)null, new Color(0, 0, 0, 0));
@@ -435,8 +597,11 @@ namespace Fitil.Game
             var cardBg = Ui.Round("sumcard", parent, new Color32(0x1C, 0x19, 0x2B, 0xF2)).Dark();
             var card = cardBg.rectTransform;
             RiseIn.On(card, 0.5f);   // .sumcard: rise .5s
-            card.Column(8, TextAnchor.UpperLeft, 17, 17, 17, 15);
+            // зазоры как в вебе (раньше везде 8): .sumlast 8, .sumgrid 10 и 6 между рядами, .sumrel 8, .sumnote 8;
+            // плитки шли на 2 выше веба в первом ряду и на 4 ниже в последнем
+            card.Column(0, TextAnchor.UpperLeft, 17, 17, 17, 15);
             card.Pref(w);
+            void Gap(float h) => Ui.Node("gap", card).Pref(w - 34, h);
             var inner = w - 34;
             var tileW = (inner - 6) / 2;
             var resW = w > 360 ? 115f : 112f;
@@ -459,12 +624,20 @@ namespace Fitil.Game
             rl.rectTransform.Fill();
             rl.rectTransform.offsetMin = new Vector2(8, 4);
             rl.rectTransform.offsetMax = new Vector2(-8, -4);
-            rl.lineSpacing = 0.9f;
+            rl.LineHeight(1.1f);   // .sumres: строки 16.5 (заглавным шрифтом с 0.9 было 20)
             res.gameObject.AddComponent<Tilt>().Angle = 4;
 
             string Foe(string k) { var id = Json.Str(Json.Get(rec, k)); return id != null && defs.Enemies.TryGetValue(id, out var e) ? e.Name : null; }
             var last = win ? (Foe("fin") is string f ? Loc.Tr("Финальный бой: {name}", ("name", f)) : null) : (Foe("by") is string b ? Loc.Tr("Последний бой: {name}", ("name", b)) : null);
-            if (last != null) Ui.Label("last", card, last, w > 360 ? 15 : 14, Soft, TextAnchor.MiddleLeft).Pref(inner);
+            if (last != null)
+            {
+                // .sumlast: margin 8px 2px 0
+                Gap(8);
+                var lr = Ui.Node("lastrow", card);
+                lr.Line(0, TextAnchor.MiddleLeft, 2, 2, 0, 0);
+                lr.Pref(inner);
+                Ui.Label("last", lr, last, w > 360 ? 15 : 14, Soft, TextAnchor.MiddleLeft).Pref(inner - 4);
+            }
 
             var maxSteps = defs.MaxSteps;
             int N(string k) => Json.Int(Json.Get(rec, k));
@@ -482,6 +655,7 @@ namespace Fitil.Game
             var gold34 = new Color(0.85f, 0.66f, 0.29f, 0.34f);
             for (var i = 0; i < tiles.Length; i += 2)
             {
+                Gap(i == 0 ? 10 : 6);
                 var line = Ui.Node("tiles", card);
                 line.Line(6, TextAnchor.UpperLeft);
                 line.Pref(inner);
@@ -507,13 +681,16 @@ namespace Fitil.Game
             }
 
             var relics = (Json.Arr(Json.Get(rec, "relics")) ?? new List<object>()).Select(x => Json.Str(x)).Where(r => r != null && defs.Relics.ContainsKey(r)).ToList();
-            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
+            // .sumrel: margin-top 8, подпись в строке 18 (шрифт карточки 16px), значки ниже на 3, ряды через 4
+            Gap(8);
+            Ui.Label("rt", card, Loc.Tr("Талисманы") + " · " + relics.Count, 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner, 18);
             // значки мельче, когда их больше трёх рядов (v170)
             var size = relics.Count <= 24 ? 34f : relics.Count <= 40 ? 28 : relics.Count <= 60 ? 22 : 18;
             var perRow = Mathf.Max(1, (int)((inner + 4) / (size + 4)));
             var pad = size >= 34 ? 4 : 2;
             for (var i = 0; i < relics.Count; i += perRow)
             {
+                Gap(i == 0 ? 3 : 4);
                 var line = Ui.Node("relics", card);
                 line.Line(4, TextAnchor.MiddleLeft);
                 line.Pref(inner, size);
@@ -535,7 +712,15 @@ namespace Fitil.Game
                 N("fallen") > 0 ? Loc.Tr("Ушли в Тень: {n}", ("n", N("fallen"))) : null,
                 N("revives") > 0 ? Loc.Tr("Повторных боёв: {n}", ("n", N("revives"))) : null,
             }.Where(x => x != null).ToList();
-            if (notes.Count > 0) Ui.Label("note", card, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner);
+            if (notes.Count > 0)
+            {
+                // .sumnote: margin 8px 2px 0
+                Gap(8);
+                var nr = Ui.Node("noterow", card);
+                nr.Line(0, TextAnchor.MiddleLeft, 2, 2, 0, 0);
+                nr.Pref(inner);
+                Ui.Label("note", nr, string.Join(" · ", notes), 14, new Color32(0xB8, 0xAE, 0xCB, 0xFF), TextAnchor.MiddleLeft).Pref(inner - 4);
+            }
             return card;
         }
 
@@ -550,7 +735,12 @@ namespace Fitil.Game
             var defs = Boot.Instance.Defs;
             void Render()
             {
-                var s = MakeSheet(Loc.Tr("База знаний"), "bookmark", () => Close(back), CodexCount, CodexTotal);
+                // список во всю ширину окна (.achlist 400, поля 10): сетка 380 от края 10; страница записи с прежними полями 20
+                var s = MakeSheet(Loc.Tr("База знаний"), "bookmark", () => Close(back), CodexCount, CodexTotal, 400);
+                var lay = s.List.GetComponent<VerticalLayoutGroup>();
+                // страница записи (.cxdetail): поля 10 + 4, ширина 372; зазоры между частями задаёт сама страница (CxGap)
+                lay.padding.left = lay.padding.right = open != null ? 14 : 10;
+                if (open != null) lay.spacing = 0;
                 if (open != null) Detail(s.List, tab, open, defs, () => { open = null; Render(); });
                 else Grid(s.List, tab, defs, id => { open = id; Render(); });
                 foreach (var (k, name) in CxTabs)
@@ -578,18 +768,21 @@ namespace Fitil.Game
             void Tiles(string title, List<string> part)
             {
                 if (part.Count == 0) return;
-                if (title != null) Group(list, title);
+                if (title != null) Group(list, title, true);
                 const int per = 4;
                 for (var i = 0; i < part.Count; i += per)
                 {
                     var line = Ui.Node("cxrow", list);
-                    line.Line(kind == "c" ? 5 : 7, TextAnchor.UpperLeft, kind == "c" ? 4 : 0, 0, 0, 7);
-                    line.Pref(372);
+                    // .cxgrid: четыре колонки по 89.8 с зазором 7 на всю ширину списка 380
+                    // ряды через 10 (gap 10: поле 6 и зазор 4 списка), было 7 + 4 — ряд карт вставал на 1 ниже с каждым рядом
+                    line.Line(7, TextAnchor.UpperLeft, 0, 0, 0, 6);
+                    line.Pref(380);
                     foreach (var id in part.Skip(i).Take(per)) Tile(line, kind, id, defs, open);
                 }
             }
             // у героев нет названия раздела: сетка начинается с отступа списка (.achlist padding-top 14)
-            Ui.Node("gap", list).Pref(356, kind == "h" ? 12 : 18);
+            // у героев плитки с 117, как в вебе (с отступом 12 стояли на 2 ниже)
+            Ui.Node("gap", list).Pref(356, kind == "h" ? 10 : 14);
             if (kind == "h") { Tiles(null, ids); return; }
             if (kind == "e")
             {
@@ -626,38 +819,71 @@ namespace Fitil.Game
 
         static Color RelicRing(string tier) =>
             tier == "uncommon" ? new Color32(0x7A, 0xD0, 0x8A, 0xFF) : tier == "rare" ? new Color32(0x6F, 0xB8, 0xFF, 0xFF) : tier == "epic" ? RingElite
-            : tier == "legendary" ? new Color32(0xFF, 0x9A, 0x3A, 0xFF) : tier == "boss" ? RingBoss : (Color32)Ui.Gold;
+            : tier == "legendary" ? new Color32(0xFF, 0x9A, 0x3A, 0xFF) : tier == "boss" ? RingBoss : WebGold;
 
-        /// <summary>Картинка записи в окошке (.cxpic, .cxport, .cxmini): у героя и врага квадрат с каймой, у талисмана круг с кольцом редкости.</summary>
+        // --gold веба #d8a94a: кольцо окошек базы знаний (было бледное Ui.Gold #f2d28a)
+        static readonly Color32 WebGold = new Color32(0xD8, 0xA9, 0x4A, 0xFF);
+
+        // кайма круга талисмана — цвет редкости из .relic.rt-* (у обычного серая #b8b2a4, у босса --gold-hi, у героя бирюзовая)
+        static Color RelicEdge(string tier) =>
+            tier == "common" ? new Color32(0xB8, 0xB2, 0xA4, 0xFF) : tier == "uncommon" ? new Color32(0x7A, 0xD0, 0x8A, 0xFF)
+            : tier == "rare" ? new Color32(0x6F, 0xB8, 0xFF, 0xFF) : tier == "epic" ? RingElite : tier == "legendary" ? new Color32(0xFF, 0xB3, 0x47, 0xFF)
+            : tier == "boss" ? new Color32(0xF3, 0xD2, 0x7C, 0xFF) : tier == "class" ? new Color32(0x5F, 0xD0, 0xC0, 0xFF) : (Color)WebGold;
+
+        /// <summary>Картинка записи в окошке (.cxpic, .cxport.relic): у героя и врага квадрат с каймой, у талисмана круг с кольцом редкости.
+        /// pad — поля окошка (padding): картинка стоит внутри каймы 2 и полей.</summary>
         static void CxPic(RectTransform slotRt, string kind, string id, Defs defs, bool on, float pad)
         {
             var art = CxArt(kind, id);
             Image pic;
             if (kind == "r")
             {
-                var disc = Ui.Img("bg", slotRt, Ui.Circle, new Color32(0x2B, 0x25, 0x3D, 0xFF));
+                // .cxpic.relic / .cxport.relic: круг с каймой 2 цвета редкости (.relic.rt-*), внутри подложка
+                // radial-gradient(circle at 50% 35%, #4a3f6a, #1a1528 75%), поверх неё кольцо 2 (inset box-shadow, у обычного --gold),
+                // поля pad: в плитке картинка 38 в круге 58, на странице записи 60 в 92.
+                // Было: ровный тёмный круг с одним кольцом, картинка на 4 больше
+                var side = slotRt.rect.width > 1 ? slotRt.rect.width : 58f;
+                var tier = defs.Relics.TryGetValue(id, out var rr) ? rr.Tier : null;
+                Ui.Img("edge", slotRt, Ui.Circle, RelicEdge(tier)).rectTransform.Fill();
+                // подложка на 3 внутри: край маски (без сглаживания) прячется под кольцом 2..4, иначе между каймой
+                // и кольцом проступали тёмные точки
+                var disc = Ui.Img("disc", slotRt, Ui.Circle, Color.white);
                 disc.rectTransform.Fill();
-                var ring = Ui.Img("ring", slotRt, Ui.Ring(0.085f), on ? RelicRing(defs.Relics.TryGetValue(id, out var rr) ? rr.Tier : null) : (Color)RingOff);
+                disc.rectTransform.offsetMin = new Vector2(3, 3);
+                disc.rectTransform.offsetMax = new Vector2(-3, -3);
+                disc.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                Ui.Img("bg", disc.transform, Ui.HeroBg("cx"), Color.white).rectTransform.Fill();
+                var ring = Ui.Img("ring", slotRt, Ui.Ring(2f / Mathf.Max(4f, side / 2 - 2)), on ? RelicRing(tier) : (Color)RingOff);
                 ring.rectTransform.Fill();
+                ring.rectTransform.offsetMin = new Vector2(2, 2);
+                ring.rectTransform.offsetMax = new Vector2(-2, -2);
                 pic = Ui.Img("pic", slotRt, art, Color.white);
             }
             else
             {
+                // .cxpic (#app.skin .cxtile .cxpic: 68, скругление 4): кайма 2 чернилами, внутри подложка героя или врага,
+                // поверх неё кольцо 2 (inset box-shadow: --gold, у элиты #c58cff, у босса #e05a4a, у закрытой #5a5070),
+                // поля 3: картинка 58 от (5, 5). Было: кольцо 1.6 бледным золотом у самого края, без каймы, картинка 60
                 var tier = kind == "e" && defs.Enemies.TryGetValue(id, out var en) ? en.Tier : null;
-                var edge = !on ? RingOff : tier == "elite" ? RingElite : tier == "boss" ? RingBoss : (Color32)Ui.Gold;
-                // кайма — отдельная подложка: Outline на самой картинке обрезала бы её же маска
-                Ui.Img("edge", slotRt, (Sprite)null, edge).rectTransform.Fill();
+                var edge = !on ? RingOff : tier == "elite" ? RingElite : tier == "boss" ? RingBoss : WebGold;
+                Ui.Round("ink", slotRt, Ui.WebInk).Radius(4).rectTransform.Fill();
                 var slot = Ui.Img("bg", slotRt, Ui.HeroBg(kind == "h" ? "cxhero" : "cx"), Color.white);
                 slot.rectTransform.Fill();
-                slot.rectTransform.offsetMin = new Vector2(1.6f, 1.6f);
-                slot.rectTransform.offsetMax = new Vector2(-1.6f, -1.6f);
+                slot.rectTransform.offsetMin = new Vector2(2, 2);
+                slot.rectTransform.offsetMax = new Vector2(-2, -2);
                 slot.gameObject.AddComponent<RectMask2D>();
+                var ring = Ui.Rim("ring", slotRt, edge, 2, 2);
+                ring.rectTransform.Fill();
+                ring.rectTransform.offsetMin = new Vector2(2, 2);
+                ring.rectTransform.offsetMax = new Vector2(-2, -2);
                 pic = Ui.Img("pic", slot.transform, art, Color.white);
             }
+            // у талисмана картинка лежит в окошке (кайма 2 + поля), у героя и врага — в подложке, которая уже на 2 внутри каймы
+            var inset = kind == "r" ? 2 + pad : pad;
             pic.preserveAspect = true;
             pic.rectTransform.Fill();
-            pic.rectTransform.offsetMin = new Vector2(pad, kind == "h" ? 0 : pad);
-            pic.rectTransform.offsetMax = new Vector2(-pad, -pad);
+            pic.rectTransform.offsetMin = new Vector2(inset, inset);
+            pic.rectTransform.offsetMax = new Vector2(-inset, -inset);
             if (!art) pic.color = new Color(0, 0, 0, 0);
             else if (!on) pic.color = new Color(0, 0, 0, 0.55f);   // силуэт: brightness(0) opacity(.55)
         }
@@ -671,7 +897,7 @@ namespace Fitil.Game
                 // карты стоят без плитки, четыре в ряд (.cxtile.t-c: карта 84, отступы 10 и 12)
                 box = Ui.Img("cxtile", line, (Sprite)null, new Color(0, 0, 0, 0));
                 var rt = box.rectTransform;
-                rt.Pref(88, 140);
+                rt.Pref(89.75f, 139.6f);   // .cxtile.t-c: карта 84 (117.6) и поля 10 и 12
                 if (on && defs.Cards.ContainsKey(id))
                 {
                     var v = CardView.Make(rt, new CardInst { Id = id }, defs, null, 84);
@@ -694,15 +920,26 @@ namespace Fitil.Game
                 // плитка .cxtile: окошко 68 (у талисмана круг 58), под ним название до двух строк
                 box = Ui.Round("cxtile", line, on ? RowBg : new Color32(0x16, 0x16, 0x22, 0xE6)).Dark();
                 var rt = box.rectTransform;
-                rt.Pref(87.75f, kind == "h" ? 104 : 118);
+                rt.Pref(89.75f, kind == "h" ? 104 : 118);
                 var slot = Ui.Node("slot", rt);
-                if (kind == "r") slot.Box(14.9f, 16, 58, 58); else slot.Box(9.9f, 11, 68, 68);
+                if (kind == "r") slot.Box(15.9f, 16, 58, 58); else slot.Box(10.9f, 11, 68, 68);
                 CxPic(slot, kind, id, defs, on, kind == "r" ? 8 : 3);
-                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter);
-                n.lineSpacing = 0.9f;
-                n.rectTransform.Box(6, 82, 75.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px: длинные названия встают в две строки
+                var n = Ui.Label("name", rt, on ? CxName(kind, id, defs) : "???", 13, on ? (Color)new Color32(0xF1, 0xEA, 0xD8, 0xFF) : new Color32(0x8A, 0x80, 0x98, 0xFF), TextAnchor.UpperCenter).Css(12.5f);
+                n.LineHeight(1.1f);   // .cxname 12.5px: строки 13.75 (было 12.9)
+                n.rectTransform.Box(5, 82, 79.75f, kind == "h" ? 16 : 30);   // .cxname 12.5px шириной 79.8: длинные названия встают в две строки
                 // длинное название через дефис переносится после него, как в веб-версии (overflow-wrap)
-                if (on && n.preferredWidth > 75 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
+                if (on && n.preferredWidth > 79 && n.text.Contains("-") && !n.text.Contains(" ")) n.text = n.text.Replace("-", "-\n");
+                // слово длиннее строки («Glücksschneemann») делится с дефисом, как hyphens: auto, а не ужимает кегль
+                else if (on) n.Hyphenate(79);
+                // название в три строки (fr «Bonhomme de neige porte-bonheur») в веб-версии растит плитку, а с ней весь ряд
+                // сетки; раньше третья строка обрезалась. Плитки ряда тянутся до самой высокой (flexibleHeight)
+                // Высота плитки как в вебе: поля 11 и 9, окошко 68, зазор 4 и строки названия по 13.75 — 105.75 с одной строкой,
+                // 119.5 с двумя (было 104 у героев и всегда 118 у прочих: ряды шли на 1–2 выше или ниже веба)
+                var le = rt.GetComponent<LayoutElement>();
+                le.flexibleHeight = 1;
+                var lines = Mathf.Clamp(n.LinesAt(79.75f), 1, 3);
+                n.rectTransform.Box(5, 82, 79.75f, 2 + 14 * lines);
+                le.preferredHeight = 92 + 13.75f * lines;
                 n.Fit(11);
             }
             box.raycastTarget = true;
@@ -719,97 +956,138 @@ namespace Fitil.Game
 
         static readonly Color32 CxText = new Color32(0xE4, 0xDC, 0xEE, 0xFF), CxName2 = new Color32(0xFF, 0xF4, 0xD6, 0xFF), ChipBg = new Color32(0x24, 0x1D, 0x2E, 0xFF);
 
-        static void H4(RectTransform list, string title) => Ui.Label("h4", list, title, 18, Ui.GoldHi, TextAnchor.LowerLeft, true).Shadow(1f).Pref(364, 36);
+        // ширина страницы записи (.cxdetail 380 минус поля 4)
+        const float CxW = 372f;
+        static float cxPend;
+
+        /// <summary>Зазор перед частью страницы записи: нижнее поле предыдущей и верхнее этой схлопываются, как margin в веб-версии.</summary>
+        static void CxGap(RectTransform list, float top, float bottom)
+        {
+            var g = Mathf.Max(cxPend, top);
+            if (g > 0.01f) Ui.Node("gap", list).Pref(CxW, g);
+            cxPend = bottom;
+        }
+
+        // .cxdetail h4: 18px, строка 27, поля 16 и 6
+        static void H4(RectTransform list, string title)
+        {
+            CxGap(list, 16, 6);
+            Ui.Label("h4", list, title, 18, Ui.GoldHi, TextAnchor.MiddleLeft, true).Shadow(1f).Lines(1.478f, CxW);
+        }
+
+        // .cxdetail p: 15px, строки 18.75, поле снизу 6
         static Text P(RectTransform list, string text, Color? c = null, int size = 15, TextAnchor align = TextAnchor.UpperLeft)
         {
+            CxGap(list, 0, 6);
             var t = Ui.Label("p", list, text, size, c ?? CxText, align);
-            t.lineSpacing = 1.08f;
-            t.Pref(364);
+            t.Lines(1.25f, CxW);
             return t;
         }
 
         /// <summary>Тёмные плашки в ряд с переносом (.cxstats, .cxmoves): надпись и, если есть, значок слева.</summary>
-        static void Chips(RectTransform list, IEnumerable<(string icon, string text)> items, float size = 14)
+        // .cxstats span: 14px, поля 2 10, рамка 1.5, высота 22, зазор 8; .cxmoves span: значок 22 с полем 3, зазор 4, справа 9, высота 28, зазор 6
+        static void Chips(RectTransform list, IEnumerable<(string icon, string text)> items, float size, float h, float gap)
         {
             RectTransform row = null;
             var used = 0f;
             foreach (var (icon, text) in items)
             {
-                var probe = Ui.Label("t", list, text, Mathf.RoundToInt(size), CxName2);
+                var probe = Ui.Label("t", list, text, Mathf.RoundToInt(size), CxName2).Css(size);
                 probe.horizontalOverflow = HorizontalWrapMode.Overflow;
-                var w = probe.preferredWidth + (icon != null ? 38 : 22);
-                if (row == null || used + w > 364)
+                var w = probe.preferredWidth + (icon != null ? 41.5f : 23);
+                if (row == null || used + w > CxW)
                 {
+                    if (row != null) Ui.Node("gap", list).Pref(CxW, gap);
                     row = Ui.Node("chips", list);
-                    row.Line(7, TextAnchor.MiddleLeft);
-                    row.Pref(364, 28);
+                    row.Line(gap, TextAnchor.MiddleLeft);
+                    row.Pref(CxW, h);
                     used = 0;
                 }
-                used += w + 7;
-                var chip = Ui.Round("chip", row, ChipBg).Radius(11).Outline(new Color32(0x0C, 0x0A, 0x12, 0xFF), 1f);
-                chip.Pref(w, 25);
+                used += w + gap;
+                var chip = Ui.Round("chip", row, ChipBg).Radius(icon != null ? 12 : 10).Outline(new Color32(0x0C, 0x0A, 0x12, 0xFF), 1.5f);
+                chip.Pref(w, h);
                 if (icon != null)
                 {
                     var ic = Ui.Img("ic", chip.transform, icon);
                     ic.preserveAspect = true;
-                    ic.rectTransform.Box(4, 1.5f, 22, 22);
+                    ic.rectTransform.Box(4.5f, (h - 22) / 2, 22, 22);
                 }
                 probe.transform.SetParent(chip.transform, false);
                 probe.alignment = TextAnchor.MiddleLeft;
                 probe.rectTransform.Fill();
-                probe.rectTransform.offsetMin = new Vector2(icon != null ? 29 : 11, 0);
+                probe.rectTransform.offsetMin = new Vector2(icon != null ? 30.5f : 11.5f, 0);
             }
         }
 
-        /// <summary>Строка-связь (.cxrow): плитка с окошком, имя, необязательная метка и текст; незнакомый — силуэт и подсказка.</summary>
+        /// <summary>Строка-связь (.cxrow): окошко с картинкой, имя, необязательная метка и текст; незнакомый — силуэт и подсказка.</summary>
         static void CxRow(RectTransform list, string kind, string id, Defs defs, string text, string label = null)
         {
+            CxGap(list, 0, 13);
             var on = CxHas(kind, id);
             var row = Ui.Node("cxrow", list);
+            // .cxrow во всю ширину 372: поля 6 22 6 20.5, зазор 12, высота не меньше 68; окошко 54 тянется на всю высоту строки (поля 4 и 2)
             row.Line(12, TextAnchor.MiddleLeft, 20, 22, 6, 6);
-            row.Pref(364, -1, 68);
+            row.Pref(CxW, -1, 68);
             Ui.Frame(row, "ui2/row2", 0.41f, 7.4f, 12.3f, 4.9f, 7f);
             var slot = Ui.Node("slot", row);
-            slot.Pref(54, 50);
-            CxPic(slot, kind, id, defs, on, 2);
+            slot.Pref(54, -1, 50).flexibleHeight = 1;
+            var box = Ui.Node("mini", slot);
+            box.Fill();
+            box.offsetMin = new Vector2(0, 2);
+            box.offsetMax = new Vector2(0, -4);
+            // .cxmini: тёмная (у героя тёплая) подложка без каймы, картинка с полем 2 по центру
+            Ui.Img("bg", box, Ui.HeroBg(kind == "h" ? "cxhero" : "cx"), Color.white).rectTransform.Fill();
+            var art = CxArt(kind, id);
+            var pic = Ui.Img("pic", box, art, Color.white);
+            pic.preserveAspect = true;
+            pic.rectTransform.Fill();
+            pic.rectTransform.offsetMin = new Vector2(2, 2);
+            pic.rectTransform.offsetMax = new Vector2(-2, -2);
+            if (!art) pic.color = new Color(0, 0, 0, 0);
+            else if (!on) pic.color = new Color(0, 0, 0, 0.55f);   // силуэт: brightness(0) opacity(.55)
             var col = Ui.Node("text", row);
             col.Column(1, TextAnchor.MiddleLeft);
-            col.Pref(256);
+            col.Pref(263);
             var nm = Ui.Label("name", col, on ? CxName(kind, id, defs) : "???", 16, CxName2, TextAnchor.MiddleLeft, true).Shadow(1f);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
-            nm.Pref(256, 20);
+            nm.Pref(263, 20);
             if (!string.IsNullOrEmpty(label))
             {
-                // метка «Свои» / «Соперники»: золотая надпись в тонкой рамке сразу за именем
-                var tag = Ui.Round("tag", nm.transform, new Color(0, 0, 0, 0)).Radius(8).Outline(new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.6f), 0.8f);
+                // метка «Свои» / «Соперники» (b em): золотая надпись 12px в тонкой рамке сразу за именем
+                var tag = Ui.Rim("tag", nm.transform, new Color(216 / 255f, 169 / 255f, 74 / 255f, 0.6f), 8, 1);
                 var tl = Ui.Label("t", tag.transform, label, 12, Ui.GoldHi);
                 tl.horizontalOverflow = HorizontalWrapMode.Overflow;
+                tl.alignment = TextAnchor.MiddleCenter;
                 tl.rectTransform.Fill();
                 var tr = tag.rectTransform;
                 tr.anchorMin = tr.anchorMax = tr.pivot = new Vector2(0, 0.5f);
                 tr.sizeDelta = new Vector2(tl.preferredWidth + 14, 16);
-                tr.anchoredPosition = new Vector2(nm.preferredWidth + 7, 0);
+                tr.anchoredPosition = new Vector2(nm.preferredWidth + 4, -1);
             }
             var p = Ui.Label("p", col, on ? text : Loc.Tr(kind == "h" ? "Встреть этого героя, чтобы узнать больше" : "Встреть этого врага, чтобы узнать больше"), 14, on ? (Color)CxText : new Color32(0x9A, 0x90, 0xB0, 0xFF), TextAnchor.UpperLeft);
-            p.lineSpacing = 1.02f;
-            p.Pref(256);
+            p.Lines(1.25f, 263);   // .cxrow p: 14px, строки 17.5
         }
 
         static void Detail(RectTransform list, string kind, string id, Defs defs, Action back)
         {
-            // «‹ Назад» — небольшая кнопка слева (.cxback)
-            Ui.Node("gap", list).Pref(356, 18);
+            cxPend = 0;
+            // «‹ Назад» (.cxback): шириной по подписи (поля 18), видимая рамка 27 высотой с 131-й точки, под ней поле 12
+            Ui.Node("gap", list).Pref(CxW, 25.8f);
             var backRow = Ui.Node("backrow", list);
-            backRow.Line(0, TextAnchor.MiddleLeft, 2);
-            backRow.Pref(364, 44);
-            Ui.Push(backRow, "‹ " + Loc.Tr("Назад"), back, true, 16, 96, 34);
+            backRow.Line(0, TextAnchor.UpperLeft, 2);
+            backRow.Pref(CxW, 46.7f);
+            var bb = Ui.Push(backRow, "‹ " + Loc.Tr("Назад"), back, true, 16, 94, 30.3f);
+            var bl = bb.GetComponentInChildren<Text>();
+            if (bl) bb.Pref(Mathf.Clamp(Mathf.Ceil(bl.preferredWidth) + 36, 80, 200), 30.3f);
             var data = defs.Data;
             var lore = data.Lore;
             if (kind == "c")
             {
+                // .cxcards: две карты 130 с зазором 18, поля 14 и 10
+                CxGap(list, 14, 10);
                 var cards = Ui.Node("cards", list);
                 cards.Line(18, TextAnchor.MiddleCenter);
-                cards.Pref(364, 206);
+                cards.Pref(CxW, 182);
                 var up = defs.Cards[id].Rarity != "status";
                 foreach (var u in up ? new[] { false, true } : new[] { false })
                 {
@@ -820,43 +1098,58 @@ namespace Fitil.Game
                     vr.anchorMin = vr.anchorMax = new Vector2(0.5f, 0.5f);
                     vr.anchoredPosition = Vector2.zero;
                 }
-                if (up) P(list, Loc.Tr("Слева обычная, справа улучшенная"), Ui.GoldHi, 14, TextAnchor.UpperCenter);
+                if (up) P(list, Loc.Tr("Слева обычная, справа улучшенная"), new Color(Ui.GoldHi.r, Ui.GoldHi.g, Ui.GoldHi.b, 0.9f), 14, TextAnchor.UpperCenter);
                 var cd = defs.Cards[id];
                 var info = Loc.Tr(Rarity(cd.Rarity));
                 if (cd.Cls != null && data.Classes.TryGetValue(cd.Cls, out var ch)) info += " · " + Loc.Tr("Карта героя: {name}", ("name", ch.Name));
                 P(list, info, null, 15, TextAnchor.UpperCenter);
                 var from = CodexList("e").Where(eid => defs.Enemies.TryGetValue(eid, out var e) && e.Pattern.Any(it => (it.K == "curse" && it.Card == id) || (it.Then != null && it.Then.K == "curse" && it.Then.Card == id))).ToList();
                 if (from.Count > 0) P(list, Loc.Tr("Подкидывают: {list}", ("list", string.Join(", ", from.Select(x => CxHas("e", x) ? defs.Enemies[x].Name : "???")))), null, 15, TextAnchor.UpperCenter);
+                CxEnd(list);
                 return;
             }
+            // .cxhead: портрет 112 (у талисмана круг 92), справа с отступом 12 имя 24px (строка 25.2), подпись 14px и описание 15px
             var head = Ui.Node("cxhead", list);
-            head.Line(12, TextAnchor.UpperLeft);
-            head.Pref(364);
-            // портрет записи: окошко 112 в тёмной рамке, у талисмана круг 92 с кольцом редкости (.cxport)
-            var portBox = Ui.Node("port", head);
             var side = kind == "r" ? 92f : 112f;
-            portBox.Pref(side, side);
+            var portBox = Ui.Node("port", head);
+            portBox.Box(0, 0, side, side);
             if (kind != "r")
             {
-                var inner = Ui.Node("in", portBox);
-                inner.Fill();
-                inner.offsetMin = new Vector2(7, 7);
-                inner.offsetMax = new Vector2(-7, -7);
-                CxPic(inner, kind, id, defs, true, 2);
-                Ui.Frame(portBox, "ui2/btn_dark", 13f / 24f, 0, 0, 0, 0).transform.SetAsFirstSibling();
+                // окошко .cxport в рамке btn_dark (срез 24 на 12 точек, выступ 2), картинка поверх рамки:
+                // подложка 106×94 от (3, 9), сам портрет квадратом 94 посередине
+                Ui.Frame(portBox, "ui2/btn_dark", 0.5f, 2, 2, 2, 2);
+                Ui.Img("bg", portBox, Ui.HeroBg(kind == "h" ? "cxhero" : "cx"), Color.white).rectTransform.Box(3, 9, 106, 94);
+                var art = CxArt(kind, id);
+                var pic = Ui.Img("pic", portBox, art, Color.white);
+                pic.preserveAspect = true;
+                pic.rectTransform.Box(9, 9, 94, 94);
+                if (!art) pic.color = new Color(0, 0, 0, 0);
             }
             else CxPic(portBox, kind, id, defs, true, 14);
-            var tw = 364 - 12 - side;
-            var txt = Ui.Node("txt", head);
-            txt.Column(3, TextAnchor.UpperLeft);
-            txt.Pref(tw);
-            Ui.Label("name", txt, CxName(kind, id, defs), 24, CxName2, TextAnchor.MiddleLeft, true).Shadow(1f).Pref(tw);
-
+            var tx = side + 12;
+            var tw = CxW - tx;
+            var ty = 0f;
+            void HeadLine(string name, string text, int size, Color color, float lh, float before, bool title = false)
+            {
+                ty += before;
+                var label = Ui.Label(name, head, text, size, color, TextAnchor.MiddleLeft, title);
+                if (title) label.Shadow(1f);
+                var lineH = label.Lines(lh, tw);
+                label.rectTransform.Box(tx, ty, tw, lineH);
+                ty += lineH;
+            }
+            HeadLine("name", CxName(kind, id, defs), 24, CxName2, 1.05f, 0, true);
+            var sub = new Color(Ui.GoldHi.r, Ui.GoldHi.g, Ui.GoldHi.b, 0.9f);
+            void EndHead(string subText, string about)
+            {
+                HeadLine("sub", subText, 14, sub, 1.25f, 2);
+                HeadLine("about", about, 15, CxText, 1.25f, 6);
+                head.Pref(CxW, Mathf.Max(side, ty));
+            }
             if (kind == "h")
             {
                 var c = data.Classes[id];
-                Ui.Label("sub", txt, c.Role + " · " + c.Build, 14, Ui.GoldHi, TextAnchor.UpperLeft).Pref(tw);
-                Ui.Label("about", txt, c.About, 15, CxText, TextAnchor.UpperLeft).Pref(tw);
+                EndHead(c.Role + " · " + c.Build, c.About);
                 var bio = Json.Obj(Json.Get(Json.Obj(Json.Get(lore, "BIO")), id));
                 H4(list, Loc.Tr("О герое")); P(list, Loc.Tr(Json.Str(Json.Get(bio, "who")) ?? ""));
                 H4(list, Loc.Tr("Зачем в пути")); P(list, Loc.Tr(Json.Str(Json.Get(bio, "why")) ?? ""));
@@ -884,8 +1177,9 @@ namespace Fitil.Game
                 {
                     var dark = Json.Obj(Json.Get(Json.Obj(Json.Get(lore, "DARK")), id));
                     H4(list, Loc.Tr("Мрачная версия"));
-                    P(list, "<b>" + CxName("e", dk, defs) + "</b>  «" + Loc.Tr(Json.Str(Json.Get(dark, "intro")) ?? "") + "»", null, 14);
+                    CxRow(list, "e", dk, defs, Loc.Tr("«{t}»", ("t", Loc.Tr(Json.Str(Json.Get(dark, "intro")) ?? ""))));
                 }
+                CxEnd(list);
                 return;
             }
             if (kind == "e")
@@ -894,8 +1188,7 @@ namespace Fitil.Game
                 var stage = defs.Stages.FirstOrDefault(g => g.Normals.Contains(id) || g.Early.Contains(id) || g.Elites.Contains(id) || g.Boss.Contains(id));
                 var final = e.Dark != null || (defs.Stages.Count > 0 && defs.Stages[defs.Stages.Count - 1].Boss.Contains(id));
                 var tierName = Loc.Tr(final ? "Финал" : e.Tier == "boss" ? "Босс" : e.Tier == "elite" ? "Элита" : "Противник");
-                Ui.Label("sub", txt, tierName + (stage != null && e.Dark == null ? " · " + stage.Name : ""), 14, Ui.GoldHi, TextAnchor.UpperLeft).Pref(tw);
-                Ui.Label("about", txt, e.Line, 15, CxText, TextAnchor.UpperLeft).Pref(tw);
+                EndHead(tierName + (stage != null && e.Dark == null ? " · " + stage.Name : ""), e.Line);
                 // в длинном сюжете босс крепче своей записи, начинает с Силой и впадает в Ярость (Balance)
                 var bsi = defs.Long && e.Tier == "boss" ? (final ? 2 : Math.Max(0, defs.Stages.IndexOf(stage))) : -1;
                 // обычные враги и элиты крепнут с каждым уровнем: показываем, сколько HP у врага бывает там, где он встречается
@@ -921,12 +1214,12 @@ namespace Fitil.Game
                     }
                 var hpShown = bsi >= 0 ? ((int)Math.Floor(e.Hp * Balance.BossHp[bsi] + 0.5)).ToString()
                     : hpHi > hpLo ? hpLo + "–" + hpHi : (hpHi > 0 ? hpHi : e.Hp).ToString();
-                Ui.Node("gap", list).Pref(364, 4);
-                Chips(list, new[] { ((string)null, hpShown + " HP"), ((string)null, Loc.Tr("Побед над этим врагом: {n}", ("n", Kills(id)))) });
+                CxGap(list, 10, 4);
+                Chips(list, new[] { ((string)null, hpShown + " HP"), ((string)null, Loc.Tr("Побед над этим врагом: {n}", ("n", Kills(id)))) }, 14, 22, 8);
                 var say = Json.Obj(Json.Get(Json.Obj(Json.Get(lore, "SAY")), id));
                 var start = Json.Get(say, "start");
                 var said = start is List<object> l && l.Count > 0 ? Json.Str(l[0]) : Json.Str(start);
-                if (!string.IsNullOrEmpty(said)) P(list, "<i>«" + Loc.Tr(said) + "»</i>", new Color32(0xF3, 0xD9, 0xA8, 0xFF));
+                if (!string.IsNullOrEmpty(said)) P(list, "<i>" + Loc.Tr("«{t}»", ("t", Loc.Tr(said))) + "</i>", new Color32(0xF3, 0xD9, 0xA8, 0xFF));
                 var moves = new List<string>();
                 foreach (var p in e.Pattern)
                     foreach (var it in new[] { p, p.Then })
@@ -938,7 +1231,8 @@ namespace Fitil.Game
                 if (moves.Count > 0)
                 {
                     H4(list, Loc.Tr("Приёмы"));
-                    Chips(list, moves.Select(k => ("it/" + (k == "hits" ? "attack" : k), Loc.Tr(MoveLabel[k]))), 13.5f);
+                    CxGap(list, 0, 0);
+                    Chips(list, moves.Select(k => ("it/" + (k == "hits" ? "attack" : k), Loc.Tr(MoveLabel[k]))), 13.5f, 28, 6);
                 }
                 var traits = new[]
                 {
@@ -970,14 +1264,18 @@ namespace Fitil.Game
                         CxRow(list, "e", other, defs, Loc.Tr(t.text), Loc.Tr(t.k == "kin" ? "Свои" : "Соперники"));
                     }
                 }
+                CxEnd(list);
                 return;
             }
             // талисман
             var rd = defs.Relics[id];
             var heroOf = rd.Cls ?? data.Classes.Values.FirstOrDefault(h => h.Relic == id)?.Id;
-            Ui.Label("sub", txt, Loc.Tr(TierLabel(rd.Tier)) + (heroOf != null && data.Classes.TryGetValue(heroOf, out var oh) ? " · " + oh.Name : ""), 14, Ui.GoldHi, TextAnchor.UpperLeft).Pref(tw);
-            Ui.Label("about", txt, rd.Desc, 15, CxText, TextAnchor.UpperLeft).Pref(tw);
+            EndHead(Loc.Tr(TierLabel(rd.Tier)) + (heroOf != null && data.Classes.TryGetValue(heroOf, out var oh) ? " · " + oh.Name : ""), rd.Desc);
+            CxEnd(list);
         }
+
+        // низ страницы записи: поле последней части и поле 16 самой .cxdetail
+        static void CxEnd(RectTransform list) { Ui.Node("gap", list).Pref(CxW, cxPend + 16); cxPend = 0; }
 
         static readonly Dictionary<string, string> MoveLabel = new Dictionary<string, string>
         {

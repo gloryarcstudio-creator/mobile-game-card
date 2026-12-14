@@ -60,6 +60,18 @@
   "up": "Verursache Schaden in Höhe deines Blocks.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verursache Schaden in Höhe deines Blocks (⟦dmg:@0⟧).",
+   "Verursache Schaden in Höhe deines Blocks (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "luckycoin": {
@@ -71,6 +83,18 @@
   "up": "Verursache ⟦dmg:7⟧ Schaden. Sein Schaden wächst in diesem Kampf um 4.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden. Sein Schaden wächst in diesem Kampf um 3.",
+   "Verursache ⟦dmg:@0⟧ Schaden. Sein Schaden wächst in diesem Kampf um 4."
+  ],
+  "slots": [
+   [
+    1000005
+   ],
+   [
+    1000007
+   ]
   ]
  },
  "flurry": {
@@ -78,6 +102,18 @@
   "up": "Serie: ⟦dmg:3⟧ Schaden, +4 für jede Karte, die in diesem Zug davor gespielt wurde.",
   "dynamic": [
    "played"
+  ],
+  "combat": [
+   "Serie: ⟦dmg:@0⟧ Schaden, +3 für jede Karte, die in diesem Zug davor gespielt wurde.",
+   "Serie: ⟦dmg:@0⟧ Schaden, +4 für jede Karte, die in diesem Zug davor gespielt wurde."
+  ],
+  "slots": [
+   [
+    3000003
+   ],
+   [
+    4000003
+   ]
   ]
  },
  "icethrow": {
@@ -113,6 +149,18 @@
   "up": "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Der Gegner ist 1 Zug lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen.",
+   "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen.",
+   "Der Gegner ist 3 Züge lang Verwundbar. Ziehe 1 Karte. +1 Flämmchen."
   ]
  },
  "cancel": {
@@ -124,6 +172,18 @@
   "up": "Wiederhole die vorige Karte dieses Zuges.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Wiederhole die vorige Karte dieses Zuges (⟦last⟧).",
+   "Wiederhole die vorige Karte dieses Zuges (⟦last⟧)."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "none": [
+   "Wiederhole die vorige Karte dieses Zuges (noch keine).",
+   "Wiederhole die vorige Karte dieses Zuges (noch keine)."
   ]
  },
  "nightshift": {
@@ -139,6 +199,18 @@
   "up": "Verursache ⟦dmg:8⟧ Schaden. Der Gegner ist 2 Züge lang Verwundbar.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:6⟧ Schaden. Der Gegner ist 1 Zug lang Verwundbar.",
+   "Verursache ⟦dmg:8⟧ Schaden. Der Gegner ist 2 Züge lang Verwundbar."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Verursache ⟦dmg:6⟧ Schaden. Der Gegner ist 2 Züge lang Verwundbar.",
+   "Verursache ⟦dmg:8⟧ Schaden. Der Gegner ist 3 Züge lang Verwundbar."
   ]
  },
  "redseal": {
@@ -146,6 +218,18 @@
   "up": "Der Gegner ist 3 Züge lang Verwundbar. Ziehe 1 Karte.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Der Gegner ist 2 Züge lang Verwundbar. Ziehe 1 Karte.",
+   "Der Gegner ist 3 Züge lang Verwundbar. Ziehe 1 Karte."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Der Gegner ist 3 Züge lang Verwundbar. Ziehe 1 Karte.",
+   "Der Gegner ist 4 Züge lang Verwundbar. Ziehe 1 Karte."
   ]
  },
  "whistle": {
@@ -197,6 +281,18 @@
   "up": "Verbrauche alle Flämmchen. 9 Schaden für jedes.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verbrauche alle Flämmchen. 7 Schaden für jedes (⟦dmg:@0:spent⟧).",
+   "Verbrauche alle Flämmchen. 9 Schaden für jedes (⟦dmg:@0:spent⟧)."
+  ],
+  "slots": [
+   [
+    7000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "shadow": {
@@ -224,6 +320,18 @@
   "up": "Verursache ⟦dmg:11⟧ Schaden. Jeder Zug auf deiner Hand: +5 Schaden.",
   "dynamic": [
    "c.grow"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden. Jeder Zug auf deiner Hand: +4 Schaden.",
+   "Verursache ⟦dmg:@0⟧ Schaden. Jeder Zug auf deiner Hand: +5 Schaden."
+  ],
+  "slots": [
+   [
+    1000008
+   ],
+   [
+    1000011
+   ]
   ]
  },
  "finale": {
@@ -231,6 +339,18 @@
   "up": "⟦dmg:5⟧ Schaden für jede in diesem Zug gespielte Karte, diese eingeschlossen.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "⟦dmg:4⟧ Schaden für jede in diesem Zug gespielte Karte, diese eingeschlossen (×⟦@0⟧).",
+   "⟦dmg:5⟧ Schaden für jede in diesem Zug gespielte Karte, diese eingeschlossen (×⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000001
+   ],
+   [
+    1000001
+   ]
   ]
  },
  "flashpoint": {
@@ -242,6 +362,20 @@
   "up": "Verdopple deinen Block.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verdopple deinen Block (⟦@0⟧ → ⟦@1⟧).",
+   "Verdopple deinen Block (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "pockethog": {
@@ -277,6 +411,18 @@
   "up": "Verursache 3 Schaden für jede Karte in deiner Ablage.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verursache 2 Schaden für jede Karte in deiner Ablage (⟦dmg:@0⟧).",
+   "Verursache 3 Schaden für jede Karte in deiner Ablage (⟦dmg:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000000
+   ],
+   [
+    3000000
+   ]
   ]
  },
  "moneyorder": {
@@ -296,6 +442,18 @@
   "up": "Der Gegner ist 2 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke.",
   "dynamic": [
    "vulnNum"
+  ],
+  "combat": [
+   "Der Gegner ist 2 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke.",
+   "Der Gegner ist 2 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke."
+  ],
+  "slots": [
+   [],
+   []
+  ],
+  "pad": [
+   "Der Gegner ist 3 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke.",
+   "Der Gegner ist 3 Züge lang Verwundbar, 2 Züge lang Geschwächt und verliert 2 Stärke."
   ]
  },
  "poste": {
@@ -319,6 +477,18 @@
   "up": "Verursache ⟦dmg:9⟧ Schaden. Jeden Zug auf deiner Hand verdoppelt sich sein Schaden (bis ×8).",
   "dynamic": [
    "c.mult"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden. Jeden Zug auf deiner Hand verdoppelt sich sein Schaden (bis ×8).",
+   "Verursache ⟦dmg:@0⟧ Schaden. Jeden Zug auf deiner Hand verdoppelt sich sein Schaden (bis ×8)."
+  ],
+  "slots": [
+   [
+    6000000
+   ],
+   [
+    9000000
+   ]
   ]
  },
  "chimes": {
@@ -346,6 +516,18 @@
   "up": "Erhalte 5 Block plus 3 für jedes Flämmchen.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Erhalte 3 Block plus 2 für jedes Flämmchen (⟦blk:@0⟧).",
+   "Erhalte 5 Block plus 3 für jedes Flämmchen (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000003
+   ],
+   [
+    3000005
+   ]
   ]
  },
  "beam": {
@@ -365,6 +547,18 @@
   "up": "Serie: +1 Energie für je 2 Karten, die in diesem Zug vor dieser gespielt wurden. Ziehe 3 Karten.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Serie: +1 Energie für je 2 Karten, die in diesem Zug vor dieser gespielt wurden (+⟦@0⟧). Ziehe 2 Karten.",
+   "Serie: +1 Energie für je 2 Karten, die in diesem Zug vor dieser gespielt wurden (+⟦@0⟧). Ziehe 3 Karten."
+  ],
+  "slots": [
+   [
+    500000
+   ],
+   [
+    500000
+   ]
   ]
  },
  "icewall": {
@@ -376,6 +570,18 @@
   "up": "Dornen ⟦thorns:3⟧. Erhalte Block in Höhe deiner doppelten Dornen.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Dornen ⟦thorns:2⟧. Erhalte Block in Höhe deiner doppelten Dornen (⟦blk:@0⟧).",
+   "Dornen ⟦thorns:3⟧. Erhalte Block in Höhe deiner doppelten Dornen (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    2000006
+   ]
   ]
  },
  "standfast": {
@@ -395,6 +601,20 @@
   "up": "Verdopple den Brand des Gegners.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verdopple den Brand des Gegners (⟦@0⟧ → ⟦@1⟧).",
+   "Verdopple den Brand des Gegners (⟦@0⟧ → ⟦@1⟧)."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "gingerbread": {
@@ -422,6 +642,18 @@
   "up": "Verursache 4 Schaden für jeden in diesem Kampf gegessenen Lebkuchen.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden: 3 für jeden in diesem Kampf gegessenen Lebkuchen.",
+   "Verursache ⟦dmg:@0⟧ Schaden: 4 für jeden in diesem Kampf gegessenen Lebkuchen."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "hone": {
@@ -433,6 +665,18 @@
   "up": "Verursache ⟦dmg:6⟧ Schaden, +3 für jede verbesserte Karte auf deiner Hand.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden, +2 für jede verbesserte Karte auf deiner Hand.",
+   "Verursache ⟦dmg:@0⟧ Schaden, +3 für jede verbesserte Karte auf deiner Hand."
+  ],
+  "slots": [
+   [
+    2000004
+   ],
+   [
+    3000006
+   ]
   ]
  },
  "oselok": {
@@ -448,6 +692,18 @@
   "up": "Verursache 4 Schaden für jede verbesserte Karte in Deck, Hand und Ablage.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verursache ⟦dmg:@0⟧ Schaden: 3 für jede verbesserte Karte in Deck, Hand und Ablage.",
+   "Verursache ⟦dmg:@0⟧ Schaden: 4 für jede verbesserte Karte in Deck, Hand und Ablage."
+  ],
+  "slots": [
+   [
+    3000000
+   ],
+   [
+    4000000
+   ]
   ]
  },
  "sic": {
@@ -459,6 +715,18 @@
   "up": "Erhalte 6 Block plus so viel wie Kumpels Wut.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Erhalte 4 Block plus so viel wie Kumpels Wut (⟦blk:@0⟧).",
+   "Erhalte 6 Block plus so viel wie Kumpels Wut (⟦blk:@0⟧)."
+  ],
+  "slots": [
+   [
+    1000004
+   ],
+   [
+    1000006
+   ]
   ]
  },
  "bone": {
@@ -474,6 +742,20 @@
   "up": "Verdopple Kumpels Wut. Er beißt sofort zu.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Verdopple Kumpels Wut (⟦@0⟧ → ⟦@1⟧). Er beißt sofort zu.",
+   "Verdopple Kumpels Wut (⟦@0⟧ → ⟦@1⟧). Er beißt sofort zu."
+  ],
+  "slots": [
+   [
+    1000000,
+    2000000
+   ],
+   [
+    1000000,
+    2000000
+   ]
   ]
  },
  "bitterroot": {
@@ -509,6 +791,18 @@
   "up": "Heile so viele HP, wie du in diesem Kampf als Preis gezahlt hast.",
   "dynamic": [
    "state"
+  ],
+  "combat": [
+   "Heile so viele HP, wie du in diesem Kampf als Preis gezahlt hast (⟦@0⟧).",
+   "Heile so viele HP, wie du in diesem Kampf als Preis gezahlt hast (⟦@0⟧)."
+  ],
+  "slots": [
+   [
+    1000000
+   ],
+   [
+    1000000
+   ]
   ]
  },
  "blot": {
