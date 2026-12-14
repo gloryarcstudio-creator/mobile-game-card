@@ -48,6 +48,18 @@ namespace Fitil.Game
         Font cFont;
         bool cRich, cFit, cWrap, cBest, cOn;
 
+        float css;
+
+        /// <summary>Кегль веб-версии, если он дробный (13.5px у пояснения на свитке): Unity рисует буквы целым кеглем
+        /// fontSize, а строки режутся и буквы встают по ширинам этого кегля.</summary>
+        public float CssPx
+        {
+            get => css;
+            set { css = value; cOn = false; SetAllDirty(); }
+        }
+
+        float Em(int px) => css > 0 && px == fontSize ? css : px;
+
         /// <summary>Строки режет сам Unity (для надписей, которые подгоняются своим кодом).</summary>
         public GText NoWebWrap()
         {
@@ -69,7 +81,17 @@ namespace Fitil.Game
             if (lang == "ja" || lang == "zh") return null;
             if (s.IndexOf('<') >= 0 && (!supportRichText || s.IndexOf("<size", StringComparison.OrdinalIgnoreCase) >= 0)) return null;
             var m = Metrics();
-            return m == null ? null : m.Wrap(s, px, w, 0, out widest);
+            return m == null ? null : m.Wrap(s, Em(px), w, 0, out widest);
+        }
+
+        /// <summary>Ширина строки s в Chrome кеглем надписи (без тегов), или -1, если так посчитать нельзя.</summary>
+        public float WebWidth(string s)
+        {
+            if (webOff || string.IsNullOrEmpty(s)) return string.IsNullOrEmpty(s) ? 0 : -1;
+            var lang = Loc.Lang;
+            if (lang == "ja" || lang == "zh") return -1;
+            var m = Metrics();
+            return m == null ? -1 : m.Width(s, Em(fontSize));
         }
 
         /// <summary>Переносы Chrome для текста s в ширину w кеглем надписи (для text-wrap: balance в Ui.Balance).</summary>
@@ -181,11 +203,11 @@ namespace Fitil.Game
                 var end = s.IndexOf('\n', start);
                 if (end < 0) end = s.Length;
                 if (centres.Length < end - start) centres = new float[Mathf.NextPowerOfTwo(end - start)];
-                var w = m.Centres(s, start, end, px, centres);
+                var w = m.Centres(s, start, end, Em(px), centres);
                 if (w < 0) return;
                 var trim = end;
                 while (trim > start && s[trim - 1] == ' ') trim--;
-                var wt = trim < end ? m.Width(s, start, trim, px) : w;
+                var wt = trim < end ? m.Width(s, start, trim, Em(px)) : w;
                 var x0 = align == 0 || wt > r.width ? r.xMin : align == 1 ? r.center.x - wt / 2 : r.xMax - wt;
                 for (var i = start; i < end && q < quads; i++)
                 {

@@ -155,7 +155,9 @@ namespace Fitil.Game
                 if (title && title.text.IndexOf('\n') < 0)
                 {
                     var gs = title.GetGenerationSettings(Vector2.zero);
-                    float TW(string x) => title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit;
+                    var gt = title as GText;
+                    // ширина как на экране: буквы GText стоят по ширинам Chrome
+                    float TW(string x) { var w = gt ? gt.WebWidth(x) : -1; return w >= 0 ? w : title.cachedTextGeneratorForLayout.GetPreferredWidth(x, gs) / title.pixelsPerUnit; }
                     var rest = title.text.TrimStart('\u00A0');
                     var sp = Mathf.Max(1f, TW("\u00A0\u00A0") - TW("\u00A0"));
                     var line = new string('\u00A0', Mathf.CeilToInt((pw + 6) / sp)) + rest;

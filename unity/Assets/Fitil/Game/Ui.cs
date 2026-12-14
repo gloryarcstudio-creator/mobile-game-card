@@ -975,9 +975,12 @@ namespace Fitil.Game
         {
             var rt = Node("scroll", parent);
             var hasHint = !string.IsNullOrEmpty(hint);
-            // высота свитка с пояснением — 55, как в веб-версии: строки Unity выше, поэтому они сдвинуты друг к другу
-            rt.Column(hasHint ? -3 : 1, TextAnchor.MiddleCenter, 40, 40, hasHint ? 6 : 8, hasHint ? 10 : 7);
-            rt.Pref(width, -1, hasHint ? (compact ? 55 : 57) : 43);   // в разговоре и встрече свитки ниже (.scr-talk .scroll: 18px, высота 55)   // свиток с пояснением в веб-версии занимает 57 по высоте (шаг 70 при зазоре 13)
+            // поля как в веб-версии (#app.skin .scroll): сверху 8 (с пояснением 7, в разговоре и встрече 7), снизу 7
+            // (в разговоре 6; с пояснением 12, в разговоре 11); пояснение на 2 ниже названия. Строки названия по 1.12 кегля,
+            // пояснения по 14.85 (Ui.Lines): свиток с названием в две строки растёт на строку, как в вебе (раньше строки Unity
+            // были выше и свиток выходил на 5 выше веба). Без пояснения свиток не ниже 43
+            rt.Column(hasHint ? 2 : 0, TextAnchor.MiddleCenter, 40, 40, hasHint || compact ? 7 : 8, hasHint ? (compact ? 11 : 12) : (compact ? 6 : 7));
+            rt.Pref(width, -1, hasHint ? -1 : 43);
             var frame = Frame(rt, "ui2/scroll", 0.5f, 20, 7.5f, 20, 6);
             frame.raycastTarget = true;
             if (glow && frame.sprite)
@@ -1001,34 +1004,15 @@ namespace Fitil.Game
                     halo.rectTransform.SetAsFirstSibling();
                 }
             }
-            var t = Label("text", rt, text, compact ? 18 : 19, Ui.Ink, TextAnchor.MiddleCenter, true);   // .scroll 19px, в разговоре 18px
-            t.lineSpacing = 0.9f;
-            t.LineHeight(1.08f);   // .scroll: line-height 1.05
-            // длинный ответ делится на две ровные строки (text-wrap: balance), а не оставляет одно слово на второй
-            if (text != null && !text.Contains("\n") && !text.Contains("<") && t.preferredWidth > width - 80)
-            {
-                // Обычный перенос, как в веб-версии: первая строка берёт столько слов, сколько влезает.
-                // Ровные строки нужны только тогда, когда на второй осталось бы одно короткое слово
-                var greedy = -1;
-                for (var i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
-                {
-                    t.text = text.Substring(0, i);
-                    if (t.preferredWidth <= width - 80) greedy = i; else break;
-                }
-                t.text = text;
-                var rest = greedy > 0 ? text.Substring(greedy + 1) : "";
-                if (greedy > 0 && rest.IndexOf(' ') < 0 && rest.Length <= 8)
-                {
-                    var best = -1;
-                    for (var i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
-                        if (best < 0 || Mathf.Abs(i - text.Length / 2f) < Mathf.Abs(best - text.Length / 2f)) best = i;
-                    if (best > 0) t.text = text.Substring(0, best) + "\n" + text.Substring(best + 1);
-                }
-            }
+            // .scroll 19px, в разговоре 18px; строки как в вебе (GText: перенос Chrome, без выравнивания строк —
+            // в вебе у свитка нет text-wrap: balance: «Lui donner votre petite / lanterne»)
+            var t = Label("text", rt, text, compact ? 18 : 19, Ui.Ink, TextAnchor.MiddleCenter, true);
+            t.Lines(1.12f, width - 80);
             if (hasHint)
             {
                 var h = Label("hint", rt, hint, 13, new Color32(0x4A, 0x38, 0x2A, 0xFF));
-                h.LineHeight(14.85f / 13);   // .scroll small: 13.5px, строки 14.85 (было теснее, свиток с двумя строками выходил на 3 ниже)
+                if (h is GText gh) gh.CssPx = 13.5f;   // .scroll small: 13.5px — строки и места букв по нему
+                h.Lines(14.85f / 13, width - 80);   // строки 14.85
             }
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = frame;

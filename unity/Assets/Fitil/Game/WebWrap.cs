@@ -67,9 +67,14 @@ namespace Fitil.Game
             return 3;
         }
 
+        /// <summary>Кегль, которым Chrome на самом деле меряет буквы: дробный кегль округляется вниз до 1/64 точки
+        /// (8.28 → 8.2656: строка описания карты на 0,1–0,3 уже точной ширины; 13.5 и 15 — как есть).</summary>
+        static float Eff(float px) => Mathf.Floor(px * 64f + 0.001f) / 64f;
+
         /// <summary>Ширина куска текста без тегов в точках при кегле px; -1, если в шрифте нет какой-то буквы.</summary>
         public float Width(string s, int from, int to, float px)
         {
+            px = Eff(px);
             long sum = 0;
             var prev = -1;
             for (var i = from; i < to;)
@@ -96,6 +101,7 @@ namespace Fitil.Game
         /// Возвращает ширину строки или -1, если какой-то буквы нет.</summary>
         public float Centres(string s, int from, int to, float px, float[] centre)
         {
+            px = Eff(px);
             long pen = 0;
             var prev = -1;
             var k1 = px / upm;
@@ -159,7 +165,7 @@ namespace Fitil.Game
                 var w = Width(s, a, b, px);
                 return w < 0 ? -1 : w + (b == s.Length ? tail : 0);
             }
-            var slack = Mathf.Abs(px - Mathf.Round(px)) < 0.001f ? 0.02f : max * 0.0015f;
+            const float slack = 0.016f;
             var cuts = new List<(int pos, bool space)>();   // перенос: пробел становится «\n», после дефиса «\n» вставляется
             var lineStart = 0;
             var lastBreak = -1;
@@ -171,10 +177,9 @@ namespace Fitil.Game
                 if (!end && !hyphenEnd) continue;
                 var w = W(lineStart, i);
                 if (w < 0) return null;
-                // Строка входит, если её ширина не больше рамки на 1/64 точки (LayoutUnit Chrome; замерено при кеглях 9–30
-                // в рамках 133–612: «…Число — сколько» 306,203 в 306 уже переносится). При дробном кегле карт (7–8,3)
-                // Chrome меряет буквы чуть уже точных ширин (до 0,3 на строку) и оставлял строки шире рамки на 0,07,
-                // а переносил с 0,13: там запас 0,15% ширины (проверено на 440 описаниях карт ru, en, de, pl).
+                // Строка входит, если она шире рамки не больше чем на 1/64 точки (LayoutUnit Chrome; замерено при кеглях
+                // 7–30 в рамках 59–612: «…Число — сколько» 306,203 в 306 уже переносится). С кеглем, округлённым как в Chrome
+                // (Eff), так режутся все 440 описаний и 113 названий карт ru, en, de, pl.
                 if (w > max + slack && lastBreak >= 0)
                 {
                     cuts.Add((lastBreak, lastIsSpace));
