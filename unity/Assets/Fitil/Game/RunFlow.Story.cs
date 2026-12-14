@@ -34,14 +34,25 @@ namespace Fitil.Game
             sc.ArtSize = sc.Art.Pref(pic ? 330 : artW, artH);
             if (pic)
             {
-                var border = Ui.Round("border", sc.Art, new Color32(0x3A, 0x26, 0x16, 0xFF));
-                border.rectTransform.Fill();
-                border.rectTransform.offsetMin = new Vector2(-3, -3);
-                border.rectTransform.offsetMax = new Vector2(3, 3);
-                border.Outline(new Color32(0xB9, 0x8A, 0x4A, 0xFF), 1f);
-                sc.Art.gameObject.AddComponent<RectMask2D>();
+                // .ev-pic-wrap: кайма 3 чернилами со скруглением 8, рисунок срезан по скруглённому краю (overflow hidden),
+                // тень 0 8px 18px rgba(0,0,0,.45); золотое кольцо inset веба лежит под рисунком и не видно.
+                // Было: прямые углы (RectMask2D) и четыре полоски каймы поверх рисунка
+                var band = 18 * 1.25f;
+                var shade = Ui.Img("shade", sc.Art, Ui.Soft, new Color(0, 0, 0, 0.45f));
+                shade.raycastTarget = false;
+                shade.type = Image.Type.Sliced;
+                shade.pixelsPerUnitMultiplier = 16f / band;
+                shade.rectTransform.Fill();
+                shade.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f - 8);
+                shade.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f - 8);
+                Ui.Round("border", sc.Art, Ui.WebInk).Radius(8).rectTransform.Fill();
+                var clip = Ui.Round("clip", sc.Art, Color.white).Radius(5);
+                clip.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                clip.rectTransform.Fill();
+                clip.rectTransform.offsetMin = new Vector2(3, 3);
+                clip.rectTransform.offsetMax = new Vector2(-3, -3);
                 RiseIn.On(sc.Art, 0.5f);   // .ev-pic-wrap: rise .5s
-                var img = Ui.Img("pic", sc.Art, art);
+                var img = Ui.Img("pic", clip.transform, art);
                 img.rectTransform.Fill();
                 if (img.sprite)
                 {
@@ -50,15 +61,6 @@ namespace Fitil.Game
                     fit.aspectRatio = (float)img.sprite.texture.width / img.sprite.texture.height;
                 }
                 else img.color = new Color32(0x1C, 0x27, 0x40, 0xFF);
-                // тёмная кайма поверх рисунка: внешнюю рамку срезает маска
-                for (var e = 0; e < 4; e++)
-                {
-                    var edge = Ui.Img("edge", sc.Art, (Sprite)null, new Color32(0x1A, 0x16, 0x26, 0xFF)).rectTransform;
-                    edge.anchorMin = new Vector2(e == 1 ? 1 : 0, e == 2 ? 1 : 0);
-                    edge.anchorMax = new Vector2(e == 0 ? 0 : 1, e == 3 ? 0 : 1);
-                    edge.offsetMin = new Vector2(e == 1 ? -3 : 0, e == 2 ? -3 : 0);
-                    edge.offsetMax = new Vector2(e == 0 ? 3 : 0, e == 3 ? 3 : 0);
-                }
             }
             else
             {

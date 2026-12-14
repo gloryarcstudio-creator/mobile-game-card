@@ -345,21 +345,39 @@ namespace Fitil.Game
             Ui.Push(col, Loc.Tr("Главное меню"), () => { Close(); Boot.Instance.ShowTitle(); }, true, 17, 152, 40).FitWidth(40, 110, 300);
         }
 
+        // .book-art (skin): кайма 2 #3a2616 со скруглением 4, снаружи кольцо 1 #b98a4a и тень 0 2px 5px .35; картинка 314
+        // в каймe (object-fit: cover). Картинка не приглушается: класс dim в вебе только у запасного рисунка героя
+        // (bookArt даёт .book-art.pic без него). Было: картинка 318 без каймы и темнее веба в 1,6 раза
         static void BookPic(RectTransform page, string pic, float h, bool dim)
         {
             var art = Ui.Node("art", page);
             art.Pref(318, h);
-            art.gameObject.AddComponent<RectMask2D>();
-            var img = Ui.Img("pic", art, "pic/" + pic);
+            var band = 5 * 1.25f;
+            var shade = Ui.Img("shade", art, Ui.Soft, new Color(0, 0, 0, 0.35f));
+            shade.raycastTarget = false;
+            shade.type = Image.Type.Sliced;
+            shade.pixelsPerUnitMultiplier = 16f / band;
+            shade.rectTransform.Fill();
+            shade.rectTransform.offsetMin = new Vector2(-band * 0.707f, -band * 0.707f - 2);
+            shade.rectTransform.offsetMax = new Vector2(band * 0.707f, band * 0.707f - 2);
+            var ring = Ui.Round("ring", art, new Color32(0xB9, 0x8A, 0x4A, 0xFF)).Radius(5);
+            ring.rectTransform.Fill();
+            ring.rectTransform.offsetMin = new Vector2(-1, -1);
+            ring.rectTransform.offsetMax = new Vector2(1, 1);
+            Ui.Round("edge", art, new Color32(0x3A, 0x26, 0x16, 0xFF)).Radius(4).rectTransform.Fill();
+            var clip = Ui.Node("clip", art).Fill();
+            clip.offsetMin = new Vector2(2, 2);
+            clip.offsetMax = new Vector2(-2, -2);
+            clip.gameObject.AddComponent<RectMask2D>();
+            var img = Ui.Img("pic", clip, "pic/" + pic);
             img.rectTransform.Fill();
             if (img.sprite)
             {
                 var fit = img.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
                 fit.aspectRatio = (float)img.sprite.texture.width / img.sprite.texture.height;
-                if (dim) img.color = new Color(0.62f, 0.62f, 0.66f);
             }
-            else img.color = new Color32(0x1C, 0x27, 0x40, 0xFF);
+            else img.color = dim ? new Color32(0x14, 0x1B, 0x2C, 0xFF) : (Color)new Color32(0x1C, 0x27, 0x40, 0xFF);
         }
     }
 }
